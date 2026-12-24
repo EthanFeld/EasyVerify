@@ -1,0 +1,38 @@
+name: Inspect Tiny Tapeout timing reports
+on:
+  push:
+    branches: [layout-audit]
+permissions:
+  actions: read
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download official routing reports
+        uses: actions/download-artifact@v8
+        with:
+          name: GDS_logs
+          run-id: 51645441726
+          github-token: ${{ github.token }}
+          path: reports
+      - name: Inspect extracted timing and design rule limits
+        run: |
+          python3 - <<'PY'
+          import csv
+          from pathlib import Path
+          root = Path("reports")
+          metrics = next(root.rglob("final/metrics.csv"))
+          for key, value in csv.reader(metrics.open()):
+              if key.startswith(("timing__setup__ws","timing__hold__ws","timing__max_cap",
+                                 "design__die__area","design__core__area","design__instance__utilization",
+                                 "design__instance__area","design__lvs_error","magic__drc_error")):
+                  print(key, value)
+          for path in sorted(root.rglob("*-openroad-stapostpnr/*/checks.rpt")):
+              print(path)
+              lines = path.read_text().splitlines()
+              for i, line in enumerate(lines):
+                  if "VIOLATED" in line or "max capacitance" in line.lower():
+                      print(*lines[max(i-3, 0):i+6], sep="\n")
+              if len(lines)<100:
+                  print(*lines, sep="\n")
+          PY
