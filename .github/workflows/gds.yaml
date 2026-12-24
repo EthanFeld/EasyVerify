@@ -19,6 +19,23 @@ jobs:
         with:
           pdk: ihp-sg13cmos5l # or ihp-sg13g2
 
+      - name: Show routed area, timing and verification metrics
+        if: always()
+        shell: bash
+        run: |
+          metrics=runs/wokwi/final/metrics.csv
+          if [[ -s "$metrics" ]]; then
+            {
+              echo '### EasyVerify routed metrics'
+              printf 'Commit `%s`\n' "$GITHUB_SHA"
+              echo '~~~text'
+              grep -E '^(design__(die__area|core__area|instance__(area|count|utilization))|timing__(setup|hold)__(ws|tns|vio__count)|route__drc_errors|design__.*(drc|lvs).*errors)(,|__corner:)' "$metrics" || true
+              echo '~~~'
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'The flow did not produce final metrics. Inspect the Build GDS log.'
+          fi
+
   precheck:
     needs: gds
     runs-on: ubuntu-26.04

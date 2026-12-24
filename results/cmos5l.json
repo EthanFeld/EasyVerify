@@ -2,6 +2,7 @@
   "tool": "Yosys 0.66+228 (git sha1 95b5e4360, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)",
   "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-263-ge02a0bc2e-dirty)",
   "pairedFunctionalSimulation": "PASS pair: invalid A/B, simultaneous TX/RX, abort, independent completion, isolated timeouts, recovery, four-pin mode",
+  "mixedFunctionalSimulation": "PASS mixed I2C + UART: 10 cases, 66644 execution clocks, both lane assignments",
   "inputs": {
     "lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib": "53e2082775ad2e440713c5b0ff74ab54017cf9d2",
     "verilog/sg13cmos5l_udp.v": "ca53cb9a45c16d0ed276d396300760d372048b33",

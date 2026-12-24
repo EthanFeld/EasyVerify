@@ -2,7 +2,7 @@
 
 EasyVerify replays firmware on a 60 MHz target clock. Four programmable pins can connect to one protocol or split into two independent two-pin groups. Two engines each have 64 writable 32-bit instructions. Their four operations drive and hold pins, wait with a deadline, branch on a sampled level and halt. A drive can sample once, rotate a transmit byte and repeat up to eight instructions without loop overhead.
 
-Firmware defines the protocol. The same hardware can issue four-mode SPI, exchange UART frames, read an I2C register, shift JTAG data or send a color word to an addressable LED. The host compacts firmware and compares symbolic pin expressions and sampling times before loading it. The optimizer runs on the host. The ASIC executes the resulting words.
+Firmware defines the protocol. The same hardware can control four-mode SPI, act as a mode 0 SPI target, exchange UART frames, read an I2C register, shift JTAG data or send a color word to an addressable LED. The host compacts firmware and compares symbolic pin expressions and sampling times before loading it. The optimizer runs on the host. The ASIC executes the resulting words.
 
 The eight dedicated inputs carry one payload byte. UIO0 through UIO3 are protocol pins P0 through P3. UIO4 high selects status on the eight dedicated outputs. UIO6 and UIO5 select a command. UIO7 is the request. With UIO4 low, the outputs return the receive byte for A when UIO5 is low or B when UIO5 is high in paired mode.
 
@@ -20,4 +20,4 @@ Both lanes see the same launch byte and can run different programs. Each paired 
 
 ## External hardware
 
-Use the demo board or a compatible digital controller with access to the host pins and a clock source. A logic analyzer is sufficient for the initial pulse test. I2C requires pull-ups on SDA and SCL. Provide idle bias for UART and chip-select lines while outputs are released. Use a common ground, compatible logic levels, and a suitable external buffer, transceiver or level shifter when required by the peripheral. Check each peripheral's timing and pinout. Simulation rates are design targets.
+Use the demo board or a compatible digital controller with access to the host pins and a clock source. A logic analyzer is sufficient for the initial pulse test. I2C requires pull-ups on SDA and SCL. Provide idle bias for UART and chip-select lines while outputs are released. Use a dedicated link for the SPI target. A stalled clock can delay MISO release until the firmware timeout. Use a common ground, compatible logic levels, and a suitable external buffer, transceiver or level shifter when required by the peripheral. Check each peripheral's timing and pinout. Simulation rates are design targets.

@@ -20,7 +20,7 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 | Core RTL | Icarus compares pins, RX and execution state each cycle against test traces. | The protocol suites replay selected cases. Counts overlap software cases. |
 | Wrapper | External pin tests exercise reset, malformed images, echo, sticky errors, both directions of pairing, independent completion, faults, abort and re-use. A UART peer sends independent data while TX runs. | The black-box benches do not check internal signals. |
 | Formal | Yosys proves 38 one-edge assertions about the core and finds a recovery witness. | Scope is one engine. No universal proof of the loader, timing or protocol compliance. |
-| Mapped logic | Yosys and ABC map the full top using IHP CMOS5L cells. Both host and pair benches pass on the resulting functional netlist. | No extracted delays or routing. |
+| Mapped logic | Yosys and ABC map the full top using IHP CMOS5L cells. The host, pair and mixed-protocol tests all pass on the resulting functional netlist. | No extracted delays or routing. |
 
 ## Protocol regression record
 
@@ -33,6 +33,24 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 
 The [duplex test](../protocols/duplex/README.md) separately checked 100,621 execution clocks at the wrapper. One case starts the transmit and receive frames on the same clock. A transmits 0xA3, while the external peer sends 0x96. B returns raw 0x69. The host reverses the bits to obtain 0x96. The two failure cases check a low stop and missing start. An additional mid-frame abort exercises re-use.
 
+### Different protocols on one chip
+
+The [mixed bench](../rtl/tb_mixed.v) loads the 64-word, 400 kHz I2C register read and 10-word, 115200 baud UART receiver through the host interface. The two peers have independent schedules. The I2C peer checks which device owns SDA on each clock and recognizes a repeated START and a final NACK. The UART sender uses a fractional 520⅚ clocks per bit while the receiver uses 521. Every run checks combined busy, done and fault flags and all healthy receive bytes.
+
+| I2C peer | UART peer | What the bench checks |
+|---|---|---|
+| Returns 0x96 without stretching | Sends 0x37 | UART finishes first |
+| Stretches 213 clocks and returns 0x00 | Sends 0xFF after a longer idle interval | I2C finishes first |
+| Rejects the first address | Sends 0xC1 | STOP and I2C fault while UART continues |
+| Stretches 3,200 clocks and returns 0xA5 | Holds the stop bit low | UART fault while I2C continues |
+| Returns 0xFF | Sends 0x4B | Both recover on a new launch without reloading |
+
+Swapping the images and the external wiring doubles the five cases to ten. They cover 66,644 execution clocks. The pin model assumes ideal pull-ups. These cases are separate from the core replay totals above.
+
+### Two chips, opposite roles
+
+The [SPI target test](../protocols/target/README.md) connects two full wrappers running at different clock rates. A 7-word controller and an 18-word target exchange 512 byte pairs across two SCLK rates. Wire checks cover direction, select, framing and bit values. Four injected failures exercise early deselection and a stopped clock. A stalled clock can delay MISO release, so the example uses a dedicated link.
+
 ## Repeat the checks
 
 Run from the project root. Use Node 22, Icarus Verilog and VVP. Python 3 exercises the host transport. The EDA test additionally uses Yosys with ABC and support for `chformal -lower`.
@@ -42,6 +60,7 @@ node test/release.js
 node protocols/pack.js --check
 python3 -B host/test_host.py
 node protocols/duplex/test.js
+node protocols/target/test.js
 node protocols/serial/test.js --rtl
 node protocols/i2c/test.js --rtl
 node protocols/flex/test.js --rtl
@@ -52,7 +71,7 @@ node trial/coverage.js
 node demo/smoke.js
 ```
 
-The [template wrapper test](../test/test.py) uses cocotb 2.1. The local test of its stimulus used a Python edge adapter to drive Icarus through 597 clock cycles. Native cocotb execution and post-route simulation are separate CI jobs. The gate-level workflow uses the PDK selected by the Tiny Tapeout build. A post-route pass must be checked there.
+The [cocotb 2.1 wrapper test](../test/test.py) exercises the loader, WAIT deadline, paired outputs, separate RX registers, return to four-pin operation and two SPI replies. [Native RTL simulation](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml) and [post-route simulation](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml) use the same test. The latter uses the netlist and PDK from the Tiny Tapeout build.
 
 ## AI use
 

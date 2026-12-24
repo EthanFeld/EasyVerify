@@ -28,6 +28,7 @@ jobs:
           node protocols/i2c/test.js --rtl
           node protocols/flex/test.js --rtl
           node protocols/duplex/test.js
+          node protocols/target/test.js
       - name: Differential verification and replay
         run: |
           node trial/verify.js

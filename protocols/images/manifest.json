@@ -94,5 +94,11 @@
     "image": "ws2812.bin",
     "words": 28,
     "pairable": true
+  },
+  {
+    "source": "target/spi-target-mode0.ev",
+    "image": "spi-target-mode0.bin",
+    "words": 18,
+    "pairable": false
   }
 ]

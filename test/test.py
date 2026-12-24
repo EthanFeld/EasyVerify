@@ -61,8 +61,8 @@ class Host:
         await self.begin(op, payload)
         return await self.handshake(False)
 
-    async def load(self, words):
-        assert await self.send(CLEAR) == 0
+    async def load(self, words, clear_payload=0):
+        assert await self.send(CLEAR, clear_payload) == 0
         self.expect_pins(0)
         for i, word in enumerate(words):
             for j, byte in enumerate(word.to_bytes(4, "little")):
@@ -131,6 +131,31 @@ async def check_spi(host, tx, reply):
     assert await host.tick() == DONE | READY
 
 
+async def check_pair(host):
+    # Two different images sample local pin 1 on their first STEP. A drives
+    # P0 high for four ticks, B drives P2 low for seven. HALT holds the pads.
+    await host.load((0x04420003, HALT))
+    await host.load((0x00420006, HALT), clear_payload=0xA5)
+    for pins in (0b1000, 0b0010):
+        host.pins = pins
+        assert await host.begin(RUN) == BUSY | READY | ECHO
+        host.expect_pins(0)
+        for _ in range(7):
+            assert await host.tick() == BUSY | READY | ECHO
+            host.expect_pins(5, 1)
+        assert await host.tick() == DONE | READY | ECHO
+        host.expect_pins(5, 1)
+        assert await host.handshake(False) == DONE | READY
+        # With request held low UIO5 selects RX A or B without a command.
+        for select, bit in ((0, 1), (1, 3)):
+            host.op = select
+            host.drive(read_rx=True)
+            assert await host.tick() == (pins >> bit) & 1
+        host.drive()
+        assert await host.tick() == DONE | READY
+    host.pins = 0
+
+
 @cocotb.test()
 async def test_easyverify(dut):
     host = Host(dut)
@@ -155,6 +180,7 @@ async def test_easyverify(dut):
     host.expect_pins(0)
 
     await check_wait(host)
+    await check_pair(host)
     await host.load(SPI)
     # Asymmetric response bytes also catch accidental bit reversal.
     await check_spi(host, 0x96, 0xA7)

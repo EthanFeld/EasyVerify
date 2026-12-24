@@ -6,7 +6,7 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 |---|---|---|
 | Reprogrammable after fabrication | Host-writable A and B stores, pin-level upload, firmware-only protocol changes, separate clocks counted by each program on one shared clock | Implemented and simulated |
 | IHP SG13CMOS5L through Tiny Tapeout | 8×4, 60 MHz target, 24 digital pins, no analog macros, synchronous reset and reload, [metadata](../info.yaml) | Configured |
-| Public, open-source repository | [Apache License 2.0](../LICENSE), [attribution](../NOTICE) | Verify access at the submitted commit |
+| Public, open-source repository | [EthanFeld/EasyVerify](https://github.com/EthanFeld/EasyVerify), [Apache License 2.0](../LICENSE), [attribution](../NOTICE) | Published |
 | RTL, tests and pinout | [Sources](../src), [wrapper bench](../test/test.py), [datasheet](info.md), [verification write-up](verification.md) | Included |
 | ISA, toolchain and programs | [ISA](../DESIGN.md), [assembler](../ev.js), [image index](../protocols/images/manifest.json), [host](../host) | Included |
 | AI use explained | [Methods and limitations](verification.md) | Included |
@@ -14,13 +14,19 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 | Gate-level simulation, recommended | [Local mapped evidence](../results/cmos5l.json), official GL job | Local functional models passed. Verify routed netlist separately. |
 | Optional demo | [Offline workbench](../demo/EasyVerify.html) | Download and open locally |
 
-The judges emphasize flexibility and clarity. The submission demonstrates an externally timed synchronous link, independent asynchronous receive and transmit, a bus with stretch and acknowledgments, a TAP state machine and pulse-width color encoding. USB and Ethernet are optional stretch goals and are outside this implementation. No protocol has a mandated clock rate.
+## Where the programmability shows
+
+1. **Change roles.** Two instances of the same chip exchange SPI bytes. One generates SCLK and the other waits on it. The latter is an [18-word program](../protocols/target/spi-target-mode0.ev) that uses the same WAIT as the UART receiver. Run `node protocols/target/test.js` to try the two roles at different local clock rates.
+2. **Run unrelated protocols together.** The [mixed test](../rtl/tb_mixed.v) uses all 64 words of one lane to read an I2C register. A ten-word program receives UART on the other. Neither the I2C clock stretch nor a fault changes the other lane's schedule. Run `node test/release.js` to check this with the lane assignments swapped as well.
+3. **Fit a program that initially exceeds the memory budget.** The [verification report](verification.md) follows a 151-word trace down to nine words and shows a different case where a one-bit change survived the public examples. Matching the visible examples alone would have missed it.
+
+The remaining examples cover JTAG and pulse-width color encoding. USB and Ethernet are optional stretch goals and are outside this implementation. No protocol has a mandated clock rate.
 
 ## Area and sign-off
 
-The previous single-lane mapping used 176,026 µm². The two-lane top mapped to 13,163 standard cells totaling 333,104 µm², or 33.25% of a nominal 32 × 202 × 155 µm tile allocation. The increase buys a second program store and independent control flow. The denominator is a tile estimate, not usable placement area. The 60 MHz target corresponds to a 16.666 ns constraint. Do not infer timing closure, pad speed or routability from the cell count.
+The previous single-lane mapping used 176,026 µm². The two-lane top mapped to 13,163 standard cells totaling 333,104 µm². The increase buys a second program store and independent control flow. Using the organizer's rough estimate of 32 tiles of 202 × 155 µm gives 33.25%. The [CMOS5L 8×4 outline](https://github.com/TinyTapeout/tt-support-tools/blob/18d837117bb87eb958fb0bd8702b498aed1652f7/tech/ihp-sg13cmos5l/tile_sizes.yaml) measures 1,724.16 × 710.64 µm, giving 27.19% of its gross area. Neither percentage measures post-route utilization. The 60 MHz target corresponds to a 16.666 ns constraint. Consult the official build for routing and timing.
 
-To reproduce the estimate, use the [IHP PDK source revision](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell). Pass its standard-cell directory to `node test/map.js /path/to/sg13cmos5l_stdcell`. The JSON [results](../results/cmos5l.json) identify each input blob. The raw cell models require an Icarus version that supports the delayed input nets. The Windows Icarus 12 development build failed the reset test. Both mapped benches passed under Icarus 14 with unchanged library files. The clock target passed to ABC is an optimization constraint. There is no extracted timing result in this estimate.
+To reproduce the estimate, use the [IHP PDK source revision](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell). Pass its standard-cell directory to `node test/map.js /path/to/sg13cmos5l_stdcell`. The JSON [results](../results/cmos5l.json) identify each input blob. The raw cell models require an Icarus version that supports the delayed input nets. The Windows Icarus 12 development build failed the reset test. All three mapped benches passed under Icarus 14 with unchanged library files. The clock target passed to ABC is an optimization constraint. There is no extracted timing result in this estimate.
 
 ## Final checks
 

@@ -14,7 +14,7 @@ if(process.platform==='win32'){
   if(bin)env[k]=[bin,path.resolve(bin,'..','lib'),env[k]].join(';');
 }
 function run(exe,args){
-  const opts={cwd:dir,encoding:'utf8',env:exe==='yosys'?env:process.env,windowsHide:true,maxBuffer:32e6,timeout:300000};
+  const opts={cwd:dir,encoding:'utf8',env:exe==='yosys'?env:process.env,windowsHide:true,maxBuffer:32e6,timeout:exe==="vvp"?900000:300000};
   const p=spawnSync(exe,args,opts);
   if(p.error)throw p.error;
   if(p.status!==0)throw Error(exe+' failed\n'+p.stdout.slice(-1400)+'\n'+p.stderr.slice(-1800));
@@ -47,17 +47,22 @@ try{
   const cells=Object.fromEntries([...stat.matchAll(/^\s*(\d+)\s+(?:[\d.eE+?-]+\s+)?(sg13cmos5l_\w+)\s*$/gm)].map(m=>[m[2],+m[1]]));
   const total=Object.values(cells).reduce((a,b)=>a+b,0);
   if(!area||total<2000)throw Error('Unexpected stat:\n'+stat.slice(0,2200));
-  const model=['-g2012','-DGL_TEST','-DFUNCTIONAL','-DSIM','-s','tb_host','-o','mapped.vvp',
-    'sg13cmos5l_udp.v','sg13cmos5l_stdcell.v','netlist.v','../rtl/tb_host.v'];
-  run('iverilog',model);
-  const gate=run('vvp',['mapped.vvp']).split(/\r?\n/).find(x=>x.startsWith('PASS host:'));
-  assert(gate,'no successful mapped simulation');
-  const pairModel=model.map(v=>v.replace('tb_host','tb_pair').replace('mapped.vvp','paired.vvp'));
-  run('iverilog',pairModel);
-  const pair=run('vvp',['paired.vvp']).split(/\r?\n/).find(x=>x.startsWith('PASS'));
-  assert(pair,'no successful paired mapped simulation');
+  // The mixed bench reads the exact firmware distributed to users.
+  fs.mkdirSync(path.join(dir,'protocols','images'),{recursive:true});
+  for(const file of ['combined-400.hex','uart-rx-115200.hex']){
+    const image=path.join('protocols','images',file);
+    fs.copyFileSync(path.join(root,image),path.join(dir,image));
+  }
+  function simulate(bench){
+    run('iverilog',['-g2012','-DGL_TEST','-DFUNCTIONAL','-DSIM','-s',bench,'-o','mapped.vvp',
+      'sg13cmos5l_udp.v','sg13cmos5l_stdcell.v','netlist.v','../rtl/'+bench+'.v']);
+    const result=run('vvp',['mapped.vvp']).split(/\r?\n/).find(x=>x.startsWith('PASS'));
+    assert(result,'no successful mapped simulation of '+bench);
+    return result;
+  }
+  const gate=simulate('tb_host'),pair=simulate('tb_pair'),mixed=simulate('tb_mixed');
   const report={tool:run('yosys',['-V']).trim(),iverilog:run('iverilog',['-V']).split(/\r?\n/)[0],
-    pairedFunctionalSimulation:pair,inputs,synthesis,cellCount:total,areaUm2:area,
+    pairedFunctionalSimulation:pair,mixedFunctionalSimulation:mixed,inputs,synthesis,cellCount:total,areaUm2:area,
     nominalTileAreaUm2:32*202*155,nominalAreaPercent:+(100*area/(32*202*155)).toFixed(2),
     mappedFunctionalSimulation:gate,cells,scope:'Pre-layout estimate. No placement, clock tree, routing, extraction or timing closure.'};
   console.log(JSON.stringify(report,null,2));

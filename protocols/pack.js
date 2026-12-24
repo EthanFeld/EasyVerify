@@ -13,7 +13,7 @@ function store(name,data){
   else fs.writeFileSync(target,data);
 }
 const manifest=[];
-for(const family of ['serial','i2c','flex']){
+for(const family of ['serial','i2c','flex','target']){
   for(const file of fs.readdirSync(path.join(__dirname,family)).filter(f=>f.endsWith('.ev')).sort()){
     const text=fs.readFileSync(path.join(__dirname,family,file),'utf8');
     const words=family==='i2c'?compile(text):compact(text).words;
@@ -31,6 +31,6 @@ for(const family of ['serial','i2c','flex']){
   }
 }
 assert.equal(new Set(manifest.map(r=>r.image)).size,manifest.length);
-assert.equal(manifest.length,16);
+assert.equal(manifest.length,17);
 store('manifest.json',JSON.stringify(manifest,null,2)+'\n');
 console.table(manifest);

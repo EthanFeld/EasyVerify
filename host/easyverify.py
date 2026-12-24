@@ -178,6 +178,12 @@ class EasyVerify:
                 self.abort()
                 raise HostTimeout("execution aborted")
             status = self.status()
+        # pin_bus reads FAULT before DONE. A timeout between those pins
+        # produces a transient, successful-looking DONE. Once DONE is set
+        # all result bits are stable until the next command.
+        status = self.status()
+        if status & (READY | DONE | RUNNING | ERROR) != (READY | DONE):
+            raise DeviceError("execution interrupted")
         if status & FAULT:
             raise DeviceError("firmware WAIT timeout")
 

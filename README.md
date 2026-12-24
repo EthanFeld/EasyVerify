@@ -3,7 +3,11 @@
 **Two reprogrammable protocol engines with cycle-exact firmware verification.**  
 Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5L · Tiny Tapeout 8×4
 
-Send a UART byte on P0 while a different byte arrives on P3. Then replace both programs with a single JTAG controller. The host changes the firmware through the same pins in both cases. No protocol-specific peripheral is built into the chip.
+[![Tiny Tapeout GDS, precheck and gate-level test](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml)
+[![RTL tests](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml)
+[![Firmware and hardware regressions](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml)
+
+Read an I²C sensor on P0 and P1 while a UART byte arrives on P3. The sensor can hold the clock low without delaying a single UART sample. Then replace both programs with a four-pin SPI target. The only thing the host changes is the firmware.
 
 [Datasheet](docs/info.md) · [Architecture and ISA](DESIGN.md) · [Verification](docs/verification.md) · [Competition checklist](docs/competition.md) · [Apache 2.0](LICENSE)
 
@@ -16,10 +20,13 @@ With Node.js 22, Icarus Verilog and VVP on PATH, run the following from the repo
 ```sh
 node test/release.js
 node protocols/duplex/test.js
+node protocols/target/test.js
 node ev.js compact protocols/flex/jtag.ev out/jtag
 node ev.js quick protocols/flex/jtag.ev out/jtag.hex
 node protocols/pack.js --check
 ```
+
+The first command runs the [simultaneous I²C and UART test](rtl/tb_mixed.v). The second exchanges asynchronous bytes in both directions. The third connects two copies of EasyVerify with different local clocks and checks both sides of an SPI transaction.
 
 ## Five protocol families, one instruction set
 
@@ -27,11 +34,12 @@ node protocols/pack.js --check
 |---|---|---:|---|
 | UART 8N1 | Independent TX and RX at 115200 baud with one launch | 9 + 10 | [Full-duplex wrapper test](protocols/duplex/README.md) |
 | SPI | Controller, modes 0–3, simultaneous transmit and receive at 5 MHz | 7 | [Peer tests](protocols/serial/README.md) |
+| SPI | Target, mode 0, externally clocked at 1 and 2 MHz on a dedicated link | 18 | [Two-chip link](protocols/target/README.md) |
 | I2C | 100 and 400 kHz targets, write, read and repeated START register read | 46 / 38 / 64 | [ACK, NACK, stretching and deadline checks](protocols/i2c/README.md) |
 | JTAG | One TAP, six-bit USER instruction, eight-bit data scan at 5 MHz | 30 | [TAP model](protocols/flex/README.md) |
 | WS2812B-V5/W | One GRB pixel, runtime green with firmware-selected red and blue | 28 | [Pulse-width model](protocols/flex/README.md) |
 
-All [16 loadable examples](protocols/images/manifest.json) are provided as little-endian binaries with hex and annotated listings. Run `node protocols/pack.js` to regenerate them, including the I2C examples whose ACK branches are linked after section compaction. The [host library](host/README.md) includes image validation and a paired UART example.
+All [17 loadable examples](protocols/images/manifest.json) are provided as little-endian binaries with hex and annotated listings. Run `node protocols/pack.js` to regenerate them, including the I2C examples whose ACK branches are linked after section compaction. The [host library](host/README.md) includes image validation and a paired UART example.
 
 ## How it works
 
@@ -45,7 +53,7 @@ The host compiler moves rotations and finds repeated waveforms even when source 
 
 ## Implementation status
 
-The two-lane top mapped to 13,163 IHP standard cells. Both the ordinary and paired pin benches passed on the functional mapped netlist. The area estimate is 0.333 mm² before placement, clock-tree insertion and routing. The [official build](https://github.com/EthanFeld/easyverify/actions/workflows/gds.yaml) must establish layout, timing, precheck and routed gate-level results for the submitted revision. No measured silicon performance is claimed.
+The two-lane top mapped to 13,163 IHP standard cells. All three pin-level tests passed on the functional mapped netlist, including 66,644 clocks of simultaneous I2C and UART traffic. The area estimate is 0.333 mm² before placement, clock-tree insertion and routing. The [official build](https://github.com/EthanFeld/easyverify/actions/workflows/gds.yaml) must establish layout, timing, precheck and routed gate-level results for the submitted revision. No measured silicon performance is claimed.
 
 The design handles bounded transactions. The engines have no autonomous stream FIFO and share the launch byte. The bus demos are deliberate subsets. I2C uses external pull-ups, and UART RX requires host bit reversal. See the [pin-level host protocol](rtl/README.md) and [verification limits and AI use](docs/verification.md).
 

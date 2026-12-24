@@ -1,0 +1,17 @@
+; One MSB-first, mode 0 exchange on a dedicated link.
+; P0 MISO (output), P1 SCLK, P2 /CS, P3 MOSI (inputs).
+wait 2 1 65536
+wait 2 0 65536
+wait 1 0 1
+.times 8
+  wait 2 0 1
+  step 1 0 1 msb
+  wait 1 1 256
+  step 1 0 1 msb 1 p3
+  wait 2 0 1
+  wait 1 0 256
+.end
+; Release the output after the final falling edge, before HALT.
+step 1 0 0
+wait 2 1 256
+halt

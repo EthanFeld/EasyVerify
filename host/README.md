@@ -74,6 +74,30 @@ if either failed. Otherwise it returns both raw bytes by reading control
 nibbles 0 and 2 (UIO4 low, UIO5 selects the lane). Host execution timeout
 or explicit `abort()` stops both lanes and preserves both programs.
 
+### Concurrent I2C register read and UART receive
+
+Transfer `combined-400.bin` and `uart-rx-115200.bin` from
+[the image directory](../protocols/images) to the host. Connect SDA to P0,
+SCL to P1 and the UART sender to P3. Both I2C lines need pull-ups. Use a
+device whose register 0 is readable with the documented I2C sequence.
+The following example assumes seven-bit address 0x40. The UART peer must
+start its byte after the receiver is armed and before the WAIT expires.
+
+```python
+with open("combined-400.bin", "rb") as f:
+    i2c = f.read()
+with open("uart-rx-115200.bin", "rb") as f:
+    uart = f.read()
+dev.load_pair(i2c, uart)
+register, raw_b = dev.run_pair(0x40 << 1)
+received = reverse8(raw_b)
+```
+
+The UART receiver ignores the shared launch byte. The I2C controller uses
+it for the write address, then issues a repeated START for the read.
+The [mixed RTL test](../rtl/tb_mixed.v) drives both peers without a board.
+Either fault makes `run_pair` raise, even if the other lane succeeded.
+
 ### Timing and errors
 
 The receiver must see idle high and then a start bit. Each initial WAIT
@@ -88,7 +112,9 @@ and payload stable through both echo edges. Use one caller at a time.
 - `load` checks size, alignment, HALT, reserved fields, branches and repeat
   boundaries before CLEAR. Use trusted images. Loops can still run forever.
 - `status()` returns the raw [status byte](../rtl/README.md#pin-assignment).
-  `run` accepts a fast DONE, checks fault and returns raw RX. `DeviceError`
+  After seeing DONE, `run` and `run_pair` read status again before trusting
+  RX. A timeout can occur between sequential reads of FAULT and DONE.
+  The second read captures both flags after completion. `DeviceError`
   reports invalid state, loader rejection or firmware timeout.
 - `HostTimeout` on execution triggers ABORT. An echo timeout means the
   command outcome is unknown. Restore the clock, reset and reload before

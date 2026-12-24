@@ -1,4 +1,7 @@
 """Run from any directory with python -B host/test_host.py."""
+import json
+from pathlib import Path
+
 import easyverify as ev
 
 # Advance virtual time on every poll so a busy CI host cannot affect deadlines.
@@ -79,6 +82,20 @@ def rejects(error, fn, *args):
 
 bus = Fake()
 driver = ev.EasyVerify(bus.write, bus.read, bus.control, timeout_ms=20, settle_us=1000)
+# Exercise the same bytes that users download. Check the packer's lane
+# classification against the independent MicroPython image validator.
+images = Path(__file__).resolve().parents[1] / "protocols" / "images"
+manifest = json.loads((images / "manifest.json").read_text(encoding="utf-8"))
+for entry in manifest:
+    image = (images / entry["image"]).read_bytes()
+    assert len(image) == 4 * entry["words"]
+    ev.validate(image)
+    if entry["pairable"]:
+        ev.validate(image, paired=True)
+    else:
+        rejects(ValueError, ev.validate, image, True)
+print("PASS", len(manifest), "packaged images, lengths and lane restrictions")
+
 for bad in [b'', HALT[:-1], HALT * 65, bytes(4), b'\x02\0\0\x80' + HALT,
             b'\0\x22\0\0' + HALT, b'\0\0\x07\0' + HALT]:
     rejects(ValueError, driver.load, bad)
@@ -94,6 +111,20 @@ for n in range(256):
     assert ev.reverse8(n) == int(format(n, '08b')[::-1], 2)
 bus.response = 96
 rejects(ev.DeviceError, driver.run)
+# A bit-serial host can see DONE after it has already sampled FAULT low.
+# The next read sees the latched fault. Never read RX in this case.
+prior_reads = list(bus.rx_reads)
+bus.response = ev.DONE
+driver.load(IMAGE)
+bus.after_run = [ev.DONE | ev.FAULT]
+rejects(ev.DeviceError, driver.run)
+assert not bus.after_run and bus.rx_reads == prior_reads
+for invalid_status in (0, ev.DONE | ev.ERROR, ev.DONE | ev.RUNNING):
+    driver.load(IMAGE)
+    bus.after_run = [invalid_status]
+    rejects(ev.DeviceError, driver.run)
+    assert not bus.after_run and bus.rx_reads == prior_reads
+driver.load(IMAGE)
 bus.response = 128
 driver.start()
 rejects(ev.DeviceError, driver.start)
