@@ -2,6 +2,8 @@ name: Inspect Tiny Tapeout timing reports
 on:
   push:
     branches: [layout-audit]
+    paths:
+      - .github/workflows/timing.yaml
 permissions:
   actions: read
 jobs:
@@ -27,7 +29,7 @@ jobs:
                                  "design__die__area","design__core__area","design__instance__utilization",
                                  "design__instance__area","design__lvs_error","magic__drc_error")):
                   print(key, value)
-          import re, statistics
+          import re
           violations = set()
           for path in sorted(root.rglob("*-openroad-stapostpnr/*/checks.rpt")):
               print(path)

@@ -1,0 +1,34 @@
+name: Offline workbench in Chrome
+on:
+  push:
+    branches: [layout-audit]
+    paths:
+      - .github/workflows/workbench.yaml
+      - workbench.js
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e
+          path: design
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1
+      - run: node workbench.js design/demo/EasyVerify.html
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: offline-workbench-views
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 30

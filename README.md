@@ -1,0 +1,50 @@
+# EasyVerify routed verification
+
+[Current chip sources](https://github.com/EthanFeld/EasyVerify/tree/main) · [ISA](https://github.com/EthanFeld/EasyVerify/blob/main/DESIGN.md) · [Competition guide](https://github.com/EthanFeld/EasyVerify/blob/main/docs/competition.md)
+
+This branch holds additional checks for Tiny Tapeout artifacts. The design remains on `main`. The checks read the selected build without changing the design, its timing constraints or the Tiny Tapeout workflow.
+
+## What is checked
+
+[replay.js](replay.js) compares the named revision with its own `tt_submission` artifact. The workflow first checks that the two RTL files and physical configuration match the files in the artifact. It selects the IHP SG13CMOS5L models recorded in the submission, then compiles the same public-pin bench separately with RTL and with the routed functional netlist.
+
+| Suite | Evidence |
+|---|---|
+| `images` | [All-image bench](tb_images.v) reads the 17 packaged programs. The runner checks each little-endian binary against its hex image and checks all declared lengths. The bench uploads through the external port, runs to completion, reads RX, aborts and checks release. Every recorded clock includes host data, control and pads, output data, output enables, status and RX. |
+| `pins` | Three self-checking benches cover the loader, invalid images, independent lanes, WAIT expiry, reuse and I²C plus UART. The mixed test runs ten cases with both lane assignments, including stretching, NACK and a low stop bit. |
+| `duplex` | Seven UART cases and mid-frame abort with the distributed 115200-baud images. The bench checks every active clock. The runner checks cycle counts, fault types and healthy raw receive bytes against the recorded peer data. |
+| `spi1`, `spi2` | Two copies of each implementation exchange all 256 byte pairs selected by a permutation at each nominal SCLK rate, 1 or 2 MHz. Both test early deselection and a stopped clock before clean exchanges. The two endpoint clocks differ. |
+
+Only the `images` suite emits a full per-clock trace. The other suites check their own assertions and compare result lines between implementations. A successful comparison shows agreement on these stimuli. Shared RTL and firmware errors can survive a comparison, so the suites also check expected values and independent peer behavior. The models are functional and use no SDF delays. The separate static timing reports supply setup and hold margins. No measurement here characterizes fabricated hardware.
+
+## Reproduce
+
+Run the commands below from a clean design checkout. Put this branch alongside it as `../layout-audit`. Install Node 22 and Icarus Verilog 13 with VVP. For an RTL-only check, omit the last two arguments. For a gate replay, unpack the matching `tt_submission` artifact and supply the selected PDK's `libs.ref` directory.
+
+```sh
+node ../layout-audit/replay.js images
+node ../layout-audit/replay.js images /path/to/tt_submission/tt_um_easyverify.v /path/to/ihp-sg13cmos5l/libs.ref
+```
+
+Replace `images` with a suite from the table to run other checks. [Replay workflow](.github/workflows/replay.yaml) records the exact source revision and run number. [Electrical audit](.github/workflows/timing.yaml) reads the routed metrics, checks per corner, netlist, DEF connectivity and wire lengths from `GDS_logs`. GitHub's artifacts expire. The results below identify the exact runs and submission ZIPs for archived copies.
+
+## Results for [2955e4d](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e)
+
+The [official Tiny Tapeout flow](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) passed GDS, precheck and gate-level simulation on this revision. The [extracted reports](https://github.com/EthanFeld/EasyVerify/actions/runs/51669770922) show 40.04% core utilization with worst setup slack of +1.900 ns and worst hold slack of +0.081 ns across three corners at the 60 MHz target. There were no slew violations. Net690 reached 0.3134 pF against a 0.3000 pF limit, and ten nets exceeded the fanout target of eight. Four were clock nets and six included antenna protection cells. These are open electrical warnings even though timing and the official checks passed.
+
+All five jobs passed in the [functional replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51676454059) using [this audit revision](https://github.com/EthanFeld/EasyVerify/tree/5f9527e2d31f1b9811cfd1d3948dd37a24f6241a).
+
+| Test | RTL and routed results |
+|---|---|
+| All 17 packaged images | Zero differences over 253,304 sampled clocks, including 239,698 execution clocks and 13,606 host and control clocks |
+| Loader and lane control | Host and paired-engine checks passed, including malformed programs and recovery |
+| I²C plus UART | All 10 mixed cases passed across 66,644 execution clocks |
+| Paired UART | Seven cases over 100,621 execution clocks and a mid-frame abort and reuse check |
+| Two-chip SPI | 256 full-duplex exchanges at each of 1 and 2 MHz, plus two injected faults and recovery at each rate |
+
+The all-image trace uses constant high inputs for MISO on the SPI controller images and TDO on JTAG. UART TX and WS2812 run with passive peers. This check establishes agreement on these inputs. See the [protocol tests](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e/protocols) for separate checks of wire behavior.
+
+| Artifact | SHA-256 |
+|---|---|
+| `tt_submission` ZIP | `3d7befd6e38b475723e61e0eaa1dc2988065564f108262767683996c3fe41fc0` |
+| Routed `tt_um_easyverify.v` | `2427063fb6092ac4386f6b3a51575b63741fb4c9d1e055d20e6d66abea5b4134` |
