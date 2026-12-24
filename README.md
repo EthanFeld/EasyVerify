@@ -32,10 +32,10 @@ The first command runs the [simultaneous I²C and UART test](rtl/tb_mixed.v). Th
 
 | Program | Demonstration at a nominal 60 MHz | Words | Evidence |
 |---|---|---:|---|
-| UART 8N1 | Independent TX and RX at 115200 baud with one launch | 9 + 10 | [Full-duplex wrapper test](protocols/duplex/README.md) |
+| UART 8N1 | Independent TX and RX with one launch, 115,200 baud nominal (115,163 achieved) | 9 + 10 | [Full-duplex wrapper test](protocols/duplex/README.md) |
 | SPI | Controller, modes 0–3, simultaneous transmit and receive at 5 MHz | 7 | [Peer tests](protocols/serial/README.md) |
-| SPI | Target, mode 0, externally clocked at 1 and 2 MHz on a dedicated link | 18 | [Two-chip link](protocols/target/README.md) |
-| I2C | 100 and 400 kHz targets, write, read and repeated START register read | 46 / 38 / 64 | [ACK, NACK, stretching and deadline checks](protocols/i2c/README.md) |
+| SPI | Target, mode 0, dedicated link with a generated 1 or 2 MHz controller image | 18 | [Two-chip link](protocols/target/README.md) |
+| I2C | Controller, nominal 100 and 400 kHz, write, read and repeated START register read | 46 / 38 / 64 | [ACK, NACK, stretching and deadline checks](protocols/i2c/README.md) |
 | JTAG | One TAP, six-bit USER instruction, eight-bit data scan at 5 MHz | 30 | [TAP model](protocols/flex/README.md) |
 | WS2812B-V5/W | One GRB pixel, runtime green with firmware-selected red and blue | 28 | [Pulse-width model](protocols/flex/README.md) |
 
@@ -53,7 +53,9 @@ The host compiler moves rotations and finds repeated waveforms even when source 
 
 ## Implementation status
 
-The two-lane top mapped to 13,163 IHP standard cells. All three pin-level tests passed on the functional mapped netlist, including 66,644 clocks of simultaneous I2C and UART traffic. The area estimate is 0.333 mm² before placement, clock-tree insertion and routing. The [official build](https://github.com/EthanFeld/easyverify/actions/workflows/gds.yaml) must establish layout, timing, precheck and routed gate-level results for the submitted revision. No measured silicon performance is claimed.
+The [baseline Tiny Tapeout run](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) at `2955e4d` passed GDS generation, precheck and routed gate-level simulation at a 60 MHz target. The implementation used 40.04% of the core area. The [physical design notes](docs/competition.md#routed-baseline) explain the remaining load warnings and the limits of those results. Check the [official build](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml) for the revision you use.
+
+Separately, the local synthesis mapped the design to 13,163 IHP standard cells totaling 0.333 mm² before placement and routing. All three pin-level tests passed on that functional netlist, including 66,644 clocks of simultaneous I2C and UART traffic. No measured silicon performance is claimed.
 
 The design handles bounded transactions. The engines have no autonomous stream FIFO and share the launch byte. The bus demos are deliberate subsets. I2C uses external pull-ups, and UART RX requires host bit reversal. See the [pin-level host protocol](rtl/README.md) and [verification limits and AI use](docs/verification.md).
 
