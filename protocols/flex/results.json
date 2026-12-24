@@ -1,0 +1,50 @@
+{
+  "node": "v22.14.0",
+  "nominalHz": 60000000,
+  "images": {
+    "USER1": {
+      "expanded": 64,
+      "compact": 30
+    },
+    "USER2": {
+      "expanded": 64,
+      "compact": 30
+    },
+    "USER3": {
+      "expanded": 64,
+      "compact": 30
+    },
+    "USER4": {
+      "expanded": 64,
+      "compact": 30
+    },
+    "WS2812 R=38 B=201": {
+      "expanded": 129,
+      "compact": 28
+    },
+    "WS2812 R=0 B=0": {
+      "expanded": 129,
+      "compact": 12
+    },
+    "WS2812 R=255 B=255": {
+      "expanded": 129,
+      "compact": 12
+    },
+    "WS2812 R=85 B=170": {
+      "expanded": 129,
+      "compact": 18
+    }
+  },
+  "software": {
+    "jtag": 1024,
+    "ws2812": 1024,
+    "cycles": 39981056,
+    "negativeControls": 6
+  },
+  "icarus": {
+    "cases": 1040,
+    "cycles": 1006736,
+    "jtag": 1024,
+    "ws2812": 16
+  }
+}

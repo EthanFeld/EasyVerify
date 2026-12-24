@@ -1,0 +1,22 @@
+; Single-controller address probe. p0 SDA, p1 SCL. External pull-ups required.
+; Pass (address << 1) for a write probe. RX bit zero reports ACK=0, NACK=1.
+step 300 0 0
+step 300 0 1
+.times 8
+  step 300 0 2 od
+  step   1 0 0 od
+  wait 1 1 600
+  step 300 0 0 od 1
+.end
+; ACK
+step 300 0 2
+step   1 0 0
+wait 1 1 600
+step 300 0 0 lit 0 p0
+; STOP
+step 300 0 3
+step   1 0 1
+wait 1 1 600
+step 300 0 1
+step 300 0 0
+halt

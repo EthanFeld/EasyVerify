@@ -1,0 +1,55 @@
+step 3 1 7 lsb 1 -
+step 3 2 7 lit 1 p3
+step 1 2 7 lit 0 -
+step 2 0 7 lit 0 -
+step 3 0 7 msb 0 -
+step 2 2 7 lit 0 p3
+step 2 2 7 lit 0 -
+step 2 0 7 lit 1 -
+step 3 1 7 msb 1 -
+step 4 2 7 lit 1 p3
+step 2 0 7 lit 1 -
+step 3 1 7 msb 1 -
+step 4 2 7 lit 0 p3
+step 2 0 7 lit 1 -
+branch 3 0 other
+step 2 4 7 lsb 0 -
+wait 3 1 4
+step 3 7 7 lsb 1 p3
+step 2 4 7 lit 1 -
+step 2 5 7 msb 1 -
+wait 3 1 4
+step 3 7 7 lsb 0 p3
+step 2 4 7 lit 1 -
+step 1 4 7 lsb 0 -
+step 1 5 7 lsb 0 -
+wait 3 1 4
+step 3 6 7 lsb 1 p3
+step 2 4 7 lit 1 -
+step 2 4 7 msb 1 -
+wait 3 1 4
+step 3 6 7 lsb 1 p3
+step 2 4 7 lit 0 -
+halt
+other:
+step 2 0 7 od 0 -
+step 2 1 7 od 0 -
+step 3 2 7 od 1 p3
+step 2 4 6 lit 0 -
+step 4 0 7 od 0 -
+step 3 2 6 od 1 p3
+step 1 4 6 lit 0 -
+step 1 4 6 lit 0 -
+step 4 0 6 od 0 -
+step 3 2 6 od 1 p3
+step 2 4 6 lit 0 -
+step 4 1 7 od 0 -
+step 2 2 7 od 0 p3
+step 1 2 6 od 1 -
+step 2 4 6 lit 0 -
+step 4 1 6 od 0 -
+step 3 2 6 od 1 p3
+step 1 4 6 lit 0 -
+step 1 4 6 lit 0 -
+step 6 0 0 lit 0 -
+halt

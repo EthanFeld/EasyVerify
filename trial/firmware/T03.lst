@@ -1,0 +1,7 @@
+  0   33400002   step 3 12 13 lit 0 -
+  1   13500003   step 4 4 13 lsb 0 -
+  2   03420004   step 5 0 13 lit 0 p1
+  3   23480001   step 2 8 13 lit 1 -
+  4   33587802   step 3 12 13 lsb 1 -   ; repeat last 4 words 12 more times
+  5   23400006   step 7 8 13 lit 0 -
+  6   c0000000   halt

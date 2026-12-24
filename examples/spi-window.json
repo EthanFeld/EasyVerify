@@ -1,0 +1,9 @@
+{
+  "clockHz": 60000000,
+  "minLow": 3,
+  "minHigh": 3,
+  "latestValid": 5,
+  "guard": 1,
+  "maxPhase": 8,
+  "frameGuard": 6
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · Firmware workbench</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152b3b;--muted:#516675;--line:#d3dfe4;--sea:#006b60;--ice:#eef5f7;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:#f4f7f9;color:var(--ink);font:15px/1.46 system-ui,sans-serif}
+main{max-width:1360px;margin:auto;padding:0 4vw 30px}header,nav,.row,.tools,.label,.stat{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.label{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:720;letter-spacing:-.65px}
+.meta,footer,small{color:var(--muted);font-size:13px}.meta{font:13px var(--mono)}
+h1{font-size:clamp(26px,3vw,36px);margin:23px 0 4px;letter-spacing:-1.3px;line-height:1.18}
+h2{font-size:16px;margin:0;letter-spacing:-.28px}p{margin:8px 0;color:var(--muted)}
+nav{gap:6px;margin:21px 0 14px}button,input,select{border:1px solid #becdd4;border-radius:7px;background:white;color:inherit;font:600 13px system-ui;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:var(--ice)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #17a99a;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:14px;align-items:start}
+.card{border:1px solid var(--line);border-radius:12px;background:white;padding:18px;min-width:0}
+textarea,pre,code,output{font:13px/1.55 var(--mono)}
+textarea,pre{color:var(--ink);background:#f7fafb;display:block;width:100%;overflow:auto;margin:14px 0;border:1px solid #dce6eb;border-radius:7px;padding:12px;tab-size:2}
+textarea{height:300px;resize:vertical;white-space:pre}pre{height:173px;margin-bottom:0}
+.tools{margin:12px 0 0;gap:10px}.tools label{font-size:13px;color:var(--muted)}
+input{width:58px;font:15px var(--mono);cursor:text;padding:7px 8px}
+.run{background:var(--sea);color:white;border-color:var(--sea);margin-left:auto;padding:10px 16px}.run:hover{background:#004d43}
+#hint{font-size:13px;min-height:2.8em;margin-bottom:0}
+.tag{display:inline-block;padding:4px 9px;border-radius:6px;background:#def6ee;color:#006055;font-size:12px;font-weight:690}
+.warn{color:#953910;background:#fff0df}
+#stats{margin:12px -7px 9px;display:grid;gap:2px}
+.stat{display:grid;grid-template-columns:78px 1fr 35px;gap:8px;font-size:13px;text-align:left;padding:5px 6px;border:1px solid transparent}
+.stat[aria-pressed=true]{color:var(--sea);background:#e7f6f1;border-color:#a0dbcf}
+.track{height:12px;background:#eff4f6;border-radius:3px;overflow:hidden}
+.bar{display:block;height:100%;background:#a0b6c7}.stat:nth-child(2) .bar{background:#6e8fac}.stat:nth-child(3) .bar{background:#395779}.stat:last-child .bar{background:var(--sea)}
+.stat b{text-align:right;font:600 15px var(--mono)}
+#saving{color:var(--sea);font-weight:680}#scope{font-size:13px;margin-top:4px}
+.divider{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
+#inspect,#synthesis{margin-top:14px}#wave{width:100%;height:225px;display:block;cursor:crosshair}
+#frontier{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#frontier button{color:var(--sea);border-color:#88bdb6}
+output{color:var(--sea);display:block;margin-top:8px}#cursor{flex:1;min-width:100px;accent-color:var(--sea);padding:0}
+#error{background:#fff0df;color:#842b0f;padding:12px;white-space:pre-wrap;margin:12px 0;border-radius:7px;overflow-wrap:anywhere}
+footer{margin:18px 2px 0;line-height:1.55}footer code{color:var(--ink)}
+[hidden]{display:none!important}
+main{max-width:1320px}
+header{padding:14px 0}
+.grid{align-items:stretch}
+.editor{display:flex;flex-direction:column}
+textarea{flex:1;min-height:250px;margin:12px 0 0}
+#listing{height:211px;background:#112938;color:#e0f5fa;border-color:#112938}
+#task{background:var(--ink);color:white;border-color:var(--ink);min-width:165px}
+#task option,#protocol option{background:white;color:var(--ink)}
+#protocol{border-color:#88bdb6;color:var(--sea);max-width:100%}
+#protocol.active{background:var(--sea);color:white}
+.presets label select{min-width:0}
+.presets{gap:12px;margin:18px 0 14px}
+.presets label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650}
+nav{margin:0;gap:5px}
+nav button{padding:8px 10px}
+.run{margin-left:auto}
+#stimulus{font-size:13px}
+.pilot{margin-top:14px;font-size:14px}
+.pilot summary{font-size:16px;font-weight:650;cursor:pointer}
+.pilot .scroll{overflow-x:auto}
+.pilot table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pilot th,.pilot td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.pilot th:first-child,.pilot td:first-child{text-align:left}
+.pilot td:last-child{color:var(--sea);font-weight:700}
+@media(max-width:850px){.grid{grid-template-columns:1fr}textarea{flex:auto;min-height:0;height:175px}.card{padding:14px}header{gap:8px}.run{margin-left:0}.meta{font-size:12px}}
+@media(max-width:580px){main{padding:0 12px 20px}header .meta{font-size:10px}nav{flex-wrap:nowrap;overflow:auto;max-width:100%;padding:3px 0}nav button{white-space:nowrap}.presets label,.run{width:100%}#task{flex:1}h1{margin-top:15px}#listing,textarea{font-size:12px}#hint{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#006b60"/><path d="M4 21h6V10h7v11h6V10h5" fill="none" stroke="white" stroke-width="2.4"/></svg>EasyVerify</div>
+<div class="meta">OFFLINE &nbsp; / &nbsp; DIGITAL LOGIC MODEL</div>
+</header>
+<h1>Smaller firmware, same pin timing</h1>
+<p>Choose a task or protocol, then select a size bar to inspect the machine code. Each protocol runs on the same four pins.</p>
+<div class="row presets">
+<label>Task <select id="task"><option disabled value="">Choose a task</option></select></label>
+<label>Protocol <select id="protocol"><option disabled value="">Choose firmware</option></select></label>
+<nav id="examples" aria-label="Example firmware"></nav>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="grid">
+<section class="card editor">
+<div class="row"><h2 id="title">Assembly</h2><button id="reset">Reset example</button></div>
+<textarea id="source" aria-labelledby="title" maxlength="25000" spellcheck="false" wrap="off" autocomplete="off"></textarea>
+<div class="tools">
+<label>TX hex <input id="tx" value="A5" maxlength="4" spellcheck="false"></label>
+<label>Input pins <select id="pins"><option value="auto">Example</option></select></label>
+<button class="run" id="run">Optimize &amp; check</button>
+</div>
+<p id="hint"></p>
+</section>
+<section class="card" id="result" aria-live="polite">
+<div class="row"><h2>Size in 32-bit words</h2><span id="status" class="tag"></span></div>
+<div id="stats"></div>
+<div id="saving"></div>
+<p id="scope"></p>
+<div class="row divider"><h2>Machine code</h2><select id="view" aria-label="Select listing"><option>Compact</option><option>Search</option><option>Peephole</option><option>Expanded</option></select></div>
+<pre id="listing" tabindex="0"></pre>
+</section>
+</div>
+<section class="card" id="inspect">
+<div class="row"><h2>Pin activity</h2><span class="meta" id="summary"></span></div>
+<p id="stimulus"></p>
+<canvas id="wave" aria-label="Pin drives and synchronized inputs, enable mask and receive byte over clock cycles"></canvas>
+<div class="tools"><button id="zoom" hidden>Show full frame</button><small>Inspect a cycle</small><input id="cursor" aria-label="Clock cycle" type="range" min="0" step="1"></div>
+<output id="readout"></output>
+</section>
+<details class="card pilot">
+<summary>Trial results · How much time did the tools save?</summary>
+<p>Four coding agents optimized supplied programs on the same processor. Each comparison used 12 different tasks and two fresh agents. Both sides solved every task within 90 seconds. These are recorded pilot results. Editing the assembly above does not change them.</p>
+<div class="scroll"><table>
+<thead><tr><th>Added tool</th><th>Baseline median</th><th>With tool</th><th>Faster pairs</th><th>Median paired saving</th></tr></thead>
+<tbody><tr><td>Symbolic feedback</td><td>6.859 s</td><td>6.181 s</td><td>11 / 12</td><td>0.528 s</td></tr>
+<tr><td>Automatic compaction</td><td>8.223 s</td><td>5.887 s</td><td>12 / 12</td><td>2.058 s</td></tr></tbody>
+</table></div>
+<p>Each saving is the median of the 12 differences measured task by task. In the first comparison every draft submitted with feedback already passed on its first attempt. The second comparison gave both sides symbolic checks and let one invoke Compact directly.</p>
+<p>On 244 additional generated programs, Compact fit all 244 into 64 words. Search fit 184. The new numeric verifier agreed with the original on 16,863 test comparisons. The source archive contains the methods, submissions and full results in <code>trial/REPORT.md</code>.</p>
+</details>
+<section class="card" id="synthesis">
+<div class="row"><h2>How fast could SPI run?</h2><span class="meta">60 MHz MODEL &nbsp; / &nbsp; 288 SCHEDULES</span></div>
+<p>Set the latest clock tick when input data becomes valid after each bit begins. The search allows one clock of margin on each side of the sample and at least three clocks per phase. This changes timing within a new contract. Physical delays must be measured separately.</p>
+<div class="tools"><label>Latest valid tick <input id="lag" type="number" min="0" max="15" step="1" value="5"></label><button id="tune">Search timings</button><small id="feasible" role="status"></small></div>
+<div id="frontier"></div>
+<pre id="tunedListing" hidden></pre>
+</section>
+<footer>
+<strong>I²C</strong> &nbsp; The I²C example probes a write address. The source archive includes six complete transfers in <code>protocols/i2c</code> for write, read and repeated-start transactions at 100 and 400 kHz. Use the supplied linker for those images.
+<br><br>
+<strong>How to read this</strong> &nbsp; Expanded unrolls source loops. Peephole combines holds and packs identical loops. Search can also move TX rotations. Compact merges equivalent intervals, reschedules rotations and keeps the shorter result. Both checkers compare outputs, samples, waits, control flow and final TX order across blocks. The waveform shows one run with the selected inputs. Protocol compliance and physical timing require separate checks.
+<br><br><code>step clocks value enable [lit|lsb|msb|od] [rotate] [p0|p1|p2|p3]</code> &nbsp; · &nbsp; <code>wait pin level timeout</code> &nbsp; · &nbsp; <code>branch pin level label</code> &nbsp; · &nbsp; <code>halt</code>
+</footer>
+</main>
+<!-- BUNDLE -->
+</body>
+</html>

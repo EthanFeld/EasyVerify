@@ -1,0 +1,30 @@
+  0   11c00005   step 6 4 7 lit 0 -
+  1   19c02805   step 6 6 7 lit 0 -   ; repeat last 2 words 4 more times
+  2   01c00005   step 6 0 7 lit 0 -
+  3   09c00005   step 6 2 7 lit 0 -
+  4   11c00005   step 6 4 7 lit 0 -
+  5   19c02205   step 6 6 7 lit 0 -   ; repeat last 2 words 1 more times
+  6   01c00005   step 6 0 7 lit 0 -
+  7   09c02405   step 6 2 7 lit 0 -   ; repeat last 2 words 2 more times
+  8   05c00005   step 6 1 7 lit 0 -
+  9   0dc00005   step 6 3 7 lit 0 -
+ 10   01c00005   step 6 0 7 lit 0 -
+ 11   09c02405   step 6 2 7 lit 0 -   ; repeat last 2 words 2 more times
+ 12   11c00005   step 6 4 7 lit 0 -
+ 13   19c02205   step 6 6 7 lit 0 -   ; repeat last 2 words 1 more times
+ 14   01c00005   step 6 0 7 lit 0 -
+ 15   09c00005   step 6 2 7 lit 0 -
+ 16   11c00005   step 6 4 7 lit 0 -
+ 17   19c00005   step 6 6 7 lit 0 -
+ 18   01c00005   step 6 0 7 lit 0 -
+ 19   09c02205   step 6 2 7 lit 0 -   ; repeat last 2 words 1 more times
+ 20   01d00005   step 6 0 7 lsb 0 -
+ 21   09dc2c05   step 6 2 7 lsb 1 p3   ; repeat last 2 words 6 more times
+ 22   11d80005   step 6 4 7 lsb 1 -
+ 23   19e40005   step 6 6 7 msb 0 p3
+ 24   11c00005   step 6 4 7 lit 0 -
+ 25   19c00005   step 6 6 7 lit 0 -
+ 26   01c00005   step 6 0 7 lit 0 -
+ 27   09c00005   step 6 2 7 lit 0 -
+ 28   01c00005   step 6 0 7 lit 0 -
+ 29   c0000000   halt

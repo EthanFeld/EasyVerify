@@ -1,0 +1,62 @@
+step 3 2 7 lit 1 -
+step 3 2 7 lit 0 -
+step 1 0 7 msb 0 -
+step 3 0 7 msb 1 -
+wait 3 1 5
+step 1 4 7 lsb 0 p3
+step 1 5 7 lsb 1 -
+step 3 2 7 lit 1 -
+step 3 0 7 msb 1 -
+step 1 0 7 lsb 0 -
+wait 3 1 5
+step 2 4 7 lsb 0 p3
+step 2 2 7 lit 0 -
+step 1 2 7 lit 1 -
+step 3 1 7 lsb 0 -
+step 1 0 7 lsb 0 -
+wait 3 1 5
+step 1 5 7 lsb 1 p3
+step 1 5 7 msb 1 -
+step 3 2 7 lit 1 -
+step 2 0 7 lsb 0 -
+step 2 0 7 lsb 0 -
+wait 3 1 5
+step 1 4 7 lsb 1 p3
+step 1 5 7 msb 0 -
+step 2 2 7 lit 0 -
+step 1 2 7 lit 0 -
+step 3 1 7 lsb 1 -
+step 1 1 7 msb 1 -
+wait 3 1 5
+step 2 4 7 lsb 0 p3
+step 3 2 7 lit 1 -
+step 1 1 7 lsb 0 -
+step 3 0 7 lsb 0 -
+wait 3 1 5
+step 2 5 7 lsb 1 p3
+step 1 2 7 lit 0 -
+step 2 2 7 lit 1 -
+step 4 0 7 msb 1 -
+wait 3 1 5
+step 1 5 7 lsb 1 p3
+step 1 4 7 msb 0 -
+step 2 2 7 lit 0 -
+step 1 2 7 lit 0 -
+step 4 0 7 lsb 0 -
+wait 3 1 5
+step 2 4 7 lsb 1 p3
+step 3 2 7 lit 1 -
+step 1 0 7 msb 1 -
+step 3 1 7 lsb 0 -
+wait 3 1 5
+step 1 4 7 lsb 1 p3
+step 1 4 7 msb 1 -
+step 1 2 7 lit 0 -
+step 2 2 7 lit 1 -
+step 4 0 7 lsb 0 -
+wait 3 1 5
+step 2 5 7 lsb 1 p3
+step 3 2 7 lit 0 -
+step 1 0 0 lit 0 -
+step 2 0 0 lit 0 -
+halt

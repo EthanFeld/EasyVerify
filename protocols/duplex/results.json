@@ -1,0 +1,72 @@
+{
+  "clockHz": 60000000,
+  "bitClocks": 521,
+  "a": {
+    "file": "uart-tx-115200.ev",
+    "expanded": 23,
+    "words": 9
+  },
+  "b": {
+    "file": "uart-rx-115200.ev",
+    "expanded": 24,
+    "words": 10
+  },
+  "abortAndReuse": true,
+  "checkedExecutionClocks": 100621,
+  "cases": [
+    {
+      "tx": 163,
+      "peer": 150,
+      "startAt": 521,
+      "cycles": 5732,
+      "rawB": 105,
+      "decoded": 150
+    },
+    {
+      "tx": 0,
+      "peer": 229,
+      "startAt": 17,
+      "cycles": 5732,
+      "rawB": 167,
+      "decoded": 229
+    },
+    {
+      "tx": 255,
+      "peer": 66,
+      "startAt": 779,
+      "cycles": 5732,
+      "rawB": 66,
+      "decoded": 66
+    },
+    {
+      "tx": 90,
+      "peer": 1,
+      "startAt": 1200,
+      "cycles": 6153,
+      "rawB": 128,
+      "decoded": 1
+    },
+    {
+      "tx": 193,
+      "peer": 135,
+      "startAt": 35,
+      "cycles": 5732,
+      "fault": "low stop"
+    },
+    {
+      "tx": 150,
+      "peer": null,
+      "startAt": null,
+      "cycles": 65537,
+      "fault": "no start"
+    },
+    {
+      "tx": 85,
+      "peer": 83,
+      "startAt": 1050,
+      "cycles": 6003,
+      "rawB": 202,
+      "decoded": 83
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+  0   5800176f   wait 1 1 6000
+  1   4800176f   wait 0 1 6000
+  2   00000063   step 100 0 0 lit 0 -
+  3   0040003b   step 60 0 1 lit 0 -
+  4   00c00013   step 20 0 3 lit 0 -
+  5   00b00045   step 70 0 2 od 0 -
+  6   00300000   step 1 0 0 od 0 -
+  7   5800176f   wait 1 1 6000
+  8   00300037   step 56 0 0 od 0 -
+  9   00b88e13   step 20 0 2 od 1 -   ; repeat last 5 words 7 more times
+ 10   00800045   step 70 0 2 lit 0 -
+ 11   00000000   step 1 0 0 lit 0 -
+ 12   5800176f   wait 1 1 6000
+ 13   00000037   step 56 0 0 lit 0 -
+ 14   8800001e   branch 0 1 @30
+ 15   00800059   step 90 0 2 lit 0 -
+ 16   00000000   step 1 0 0 lit 0 -
+ 17   5800176f   wait 1 1 6000
+ 18   00010037   step 56 0 0 lit 0 p0
+ 19   00800059   step 90 0 2 lit 0 -
+ 20   00006e00   step 1 0 0 lit 0 -   ; repeat last 4 words 7 more times
+ 21   5800176f   wait 1 1 6000
+ 22   00000037   step 56 0 0 lit 0 -
+ 23   00800013   step 20 0 2 lit 0 -
+ 24   00c00045   step 70 0 3 lit 0 -
+ 25   00400000   step 1 0 1 lit 0 -
+ 26   5800176f   wait 1 1 6000
+ 27   00400037   step 56 0 1 lit 0 -
+ 28   00000063   step 100 0 0 lit 0 -
+ 29   c0000000   halt
+ 30   00800013   step 20 0 2 lit 0 -
+ 31   00c00045   step 70 0 3 lit 0 -
+ 32   00400000   step 1 0 1 lit 0 -
+ 33   5800176f   wait 1 1 6000
+ 34   00400037   step 56 0 1 lit 0 -
+ 35   00000063   step 100 0 0 lit 0 -
+ 36   50000000   wait 1 0 1
+ 37   c0000000   halt

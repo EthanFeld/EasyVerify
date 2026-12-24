@@ -1,0 +1,11 @@
+; SPI mode 2, MSB first, 6 clocks per half-period at 60 MHz
+; P0 MOSI, P1 SCLK, P2 /CS, P3 MISO
+step 6 6 7
+.times 8
+  step 6 2 7 msb
+  step 2 0 7 msb
+  step 4 0 7 msb 1 p3
+.end
+step 6 2 7
+step 6 6 7
+halt

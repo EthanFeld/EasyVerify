@@ -1,0 +1,6 @@
+  0   22c00003   step 4 8 11 lit 0 -
+  1   02d00002   step 3 0 11 lsb 0 -
+  2   0ad30004   step 5 2 11 lsb 0 p2
+  3   02c85e03   step 4 0 11 lit 1 -   ; repeat last 3 words 15 more times
+  4   22c00002   step 3 8 11 lit 0 -
+  5   c0000000   halt

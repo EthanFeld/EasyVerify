@@ -1,0 +1,57 @@
+; 8N1 TX on P0, target 9600 baud, 6250 clocks/bit at 60 MHz
+; Mark, start, eight data bits LSB first, stop
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 106 1 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 512 0 1
+step 106 0 1
+.times 8
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 512 0 1 lsb
+  step 106 0 1 lsb 1
+.end
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 512 1 1
+step 106 1 1
+halt

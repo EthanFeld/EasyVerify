@@ -1,0 +1,2760 @@
+{
+  "groups": {
+    "development": {
+      "count": 12,
+      "improved": 12,
+      "rescued": 2,
+      "simple": {
+        "words": 834,
+        "median": 65.5,
+        "fit": 6,
+        "metGoal": 0
+      },
+      "legacy": {
+        "words": 622,
+        "median": 47.5,
+        "fit": 10,
+        "metGoal": 0
+      },
+      "compact": {
+        "words": 114,
+        "median": 9,
+        "fit": 12,
+        "metGoal": 12
+      }
+    },
+    "searchTrial": {
+      "count": 12,
+      "improved": 12,
+      "rescued": 2,
+      "simple": {
+        "words": 894,
+        "median": 69.5,
+        "fit": 5,
+        "metGoal": 0
+      },
+      "legacy": {
+        "words": 515,
+        "median": 34.5,
+        "fit": 10,
+        "metGoal": 0
+      },
+      "compact": {
+        "words": 114,
+        "median": 9,
+        "fit": 12,
+        "metGoal": 12
+      }
+    },
+    "holdout": {
+      "count": 244,
+      "improved": 229,
+      "rescued": 60,
+      "simple": {
+        "words": 19119,
+        "median": 51,
+        "fit": 147,
+        "metGoal": 3
+      },
+      "legacy": {
+        "words": 12716,
+        "median": 29,
+        "fit": 184,
+        "metGoal": 16
+      },
+      "compact": {
+        "words": 2443,
+        "median": 9,
+        "fit": 244,
+        "metGoal": 241
+      }
+    }
+  },
+  "software": 1072,
+  "rtl": {
+    "cases": 1072,
+    "cycles": 1209488
+  },
+  "rows": [
+    {
+      "group": "development",
+      "id": "T01",
+      "expanded": 78,
+      "goal": 6,
+      "simple": 70,
+      "legacy": 48,
+      "compact": 6,
+      "normalized": 51
+    },
+    {
+      "group": "development",
+      "id": "T02",
+      "expanded": 85,
+      "goal": 7,
+      "simple": 71,
+      "legacy": 47,
+      "compact": 7,
+      "normalized": 51
+    },
+    {
+      "group": "development",
+      "id": "T03",
+      "expanded": 89,
+      "goal": 7,
+      "simple": 72,
+      "legacy": 55,
+      "compact": 7,
+      "normalized": 55
+    },
+    {
+      "group": "development",
+      "id": "T04",
+      "expanded": 77,
+      "goal": 10,
+      "simple": 68,
+      "legacy": 43,
+      "compact": 10,
+      "normalized": 49
+    },
+    {
+      "group": "development",
+      "id": "T05",
+      "expanded": 62,
+      "goal": 7,
+      "simple": 54,
+      "legacy": 43,
+      "compact": 7,
+      "normalized": 43
+    },
+    {
+      "group": "development",
+      "id": "T06",
+      "expanded": 80,
+      "goal": 9,
+      "simple": 59,
+      "legacy": 51,
+      "compact": 9,
+      "normalized": 57
+    },
+    {
+      "group": "development",
+      "id": "T07",
+      "expanded": 57,
+      "goal": 11,
+      "simple": 44,
+      "legacy": 32,
+      "compact": 11,
+      "normalized": 41
+    },
+    {
+      "group": "development",
+      "id": "T08",
+      "expanded": 54,
+      "goal": 14,
+      "simple": 51,
+      "legacy": 40,
+      "compact": 14,
+      "normalized": 47
+    },
+    {
+      "group": "development",
+      "id": "T09",
+      "expanded": 93,
+      "goal": 9,
+      "simple": 63,
+      "legacy": 59,
+      "compact": 9,
+      "normalized": 59
+    },
+    {
+      "group": "development",
+      "id": "T10",
+      "expanded": 151,
+      "goal": 9,
+      "simple": 131,
+      "legacy": 97,
+      "compact": 9,
+      "normalized": 97
+    },
+    {
+      "group": "development",
+      "id": "T11",
+      "expanded": 114,
+      "goal": 10,
+      "simple": 99,
+      "legacy": 67,
+      "compact": 10,
+      "normalized": 73
+    },
+    {
+      "group": "development",
+      "id": "T12",
+      "expanded": 53,
+      "goal": 15,
+      "simple": 52,
+      "legacy": 40,
+      "compact": 15,
+      "normalized": 46
+    },
+    {
+      "group": "holdout",
+      "id": "H001",
+      "expanded": 237,
+      "goal": 19,
+      "simple": 220,
+      "legacy": 179,
+      "compact": 19,
+      "normalized": 187
+    },
+    {
+      "group": "holdout",
+      "id": "H002",
+      "expanded": 25,
+      "goal": 3,
+      "simple": 24,
+      "legacy": 10,
+      "compact": 3,
+      "normalized": 13
+    },
+    {
+      "group": "searchTrial",
+      "id": "H003",
+      "expanded": 74,
+      "goal": 7,
+      "simple": 72,
+      "legacy": 49,
+      "compact": 7,
+      "normalized": 52
+    },
+    {
+      "group": "searchTrial",
+      "id": "H004",
+      "expanded": 75,
+      "goal": 8,
+      "simple": 70,
+      "legacy": 36,
+      "compact": 8,
+      "normalized": 38
+    },
+    {
+      "group": "holdout",
+      "id": "H005",
+      "expanded": 191,
+      "goal": 10,
+      "simple": 114,
+      "legacy": 40,
+      "compact": 6,
+      "normalized": 40
+    },
+    {
+      "group": "holdout",
+      "id": "H006",
+      "expanded": 11,
+      "goal": 4,
+      "simple": 11,
+      "legacy": 6,
+      "compact": 4,
+      "normalized": 6
+    },
+    {
+      "group": "holdout",
+      "id": "H007",
+      "expanded": 35,
+      "goal": 13,
+      "simple": 34,
+      "legacy": 25,
+      "compact": 13,
+      "normalized": 25
+    },
+    {
+      "group": "searchTrial",
+      "id": "H008",
+      "expanded": 76,
+      "goal": 13,
+      "simple": 69,
+      "legacy": 33,
+      "compact": 13,
+      "normalized": 35
+    },
+    {
+      "group": "holdout",
+      "id": "H009",
+      "expanded": 191,
+      "goal": 12,
+      "simple": 185,
+      "legacy": 124,
+      "compact": 12,
+      "normalized": 124
+    },
+    {
+      "group": "holdout",
+      "id": "H010",
+      "expanded": 43,
+      "goal": 3,
+      "simple": 41,
+      "legacy": 17,
+      "compact": 3,
+      "normalized": 20
+    },
+    {
+      "group": "searchTrial",
+      "id": "H011",
+      "expanded": 84,
+      "goal": 8,
+      "simple": 84,
+      "legacy": 28,
+      "compact": 8,
+      "normalized": 78
+    },
+    {
+      "group": "searchTrial",
+      "id": "H012",
+      "expanded": 137,
+      "goal": 13,
+      "simple": 127,
+      "legacy": 91,
+      "compact": 13,
+      "normalized": 97
+    },
+    {
+      "group": "searchTrial",
+      "id": "H013",
+      "expanded": 60,
+      "goal": 8,
+      "simple": 52,
+      "legacy": 28,
+      "compact": 7,
+      "normalized": 28
+    },
+    {
+      "group": "holdout",
+      "id": "H014",
+      "expanded": 32,
+      "goal": 7,
+      "simple": 32,
+      "legacy": 23,
+      "compact": 7,
+      "normalized": 27
+    },
+    {
+      "group": "searchTrial",
+      "id": "H015",
+      "expanded": 41,
+      "goal": 13,
+      "simple": 34,
+      "legacy": 25,
+      "compact": 13,
+      "normalized": 28
+    },
+    {
+      "group": "searchTrial",
+      "id": "H016",
+      "expanded": 66,
+      "goal": 9,
+      "simple": 64,
+      "legacy": 39,
+      "compact": 9,
+      "normalized": 53
+    },
+    {
+      "group": "searchTrial",
+      "id": "H017",
+      "expanded": 132,
+      "goal": 9,
+      "simple": 131,
+      "legacy": 79,
+      "compact": 9,
+      "normalized": 79
+    },
+    {
+      "group": "searchTrial",
+      "id": "H018",
+      "expanded": 106,
+      "goal": 9,
+      "simple": 102,
+      "legacy": 54,
+      "compact": 9,
+      "normalized": 54
+    },
+    {
+      "group": "holdout",
+      "id": "H019",
+      "expanded": 20,
+      "goal": 10,
+      "simple": 19,
+      "legacy": 17,
+      "compact": 10,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H020",
+      "expanded": 219,
+      "goal": 26,
+      "simple": 207,
+      "legacy": 138,
+      "compact": 26,
+      "normalized": 138
+    },
+    {
+      "group": "holdout",
+      "id": "H021",
+      "expanded": 160,
+      "goal": 4,
+      "simple": 64,
+      "legacy": 21,
+      "compact": 4,
+      "normalized": 21
+    },
+    {
+      "group": "searchTrial",
+      "id": "H022",
+      "expanded": 71,
+      "goal": 7,
+      "simple": 51,
+      "legacy": 27,
+      "compact": 7,
+      "normalized": 27
+    },
+    {
+      "group": "searchTrial",
+      "id": "H023",
+      "expanded": 43,
+      "goal": 11,
+      "simple": 38,
+      "legacy": 26,
+      "compact": 11,
+      "normalized": 32
+    },
+    {
+      "group": "holdout",
+      "id": "H024",
+      "expanded": 61,
+      "goal": 14,
+      "simple": 58,
+      "legacy": 36,
+      "compact": 14,
+      "normalized": 36
+    },
+    {
+      "group": "holdout",
+      "id": "H025",
+      "expanded": 333,
+      "goal": 22,
+      "simple": 320,
+      "legacy": 225,
+      "compact": 22,
+      "normalized": 232
+    },
+    {
+      "group": "holdout",
+      "id": "H026",
+      "expanded": 184,
+      "goal": 9,
+      "simple": 179,
+      "legacy": 90,
+      "compact": 9,
+      "normalized": 99
+    },
+    {
+      "group": "holdout",
+      "id": "H027",
+      "expanded": 425,
+      "goal": 18,
+      "simple": 307,
+      "legacy": 250,
+      "compact": 18,
+      "normalized": 250
+    },
+    {
+      "group": "holdout",
+      "id": "H028",
+      "expanded": 81,
+      "goal": 15,
+      "simple": 76,
+      "legacy": 50,
+      "compact": 15,
+      "normalized": 50
+    },
+    {
+      "group": "holdout",
+      "id": "H029",
+      "expanded": 24,
+      "goal": 6,
+      "simple": 23,
+      "legacy": 13,
+      "compact": 7,
+      "normalized": 13
+    },
+    {
+      "group": "holdout",
+      "id": "H030",
+      "expanded": 73,
+      "goal": 6,
+      "simple": 45,
+      "legacy": 30,
+      "compact": 6,
+      "normalized": 30
+    },
+    {
+      "group": "holdout",
+      "id": "H031",
+      "expanded": 35,
+      "goal": 15,
+      "simple": 32,
+      "legacy": 28,
+      "compact": 15,
+      "normalized": 28
+    },
+    {
+      "group": "holdout",
+      "id": "H032",
+      "expanded": 226,
+      "goal": 16,
+      "simple": 213,
+      "legacy": 142,
+      "compact": 16,
+      "normalized": 158
+    },
+    {
+      "group": "holdout",
+      "id": "H033",
+      "expanded": 66,
+      "goal": 9,
+      "simple": 54,
+      "legacy": 45,
+      "compact": 9,
+      "normalized": 45
+    },
+    {
+      "group": "holdout",
+      "id": "H034",
+      "expanded": 134,
+      "goal": 9,
+      "simple": 131,
+      "legacy": 69,
+      "compact": 9,
+      "normalized": 69
+    },
+    {
+      "group": "holdout",
+      "id": "H035",
+      "expanded": 104,
+      "goal": 7,
+      "simple": 103,
+      "legacy": 61,
+      "compact": 7,
+      "normalized": 70
+    },
+    {
+      "group": "holdout",
+      "id": "H036",
+      "expanded": 328,
+      "goal": 21,
+      "simple": 280,
+      "legacy": 195,
+      "compact": 21,
+      "normalized": 195
+    },
+    {
+      "group": "holdout",
+      "id": "H037",
+      "expanded": 86,
+      "goal": 9,
+      "simple": 68,
+      "legacy": 30,
+      "compact": 9,
+      "normalized": 30
+    },
+    {
+      "group": "holdout",
+      "id": "H038",
+      "expanded": 33,
+      "goal": 6,
+      "simple": 32,
+      "legacy": 18,
+      "compact": 6,
+      "normalized": 18
+    },
+    {
+      "group": "holdout",
+      "id": "H039",
+      "expanded": 21,
+      "goal": 13,
+      "simple": 21,
+      "legacy": 15,
+      "compact": 13,
+      "normalized": 19
+    },
+    {
+      "group": "holdout",
+      "id": "H040",
+      "expanded": 123,
+      "goal": 18,
+      "simple": 91,
+      "legacy": 54,
+      "compact": 18,
+      "normalized": 54
+    },
+    {
+      "group": "holdout",
+      "id": "H041",
+      "expanded": 36,
+      "goal": 6,
+      "simple": 30,
+      "legacy": 14,
+      "compact": 6,
+      "normalized": 34
+    },
+    {
+      "group": "holdout",
+      "id": "H042",
+      "expanded": 171,
+      "goal": 11,
+      "simple": 164,
+      "legacy": 95,
+      "compact": 11,
+      "normalized": 101
+    },
+    {
+      "group": "holdout",
+      "id": "H043",
+      "expanded": 20,
+      "goal": 6,
+      "simple": 15,
+      "legacy": 6,
+      "compact": 6,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H044",
+      "expanded": 45,
+      "goal": 6,
+      "simple": 41,
+      "legacy": 26,
+      "compact": 6,
+      "normalized": 34
+    },
+    {
+      "group": "holdout",
+      "id": "H045",
+      "expanded": 179,
+      "goal": 10,
+      "simple": 114,
+      "legacy": 66,
+      "compact": 8,
+      "normalized": 66
+    },
+    {
+      "group": "holdout",
+      "id": "H046",
+      "expanded": 30,
+      "goal": 10,
+      "simple": 24,
+      "legacy": 17,
+      "compact": 10,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H047",
+      "expanded": 44,
+      "goal": 10,
+      "simple": 43,
+      "legacy": 28,
+      "compact": 10,
+      "normalized": 28
+    },
+    {
+      "group": "holdout",
+      "id": "H048",
+      "expanded": 150,
+      "goal": 10,
+      "simple": 139,
+      "legacy": 100,
+      "compact": 10,
+      "normalized": 100
+    },
+    {
+      "group": "holdout",
+      "id": "H049",
+      "expanded": 22,
+      "goal": 4,
+      "simple": 21,
+      "legacy": 16,
+      "compact": 4,
+      "normalized": 16
+    },
+    {
+      "group": "holdout",
+      "id": "H050",
+      "expanded": 69,
+      "goal": 5,
+      "simple": 67,
+      "legacy": 35,
+      "compact": 5,
+      "normalized": 35
+    },
+    {
+      "group": "holdout",
+      "id": "H051",
+      "expanded": 71,
+      "goal": 8,
+      "simple": 55,
+      "legacy": 18,
+      "compact": 8,
+      "normalized": 66
+    },
+    {
+      "group": "holdout",
+      "id": "H052",
+      "expanded": 26,
+      "goal": 11,
+      "simple": 24,
+      "legacy": 15,
+      "compact": 11,
+      "normalized": 15
+    },
+    {
+      "group": "holdout",
+      "id": "H053",
+      "expanded": 180,
+      "goal": 4,
+      "simple": 90,
+      "legacy": 27,
+      "compact": 3,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H054",
+      "expanded": 80,
+      "goal": 9,
+      "simple": 66,
+      "legacy": 51,
+      "compact": 9,
+      "normalized": 51
+    },
+    {
+      "group": "holdout",
+      "id": "H055",
+      "expanded": 28,
+      "goal": 12,
+      "simple": 21,
+      "legacy": 14,
+      "compact": 12,
+      "normalized": 16
+    },
+    {
+      "group": "holdout",
+      "id": "H056",
+      "expanded": 196,
+      "goal": 13,
+      "simple": 149,
+      "legacy": 117,
+      "compact": 13,
+      "normalized": 117
+    },
+    {
+      "group": "holdout",
+      "id": "H057",
+      "expanded": 262,
+      "goal": 19,
+      "simple": 250,
+      "legacy": 187,
+      "compact": 19,
+      "normalized": 187
+    },
+    {
+      "group": "holdout",
+      "id": "H058",
+      "expanded": 25,
+      "goal": 5,
+      "simple": 25,
+      "legacy": 17,
+      "compact": 5,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H059",
+      "expanded": 51,
+      "goal": 6,
+      "simple": 41,
+      "legacy": 30,
+      "compact": 6,
+      "normalized": 38
+    },
+    {
+      "group": "holdout",
+      "id": "H060",
+      "expanded": 83,
+      "goal": 16,
+      "simple": 81,
+      "legacy": 51,
+      "compact": 16,
+      "normalized": 51
+    },
+    {
+      "group": "holdout",
+      "id": "H061",
+      "expanded": 68,
+      "goal": 8,
+      "simple": 50,
+      "legacy": 31,
+      "compact": 7,
+      "normalized": 31
+    },
+    {
+      "group": "holdout",
+      "id": "H062",
+      "expanded": 88,
+      "goal": 9,
+      "simple": 70,
+      "legacy": 51,
+      "compact": 9,
+      "normalized": 51
+    },
+    {
+      "group": "holdout",
+      "id": "H063",
+      "expanded": 27,
+      "goal": 10,
+      "simple": 26,
+      "legacy": 16,
+      "compact": 10,
+      "normalized": 18
+    },
+    {
+      "group": "holdout",
+      "id": "H064",
+      "expanded": 169,
+      "goal": 16,
+      "simple": 146,
+      "legacy": 118,
+      "compact": 16,
+      "normalized": 118
+    },
+    {
+      "group": "holdout",
+      "id": "H065",
+      "expanded": 20,
+      "goal": 3,
+      "simple": 18,
+      "legacy": 8,
+      "compact": 3,
+      "normalized": 15
+    },
+    {
+      "group": "holdout",
+      "id": "H066",
+      "expanded": 13,
+      "goal": 6,
+      "simple": 13,
+      "legacy": 11,
+      "compact": 6,
+      "normalized": 11
+    },
+    {
+      "group": "holdout",
+      "id": "H067",
+      "expanded": 19,
+      "goal": 10,
+      "simple": 19,
+      "legacy": 17,
+      "compact": 10,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H068",
+      "expanded": 126,
+      "goal": 13,
+      "simple": 117,
+      "legacy": 73,
+      "compact": 13,
+      "normalized": 73
+    },
+    {
+      "group": "holdout",
+      "id": "H069",
+      "expanded": 20,
+      "goal": 6,
+      "simple": 16,
+      "legacy": 11,
+      "compact": 6,
+      "normalized": 16
+    },
+    {
+      "group": "holdout",
+      "id": "H070",
+      "expanded": 12,
+      "goal": 4,
+      "simple": 11,
+      "legacy": 10,
+      "compact": 10,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H071",
+      "expanded": 28,
+      "goal": 11,
+      "simple": 23,
+      "legacy": 19,
+      "compact": 11,
+      "normalized": 20
+    },
+    {
+      "group": "holdout",
+      "id": "H072",
+      "expanded": 198,
+      "goal": 17,
+      "simple": 183,
+      "legacy": 143,
+      "compact": 17,
+      "normalized": 149
+    },
+    {
+      "group": "holdout",
+      "id": "H073",
+      "expanded": 22,
+      "goal": 9,
+      "simple": 22,
+      "legacy": 15,
+      "compact": 9,
+      "normalized": 15
+    },
+    {
+      "group": "holdout",
+      "id": "H074",
+      "expanded": 33,
+      "goal": 6,
+      "simple": 33,
+      "legacy": 22,
+      "compact": 6,
+      "normalized": 22
+    },
+    {
+      "group": "holdout",
+      "id": "H075",
+      "expanded": 25,
+      "goal": 5,
+      "simple": 25,
+      "legacy": 5,
+      "compact": 5,
+      "normalized": 25
+    },
+    {
+      "group": "holdout",
+      "id": "H076",
+      "expanded": 39,
+      "goal": 7,
+      "simple": 34,
+      "legacy": 21,
+      "compact": 7,
+      "normalized": 25
+    },
+    {
+      "group": "holdout",
+      "id": "H077",
+      "expanded": 109,
+      "goal": 7,
+      "simple": 86,
+      "legacy": 54,
+      "compact": 6,
+      "normalized": 54
+    },
+    {
+      "group": "holdout",
+      "id": "H078",
+      "expanded": 55,
+      "goal": 7,
+      "simple": 40,
+      "legacy": 27,
+      "compact": 7,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H079",
+      "expanded": 44,
+      "goal": 10,
+      "simple": 44,
+      "legacy": 28,
+      "compact": 10,
+      "normalized": 28
+    },
+    {
+      "group": "holdout",
+      "id": "H080",
+      "expanded": 167,
+      "goal": 17,
+      "simple": 140,
+      "legacy": 115,
+      "compact": 17,
+      "normalized": 121
+    },
+    {
+      "group": "holdout",
+      "id": "H081",
+      "expanded": 55,
+      "goal": 6,
+      "simple": 53,
+      "legacy": 30,
+      "compact": 6,
+      "normalized": 30
+    },
+    {
+      "group": "holdout",
+      "id": "H082",
+      "expanded": 40,
+      "goal": 3,
+      "simple": 32,
+      "legacy": 3,
+      "compact": 3,
+      "normalized": 3
+    },
+    {
+      "group": "holdout",
+      "id": "H083",
+      "expanded": 64,
+      "goal": 8,
+      "simple": 63,
+      "legacy": 33,
+      "compact": 8,
+      "normalized": 48
+    },
+    {
+      "group": "holdout",
+      "id": "H084",
+      "expanded": 31,
+      "goal": 10,
+      "simple": 29,
+      "legacy": 19,
+      "compact": 10,
+      "normalized": 19
+    },
+    {
+      "group": "holdout",
+      "id": "H085",
+      "expanded": 18,
+      "goal": 7,
+      "simple": 13,
+      "legacy": 9,
+      "compact": 6,
+      "normalized": 9
+    },
+    {
+      "group": "holdout",
+      "id": "H086",
+      "expanded": 85,
+      "goal": 11,
+      "simple": 67,
+      "legacy": 51,
+      "compact": 11,
+      "normalized": 51
+    },
+    {
+      "group": "holdout",
+      "id": "H087",
+      "expanded": 37,
+      "goal": 12,
+      "simple": 29,
+      "legacy": 18,
+      "compact": 12,
+      "normalized": 20
+    },
+    {
+      "group": "holdout",
+      "id": "H088",
+      "expanded": 81,
+      "goal": 15,
+      "simple": 56,
+      "legacy": 40,
+      "compact": 15,
+      "normalized": 40
+    },
+    {
+      "group": "holdout",
+      "id": "H089",
+      "expanded": 46,
+      "goal": 8,
+      "simple": 45,
+      "legacy": 26,
+      "compact": 8,
+      "normalized": 29
+    },
+    {
+      "group": "holdout",
+      "id": "H090",
+      "expanded": 54,
+      "goal": 8,
+      "simple": 53,
+      "legacy": 36,
+      "compact": 8,
+      "normalized": 36
+    },
+    {
+      "group": "holdout",
+      "id": "H091",
+      "expanded": 107,
+      "goal": 8,
+      "simple": 106,
+      "legacy": 68,
+      "compact": 8,
+      "normalized": 78
+    },
+    {
+      "group": "holdout",
+      "id": "H092",
+      "expanded": 158,
+      "goal": 14,
+      "simple": 151,
+      "legacy": 84,
+      "compact": 14,
+      "normalized": 84
+    },
+    {
+      "group": "holdout",
+      "id": "H093",
+      "expanded": 91,
+      "goal": 6,
+      "simple": 51,
+      "legacy": 18,
+      "compact": 4,
+      "normalized": 18
+    },
+    {
+      "group": "holdout",
+      "id": "H094",
+      "expanded": 57,
+      "goal": 6,
+      "simple": 38,
+      "legacy": 24,
+      "compact": 6,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H095",
+      "expanded": 47,
+      "goal": 11,
+      "simple": 45,
+      "legacy": 27,
+      "compact": 11,
+      "normalized": 31
+    },
+    {
+      "group": "holdout",
+      "id": "H096",
+      "expanded": 415,
+      "goal": 32,
+      "simple": 399,
+      "legacy": 271,
+      "compact": 32,
+      "normalized": 277
+    },
+    {
+      "group": "holdout",
+      "id": "H097",
+      "expanded": 108,
+      "goal": 11,
+      "simple": 104,
+      "legacy": 71,
+      "compact": 11,
+      "normalized": 71
+    },
+    {
+      "group": "holdout",
+      "id": "H098",
+      "expanded": 16,
+      "goal": 5,
+      "simple": 16,
+      "legacy": 9,
+      "compact": 5,
+      "normalized": 9
+    },
+    {
+      "group": "holdout",
+      "id": "H099",
+      "expanded": 65,
+      "goal": 7,
+      "simple": 39,
+      "legacy": 7,
+      "compact": 7,
+      "normalized": 65
+    },
+    {
+      "group": "holdout",
+      "id": "H100",
+      "expanded": 23,
+      "goal": 15,
+      "simple": 22,
+      "legacy": 15,
+      "compact": 15,
+      "normalized": 15
+    },
+    {
+      "group": "holdout",
+      "id": "H101",
+      "expanded": 184,
+      "goal": 10,
+      "simple": 97,
+      "legacy": 55,
+      "compact": 10,
+      "normalized": 55
+    },
+    {
+      "group": "holdout",
+      "id": "H102",
+      "expanded": 86,
+      "goal": 9,
+      "simple": 77,
+      "legacy": 49,
+      "compact": 9,
+      "normalized": 49
+    },
+    {
+      "group": "holdout",
+      "id": "H103",
+      "expanded": 19,
+      "goal": 8,
+      "simple": 18,
+      "legacy": 13,
+      "compact": 8,
+      "normalized": 13
+    },
+    {
+      "group": "holdout",
+      "id": "H104",
+      "expanded": 230,
+      "goal": 17,
+      "simple": 187,
+      "legacy": 158,
+      "compact": 17,
+      "normalized": 179
+    },
+    {
+      "group": "holdout",
+      "id": "H105",
+      "expanded": 86,
+      "goal": 7,
+      "simple": 79,
+      "legacy": 43,
+      "compact": 7,
+      "normalized": 49
+    },
+    {
+      "group": "holdout",
+      "id": "H106",
+      "expanded": 429,
+      "goal": 20,
+      "simple": 416,
+      "legacy": 260,
+      "compact": 20,
+      "normalized": 260
+    },
+    {
+      "group": "holdout",
+      "id": "H107",
+      "expanded": 30,
+      "goal": 5,
+      "simple": 24,
+      "legacy": 9,
+      "compact": 5,
+      "normalized": 29
+    },
+    {
+      "group": "holdout",
+      "id": "H108",
+      "expanded": 111,
+      "goal": 12,
+      "simple": 108,
+      "legacy": 64,
+      "compact": 12,
+      "normalized": 64
+    },
+    {
+      "group": "holdout",
+      "id": "H109",
+      "expanded": 39,
+      "goal": 4,
+      "simple": 34,
+      "legacy": 15,
+      "compact": 4,
+      "normalized": 15
+    },
+    {
+      "group": "holdout",
+      "id": "H110",
+      "expanded": 79,
+      "goal": 8,
+      "simple": 72,
+      "legacy": 50,
+      "compact": 8,
+      "normalized": 50
+    },
+    {
+      "group": "holdout",
+      "id": "H111",
+      "expanded": 22,
+      "goal": 11,
+      "simple": 21,
+      "legacy": 17,
+      "compact": 11,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H112",
+      "expanded": 186,
+      "goal": 16,
+      "simple": 156,
+      "legacy": 112,
+      "compact": 16,
+      "normalized": 164
+    },
+    {
+      "group": "holdout",
+      "id": "H113",
+      "expanded": 21,
+      "goal": 5,
+      "simple": 17,
+      "legacy": 9,
+      "compact": 5,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H114",
+      "expanded": 70,
+      "goal": 5,
+      "simple": 63,
+      "legacy": 41,
+      "compact": 5,
+      "normalized": 41
+    },
+    {
+      "group": "holdout",
+      "id": "H115",
+      "expanded": 105,
+      "goal": 13,
+      "simple": 103,
+      "legacy": 58,
+      "compact": 13,
+      "normalized": 88
+    },
+    {
+      "group": "holdout",
+      "id": "H116",
+      "expanded": 375,
+      "goal": 27,
+      "simple": 357,
+      "legacy": 237,
+      "compact": 27,
+      "normalized": 237
+    },
+    {
+      "group": "holdout",
+      "id": "H117",
+      "expanded": 14,
+      "goal": 3,
+      "simple": 3,
+      "legacy": 3,
+      "compact": 3,
+      "normalized": 13
+    },
+    {
+      "group": "holdout",
+      "id": "H118",
+      "expanded": 14,
+      "goal": 5,
+      "simple": 11,
+      "legacy": 9,
+      "compact": 5,
+      "normalized": 9
+    },
+    {
+      "group": "holdout",
+      "id": "H119",
+      "expanded": 37,
+      "goal": 10,
+      "simple": 33,
+      "legacy": 19,
+      "compact": 10,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H120",
+      "expanded": 493,
+      "goal": 28,
+      "simple": 396,
+      "legacy": 300,
+      "compact": 28,
+      "normalized": 300
+    },
+    {
+      "group": "holdout",
+      "id": "H121",
+      "expanded": 56,
+      "goal": 6,
+      "simple": 55,
+      "legacy": 24,
+      "compact": 6,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H122",
+      "expanded": 105,
+      "goal": 8,
+      "simple": 104,
+      "legacy": 56,
+      "compact": 8,
+      "normalized": 56
+    },
+    {
+      "group": "holdout",
+      "id": "H123",
+      "expanded": 114,
+      "goal": 8,
+      "simple": 106,
+      "legacy": 92,
+      "compact": 8,
+      "normalized": 92
+    },
+    {
+      "group": "holdout",
+      "id": "H124",
+      "expanded": 60,
+      "goal": 14,
+      "simple": 57,
+      "legacy": 44,
+      "compact": 14,
+      "normalized": 44
+    },
+    {
+      "group": "holdout",
+      "id": "H125",
+      "expanded": 23,
+      "goal": 4,
+      "simple": 4,
+      "legacy": 4,
+      "compact": 4,
+      "normalized": 14
+    },
+    {
+      "group": "holdout",
+      "id": "H126",
+      "expanded": 23,
+      "goal": 10,
+      "simple": 23,
+      "legacy": 16,
+      "compact": 10,
+      "normalized": 16
+    },
+    {
+      "group": "holdout",
+      "id": "H127",
+      "expanded": 40,
+      "goal": 11,
+      "simple": 38,
+      "legacy": 27,
+      "compact": 11,
+      "normalized": 29
+    },
+    {
+      "group": "holdout",
+      "id": "H128",
+      "expanded": 290,
+      "goal": 16,
+      "simple": 252,
+      "legacy": 163,
+      "compact": 16,
+      "normalized": 178
+    },
+    {
+      "group": "holdout",
+      "id": "H129",
+      "expanded": 73,
+      "goal": 10,
+      "simple": 70,
+      "legacy": 52,
+      "compact": 10,
+      "normalized": 52
+    },
+    {
+      "group": "holdout",
+      "id": "H130",
+      "expanded": 35,
+      "goal": 4,
+      "simple": 30,
+      "legacy": 18,
+      "compact": 4,
+      "normalized": 24
+    },
+    {
+      "group": "holdout",
+      "id": "H131",
+      "expanded": 23,
+      "goal": 5,
+      "simple": 19,
+      "legacy": 13,
+      "compact": 5,
+      "normalized": 21
+    },
+    {
+      "group": "holdout",
+      "id": "H132",
+      "expanded": 69,
+      "goal": 15,
+      "simple": 66,
+      "legacy": 40,
+      "compact": 15,
+      "normalized": 40
+    },
+    {
+      "group": "holdout",
+      "id": "H133",
+      "expanded": 43,
+      "goal": 6,
+      "simple": 19,
+      "legacy": 14,
+      "compact": 6,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H134",
+      "expanded": 22,
+      "goal": 5,
+      "simple": 21,
+      "legacy": 12,
+      "compact": 5,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H135",
+      "expanded": 40,
+      "goal": 9,
+      "simple": 40,
+      "legacy": 24,
+      "compact": 9,
+      "normalized": 24
+    },
+    {
+      "group": "holdout",
+      "id": "H136",
+      "expanded": 146,
+      "goal": 10,
+      "simple": 129,
+      "legacy": 74,
+      "compact": 10,
+      "normalized": 80
+    },
+    {
+      "group": "holdout",
+      "id": "H137",
+      "expanded": 25,
+      "goal": 7,
+      "simple": 25,
+      "legacy": 16,
+      "compact": 7,
+      "normalized": 16
+    },
+    {
+      "group": "holdout",
+      "id": "H138",
+      "expanded": 197,
+      "goal": 14,
+      "simple": 193,
+      "legacy": 134,
+      "compact": 14,
+      "normalized": 140
+    },
+    {
+      "group": "holdout",
+      "id": "H139",
+      "expanded": 8,
+      "goal": 5,
+      "simple": 8,
+      "legacy": 7,
+      "compact": 5,
+      "normalized": 7
+    },
+    {
+      "group": "holdout",
+      "id": "H140",
+      "expanded": 97,
+      "goal": 11,
+      "simple": 91,
+      "legacy": 69,
+      "compact": 11,
+      "normalized": 69
+    },
+    {
+      "group": "holdout",
+      "id": "H141",
+      "expanded": 25,
+      "goal": 7,
+      "simple": 17,
+      "legacy": 7,
+      "compact": 5,
+      "normalized": 7
+    },
+    {
+      "group": "holdout",
+      "id": "H142",
+      "expanded": 34,
+      "goal": 8,
+      "simple": 27,
+      "legacy": 14,
+      "compact": 8,
+      "normalized": 14
+    },
+    {
+      "group": "holdout",
+      "id": "H143",
+      "expanded": 36,
+      "goal": 11,
+      "simple": 32,
+      "legacy": 19,
+      "compact": 11,
+      "normalized": 19
+    },
+    {
+      "group": "holdout",
+      "id": "H144",
+      "expanded": 73,
+      "goal": 7,
+      "simple": 53,
+      "legacy": 27,
+      "compact": 7,
+      "normalized": 40
+    },
+    {
+      "group": "holdout",
+      "id": "H145",
+      "expanded": 18,
+      "goal": 8,
+      "simple": 16,
+      "legacy": 13,
+      "compact": 8,
+      "normalized": 13
+    },
+    {
+      "group": "holdout",
+      "id": "H146",
+      "expanded": 357,
+      "goal": 16,
+      "simple": 344,
+      "legacy": 219,
+      "compact": 16,
+      "normalized": 219
+    },
+    {
+      "group": "holdout",
+      "id": "H147",
+      "expanded": 49,
+      "goal": 8,
+      "simple": 48,
+      "legacy": 33,
+      "compact": 8,
+      "normalized": 43
+    },
+    {
+      "group": "holdout",
+      "id": "H148",
+      "expanded": 26,
+      "goal": 8,
+      "simple": 26,
+      "legacy": 12,
+      "compact": 8,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H149",
+      "expanded": 26,
+      "goal": 6,
+      "simple": 20,
+      "legacy": 6,
+      "compact": 3,
+      "normalized": 6
+    },
+    {
+      "group": "holdout",
+      "id": "H150",
+      "expanded": 19,
+      "goal": 5,
+      "simple": 19,
+      "legacy": 10,
+      "compact": 5,
+      "normalized": 11
+    },
+    {
+      "group": "holdout",
+      "id": "H151",
+      "expanded": 23,
+      "goal": 11,
+      "simple": 17,
+      "legacy": 11,
+      "compact": 11,
+      "normalized": 23
+    },
+    {
+      "group": "holdout",
+      "id": "H152",
+      "expanded": 196,
+      "goal": 16,
+      "simple": 128,
+      "legacy": 100,
+      "compact": 16,
+      "normalized": 106
+    },
+    {
+      "group": "holdout",
+      "id": "H153",
+      "expanded": 172,
+      "goal": 19,
+      "simple": 156,
+      "legacy": 131,
+      "compact": 19,
+      "normalized": 139
+    },
+    {
+      "group": "holdout",
+      "id": "H154",
+      "expanded": 22,
+      "goal": 9,
+      "simple": 20,
+      "legacy": 14,
+      "compact": 9,
+      "normalized": 14
+    },
+    {
+      "group": "holdout",
+      "id": "H155",
+      "expanded": 126,
+      "goal": 9,
+      "simple": 121,
+      "legacy": 93,
+      "compact": 9,
+      "normalized": 93
+    },
+    {
+      "group": "holdout",
+      "id": "H156",
+      "expanded": 85,
+      "goal": 18,
+      "simple": 80,
+      "legacy": 53,
+      "compact": 18,
+      "normalized": 53
+    },
+    {
+      "group": "holdout",
+      "id": "H157",
+      "expanded": 32,
+      "goal": 4,
+      "simple": 20,
+      "legacy": 11,
+      "compact": 4,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H158",
+      "expanded": 68,
+      "goal": 8,
+      "simple": 68,
+      "legacy": 43,
+      "compact": 8,
+      "normalized": 43
+    },
+    {
+      "group": "holdout",
+      "id": "H159",
+      "expanded": 32,
+      "goal": 12,
+      "simple": 31,
+      "legacy": 16,
+      "compact": 12,
+      "normalized": 18
+    },
+    {
+      "group": "holdout",
+      "id": "H160",
+      "expanded": 30,
+      "goal": 11,
+      "simple": 25,
+      "legacy": 20,
+      "compact": 11,
+      "normalized": 21
+    },
+    {
+      "group": "holdout",
+      "id": "H161",
+      "expanded": 21,
+      "goal": 6,
+      "simple": 21,
+      "legacy": 15,
+      "compact": 6,
+      "normalized": 15
+    },
+    {
+      "group": "holdout",
+      "id": "H162",
+      "expanded": 30,
+      "goal": 7,
+      "simple": 30,
+      "legacy": 23,
+      "compact": 7,
+      "normalized": 23
+    },
+    {
+      "group": "holdout",
+      "id": "H163",
+      "expanded": 64,
+      "goal": 9,
+      "simple": 51,
+      "legacy": 39,
+      "compact": 9,
+      "normalized": 45
+    },
+    {
+      "group": "holdout",
+      "id": "H164",
+      "expanded": 100,
+      "goal": 10,
+      "simple": 96,
+      "legacy": 49,
+      "compact": 10,
+      "normalized": 49
+    },
+    {
+      "group": "holdout",
+      "id": "H165",
+      "expanded": 155,
+      "goal": 8,
+      "simple": 68,
+      "legacy": 44,
+      "compact": 8,
+      "normalized": 66
+    },
+    {
+      "group": "holdout",
+      "id": "H166",
+      "expanded": 33,
+      "goal": 5,
+      "simple": 29,
+      "legacy": 23,
+      "compact": 5,
+      "normalized": 26
+    },
+    {
+      "group": "holdout",
+      "id": "H167",
+      "expanded": 45,
+      "goal": 13,
+      "simple": 38,
+      "legacy": 22,
+      "compact": 13,
+      "normalized": 22
+    },
+    {
+      "group": "holdout",
+      "id": "H168",
+      "expanded": 87,
+      "goal": 9,
+      "simple": 75,
+      "legacy": 35,
+      "compact": 9,
+      "normalized": 46
+    },
+    {
+      "group": "holdout",
+      "id": "H169",
+      "expanded": 71,
+      "goal": 8,
+      "simple": 61,
+      "legacy": 47,
+      "compact": 8,
+      "normalized": 53
+    },
+    {
+      "group": "holdout",
+      "id": "H170",
+      "expanded": 94,
+      "goal": 8,
+      "simple": 90,
+      "legacy": 56,
+      "compact": 8,
+      "normalized": 56
+    },
+    {
+      "group": "holdout",
+      "id": "H171",
+      "expanded": 169,
+      "goal": 17,
+      "simple": 135,
+      "legacy": 115,
+      "compact": 17,
+      "normalized": 122
+    },
+    {
+      "group": "holdout",
+      "id": "H172",
+      "expanded": 65,
+      "goal": 10,
+      "simple": 57,
+      "legacy": 46,
+      "compact": 10,
+      "normalized": 49
+    },
+    {
+      "group": "holdout",
+      "id": "H173",
+      "expanded": 81,
+      "goal": 7,
+      "simple": 53,
+      "legacy": 17,
+      "compact": 6,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H174",
+      "expanded": 7,
+      "goal": 5,
+      "simple": 7,
+      "legacy": 6,
+      "compact": 5,
+      "normalized": 6
+    },
+    {
+      "group": "holdout",
+      "id": "H175",
+      "expanded": 30,
+      "goal": 9,
+      "simple": 22,
+      "legacy": 16,
+      "compact": 9,
+      "normalized": 24
+    },
+    {
+      "group": "holdout",
+      "id": "H176",
+      "expanded": 158,
+      "goal": 13,
+      "simple": 133,
+      "legacy": 101,
+      "compact": 13,
+      "normalized": 115
+    },
+    {
+      "group": "holdout",
+      "id": "H177",
+      "expanded": 105,
+      "goal": 9,
+      "simple": 100,
+      "legacy": 59,
+      "compact": 9,
+      "normalized": 59
+    },
+    {
+      "group": "holdout",
+      "id": "H178",
+      "expanded": 57,
+      "goal": 4,
+      "simple": 52,
+      "legacy": 28,
+      "compact": 4,
+      "normalized": 46
+    },
+    {
+      "group": "holdout",
+      "id": "H179",
+      "expanded": 147,
+      "goal": 12,
+      "simple": 140,
+      "legacy": 92,
+      "compact": 12,
+      "normalized": 117
+    },
+    {
+      "group": "holdout",
+      "id": "H180",
+      "expanded": 191,
+      "goal": 14,
+      "simple": 164,
+      "legacy": 94,
+      "compact": 14,
+      "normalized": 94
+    },
+    {
+      "group": "holdout",
+      "id": "H181",
+      "expanded": 6,
+      "goal": 3,
+      "simple": 3,
+      "legacy": 3,
+      "compact": 3,
+      "normalized": 5
+    },
+    {
+      "group": "holdout",
+      "id": "H182",
+      "expanded": 15,
+      "goal": 6,
+      "simple": 15,
+      "legacy": 12,
+      "compact": 6,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H183",
+      "expanded": 48,
+      "goal": 11,
+      "simple": 47,
+      "legacy": 26,
+      "compact": 11,
+      "normalized": 35
+    },
+    {
+      "group": "holdout",
+      "id": "H184",
+      "expanded": 142,
+      "goal": 14,
+      "simple": 81,
+      "legacy": 46,
+      "compact": 14,
+      "normalized": 80
+    },
+    {
+      "group": "holdout",
+      "id": "H185",
+      "expanded": 9,
+      "goal": 3,
+      "simple": 9,
+      "legacy": 3,
+      "compact": 3,
+      "normalized": 9
+    },
+    {
+      "group": "holdout",
+      "id": "H186",
+      "expanded": 77,
+      "goal": 7,
+      "simple": 76,
+      "legacy": 55,
+      "compact": 7,
+      "normalized": 55
+    },
+    {
+      "group": "holdout",
+      "id": "H187",
+      "expanded": 52,
+      "goal": 9,
+      "simple": 51,
+      "legacy": 45,
+      "compact": 9,
+      "normalized": 45
+    },
+    {
+      "group": "holdout",
+      "id": "H188",
+      "expanded": 389,
+      "goal": 24,
+      "simple": 348,
+      "legacy": 234,
+      "compact": 24,
+      "normalized": 234
+    },
+    {
+      "group": "holdout",
+      "id": "H189",
+      "expanded": 182,
+      "goal": 10,
+      "simple": 100,
+      "legacy": 73,
+      "compact": 10,
+      "normalized": 73
+    },
+    {
+      "group": "holdout",
+      "id": "H190",
+      "expanded": 27,
+      "goal": 6,
+      "simple": 22,
+      "legacy": 11,
+      "compact": 6,
+      "normalized": 11
+    },
+    {
+      "group": "holdout",
+      "id": "H191",
+      "expanded": 52,
+      "goal": 12,
+      "simple": 49,
+      "legacy": 36,
+      "compact": 12,
+      "normalized": 36
+    },
+    {
+      "group": "holdout",
+      "id": "H192",
+      "expanded": 161,
+      "goal": 19,
+      "simple": 112,
+      "legacy": 80,
+      "compact": 19,
+      "normalized": 96
+    },
+    {
+      "group": "holdout",
+      "id": "H193",
+      "expanded": 41,
+      "goal": 4,
+      "simple": 27,
+      "legacy": 3,
+      "compact": 3,
+      "normalized": 3
+    },
+    {
+      "group": "holdout",
+      "id": "H194",
+      "expanded": 43,
+      "goal": 7,
+      "simple": 43,
+      "legacy": 23,
+      "compact": 7,
+      "normalized": 23
+    },
+    {
+      "group": "holdout",
+      "id": "H195",
+      "expanded": 15,
+      "goal": 6,
+      "simple": 15,
+      "legacy": 12,
+      "compact": 6,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H196",
+      "expanded": 114,
+      "goal": 18,
+      "simple": 105,
+      "legacy": 67,
+      "compact": 18,
+      "normalized": 67
+    },
+    {
+      "group": "holdout",
+      "id": "H197",
+      "expanded": 22,
+      "goal": 7,
+      "simple": 19,
+      "legacy": 8,
+      "compact": 4,
+      "normalized": 8
+    },
+    {
+      "group": "holdout",
+      "id": "H198",
+      "expanded": 58,
+      "goal": 10,
+      "simple": 56,
+      "legacy": 40,
+      "compact": 10,
+      "normalized": 40
+    },
+    {
+      "group": "holdout",
+      "id": "H199",
+      "expanded": 28,
+      "goal": 13,
+      "simple": 26,
+      "legacy": 19,
+      "compact": 13,
+      "normalized": 21
+    },
+    {
+      "group": "holdout",
+      "id": "H200",
+      "expanded": 172,
+      "goal": 13,
+      "simple": 101,
+      "legacy": 99,
+      "compact": 13,
+      "normalized": 108
+    },
+    {
+      "group": "holdout",
+      "id": "H201",
+      "expanded": 15,
+      "goal": 6,
+      "simple": 14,
+      "legacy": 12,
+      "compact": 6,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H202",
+      "expanded": 79,
+      "goal": 10,
+      "simple": 77,
+      "legacy": 40,
+      "compact": 10,
+      "normalized": 40
+    },
+    {
+      "group": "holdout",
+      "id": "H203",
+      "expanded": 204,
+      "goal": 19,
+      "simple": 200,
+      "legacy": 139,
+      "compact": 19,
+      "normalized": 169
+    },
+    {
+      "group": "holdout",
+      "id": "H204",
+      "expanded": 16,
+      "goal": 9,
+      "simple": 14,
+      "legacy": 12,
+      "compact": 9,
+      "normalized": 12
+    },
+    {
+      "group": "holdout",
+      "id": "H205",
+      "expanded": 63,
+      "goal": 4,
+      "simple": 52,
+      "legacy": 34,
+      "compact": 4,
+      "normalized": 34
+    },
+    {
+      "group": "holdout",
+      "id": "H206",
+      "expanded": 11,
+      "goal": 6,
+      "simple": 11,
+      "legacy": 7,
+      "compact": 7,
+      "normalized": 8
+    },
+    {
+      "group": "holdout",
+      "id": "H207",
+      "expanded": 31,
+      "goal": 13,
+      "simple": 29,
+      "legacy": 20,
+      "compact": 13,
+      "normalized": 22
+    },
+    {
+      "group": "holdout",
+      "id": "H208",
+      "expanded": 121,
+      "goal": 15,
+      "simple": 100,
+      "legacy": 68,
+      "compact": 15,
+      "normalized": 68
+    },
+    {
+      "group": "holdout",
+      "id": "H209",
+      "expanded": 116,
+      "goal": 10,
+      "simple": 96,
+      "legacy": 52,
+      "compact": 10,
+      "normalized": 70
+    },
+    {
+      "group": "holdout",
+      "id": "H210",
+      "expanded": 9,
+      "goal": 4,
+      "simple": 9,
+      "legacy": 4,
+      "compact": 4,
+      "normalized": 4
+    },
+    {
+      "group": "holdout",
+      "id": "H211",
+      "expanded": 151,
+      "goal": 11,
+      "simple": 147,
+      "legacy": 107,
+      "compact": 11,
+      "normalized": 107
+    },
+    {
+      "group": "holdout",
+      "id": "H212",
+      "expanded": 36,
+      "goal": 12,
+      "simple": 34,
+      "legacy": 20,
+      "compact": 12,
+      "normalized": 32
+    },
+    {
+      "group": "holdout",
+      "id": "H213",
+      "expanded": 52,
+      "goal": 11,
+      "simple": 41,
+      "legacy": 19,
+      "compact": 7,
+      "normalized": 19
+    },
+    {
+      "group": "holdout",
+      "id": "H214",
+      "expanded": 44,
+      "goal": 7,
+      "simple": 44,
+      "legacy": 23,
+      "compact": 7,
+      "normalized": 23
+    },
+    {
+      "group": "holdout",
+      "id": "H215",
+      "expanded": 30,
+      "goal": 11,
+      "simple": 28,
+      "legacy": 23,
+      "compact": 11,
+      "normalized": 23
+    },
+    {
+      "group": "holdout",
+      "id": "H216",
+      "expanded": 163,
+      "goal": 14,
+      "simple": 123,
+      "legacy": 92,
+      "compact": 14,
+      "normalized": 102
+    },
+    {
+      "group": "holdout",
+      "id": "H217",
+      "expanded": 84,
+      "goal": 11,
+      "simple": 74,
+      "legacy": 53,
+      "compact": 11,
+      "normalized": 53
+    },
+    {
+      "group": "holdout",
+      "id": "H218",
+      "expanded": 96,
+      "goal": 7,
+      "simple": 92,
+      "legacy": 52,
+      "compact": 7,
+      "normalized": 52
+    },
+    {
+      "group": "holdout",
+      "id": "H219",
+      "expanded": 49,
+      "goal": 8,
+      "simple": 43,
+      "legacy": 33,
+      "compact": 8,
+      "normalized": 43
+    },
+    {
+      "group": "holdout",
+      "id": "H220",
+      "expanded": 250,
+      "goal": 16,
+      "simple": 228,
+      "legacy": 132,
+      "compact": 16,
+      "normalized": 136
+    },
+    {
+      "group": "holdout",
+      "id": "H221",
+      "expanded": 116,
+      "goal": 6,
+      "simple": 55,
+      "legacy": 45,
+      "compact": 6,
+      "normalized": 48
+    },
+    {
+      "group": "holdout",
+      "id": "H222",
+      "expanded": 14,
+      "goal": 6,
+      "simple": 12,
+      "legacy": 10,
+      "compact": 6,
+      "normalized": 10
+    },
+    {
+      "group": "holdout",
+      "id": "H223",
+      "expanded": 36,
+      "goal": 12,
+      "simple": 34,
+      "legacy": 27,
+      "compact": 12,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H224",
+      "expanded": 84,
+      "goal": 11,
+      "simple": 71,
+      "legacy": 48,
+      "compact": 11,
+      "normalized": 62
+    },
+    {
+      "group": "holdout",
+      "id": "H225",
+      "expanded": 55,
+      "goal": 6,
+      "simple": 52,
+      "legacy": 36,
+      "compact": 6,
+      "normalized": 36
+    },
+    {
+      "group": "holdout",
+      "id": "H226",
+      "expanded": 257,
+      "goal": 20,
+      "simple": 249,
+      "legacy": 140,
+      "compact": 20,
+      "normalized": 140
+    },
+    {
+      "group": "holdout",
+      "id": "H227",
+      "expanded": 76,
+      "goal": 9,
+      "simple": 73,
+      "legacy": 45,
+      "compact": 9,
+      "normalized": 57
+    },
+    {
+      "group": "holdout",
+      "id": "H228",
+      "expanded": 362,
+      "goal": 26,
+      "simple": 304,
+      "legacy": 222,
+      "compact": 26,
+      "normalized": 222
+    },
+    {
+      "group": "holdout",
+      "id": "H229",
+      "expanded": 20,
+      "goal": 4,
+      "simple": 18,
+      "legacy": 10,
+      "compact": 4,
+      "normalized": 14
+    },
+    {
+      "group": "holdout",
+      "id": "H230",
+      "expanded": 82,
+      "goal": 9,
+      "simple": 53,
+      "legacy": 34,
+      "compact": 9,
+      "normalized": 34
+    },
+    {
+      "group": "holdout",
+      "id": "H231",
+      "expanded": 49,
+      "goal": 9,
+      "simple": 47,
+      "legacy": 27,
+      "compact": 9,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H232",
+      "expanded": 388,
+      "goal": 28,
+      "simple": 339,
+      "legacy": 247,
+      "compact": 28,
+      "normalized": 261
+    },
+    {
+      "group": "holdout",
+      "id": "H233",
+      "expanded": 50,
+      "goal": 8,
+      "simple": 50,
+      "legacy": 32,
+      "compact": 8,
+      "normalized": 36
+    },
+    {
+      "group": "holdout",
+      "id": "H234",
+      "expanded": 108,
+      "goal": 7,
+      "simple": 104,
+      "legacy": 67,
+      "compact": 7,
+      "normalized": 67
+    },
+    {
+      "group": "holdout",
+      "id": "H235",
+      "expanded": 183,
+      "goal": 13,
+      "simple": 157,
+      "legacy": 128,
+      "compact": 13,
+      "normalized": 158
+    },
+    {
+      "group": "holdout",
+      "id": "H236",
+      "expanded": 11,
+      "goal": 7,
+      "simple": 10,
+      "legacy": 7,
+      "compact": 7,
+      "normalized": 9
+    },
+    {
+      "group": "holdout",
+      "id": "H237",
+      "expanded": 48,
+      "goal": 8,
+      "simple": 44,
+      "legacy": 17,
+      "compact": 7,
+      "normalized": 17
+    },
+    {
+      "group": "holdout",
+      "id": "H238",
+      "expanded": 29,
+      "goal": 6,
+      "simple": 24,
+      "legacy": 18,
+      "compact": 6,
+      "normalized": 26
+    },
+    {
+      "group": "holdout",
+      "id": "H239",
+      "expanded": 24,
+      "goal": 11,
+      "simple": 24,
+      "legacy": 17,
+      "compact": 11,
+      "normalized": 20
+    },
+    {
+      "group": "holdout",
+      "id": "H240",
+      "expanded": 82,
+      "goal": 10,
+      "simple": 73,
+      "legacy": 52,
+      "compact": 10,
+      "normalized": 58
+    },
+    {
+      "group": "holdout",
+      "id": "H241",
+      "expanded": 63,
+      "goal": 7,
+      "simple": 50,
+      "legacy": 37,
+      "compact": 7,
+      "normalized": 43
+    },
+    {
+      "group": "holdout",
+      "id": "H242",
+      "expanded": 23,
+      "goal": 10,
+      "simple": 22,
+      "legacy": 16,
+      "compact": 10,
+      "normalized": 16
+    },
+    {
+      "group": "holdout",
+      "id": "H243",
+      "expanded": 159,
+      "goal": 9,
+      "simple": 134,
+      "legacy": 107,
+      "compact": 9,
+      "normalized": 114
+    },
+    {
+      "group": "holdout",
+      "id": "H244",
+      "expanded": 208,
+      "goal": 16,
+      "simple": 166,
+      "legacy": 106,
+      "compact": 16,
+      "normalized": 106
+    },
+    {
+      "group": "holdout",
+      "id": "H245",
+      "expanded": 37,
+      "goal": 8,
+      "simple": 27,
+      "legacy": 8,
+      "compact": 4,
+      "normalized": 8
+    },
+    {
+      "group": "holdout",
+      "id": "H246",
+      "expanded": 38,
+      "goal": 7,
+      "simple": 37,
+      "legacy": 27,
+      "compact": 7,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H247",
+      "expanded": 29,
+      "goal": 10,
+      "simple": 28,
+      "legacy": 21,
+      "compact": 10,
+      "normalized": 21
+    },
+    {
+      "group": "holdout",
+      "id": "H248",
+      "expanded": 284,
+      "goal": 18,
+      "simple": 238,
+      "legacy": 175,
+      "compact": 18,
+      "normalized": 175
+    },
+    {
+      "group": "holdout",
+      "id": "H249",
+      "expanded": 254,
+      "goal": 21,
+      "simple": 240,
+      "legacy": 195,
+      "compact": 21,
+      "normalized": 201
+    },
+    {
+      "group": "holdout",
+      "id": "H250",
+      "expanded": 54,
+      "goal": 10,
+      "simple": 53,
+      "legacy": 31,
+      "compact": 10,
+      "normalized": 31
+    },
+    {
+      "group": "holdout",
+      "id": "H251",
+      "expanded": 56,
+      "goal": 6,
+      "simple": 56,
+      "legacy": 27,
+      "compact": 6,
+      "normalized": 51
+    },
+    {
+      "group": "holdout",
+      "id": "H252",
+      "expanded": 45,
+      "goal": 9,
+      "simple": 41,
+      "legacy": 25,
+      "compact": 9,
+      "normalized": 27
+    },
+    {
+      "group": "holdout",
+      "id": "H253",
+      "expanded": 90,
+      "goal": 7,
+      "simple": 53,
+      "legacy": 26,
+      "compact": 5,
+      "normalized": 26
+    },
+    {
+      "group": "holdout",
+      "id": "H254",
+      "expanded": 41,
+      "goal": 7,
+      "simple": 31,
+      "legacy": 22,
+      "compact": 7,
+      "normalized": 25
+    },
+    {
+      "group": "holdout",
+      "id": "H255",
+      "expanded": 19,
+      "goal": 9,
+      "simple": 19,
+      "legacy": 12,
+      "compact": 9,
+      "normalized": 14
+    },
+    {
+      "group": "holdout",
+      "id": "H256",
+      "expanded": 185,
+      "goal": 18,
+      "simple": 87,
+      "legacy": 81,
+      "compact": 18,
+      "normalized": 150
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "input": {
+    "checks": 998,
+    "ticks": 3793612,
+    "byProgram": {
+      "uart": 256,
+      "spi": 260,
+      "i2c": 280,
+      "pulse": 202
+    }
+  },
+  "baseline": {
+    "checks": 998,
+    "ticks": 3793612,
+    "byProgram": {
+      "uart": 256,
+      "spi": 260,
+      "i2c": 280,
+      "pulse": 202
+    }
+  },
+  "words": {
+    "checks": 998,
+    "ticks": 3793612,
+    "byProgram": {
+      "uart": 256,
+      "spi": 260,
+      "i2c": 280,
+      "pulse": 202
+    }
+  },
+  "extraByteCases": 512,
+  "seededChangesRejected": 14,
+  "randomPrograms": 1000,
+  "seed": "0x45c0ffee",
+  "tunedChecks": 3072,
+  "rtl": {
+    "cases": 5587,
+    "cycles": 4359235
+  },
+  "host": "PASS host: loader, handshake, TX/RX, repeat, WAIT, branch, abort, overflow"
+}

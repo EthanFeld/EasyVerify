@@ -1,0 +1,11 @@
+; SPI mode 0. One byte in each direction. Sample MISO on SCLK rising.
+; p0 MOSI, p1 SCLK, p2 chip select (active low), p3 MISO
+step 6 4 7
+.times 8
+  step 6 0 7 msb
+  step 1 2 7 msb 0 p3
+  step 5 2 7 msb 1
+.end
+step 6 0 7
+step 6 4 7
+halt

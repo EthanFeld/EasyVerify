@@ -1,0 +1,10 @@
+  0   22c00003   step 4 8 11 lit 0 -
+  1   02d00005   step 6 0 11 lsb 0 -
+  2   0ad30002   step 3 2 11 lsb 0 p2
+  3   02c84c01   step 2 0 11 lit 1 -   ; repeat last 3 words 6 more times
+  4   11000004   step 5 4 4 lit 0 -
+  5   13300002   step 3 4 12 od 0 -
+  6   333a0005   step 6 12 12 od 1 p1
+  7   13004e01   step 2 4 12 lit 0 -   ; repeat last 3 words 7 more times
+  8   00000006   step 7 0 0 lit 0 -
+  9   c0000000   halt

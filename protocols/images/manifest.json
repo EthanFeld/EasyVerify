@@ -1,0 +1,98 @@
+[
+  {
+    "source": "serial/spi-mode0.ev",
+    "image": "spi-mode0.bin",
+    "words": 7,
+    "pairable": false
+  },
+  {
+    "source": "serial/spi-mode1.ev",
+    "image": "spi-mode1.bin",
+    "words": 7,
+    "pairable": false
+  },
+  {
+    "source": "serial/spi-mode2.ev",
+    "image": "spi-mode2.bin",
+    "words": 7,
+    "pairable": false
+  },
+  {
+    "source": "serial/spi-mode3.ev",
+    "image": "spi-mode3.bin",
+    "words": 7,
+    "pairable": false
+  },
+  {
+    "source": "serial/uart-rx-115200.ev",
+    "image": "uart-rx-115200.bin",
+    "words": 10,
+    "pairable": true
+  },
+  {
+    "source": "serial/uart-rx-9600.ev",
+    "image": "uart-rx-9600.bin",
+    "words": 33,
+    "pairable": true
+  },
+  {
+    "source": "serial/uart-tx-115200.ev",
+    "image": "uart-tx-115200.bin",
+    "words": 9,
+    "pairable": true
+  },
+  {
+    "source": "serial/uart-tx-9600.ev",
+    "image": "uart-tx-9600.bin",
+    "words": 23,
+    "pairable": true
+  },
+  {
+    "source": "i2c/combined-100.ev",
+    "image": "combined-100.bin",
+    "words": 64,
+    "pairable": true
+  },
+  {
+    "source": "i2c/combined-400.ev",
+    "image": "combined-400.bin",
+    "words": 64,
+    "pairable": true
+  },
+  {
+    "source": "i2c/read-100.ev",
+    "image": "read-100.bin",
+    "words": 38,
+    "pairable": true
+  },
+  {
+    "source": "i2c/read-400.ev",
+    "image": "read-400.bin",
+    "words": 38,
+    "pairable": true
+  },
+  {
+    "source": "i2c/write-100.ev",
+    "image": "write-100.bin",
+    "words": 46,
+    "pairable": true
+  },
+  {
+    "source": "i2c/write-400.ev",
+    "image": "write-400.bin",
+    "words": 46,
+    "pairable": true
+  },
+  {
+    "source": "flex/jtag.ev",
+    "image": "jtag.bin",
+    "words": 30,
+    "pairable": false
+  },
+  {
+    "source": "flex/ws2812.ev",
+    "image": "ws2812.bin",
+    "words": 28,
+    "pairable": true
+  }
+]

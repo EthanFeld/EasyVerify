@@ -1,0 +1,11 @@
+; Return-to-zero test. Two producers scheduled the TX rotate differently.
+; All eight bit cells drive data for four clocks and zero for four clocks.
+; A pure loop packer sees a two-cell pattern. The pins repeat every cell
+; under a one-bit rotation of TX, which permits a two-word loop body.
+.times 4
+  step 4 0 1 lsb 1
+  step 4 0 1
+  step 4 0 1 lsb
+  step 4 0 1 lit 1
+.end
+halt

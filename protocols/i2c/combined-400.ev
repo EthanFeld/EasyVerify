@@ -1,0 +1,91 @@
+; 60 MHz nominal, 400 kHz I2C combined. Compile with build.js.
+; P0 SDA, P1 SCL, external pull-ups. Use a free single-controller bus.
+; TX = 7-bit address << 1
+; START
+wait 1 1 6000
+wait 0 1 6000
+step 100 0 0
+step 60 0 1
+step 20 0 3
+; Address + W
+.times 8
+step 70 0 2 od
+step 1 0 0 od
+wait 1 1 6000
+step 56 0 0 od
+step 20 0 2 od 1
+.end
+; Release SDA, then check target ACK while SCL is high
+step 70 0 2
+step 1 0 0
+wait 1 1 6000
+step 56 0 0
+branch 0 1 nack
+; Send register 0x00
+.times 8
+step 90 0 3
+step 1 0 1
+wait 1 1 6000
+step 56 0 1
+.end
+step 20 0 3
+; Release SDA, then check target ACK while SCL is high
+step 70 0 2
+step 1 0 0
+wait 1 1 6000
+step 56 0 0
+branch 0 1 nack
+step 20 0 2
+; Repeated START
+step 70 0 2
+step 1 0 0
+wait 1 1 6000
+step 96 0 0
+step 60 0 1
+step 20 0 3
+; Same address + R
+.times 7
+step 70 0 2 od
+step 1 0 0 od
+wait 1 1 6000
+step 56 0 0 od
+step 20 0 2 od 1
+.end
+; Release SDA, then check target ACK while SCL is high
+.times 2
+step 90 0 2
+step 1 0 0
+wait 1 1 6000
+step 56 0 0
+.end
+branch 0 1 nack
+; Receive one byte, MSB first
+.times 8
+step 90 0 2
+step 1 0 0
+wait 1 1 6000
+step 56 0 0 lit 0 p0
+.end
+; Controller NACK
+step 90 0 2
+step 1 0 0
+wait 1 1 6000
+step 56 0 0
+step 20 0 2
+; STOP
+step 70 0 3
+step 1 0 1
+wait 1 1 6000
+step 56 0 1
+step 100 0 0
+halt
+nack:
+; STOP
+step 20 0 2
+step 70 0 3
+step 1 0 1
+wait 1 1 6000
+step 56 0 1
+step 100 0 0
+wait 1 0 1
+halt

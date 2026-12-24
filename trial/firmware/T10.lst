@@ -1,0 +1,9 @@
+  0   02d00001   step 2 0 11 lsb 0 -
+  1   0ad30002   step 3 2 11 lsb 0 p2
+  2   0ad30003   step 4 2 11 lsb 0 p2
+  3   02c80001   step 2 0 11 lit 1 -
+  4   22d00002   step 3 8 11 lsb 0 -
+  5   2ad30001   step 2 10 11 lsb 0 p2
+  6   2ad30002   step 3 10 11 lsb 0 p2
+  7   22c8f603   step 4 8 11 lit 1 -   ; repeat last 8 words 11 more times
+  8   c0000000   halt

@@ -1,0 +1,13 @@
+; 60 MHz, 8N1, nominal 115200 baud, one initial idle bit.
+; STEP cannot hold for 521 clocks in one word.
+step 512 1 1
+step   9 1 1
+step 512 0 1
+step   9 0 1
+.times 8
+  step 512 0 1 lsb
+  step   9 0 1 lsb 1
+.end
+step 512 1 1
+step   9 1 1
+halt

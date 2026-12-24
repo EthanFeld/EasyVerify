@@ -1,0 +1,8 @@
+EasyVerify
+Copyright 2026 Ethan Feldman
+
+This project uses Tiny Tapeout's IHP Verilog template (Apache-2.0).
+https://github.com/TinyTapeout/ttihp-verilog-template/tree/3b87b05b738e62103995470f655c4d218d6407fb
+Changes include the project metadata, 60 MHz clock target, sources, testbench,
+project-specific test suite, and removal of automatic Pages deployment.
+IHP PDK libraries used for testing are not redistributed in this repository.

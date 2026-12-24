@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · Firmware workbench</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152b3b;--muted:#516675;--line:#d3dfe4;--sea:#006b60;--ice:#eef5f7;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:#f4f7f9;color:var(--ink);font:15px/1.46 system-ui,sans-serif}
+main{max-width:1360px;margin:auto;padding:0 4vw 30px}header,nav,.row,.tools,.label,.stat{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.label{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:720;letter-spacing:-.65px}
+.meta,footer,small{color:var(--muted);font-size:13px}.meta{font:13px var(--mono)}
+h1{font-size:clamp(26px,3vw,36px);margin:23px 0 4px;letter-spacing:-1.3px;line-height:1.18}
+h2{font-size:16px;margin:0;letter-spacing:-.28px}p{margin:8px 0;color:var(--muted)}
+nav{gap:6px;margin:21px 0 14px}button,input,select{border:1px solid #becdd4;border-radius:7px;background:white;color:inherit;font:600 13px system-ui;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:var(--ice)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #17a99a;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:14px;align-items:start}
+.card{border:1px solid var(--line);border-radius:12px;background:white;padding:18px;min-width:0}
+textarea,pre,code,output{font:13px/1.55 var(--mono)}
+textarea,pre{color:var(--ink);background:#f7fafb;display:block;width:100%;overflow:auto;margin:14px 0;border:1px solid #dce6eb;border-radius:7px;padding:12px;tab-size:2}
+textarea{height:300px;resize:vertical;white-space:pre}pre{height:173px;margin-bottom:0}
+.tools{margin:12px 0 0;gap:10px}.tools label{font-size:13px;color:var(--muted)}
+input{width:58px;font:15px var(--mono);cursor:text;padding:7px 8px}
+.run{background:var(--sea);color:white;border-color:var(--sea);margin-left:auto;padding:10px 16px}.run:hover{background:#004d43}
+#hint{font-size:13px;min-height:2.8em;margin-bottom:0}
+.tag{display:inline-block;padding:4px 9px;border-radius:6px;background:#def6ee;color:#006055;font-size:12px;font-weight:690}
+.warn{color:#953910;background:#fff0df}
+#stats{margin:12px -7px 9px;display:grid;gap:2px}
+.stat{display:grid;grid-template-columns:78px 1fr 35px;gap:8px;font-size:13px;text-align:left;padding:5px 6px;border:1px solid transparent}
+.stat[aria-pressed=true]{color:var(--sea);background:#e7f6f1;border-color:#a0dbcf}
+.track{height:12px;background:#eff4f6;border-radius:3px;overflow:hidden}
+.bar{display:block;height:100%;background:#a0b6c7}.stat:nth-child(2) .bar{background:#6e8fac}.stat:nth-child(3) .bar{background:#395779}.stat:last-child .bar{background:var(--sea)}
+.stat b{text-align:right;font:600 15px var(--mono)}
+#saving{color:var(--sea);font-weight:680}#scope{font-size:13px;margin-top:4px}
+.divider{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
+#inspect,#synthesis{margin-top:14px}#wave{width:100%;height:225px;display:block;cursor:crosshair}
+#frontier{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#frontier button{color:var(--sea);border-color:#88bdb6}
+output{color:var(--sea);display:block;margin-top:8px}#cursor{flex:1;min-width:100px;accent-color:var(--sea);padding:0}
+#error{background:#fff0df;color:#842b0f;padding:12px;white-space:pre-wrap;margin:12px 0;border-radius:7px;overflow-wrap:anywhere}
+footer{margin:18px 2px 0;line-height:1.55}footer code{color:var(--ink)}
+[hidden]{display:none!important}
+main{max-width:1320px}
+header{padding:14px 0}
+.grid{align-items:stretch}
+.editor{display:flex;flex-direction:column}
+textarea{flex:1;min-height:250px;margin:12px 0 0}
+#listing{height:211px;background:#112938;color:#e0f5fa;border-color:#112938}
+#task{background:var(--ink);color:white;border-color:var(--ink);min-width:165px}
+#task option,#protocol option{background:white;color:var(--ink)}
+#protocol{border-color:#88bdb6;color:var(--sea);max-width:100%}
+#protocol.active{background:var(--sea);color:white}
+.presets label select{min-width:0}
+.presets{gap:12px;margin:18px 0 14px}
+.presets label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650}
+nav{margin:0;gap:5px}
+nav button{padding:8px 10px}
+.run{margin-left:auto}
+#stimulus{font-size:13px}
+.pilot{margin-top:14px;font-size:14px}
+.pilot summary{font-size:16px;font-weight:650;cursor:pointer}
+.pilot .scroll{overflow-x:auto}
+.pilot table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pilot th,.pilot td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.pilot th:first-child,.pilot td:first-child{text-align:left}
+.pilot td:last-child{color:var(--sea);font-weight:700}
+@media(max-width:850px){.grid{grid-template-columns:1fr}textarea{flex:auto;min-height:0;height:175px}.card{padding:14px}header{gap:8px}.run{margin-left:0}.meta{font-size:12px}}
+@media(max-width:580px){main{padding:0 12px 20px}header .meta{font-size:10px}nav{flex-wrap:nowrap;overflow:auto;max-width:100%;padding:3px 0}nav button{white-space:nowrap}.presets label,.run{width:100%}#task{flex:1}h1{margin-top:15px}#listing,textarea{font-size:12px}#hint{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#006b60"/><path d="M4 21h6V10h7v11h6V10h5" fill="none" stroke="white" stroke-width="2.4"/></svg>EasyVerify</div>
+<div class="meta">OFFLINE &nbsp; / &nbsp; DIGITAL LOGIC MODEL</div>
+</header>
+<h1>Smaller firmware, same pin timing</h1>
+<p>Choose a task or protocol, then select a size bar to inspect the machine code. Each protocol runs on the same four pins.</p>
+<div class="row presets">
+<label>Task <select id="task"><option disabled value="">Choose a task</option></select></label>
+<label>Protocol <select id="protocol"><option disabled value="">Choose firmware</option></select></label>
+<nav id="examples" aria-label="Example firmware"></nav>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="grid">
+<section class="card editor">
+<div class="row"><h2 id="title">Assembly</h2><button id="reset">Reset example</button></div>
+<textarea id="source" aria-labelledby="title" maxlength="25000" spellcheck="false" wrap="off" autocomplete="off"></textarea>
+<div class="tools">
+<label>TX hex <input id="tx" value="A5" maxlength="4" spellcheck="false"></label>
+<label>Input pins <select id="pins"><option value="auto">Example</option></select></label>
+<button class="run" id="run">Optimize &amp; check</button>
+</div>
+<p id="hint"></p>
+</section>
+<section class="card" id="result" aria-live="polite">
+<div class="row"><h2>Size in 32-bit words</h2><span id="status" class="tag"></span></div>
+<div id="stats"></div>
+<div id="saving"></div>
+<p id="scope"></p>
+<div class="row divider"><h2>Machine code</h2><select id="view" aria-label="Select listing"><option>Compact</option><option>Search</option><option>Peephole</option><option>Expanded</option></select></div>
+<pre id="listing" tabindex="0"></pre>
+</section>
+</div>
+<section class="card" id="inspect">
+<div class="row"><h2>Pin activity</h2><span class="meta" id="summary"></span></div>
+<p id="stimulus"></p>
+<canvas id="wave" aria-label="Pin drives and synchronized inputs, enable mask and receive byte over clock cycles"></canvas>
+<div class="tools"><button id="zoom" hidden>Show full frame</button><small>Inspect a cycle</small><input id="cursor" aria-label="Clock cycle" type="range" min="0" step="1"></div>
+<output id="readout"></output>
+</section>
+<details class="card pilot">
+<summary>Trial results · How much time did the tools save?</summary>
+<p>Four coding agents optimized supplied programs on the same processor. Each comparison used 12 different tasks and two fresh agents. Both sides solved every task within 90 seconds. These are recorded pilot results. Editing the assembly above does not change them.</p>
+<div class="scroll"><table>
+<thead><tr><th>Added tool</th><th>Baseline median</th><th>With tool</th><th>Faster pairs</th><th>Median paired saving</th></tr></thead>
+<tbody><tr><td>Symbolic feedback</td><td>6.859 s</td><td>6.181 s</td><td>11 / 12</td><td>0.528 s</td></tr>
+<tr><td>Automatic compaction</td><td>8.223 s</td><td>5.887 s</td><td>12 / 12</td><td>2.058 s</td></tr></tbody>
+</table></div>
+<p>Each saving is the median of the 12 differences measured task by task. In the first comparison every draft submitted with feedback already passed on its first attempt. The second comparison gave both sides symbolic checks and let one invoke Compact directly.</p>
+<p>On 244 additional generated programs, Compact fit all 244 into 64 words. Search fit 184. The new numeric verifier agreed with the original on 16,863 test comparisons. The source archive contains the methods, submissions and full results in <code>trial/REPORT.md</code>.</p>
+</details>
+<section class="card" id="synthesis">
+<div class="row"><h2>How fast could SPI run?</h2><span class="meta">60 MHz MODEL &nbsp; / &nbsp; 288 SCHEDULES</span></div>
+<p>Set the latest clock tick when input data becomes valid after each bit begins. The search allows one clock of margin on each side of the sample and at least three clocks per phase. This changes timing within a new contract. Physical delays must be measured separately.</p>
+<div class="tools"><label>Latest valid tick <input id="lag" type="number" min="0" max="15" step="1" value="5"></label><button id="tune">Search timings</button><small id="feasible" role="status"></small></div>
+<div id="frontier"></div>
+<pre id="tunedListing" hidden></pre>
+</section>
+<footer>
+<strong>I²C</strong> &nbsp; The I²C example probes a write address. The source archive includes six complete transfers in <code>protocols/i2c</code> for write, read and repeated-start transactions at 100 and 400 kHz. Use the supplied linker for those images.
+<br><br>
+<strong>How to read this</strong> &nbsp; Expanded unrolls source loops. Peephole combines holds and packs identical loops. Search can also move TX rotations. Compact merges equivalent intervals, reschedules rotations and keeps the shorter result. Both checkers compare outputs, samples, waits, control flow and final TX order across blocks. The waveform shows one run with the selected inputs. Protocol compliance and physical timing require separate checks.
+<br><br><code>step clocks value enable [lit|lsb|msb|od] [rotate] [p0|p1|p2|p3]</code> &nbsp; · &nbsp; <code>wait pin level timeout</code> &nbsp; · &nbsp; <code>branch pin level label</code> &nbsp; · &nbsp; <code>halt</code>
+</footer>
+</main>
+<script>
+'use strict';
+const modules=Object.create(null);
+const require=name=>modules[name];
+(function(module){
+'use strict';
+// Numeric words are unsigned. All clocks refer to the synchronized core boundary.
+function integer(v, max, name, min = 0) {
+  if (!Number.isInteger(v) || v < min || v > max) throw Error(name+' must be '+min+'..'+max+' (got '+v+')');
+  return v;
+}
+function step(t, v, e, m = 0, r = 0, s = 0) {
+  return (integer(v,15,'value')<<26 | integer(e,15,'oe')<<22 |
+    integer(m,3,'mode')<<20 | integer(r,1,'rotate')<<19 | integer(s,4,'sample')<<16 |
+    (integer(t,512,'duration',1)-1)) >>> 0;
+}
+function wait(pin, level, limit) {
+  return (0x40000000 | integer(pin,3,'pin')<<28 | integer(level,1,'level')<<27 |
+    (integer(limit,65536,'timeout',1)-1)) >>> 0;
+}
+function branch(pin, level, addr) {
+  return (0x80000000 | integer(pin,3,'pin')<<28 | integer(level,1,'level')<<27 | integer(addr,63,'address')) >>> 0;
+}
+function loop(w, width, trips) {
+  if ((w>>>30)!==0 || (w&0xfe00)!==0) throw Error('Repeat must end on a plain STEP');
+  return w | ((integer(width,8,'span',1)-1)<<13) | ((integer(trips,16,'trips',2)-1)<<9);
+}
+const halt = 0xc0000000;
+function describe(w) {
+  const pin=w>>>28&3, level=w>>>27&1;
+  switch(w>>>30){
+    case 0: {
+      const extra=w>>>9&15;
+      return ['step',(w&511)+1,w>>>26&15,w>>>22&15,['lit','lsb','msb','od'][w>>>20&3],
+        w>>>19&1,(w>>>16&7)?'p'+((w>>>16&7)-1):'-'].join(' ') +
+        (extra?'   ; repeat last '+((w>>>13&7)+1)+' words '+extra+' more times':'');
+    }
+    case 1: return ['wait',pin,level,(w&65535)+1].join(' ');
+    case 2: return ['branch',pin,level,'@'+(w&63)].join(' ');
+    case 3: return 'halt';
+  }
+}
+function listing(words) {
+  return words.map((w,i)=>String(i).padStart(3)+'   '+hex(w)+'   '+describe(w)).join('\n')+'\n';
+}
+function hex(w) {return (w>>>0).toString(16).padStart(8,'0');}
+
+// .times is intentionally just source expansion. Hardware repeat fields belong to the optimizer.
+function assemble(src) {
+  const statements=[], labels=new Map();
+  let group=null;
+  for(const [k,raw] of src.split(/\r?\n/).entries()){
+    let line=raw.split(';')[0].trim();
+    if(!line) continue;
+    const lineno=k+1;
+    const fail=msg=>{throw Error('line '+lineno+': '+msg);};
+    if(/^[A-Za-z_]\w*:$/.test(line)){
+      const label=line.slice(0,-1);
+      if(group||labels.has(label))fail('invalid or duplicate label '+label);
+      labels.set(label,statements.length);
+      continue;
+    }
+    const tokens=line.split(/\s+/);
+    if(tokens[0]==='.times'){
+      if(group||tokens.length!==2) fail('use .times count, no nesting');
+      group={count:integer(Number(tokens[1]),64,'repeat count',1),body:[]};
+    } else if(tokens[0]==='.end'){
+      if(!group||tokens.length!==1||!group.body.length)fail('unmatched or empty .end');
+      if(group.count*group.body.length>512)fail('expansion exceeds 512 words');
+      for(let i=0;i<group.count;i++) statements.push(...group.body);
+      group=null;
+    } else (group?group.body:statements).push({tokens,lineno});
+    if(statements.length>512)fail('source exceeds 512 expanded words');
+  }
+  if(group)throw Error('missing .end');
+  const words=statements.map(({tokens,lineno})=>{
+    const [op,...a]=tokens;
+    try {
+      if(op==='halt'&&a.length===0)return halt;
+      if(op==='wait'&&a.length===3)return wait(...a.map(Number));
+      if(op==='branch'&&a.length===3&&labels.has(a[2]))return branch(+a[0],+a[1],labels.get(a[2]));
+      if(op==='step'&&a.length>=3&&a.length<=6){
+        const m=['lit','lsb','msb','od'].indexOf(a[3]??'lit');
+        const s=['-','p0','p1','p2','p3'].indexOf(a[5]??'-');
+        return step(+a[0],+a[1],+a[2],m,+(a[4]??0),s);
+      }
+      throw Error('unknown instruction, wrong operands or undefined label');
+    }catch(e){throw Error('line '+lineno+': '+e.message);}
+  });
+  if(words.at(-1)!==halt)throw Error('program must end with halt');
+  if(words.length>64&&words.some(w=>w>>>30===2))throw Error('branching source must fit 64 words');
+  split(words);
+  return words;
+}
+
+// Build ordered basic blocks. No jump into an active repeat or overlapping repeats.
+function split(words) {
+  if(!Array.isArray(words)||!words.length||words.length>512||words.at(-1)!==halt)throw Error('invalid program length or missing halt');
+  const cuts=new Set([0,words.length]);
+  words.forEach((w,i)=>{
+    integer(w,0xffffffff,'word');
+    const op=w>>>30;
+    if(op===2){
+      if((w&63)>=words.length||(w&0x07ffffc0))throw Error('invalid branch at '+i);
+      cuts.add(w&63);
+    }
+    if(op>=2)cuts.add(i+1);
+    if(op===3&&w!==halt || op===1&&(w&0x07ff0000) || op===0&&((w>>>16&7)>4||(!(w&0x1e00)&&(w&0xe000))))
+      throw Error('reserved bits at '+i);
+  });
+  const order=[...cuts].sort((a,b)=>a-b);
+  return order.slice(0,-1).map((start,i)=>{
+    const seq=words.slice(start,order[i+1]);
+    const term=(seq.at(-1)>>>30)>=2?seq.pop():null;
+    let used=-1;
+    seq.forEach((w,k)=>{
+      if(w>>>30===0&&(w&0x1e00)){
+        if(k-(w>>>13&7)<=used)throw Error('repeat overlaps another repeat or basic block boundary');
+        used=k;
+      }
+    });
+    return {seq,term,target:term!==null&&term>>>30===2?order.indexOf(term&63):null};
+  });
+}
+module.exports={step,wait,branch,loop,halt,hex,listing,assemble,split};
+
+modules['./isa']=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Translation validation. No call to the optimizer or the interpreter.
+// Each block starts with arbitrary output latches, arbitrary TX and arbitrary
+// RX. Represent TX by a deque of labels, and compare maximal constant runs.
+// A wait is a barrier, checked exactly, including its inclusive timeout.
+// RX is observationally identical if the ordered sample pins AND times match.
+const {split}=require('./isa');
+function canonical(block) {
+  const bits=['b0','b1','b2','b3','b4','b5','b6','b7'];
+  const runs=[];
+  let offset=0, region=0;
+  function emit(w) {
+    if(w>>>30===1){
+      runs.push({wait:(w>>>28)&3,level:(w>>>27)&1,limit:(w&0xffff)+1,tx:bits.join(',')});
+      region++;
+      offset=0;
+      return;
+    }
+    const v=w>>>26&15, e=w>>>22&15, m=w>>>20&3, t=(w&511)+1;
+    const pin0=[String(v&1),bits[0],bits[7],'0'][m];
+    const en0=m===3?'!'+bits[7]:String(e&1);
+    const bus=[v>>1,pin0,e>>1,en0].join('/');
+    const prev=runs.at(-1);
+    const s=w>>>16&7;
+    if(!s&&prev&&prev.bus===bus)prev.ticks+=t;
+    else runs.push({region,offset,bus,sample:s?s-1:null,ticks:t});
+    offset+=t;
+    if(w&(1<<19)){
+      if(m===2||m===3)bits.unshift(bits.pop());
+      else bits.push(bits.shift());
+    }
+  }
+  for(let i=0;i<block.seq.length;i++){
+    const w=block.seq[i];
+    emit(w);
+    if(w>>>30===0){
+      const count=(w>>9)&15, first=i-((w>>13)&7);
+      for(let t=0;t<count;t++)for(let k=first;k<=i;k++)emit(block.seq[k]);
+    }
+  }
+  const terminator=block.term===null?'next':block.target===null?'halt':
+    ['branch',block.term>>>28&3,block.term>>>27&1,block.target].join(' ');
+  runs.push({tx:bits.join(','),terminator});
+  return runs;
+}
+function check(before,after){
+  const left=split(before), right=split(after);
+  if(left.length!==right.length)throw Error('different control-flow partition');
+  let records=0;
+  for(let i=0;i<left.length;i++){
+    const x=canonical(left[i]),y=canonical(right[i]);
+    for(let j=0;j<Math.max(x.length,y.length);j++){
+      const a=x[j],b=y[j];
+      if(!a||!b||a.ticks!==b.ticks||a.sample!==b.sample||a.bus!==b.bus||
+         a.region!==b.region||a.offset!==b.offset||a.wait!==b.wait||a.level!==b.level||
+         a.limit!==b.limit||a.tx!==b.tx||a.terminator!==b.terminator){
+        throw Error('equivalence failed in block '+i+', record '+j+'\n  expected '+
+          JSON.stringify(a)+'\n  observed '+JSON.stringify(b));
+      }
+      records++;
+    }
+  }
+  return {blocks:left.length,records};
+}
+module.exports={check};
+
+modules['./check']=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+const {step,loop,split}=require('./isa');
+
+// Symbols 0 and 1 are constants, 2..9 are TX bits, 10..17 are inverted TX bits.
+// q is the index of the original TX bit now occupying position zero.
+function events(seq) {
+  let q=0;
+  const a=seq.map(w=>{
+    if(w>>>30===1)return {wait:w,q};
+    if(w&0xfe00)throw Error('optimizer input must be unrolled');
+    const m=w>>>20&3, v=w>>>26&15, e=w>>>22&15;
+    const event={v:v&14,e:e&14,lo:[v&1,2+q,2+((q+7)&7),0][m],
+      en:m===3?10+((q+7)&7):e&1, sample:w>>>16&7, ticks:1+(w&511)};
+    if(w&0x80000)q=(q+(m>=2?7:1))&7;
+    return event;
+  });
+  return {a,exit:q};
+}
+function same(x,y,d) {
+  if(x.wait||y.wait)return x.wait===y.wait && ((x.q+d)&7)===y.q;
+  return x.e===y.e && x.v===y.v && sym(x.lo,d)===y.lo && sym(x.en,d)===y.en;
+}
+function sym(x,d){return x<2?x:(x>=10?10:2)+((x-2+d)&7);}
+function better(old,words,issues) {
+  return !old||words<old.cost||(words===old.cost&&issues<old.issues);
+}
+
+// Bounded minimum-word search over the following grammar:
+//   merge adjacent source events with equal drives and no internal samples,
+//   reschedule TX rotations between wait barriers, and tile with single-level
+//   translated repeats of equally partitioned source events.
+// We do not invent new time boundaries or cross block ends.
+function search(seq,stats) {
+  const {a,exit}=events(seq), n=a.length;
+  const edges=new Map(), memo=new Map();
+  function moves(i,q){
+    const key=i*8+q;
+    if(edges.has(key))return edges.get(key);
+    const out=[], x=a[i];
+    if(x.wait){
+      if(q===x.q)out.push([i+1,q,x.wait]);
+    }
+    else{
+      let mode=0;
+      if(x.en>=10) mode=x.en===10+((q+7)&7)?3:-1;
+      else if(x.lo>=2) mode=x.lo===2+q?1:x.lo===2+((q+7)&7)?2:-1;
+      if(mode>=0){
+        let ticks=0;
+        for(let k=i;k<n;k++){
+          if(k>i&&(a[k].sample||!same(x,a[k],0)))break;
+          ticks+=a[k].ticks;
+          if(ticks>512)break;
+          const word=step(ticks,x.v|(x.lo<2?x.lo:0),x.e|(x.en<2?x.en:0),mode,0,x.sample);
+          out.push([k+1,q,word],[k+1,(q+(mode>=2?7:1))&7,word|0x80000]);
+        }
+      }
+    }
+    stats.transitions+=out.length;
+    edges.set(key,out);
+    return out;
+  }
+  // Later trips may use different TX bits. Translation by the body's net
+  // rotation is what makes the same machine words legal on every trip.
+  function match(i,j,d) {
+    const key=(i*(n+1)+j)*8+d;
+    if(memo.has(key))return memo.get(key);
+    let count=1;
+    const len=j-i;
+    outer: for(;count<16 && i+(count+1)*len<=n;count++){
+      for(let k=i;k<j;k++){
+        const x=a[k],y=a[k+count*len];
+        if(x.ticks!==y.ticks||x.sample!==y.sample||!same(x,y,count*d))break outer;
+      }
+    }
+    memo.set(key,count);
+    return count;
+  }
+  const dp=Array.from({length:n+1},()=>new Array(8));
+  dp[0][0]={cost:0,issues:0,words:[]};
+  for(let i=0;i<n;i++)for(let q=0;q<8;q++){
+    const base=dp[i][q];
+    if(!base)continue;
+    function append(j,r,words,trips){
+      stats.candidates++;
+      const cost=base.cost+words.length, issues=base.issues+words.length*trips;
+      if(!better(dp[j][r],cost,issues))return;
+      const body=words.slice();
+      if(trips>1)body[body.length-1]=loop(body.at(-1),body.length,trips);
+      dp[j][r]={cost,issues,prev:base,words:body};
+    }
+    // Breadth first search in a local graph without nested hardware repeats.
+    // The shortest body reaching (end, rotation) dominates all longer bodies.
+    const queue=[[i,q,[]]], seen=new Set();
+    for(let h=0;h<queue.length;h++){
+      const [pos,state,path]=queue[h];
+      for(const [j,r,word] of moves(pos,state)){
+        const id=8*j+r;
+        if(seen.has(id))continue;
+        seen.add(id);
+        const body=path.concat(word), len=j-i, d=(r-q)&7;
+        if(!path.length)append(j,r,body,1);
+        if(word>>>30===0 && j+len<=n){
+          const count=match(i,j,d);
+          for(let t=2;t<=count;t++)append(i+t*len,(q+t*d)&7,body,t);
+        }
+        if(body.length<8 && j+len<=n)queue.push([j,r,body]);
+      }
+    }
+  }
+  let tail=dp[n][exit];
+  if(!tail)throw Error('no legal schedule');
+  const blocks=[];
+  for(;tail.prev;tail=tail.prev)blocks.push(tail.words);
+  return blocks.reverse().flat();
+}
+
+// A practical baseline: greedily fuse compatible holds and find the shortest
+// packing of byte-identical repeating instructions. Never moves a rotation.
+function peephole(seq){
+  const merged=[];
+  for(const w of seq){
+    const u=merged.at(-1);
+    if(merged.length&&w>>>30===0&&u>>>30===0&&!(u&0x80000)&&!(w&0x70000)&&
+       (w>>>20)===(u>>>20)&&(u&511)+(w&511)+2<=512){
+      merged[merged.length-1]=u+(w&511)+1+(w&0x80000);
+    }else merged.push(w);
+  }
+  const best=[[]];
+  for(let i=0;i<merged.length;i++){
+    function record(end,body){
+      if(!best[end]||best[end].length>best[i].length+body.length)best[end]=best[i].concat(body);
+    }
+    record(i+1,[merged[i]]);
+    for(let len=1;len<=8&&i+2*len<=merged.length;len++){
+      const body=merged.slice(i,i+len);
+      if(body.at(-1)>>>30!==0)continue;
+      for(let count=2;count<=16&&i+len*count<=merged.length;count++){
+        const k=i+(count-1)*len;
+        if(!body.every((w,p)=>w===merged[k+p]))break;
+        record(k+len,body.slice(0,-1).concat(loop(body.at(-1),len,count)));
+      }
+    }
+  }
+  return best.at(-1);
+}
+function optimize(words,strategy='search'){
+  if(!['search','peephole'].includes(strategy))throw Error('unknown optimizer');
+  const stats={transitions:0,candidates:0};
+  const blocks=split(words);
+  let offset=0;
+  for(const b of blocks){
+    b.pos=offset;
+    if(b.seq.some(w=>w>>>30===0&&(w&0xfe00)))throw Error('optimizer input must be unrolled');
+    const local=peephole(b.seq);
+    const sem=strategy==='peephole'||local.length<2?local:search(b.seq,stats);
+    if(strategy==='search'&&sem.length>local.length)stats.localFallback=(stats.localFallback||0)+1;
+    b.body=strategy==='peephole'||sem.length>local.length?local:sem;
+    offset+=b.body.length+(b.term!==null?1:0);
+  }
+  const out=[];
+  for(const b of blocks){
+    out.push(...b.body);
+    if(b.term!==null){
+      if(b.target===null)out.push(b.term);
+      else out.push(((b.term&~63)|blocks[b.target].pos)>>>0);
+    }
+  }
+  return {words:out,stats};
+}
+module.exports={optimize};
+
+modules['./optimizer']=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Direct clock-by-clock interpreter. It decodes the packed image in place.
+// The host supplies already synchronized pin samples. The trace includes halt.
+function simulate(words,tx=0,read=()=>0,limit=1000000){
+  if(!Number.isInteger(tx)||tx<0||tx>255)throw Error('invalid TX byte');
+  if(!Number.isSafeInteger(limit)||limit<=0||limit>10000000)throw Error('bad simulation limit');
+  let cap=Math.min(limit,words.some(w=>w>>>30===0&&(w&511)>=64)?8192:512);
+  let value=new Uint8Array(cap),oe=new Uint8Array(cap),pins=new Uint8Array(cap),rx=new Uint8Array(cap);
+  let pc=0,remain=0,repeat=0,cycles=0,v=0,e=0,b=0,done=false,fault=false,issued=0;
+  function grow(a){const next=new Uint8Array(cap);next.set(a);return next;}
+  while(!done){
+    if(cycles===limit)throw Error('cycle bound reached at pc '+pc);
+    if(cycles===cap){
+      cap=Math.min(limit,cap*2);value=grow(value);oe=grow(oe);rx=grow(rx);pins=grow(pins);
+    }
+    const w=words[pc], input=read(cycles);
+    if(w===undefined)throw Error('PC outside program: '+pc);
+    if(!Number.isInteger(input)||input<0||input>15)throw Error('bad pin sample at cycle '+cycles);
+    if(!remain)issued++;
+    const match=(((input>>>(w>>>28&3))&1)===(w>>>27&1));
+    switch(w>>>30){
+      case 0:{
+        if(!remain){
+          remain=1+(w&511);
+          v=w>>>26&15;e=w>>>22&15;
+          const mode=w>>>20&3, s=w>>>16&7;
+          if(mode===1)v=(v&14)|(tx&1);
+          if(mode===2)v=(v&14)|(tx>>>7);
+          if(mode===3){v&=14;e=(e&14)|(1^(tx>>>7));}
+          if(s&&s<=4)b=(b*2+(input>>(s-1)&1))&255;
+          if(w&0x80000)tx=mode>=2?((tx<<1)&255)|(tx>>>7):(tx>>>1)|((tx&1)<<7);
+        }
+        if(!--remain){
+          const trips=w>>>9&15;
+          if(trips){
+            if(!repeat)repeat=trips+1;
+            if(--repeat){pc-=w>>>13&7;break;}
+          }
+          pc++;
+        }
+        break;
+      }
+      case 1:
+        if(!remain)remain=(w&65535)+1;
+        if(match){pc++;remain=0;}
+        else if(!--remain){done=fault=true;v=e=0;}
+        break;
+      case 2: pc=match?w&63:pc+1;break;
+      case 3: done=true;break;
+    }
+    value[cycles]=v;oe[cycles]=e;rx[cycles]=b;pins[cycles]=input;cycles++;
+  }
+  return {value:value.subarray(0,cycles),oe:oe.subarray(0,cycles),pins:pins.subarray(0,cycles),
+    rx:rx.subarray(0,cycles),fault,cycles,issued,txFinal:tx};
+}
+module.exports={simulate};
+
+modules['./sim']=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Synthesis from a timing contract. This example has a deliberately small,
+// finite search domain. Only the host searches. The ASIC runs plain EV code.
+const {step,halt}=require('./isa');
+const {optimize}=require('./optimizer');
+const {check}=require('./check');
+const {simulate}=require('./sim');
+
+function validate(c){
+  for(const [k,max] of Object.entries({minLow:32,minHigh:32,latestValid:64,guard:32,maxPhase:32,frameGuard:512,clockHz:1e9})){
+    if(!Number.isInteger(c[k])||c[k]<(k==='latestValid'?0:1)||c[k]>max)throw Error('invalid contract parameter: '+k);
+  }
+}
+function synth(low,high,offset,pad){
+  const a=[step(pad,4,7)];
+  for(let bit=0;bit<8;bit++){
+    a.push(step(low,0,7,2));
+    if(offset)a.push(step(offset,2,7,2));
+    a.push(step(high-offset,2,7,2,1,4));
+  }
+  return [...a,step(pad,0,7),step(pad,4,7),halt];
+}
+
+// Independent monitor on the actual candidate's trace. The input is all ones:
+// the eight transitions of RX from 00 to FF reveal the eight sample ticks.
+// Recover all edge times from output pins, without reading schedule variables.
+function measure(image,c){
+  const t=simulate(image,0x96,()=>8,150000);
+  const edges=[], samples=[], falls=[];
+  for(let i=0;i<t.cycles;i++){
+    if(t.oe[i]!==7)throw Error('wrong directions');
+    const bus=t.value[i], old=i?t.value[i-1]:4;
+    if((bus&2)&&!(old&2))edges.push(i);
+    if(!(bus&2)&&(old&2))falls.push(i);
+    if(t.rx[i]!== (i?t.rx[i-1]:0))samples.push(i);
+    const selected=i>=c.frameGuard&&i<t.cycles-1-c.frameGuard;
+    if(!!(bus&4)===selected)throw Error('incorrect CS envelope');
+  }
+  if(t.fault||edges.length!==8||falls.length!==8||samples.length!==8||t.rx.at(-1)!==255)
+    throw Error('invalid number of clock edges or samples');
+  const slack={low:Infinity,high:Infinity,setup:Infinity,hold:Infinity};
+  let period;
+  for(let i=0;i<8;i++){
+    const start=i?falls[i-1]:c.frameGuard;
+    const edge=edges[i], end=falls[i], sample=samples[i];
+    if(!(start<edge&&edge<=sample&&sample<end))return null;
+    if(i&&period!==end-start)throw Error('uneven clock');
+    period=end-start;
+    for(let k=start;k<end;k++)if((t.value[k]&1)!==((0x96>>>(7-i))&1))throw Error('MOSI changed');
+    slack.low=Math.min(slack.low,edge-start-c.minLow);
+    slack.high=Math.min(slack.high,end-edge-c.minHigh);
+    slack.setup=Math.min(slack.setup,sample-start-c.latestValid-c.guard);
+    slack.hold=Math.min(slack.hold,end-sample-c.guard);
+  }
+  if(falls.at(-1)!==t.cycles-1-2*c.frameGuard)throw Error('bad frame finish');
+  if(Math.min(...Object.values(slack))<0)return null;
+  return {period,cycles:t.cycles,slack};
+}
+
+function tune(c){
+  validate(c);
+  let attempted=0, legal=0;
+  const bySize=new Map();
+  for(let low=1;low<=c.maxPhase;low++)for(let high=1;high<=c.maxPhase;high++){
+    for(let offset=0;offset<high;offset++){
+      attempted++;
+      const source=synth(low,high,offset,c.frameGuard);
+      const measured=measure(source,c);
+      if(!measured)continue;
+      legal++;
+      const {words}=optimize(source);
+      check(source,words);
+      if(!measure(words,c))throw Error('optimization violated a timing window');
+      const cand={low,high,offset,...measured,rateHz:c.clockHz/measured.period,size:words.length,words};
+      const old=bySize.get(cand.size);
+      if(!old||cand.period<old.period||
+        (cand.period===old.period&&Math.abs(low-high)<Math.abs(old.low-old.high)))bySize.set(cand.size,cand);
+    }
+  }
+  let period=Infinity;
+  const frontier=[...bySize.values()].sort((a,b)=>a.size-b.size).filter(x=>{
+    if(period<=x.period)return false;
+    period=x.period;
+    return true;
+  });
+  if(!frontier.length)throw Error('no feasible timing in the bounded domain');
+  return {attempted,legal,frontier};
+}
+module.exports={tune,measure};
+
+modules['./tune']=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Numeric encoding of the same records as check.js. No hashing, truncation,
+// clock-by-clock expansion or enumeration of possible pin values.
+const {split}=require('./isa');
+
+function encode(block){
+  const out=[];
+  let q=0,lastBus=-1;
+  const {seq,term,target}=block;
+  let again=0;
+  for(let pc=0;pc<seq.length;){
+    const w=seq[pc];
+    if(w>>>30===1){
+      // A WAIT has a negative record and preserves the full word and TX state.
+      out.push(-(w*8+q));
+      lastBus=-1;
+      pc++;
+      continue;
+    }
+    const mode=w>>>20&3;
+    let value=w>>>26&15,enable=w>>>22&15,symbol=0;
+    if(mode){
+      value&=14;
+      const bit=mode===1?q:(q+7)&7;
+      // 0 is literal, 1..8 are TX-driven values, 9..16 inverted TX enables.
+      symbol=1+bit;
+      if(mode===3){enable&=14;symbol+=8;}
+    }
+    const bus=value|(enable<<4)|(symbol<<8);
+    const sample=w>>>16&7;
+    const span=((w&511)+1)*65536;
+    if(!sample&&bus===lastBus)out[out.length-1]+=span;
+    else out.push(span+bus+(sample<<13));
+    lastBus=bus;
+    if(w&0x80000)q=(q+(mode>=2?7:1))&7;
+    const extra=w>>>9&15;
+    if(extra){
+      if(!again)again=extra+1;
+      if(--again){pc-=w>>>13&7;continue;}
+    }
+    pc++;
+  }
+  // Position in the block list survives relocation. Terminator is always
+  // a separate final record. A block without an explicit terminator falls through.
+  const edge=term===null?0:target===null?1:2+((term>>>27&7)*512)+target;
+  out.push(edge*8+q);
+  return out;
+}
+
+function prepare(reference){
+  const spec=split(reference).map(encode);
+  const records=spec.reduce((n,b)=>n+b.length,0);
+  return function verify(candidate){
+    const blocks=split(candidate);
+    if(blocks.length!==spec.length)throw Error('different control-flow partition');
+    for(let i=0;i<blocks.length;i++){
+      const got=encode(blocks[i]),want=spec[i];
+      const n=Math.max(got.length,want.length);
+      for(let j=0;j<n;j++)if(got[j]!==want[j])throw Error('equivalence failed in block '+i+', record '+j);
+    }
+    return {blocks:blocks.length,records};
+  };
+}
+function quickCheck(before,after){return prepare(before)(after);}
+module.exports={prepare,quickCheck};
+
+modules['./quick']=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Additional optimization strategy. Keep the original optimizer unmodified so
+// that all timing and quality baselines can be rerun on the exact same engine.
+const {step,split}=require('./isa');
+const {optimize}=require('./optimizer');
+const {check}=require('./check');
+
+// Map a sequence of issued steps to observable intervals. q is the input bit
+// currently at TX[0]. Samples start new intervals even for a constant bus.
+// A wait or a block boundary is a hard barrier, including for TX orientation.
+function rewriteSegment(seq){
+  let q=0;
+  const runs=[];
+  for(const w of seq){
+    const mode=w>>>20&3, ticks=(w&511)+1, sample=w>>>16&7;
+    const v=(w>>>26)&(mode?14:15), e=(w>>>22)&(mode===3?14:15);
+    const bit=mode===0?-1:mode===1?q:(q+7)&7;
+    const od=mode===3, prev=runs.at(-1);
+    if(prev&&!sample&&prev.v===v&&prev.e===e&&prev.bit===bit&&prev.od===od){
+      prev.ticks+=ticks;
+    }else runs.push({ticks,v,e,bit,od,sample});
+    if(w&0x80000)q=(q+(mode>=2?7:1))&7;
+  }
+
+  // Encode the fewest possible steps per interval. A long hold is split
+  // deterministically. Try both rotate choices at *every* step. Keeping one
+  // predecessor per reachable orientation suffices for finding a witness.
+  let states=new Map([[0,null]]);
+  for(const x of runs){
+    for(let remaining=x.ticks;remaining>0;remaining-=512){
+      const next=new Map();
+      for(const [pos,prev] of states){
+        let mode;
+        if(x.bit<0)mode=0;
+        else if(!x.od&&x.bit===pos)mode=1;
+        else if(x.bit===((pos+7)&7))mode=x.od?3:2;
+        else continue;
+        const base=step(Math.min(512,remaining),x.v,x.e,mode,0,remaining===x.ticks?x.sample:0);
+        const shifted=(pos+(mode>=2?7:1))&7;
+        if(!next.has(pos))next.set(pos,{prev,word:base});
+        if(!next.has(shifted))next.set(shifted,{prev,word:base|0x80000});
+      }
+      if(next.size===0)return seq;
+      states=next;
+    }
+  }
+  // Some source splits were essential to perform enough rotates.
+  if(!states.has(q))return seq;
+  const out=[];
+  for(let p=states.get(q);p;p=p.prev)out.push(p.word);
+  return out.reverse();
+}
+function normalize(input){
+  const blocks=split(input);
+  let length=0;
+  for(const block of blocks){
+    block.start=length;
+    const body=[];
+    let segment=[];
+    for(const w of block.seq){
+      if(w>>>30===1){
+        body.push(...rewriteSegment(segment),w);
+        segment=[];
+      }else{
+        if(w&0xfe00)throw Error('reschedule expects unrolled input');
+        segment.push(w);
+      }
+    }
+    body.push(...rewriteSegment(segment));
+    block.body=body;
+    length+=body.length+Number(block.term!==null);
+  }
+  const words=[];
+  for(const b of blocks){
+    words.push(...b.body);
+    if(b.term!==null)words.push(b.target===null?b.term:((b.term&~63)|blocks[b.target].start)>>>0);
+  }
+  return words;
+}
+
+// Always retain the old answer if removing boundaries lost a better tiling.
+// A rejected translation is a compiler failure, never an unchecked fallback.
+function reschedule(input){
+  const initial=optimize(input,'search');
+  const normalized=normalize(input);
+  const changed=normalized.length!==input.length||normalized.some((w,i)=>w!==input[i]);
+  const revised=changed?optimize(normalized,'search'):initial;
+  const selected=revised.words.length<initial.words.length?revised:initial;
+  const proof=check(input,selected.words);
+  return {words:selected.words,proof,normalized:normalized.length,
+    previous:initial.words.length,usedNormalized:selected!==initial};
+}
+module.exports={normalize,reschedule};
+
+modules['./reschedule']=module.exports;})({exports:{}});
+const examples={"burst":"; 32 pulses with a live sample on p2 every 12 clocks.\n; Each group runs through all eight bits of TX, LSB first.\n.times 32\n  step 3 0 3 lsb\n  step 1 2 3 lsb 0 p2\n  step 4 2 3 lsb 1\n  step 4 0 3\n.end\nhalt\n","i2c":"; Single-controller address probe. p0 SDA, p1 SCL. External pull-ups required.\n; Pass (address << 1) for a write probe. RX bit zero reports ACK=0, NACK=1.\nstep 300 0 0\nstep 300 0 1\n.times 8\n  step 300 0 2 od\n  step   1 0 0 od\n  wait 1 1 600\n  step 300 0 0 od 1\n.end\n; ACK\nstep 300 0 2\nstep   1 0 0\nwait 1 1 600\nstep 300 0 0 lit 0 p0\n; STOP\nstep 300 0 3\nstep   1 0 1\nwait 1 1 600\nstep 300 0 1\nstep 300 0 0\nhalt\n","pulse":"; Request pulse. Wait for ready on p2 then choose pulse width with p3.\nstep 10 0 1\nwait 2 1 100\nbranch 3 1 long\nstep 3 1 1\nstep 4 1 1\nstep 10 0 1\nhalt\nlong:\nstep 3 1 1\nstep 14 1 1\nstep 10 0 1\nhalt\n","rz":"; Return-to-zero test. Two producers scheduled the TX rotate differently.\n; All eight bit cells drive data for four clocks and zero for four clocks.\n; A pure loop packer sees a two-cell pattern. The pins repeat every cell\n; under a one-bit rotation of TX, which permits a two-word loop body.\n.times 4\n  step 4 0 1 lsb 1\n  step 4 0 1\n  step 4 0 1 lsb\n  step 4 0 1 lit 1\n.end\nhalt\n","spi":"; SPI mode 0. One byte in each direction. Sample MISO on SCLK rising.\n; p0 MOSI, p1 SCLK, p2 chip select (active low), p3 MISO\nstep 6 4 7\n.times 8\n  step 6 0 7 msb\n  step 1 2 7 msb 0 p3\n  step 5 2 7 msb 1\n.end\nstep 6 0 7\nstep 6 4 7\nhalt\n","uart":"; 60 MHz, 8N1, nominal 115200 baud, one initial idle bit.\n; STEP cannot hold for 521 clocks in one word.\nstep 512 1 1\nstep   9 1 1\nstep 512 0 1\nstep   9 0 1\n.times 8\n  step 512 0 1 lsb\n  step   9 0 1 lsb 1\n.end\nstep 512 1 1\nstep   9 1 1\nhalt\n"};
+const protocols={"spi-mode0":"; SPI mode 0, MSB first, 6 clocks per half-period at 60 MHz\n; P0 MOSI, P1 SCLK, P2 /CS, P3 MISO\nstep 6 4 7\n.times 8\n  step 6 0 7 msb\n  step 2 2 7 msb\n  step 4 2 7 msb 1 p3\n.end\nstep 6 0 7\nstep 6 4 7\nhalt\n","spi-mode1":"; SPI mode 1, MSB first, 6 clocks per half-period at 60 MHz\n; P0 MOSI, P1 SCLK, P2 /CS, P3 MISO\nstep 6 4 7\nstep 6 0 7\n.times 8\n  step 6 2 7 msb\n  step 2 0 7 msb\n  step 4 0 7 msb 1 p3\n.end\nstep 6 4 7\nhalt\n","spi-mode2":"; SPI mode 2, MSB first, 6 clocks per half-period at 60 MHz\n; P0 MOSI, P1 SCLK, P2 /CS, P3 MISO\nstep 6 6 7\n.times 8\n  step 6 2 7 msb\n  step 2 0 7 msb\n  step 4 0 7 msb 1 p3\n.end\nstep 6 2 7\nstep 6 6 7\nhalt\n","spi-mode3":"; SPI mode 3, MSB first, 6 clocks per half-period at 60 MHz\n; P0 MOSI, P1 SCLK, P2 /CS, P3 MISO\nstep 6 6 7\nstep 6 2 7\n.times 8\n  step 6 0 7 msb\n  step 2 2 7 msb\n  step 4 2 7 msb 1 p3\n.end\nstep 6 6 7\nhalt\n","uart-rx-115200":"; 8N1 RX on P1, target 115200 baud, 521 clocks/bit at 60 MHz\n; Arm on mark, then detect space. Both waits use synchronized P1.\nwait 1 1 65536\nwait 1 0 65536\n; Verify start center. Each successful WAIT itself takes one clock.\nstep 259 0 0\nwait 1 0 1\nstep 512 0 0\nstep 8 0 0\n; Sample eight LSB-first bits. Reverse the RX byte on the host.\n.times 8\n  step 512 0 0 lit 0 p1\n  step 9 0 0 lit\n.end\n; Stop center must be high. A low level raises the WAIT fault.\nwait 1 1 1\nhalt\n","uart-rx-9600":"; 8N1 RX on P1, target 9600 baud, 6250 clocks/bit at 60 MHz\n; Arm on mark, then detect space. Both waits use synchronized P1.\nwait 1 1 65536\nwait 1 0 65536\n; Verify start center. Each successful WAIT itself takes one clock.\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 52 0 0\nwait 1 0 1\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 512 0 0\nstep 105 0 0\n; Sample eight LSB-first bits. Reverse the RX byte on the host.\n.times 8\n  step 512 0 0 lit 0 p1\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 512 0 0 lit\n  step 106 0 0 lit\n.end\n; Stop center must be high. A low level raises the WAIT fault.\nwait 1 1 1\nhalt\n","uart-tx-115200":"; 8N1 TX on P0, target 115200 baud, 521 clocks/bit at 60 MHz\n; Mark, start, eight data bits LSB first, stop\nstep 512 1 1\nstep 9 1 1\nstep 512 0 1\nstep 9 0 1\n.times 8\n  step 512 0 1 lsb\n  step 9 0 1 lsb 1\n.end\nstep 512 1 1\nstep 9 1 1\nhalt\n","uart-tx-9600":"; 8N1 TX on P0, target 9600 baud, 6250 clocks/bit at 60 MHz\n; Mark, start, eight data bits LSB first, stop\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 106 1 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 512 0 1\nstep 106 0 1\n.times 8\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 512 0 1 lsb\n  step 106 0 1 lsb 1\n.end\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 512 1 1\nstep 106 1 1\nhalt\n","jtag":"; Single TAP, USER1, six-bit IR, eight-bit read/write DR\n; P0 TDI, P1 TCK, P2 TMS, P3 TDO. TCK = 5 MHz at 60 MHz.\n; Five reset clocks, then Idle\n.times 5\nstep 6 4 7\nstep 6 6 7\n.end\nstep 6 0 7\nstep 6 2 7\n; Select DR, Select IR, Capture IR, Shift IR\nstep 6 4 7\nstep 6 6 7\nstep 6 4 7\nstep 6 6 7\nstep 6 0 7\nstep 6 2 7\nstep 6 0 7\nstep 6 2 7\n; Shift instruction LSB first, exit on bit 5\nstep 6 0 7\nstep 6 2 7\nstep 6 1 7\nstep 6 3 7\nstep 6 0 7\nstep 6 2 7\nstep 6 0 7\nstep 6 2 7\nstep 6 0 7\nstep 6 2 7\nstep 6 4 7\nstep 6 6 7\n; Update IR, Idle, Select DR, Capture DR, Shift DR\nstep 6 4 7\nstep 6 6 7\nstep 6 0 7\nstep 6 2 7\nstep 6 4 7\nstep 6 6 7\nstep 6 0 7\nstep 6 2 7\nstep 6 0 7\nstep 6 2 7\n; Shift TX into TDI and sample TDO on rising TCK\n.times 7\nstep 6 0 7 lsb\nstep 6 2 7 lsb 1 p3\n.end\n; Last bit enters Exit1 DR\nstep 6 4 7 lsb\nstep 6 6 7 lsb 1 p3\n; Update DR, Idle, park TCK low\nstep 6 4 7\nstep 6 6 7\nstep 6 0 7\nstep 6 2 7\nstep 6 0 7\nhalt\n","ws2812":"; WS2812B-V5/W, P0 DIN, one pixel at 60 MHz\n; Reset low for 307.2 us before sending GRB, MSB first\n.times 36\nstep 512 0 1\n.end\n; Green = runtime TX. Hold high 18 ticks, extend by 20 if TX[7] is set.\n.times 8\nstep 18 1 1\nstep 20 0 1 msb 1\nstep 37 0 1\n.end\n; Red = 38\nstep 18 1 1\nstep 57 0 1\nstep 18 1 1\nstep 57 0 1\nstep 38 1 1\nstep 37 0 1\nstep 18 1 1\nstep 57 0 1\nstep 18 1 1\nstep 57 0 1\nstep 38 1 1\nstep 37 0 1\nstep 38 1 1\nstep 37 0 1\nstep 18 1 1\nstep 57 0 1\n; Blue = 201\nstep 38 1 1\nstep 37 0 1\nstep 38 1 1\nstep 37 0 1\nstep 18 1 1\nstep 57 0 1\nstep 18 1 1\nstep 57 0 1\nstep 38 1 1\nstep 37 0 1\nstep 18 1 1\nstep 57 0 1\nstep 18 1 1\nstep 57 0 1\nstep 38 1 1\nstep 37 0 1\n; Latch frame and remain low\n.times 36\nstep 512 0 1\n.end\nhalt\n"};
+const tasks=[{"id":"T01","name":"Aster","description":"Burst of strobed data with a mid-cell sample and a quiet recovery phase.","source":"step 4 8 11 lit 0 -\nstep 3 0 11 lsb 0 -\nstep 5 3 11 lsb 0 p2\nstep 3 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 2 0 11 lsb 0 -\nstep 1 1 11 lsb 0 -\nstep 5 3 11 lsb 0 p2\nstep 4 0 11 lit 1 -\nstep 3 0 11 lsb 0 -\nstep 5 2 11 lsb 0 p2\nstep 1 0 11 lit 1 -\nstep 3 0 11 lit 1 -\nstep 3 1 11 msb 1 -\nstep 5 2 11 lsb 0 p2\nstep 4 0 11 lit 1 -\nstep 2 0 11 lsb 1 -\nstep 1 0 11 msb 0 -\nstep 5 3 11 msb 1 p2\nstep 4 0 11 lit 1 -\nstep 1 1 11 lsb 1 -\nstep 2 1 11 msb 1 -\nstep 2 3 11 lsb 1 p2\nstep 3 3 11 msb 1 -\nstep 1 0 11 lit 0 -\nstep 3 0 11 lit 1 -\nstep 1 1 11 lsb 0 -\nstep 2 1 11 lsb 1 -\nstep 5 2 11 msb 0 p2\nstep 2 0 11 lit 0 -\nstep 2 0 11 lit 1 -\nstep 2 1 11 msb 1 -\nstep 1 0 11 lsb 0 -\nstep 5 2 11 lsb 0 p2\nstep 4 0 11 lit 1 -\nstep 3 1 11 lsb 1 -\nstep 1 3 11 msb 0 p2\nstep 4 2 11 msb 0 -\nstep 4 0 11 lit 0 -\nstep 1 1 11 lsb 0 -\nstep 2 0 11 lsb 0 -\nstep 2 3 11 lsb 1 p2\nstep 3 3 11 msb 1 -\nstep 2 0 11 lit 1 -\nstep 2 0 11 lit 0 -\nstep 1 0 11 lsb 1 -\nstep 2 0 11 msb 1 -\nstep 1 2 11 lsb 0 p2\nstep 4 2 11 lsb 0 -\nstep 3 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 3 1 11 lsb 0 -\nstep 2 3 11 lsb 1 p2\nstep 3 3 11 msb 1 -\nstep 1 0 11 lit 1 -\nstep 3 0 11 lit 1 -\nstep 3 1 11 msb 0 -\nstep 2 3 11 msb 1 p2\nstep 3 2 11 lsb 0 -\nstep 1 0 11 lit 0 -\nstep 3 0 11 lit 1 -\nstep 2 1 11 lsb 0 -\nstep 1 1 11 lsb 0 -\nstep 3 3 11 lsb 0 p2\nstep 2 2 11 lsb 1 -\nstep 4 0 11 lit 1 -\nstep 3 0 11 msb 1 -\nstep 1 2 11 lsb 1 p2\nstep 4 3 11 msb 1 -\nstep 2 0 11 lit 0 -\nstep 2 0 11 lit 1 -\nstep 3 1 11 lsb 0 -\nstep 4 3 11 lsb 1 p2\nstep 1 2 11 msb 0 -\nstep 4 0 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 1 8 11 lit 0 -\nhalt\n"},{"id":"T02","name":"Kestrel","description":"Descending address scan with a floating data pin, two samples and a driven marker.","source":"step 6 4 6 lit 0 -\nstep 3 1 6 od 0 -\nstep 1 1 7 od 0 -\nstep 1 2 6 od 0 p3\nstep 2 3 7 od 0 -\nstep 2 1 7 od 1 p0\nstep 1 4 6 lit 0 -\nstep 2 4 6 lit 0 -\nstep 3 0 6 od 0 -\nstep 1 0 6 od 0 -\nstep 3 2 6 od 0 p3\nstep 1 1 6 od 0 p0\nstep 1 1 6 od 1 -\nstep 2 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 4 1 6 od 0 -\nstep 3 2 7 od 0 p3\nstep 1 1 6 od 0 p0\nstep 1 1 7 od 1 -\nstep 2 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 4 0 7 od 0 -\nstep 3 2 7 od 0 p3\nstep 2 0 7 od 1 p0\nstep 2 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 3 0 6 od 0 -\nstep 1 0 7 od 0 -\nstep 2 3 6 od 0 p3\nstep 1 3 7 od 0 -\nstep 2 1 6 od 1 p0\nstep 2 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 1 1 7 od 0 -\nstep 3 0 7 od 0 -\nstep 2 3 7 od 0 p3\nstep 1 3 6 od 0 -\nstep 1 0 7 od 0 p0\nstep 1 1 7 od 1 -\nstep 1 4 6 lit 0 -\nstep 2 4 6 lit 0 -\nstep 4 0 6 od 0 -\nstep 3 3 6 od 0 p3\nstep 1 1 7 od 0 p0\nstep 1 0 6 od 1 -\nstep 3 4 6 lit 0 -\nstep 2 0 6 od 0 -\nstep 2 1 7 od 0 -\nstep 1 3 7 od 0 p3\nstep 2 2 7 od 0 -\nstep 1 0 7 od 0 p0\nstep 1 1 7 od 1 -\nstep 1 4 6 lit 0 -\nstep 2 4 6 lit 0 -\nstep 3 1 7 od 0 -\nstep 1 1 6 od 0 -\nstep 1 3 7 od 0 p3\nstep 2 2 7 od 0 -\nstep 1 0 7 od 0 p0\nstep 1 1 6 od 1 -\nstep 2 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 4 1 7 od 0 -\nstep 3 3 7 od 0 p3\nstep 1 0 7 od 0 p0\nstep 1 1 7 od 1 -\nstep 1 4 6 lit 0 -\nstep 2 4 6 lit 0 -\nstep 1 1 7 od 0 -\nstep 3 0 6 od 0 -\nstep 3 2 6 od 0 p3\nstep 2 0 7 od 1 p0\nstep 1 4 6 lit 0 -\nstep 2 4 6 lit 0 -\nstep 2 1 7 od 0 -\nstep 2 1 6 od 0 -\nstep 1 3 6 od 0 p3\nstep 2 2 7 od 0 -\nstep 1 1 6 od 0 p0\nstep 1 0 7 od 1 -\nstep 2 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 2 0 0 lit 0 -\nstep 3 0 0 lit 0 -\nhalt\n"},{"id":"T03","name":"Sparrow","description":"Every other transmit line feeds a two-edge latch. Preserve the wraparound and final orientation.","source":"step 1 12 13 lit 0 -\nstep 2 12 13 lit 0 -\nstep 4 4 13 lsb 1 -\nstep 5 0 13 lit 0 p1\nstep 1 8 13 lit 1 -\nstep 1 8 13 lit 0 -\nstep 3 13 13 msb 0 -\nstep 4 5 13 lsb 1 -\nstep 2 0 13 lit 0 p1\nstep 3 0 13 lit 0 -\nstep 1 8 13 lit 1 -\nstep 1 8 13 lit 0 -\nstep 1 13 13 msb 0 -\nstep 2 13 13 msb 0 -\nstep 4 5 13 lsb 0 -\nstep 5 0 13 lit 1 p1\nstep 1 8 13 lit 1 -\nstep 1 8 13 lit 0 -\nstep 2 13 13 msb 1 -\nstep 1 12 13 lsb 1 -\nstep 4 4 13 lsb 1 -\nstep 5 0 13 lit 1 p1\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 13 13 msb 0 -\nstep 2 13 13 msb 0 -\nstep 1 5 13 lsb 0 -\nstep 3 5 13 lsb 1 -\nstep 4 0 13 lit 0 p1\nstep 1 0 13 lit 1 -\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 13 13 msb 1 -\nstep 2 13 13 lsb 1 -\nstep 2 5 13 lsb 0 -\nstep 2 4 13 lsb 1 -\nstep 1 0 13 lit 1 p1\nstep 4 0 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 2 12 13 msb 0 -\nstep 1 13 13 msb 0 -\nstep 2 5 13 lsb 0 -\nstep 2 5 13 lsb 0 -\nstep 4 0 13 lit 1 p1\nstep 1 0 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 1 -\nstep 1 12 13 msb 1 -\nstep 2 12 13 lsb 1 -\nstep 4 5 13 lsb 1 -\nstep 2 0 13 lit 1 p1\nstep 3 0 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 2 12 13 msb 0 -\nstep 1 13 13 msb 0 -\nstep 3 5 13 lsb 0 -\nstep 1 5 13 lsb 1 -\nstep 4 0 13 lit 1 p1\nstep 1 0 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 1 12 13 msb 1 -\nstep 2 13 13 lsb 1 -\nstep 4 5 13 lsb 0 -\nstep 5 0 13 lit 0 p1\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 1 -\nstep 3 12 13 lsb 1 -\nstep 4 4 13 lsb 1 -\nstep 5 0 13 lit 0 p1\nstep 2 8 13 lit 1 -\nstep 1 13 13 msb 0 -\nstep 2 13 13 msb 0 -\nstep 4 4 13 lsb 0 -\nstep 3 0 13 lit 1 p1\nstep 2 0 13 lit 1 -\nstep 1 8 13 lit 0 -\nstep 1 8 13 lit 0 -\nstep 2 13 13 msb 1 -\nstep 1 13 13 lsb 1 -\nstep 4 5 13 lsb 0 -\nstep 5 0 13 lit 1 p1\nstep 2 8 13 lit 1 -\nstep 3 13 13 msb 1 -\nstep 5 8 13 lit 1 -\nstep 2 8 13 lit 0 -\nhalt\n"},{"id":"T04","name":"Beryl","description":"Two halves of a gated serial transfer use different pin directions and opposite bit orders.","source":"step 2 8 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 3 0 11 lsb 1 -\nstep 3 0 11 msb 0 -\nstep 3 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 3 1 11 lsb 0 -\nstep 3 1 11 lsb 1 -\nstep 3 3 11 msb 1 p2\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 1 1 11 lsb 1 -\nstep 5 0 11 msb 0 -\nstep 2 2 11 msb 1 p2\nstep 1 2 11 lsb 1 -\nstep 2 0 11 lit 1 -\nstep 6 1 11 msb 0 -\nstep 1 2 11 msb 1 p2\nstep 2 2 11 lsb 0 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 2 0 11 lsb 1 -\nstep 4 1 11 msb 0 -\nstep 2 3 11 msb 0 p2\nstep 1 2 11 msb 0 -\nstep 2 0 11 lit 1 -\nstep 4 0 11 msb 1 -\nstep 2 0 11 lsb 0 -\nstep 1 3 11 lsb 0 p2\nstep 2 2 11 lsb 1 -\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 0 -\nstep 3 0 11 lsb 0 -\nstep 3 0 11 lsb 1 -\nstep 2 2 11 msb 0 p2\nstep 1 2 11 msb 0 -\nstep 2 0 11 lit 0 -\nstep 4 4 4 lit 0 -\nstep 1 4 4 lit 0 -\nstep 3 4 13 od 0 -\nstep 4 13 12 od 0 p1\nstep 2 12 12 od 1 -\nstep 2 4 12 lit 0 -\nstep 3 4 12 od 0 -\nstep 4 13 12 od 0 p1\nstep 2 12 13 od 1 -\nstep 2 4 12 lit 0 -\nstep 1 5 12 od 0 -\nstep 2 4 13 od 0 -\nstep 6 12 13 od 1 p1\nstep 1 4 12 lit 0 -\nstep 1 4 12 lit 0 -\nstep 1 5 12 od 0 -\nstep 2 5 13 od 0 -\nstep 6 12 13 od 1 p1\nstep 2 4 12 lit 0 -\nstep 1 5 12 od 0 -\nstep 2 4 12 od 0 -\nstep 6 13 13 od 1 p1\nstep 2 4 12 lit 0 -\nstep 2 5 12 od 0 -\nstep 1 5 13 od 0 -\nstep 2 13 12 od 0 p1\nstep 4 13 13 od 1 -\nstep 1 4 12 lit 0 -\nstep 1 4 12 lit 0 -\nstep 2 4 13 od 0 -\nstep 1 5 12 od 0 -\nstep 3 12 12 od 0 p1\nstep 3 13 13 od 1 -\nstep 2 4 12 lit 0 -\nstep 3 5 13 od 0 -\nstep 3 12 12 od 0 p1\nstep 3 12 13 od 1 -\nstep 2 4 12 lit 0 -\nstep 7 0 0 lit 0 -\nhalt\n"},{"id":"T05","name":"Plover","description":"Per-symbol ready handshake with a return sample on each successful grant.","source":"step 3 2 7 lit 1 -\nstep 3 2 7 lit 0 -\nstep 1 0 7 msb 0 -\nstep 3 0 7 msb 1 -\nwait 3 1 5\nstep 1 4 7 lsb 0 p3\nstep 1 5 7 lsb 1 -\nstep 3 2 7 lit 1 -\nstep 3 0 7 msb 1 -\nstep 1 0 7 lsb 0 -\nwait 3 1 5\nstep 2 4 7 lsb 0 p3\nstep 2 2 7 lit 0 -\nstep 1 2 7 lit 1 -\nstep 3 1 7 lsb 0 -\nstep 1 0 7 lsb 0 -\nwait 3 1 5\nstep 1 5 7 lsb 1 p3\nstep 1 5 7 msb 1 -\nstep 3 2 7 lit 1 -\nstep 2 0 7 lsb 0 -\nstep 2 0 7 lsb 0 -\nwait 3 1 5\nstep 1 4 7 lsb 1 p3\nstep 1 5 7 msb 0 -\nstep 2 2 7 lit 0 -\nstep 1 2 7 lit 0 -\nstep 3 1 7 lsb 1 -\nstep 1 1 7 msb 1 -\nwait 3 1 5\nstep 2 4 7 lsb 0 p3\nstep 3 2 7 lit 1 -\nstep 1 1 7 lsb 0 -\nstep 3 0 7 lsb 0 -\nwait 3 1 5\nstep 2 5 7 lsb 1 p3\nstep 1 2 7 lit 0 -\nstep 2 2 7 lit 1 -\nstep 4 0 7 msb 1 -\nwait 3 1 5\nstep 1 5 7 lsb 1 p3\nstep 1 4 7 msb 0 -\nstep 2 2 7 lit 0 -\nstep 1 2 7 lit 0 -\nstep 4 0 7 lsb 0 -\nwait 3 1 5\nstep 2 4 7 lsb 1 p3\nstep 3 2 7 lit 1 -\nstep 1 0 7 msb 1 -\nstep 3 1 7 lsb 0 -\nwait 3 1 5\nstep 1 4 7 lsb 1 p3\nstep 1 4 7 msb 1 -\nstep 1 2 7 lit 0 -\nstep 2 2 7 lit 1 -\nstep 4 0 7 lsb 0 -\nwait 3 1 5\nstep 2 5 7 lsb 1 p3\nstep 3 2 7 lit 0 -\nstep 1 0 0 lit 0 -\nstep 2 0 0 lit 0 -\nhalt\n"},{"id":"T06","name":"Vela","description":"Gated open-drain response with active-low acknowledgments, a second wait and two observations per cell.","source":"step 3 8 10 lit 0 -\nstep 1 8 10 lit 0 -\nstep 1 1 10 od 0 -\nstep 2 1 10 od 0 -\nwait 2 0 4\nstep 2 2 11 od 0 p0\nstep 1 3 10 od 1 -\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 1 1 10 od 0 -\nstep 2 1 11 od 0 -\nwait 2 0 4\nstep 1 2 10 od 0 p0\nstep 2 2 11 od 1 -\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 1 0 11 od 0 -\nstep 2 0 11 od 0 -\nwait 2 0 4\nstep 3 2 11 od 1 p0\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 3 8 10 lit 0 p2\nstep 1 8 10 lit 0 -\nstep 1 0 11 od 0 -\nstep 2 0 11 od 0 -\nwait 2 0 4\nstep 3 2 11 od 1 p0\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 1 1 10 od 0 -\nstep 2 1 11 od 0 -\nwait 2 0 4\nstep 3 3 11 od 1 p0\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 2 0 11 od 0 -\nstep 1 0 10 od 0 -\nwait 2 0 4\nstep 3 3 10 od 1 p0\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 2 1 11 od 0 -\nstep 1 0 10 od 0 -\nwait 2 0 4\nstep 1 3 11 od 0 p0\nstep 2 2 11 od 1 -\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 1 8 10 lit 0 p2\nstep 3 8 10 lit 0 -\nstep 3 1 10 od 0 -\nwait 2 0 4\nstep 1 3 11 od 0 p0\nstep 2 2 10 od 1 -\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 1 8 10 lit 0 p2\nstep 3 8 10 lit 0 -\nstep 1 1 10 od 0 -\nstep 2 1 10 od 0 -\nwait 2 0 4\nstep 3 2 11 od 1 p0\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 1 8 10 lit 0 p2\nstep 3 8 10 lit 0 -\nstep 1 0 0 lit 0 -\nstep 3 0 0 lit 0 -\nhalt\n"},{"id":"T07","name":"Lynx","description":"Select a diagnostic trace or a normal reply on the synchronized command bit.","source":"step 5 8 11 lit 0 -\nstep 1 8 11 lit 0 -\nbranch 2 1 other\nstep 3 0 11 lsb 1 -\nstep 4 3 11 msb 1 p2\nstep 3 0 11 lit 1 -\nstep 1 1 11 lsb 1 -\nstep 2 0 11 msb 1 -\nstep 4 2 11 lsb 0 p2\nstep 3 0 11 lit 1 -\nstep 1 1 11 lsb 1 -\nstep 2 0 11 msb 1 -\nstep 4 2 11 lsb 1 p2\nstep 3 0 11 lit 1 -\nstep 1 0 11 msb 1 -\nstep 2 0 11 lsb 1 -\nstep 3 2 11 msb 1 p2\nstep 1 2 11 lsb 1 -\nstep 2 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 1 0 11 msb 0 -\nstep 2 0 11 msb 1 -\nstep 4 3 11 lsb 0 p2\nstep 3 0 11 lit 1 -\nstep 3 0 11 lsb 1 -\nstep 4 3 11 msb 0 p2\nstep 1 0 11 lit 0 -\nstep 2 0 11 lit 0 -\nhalt\nother:\nstep 2 8 11 msb 1 -\nstep 1 2 11 lit 0 p2\nstep 2 2 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 2 9 11 msb 1 -\nstep 3 2 11 lit 0 p2\nstep 1 8 11 lit 0 -\nstep 1 8 11 lit 0 -\nstep 2 8 11 msb 1 -\nstep 2 2 11 lit 0 p2\nstep 1 2 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 1 9 11 msb 1 -\nstep 1 9 11 lsb 0 -\nstep 2 2 11 lit 0 p2\nstep 1 2 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 2 8 11 msb 1 -\nstep 2 2 11 lit 0 p2\nstep 1 2 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 2 8 11 msb 1 -\nstep 2 2 11 lit 0 p2\nstep 1 2 11 lit 0 -\nstep 2 8 11 lit 0 -\nstep 3 0 0 lit 0 -\nstep 1 0 0 lit 0 -\nhalt\n"},{"id":"T08","name":"Cobalt","description":"Four strobes precede a path selection. The slow path needs a fresh ready signal each time.","source":"step 3 1 7 lsb 1 -\nstep 3 2 7 lit 1 p3\nstep 1 2 7 lit 0 -\nstep 2 0 7 lit 0 -\nstep 3 0 7 msb 0 -\nstep 2 2 7 lit 0 p3\nstep 2 2 7 lit 0 -\nstep 2 0 7 lit 1 -\nstep 3 1 7 msb 1 -\nstep 4 2 7 lit 1 p3\nstep 2 0 7 lit 1 -\nstep 3 1 7 msb 1 -\nstep 4 2 7 lit 0 p3\nstep 2 0 7 lit 1 -\nbranch 3 0 other\nstep 2 4 7 lsb 0 -\nwait 3 1 4\nstep 3 7 7 lsb 1 p3\nstep 2 4 7 lit 1 -\nstep 2 5 7 msb 1 -\nwait 3 1 4\nstep 3 7 7 lsb 0 p3\nstep 2 4 7 lit 1 -\nstep 1 4 7 lsb 0 -\nstep 1 5 7 lsb 0 -\nwait 3 1 4\nstep 3 6 7 lsb 1 p3\nstep 2 4 7 lit 1 -\nstep 2 4 7 msb 1 -\nwait 3 1 4\nstep 3 6 7 lsb 1 p3\nstep 2 4 7 lit 0 -\nhalt\nother:\nstep 2 0 7 od 0 -\nstep 2 1 7 od 0 -\nstep 3 2 7 od 1 p3\nstep 2 4 6 lit 0 -\nstep 4 0 7 od 0 -\nstep 3 2 6 od 1 p3\nstep 1 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 4 0 6 od 0 -\nstep 3 2 6 od 1 p3\nstep 2 4 6 lit 0 -\nstep 4 1 7 od 0 -\nstep 2 2 7 od 0 p3\nstep 1 2 6 od 1 -\nstep 2 4 6 lit 0 -\nstep 4 1 6 od 0 -\nstep 3 2 6 od 1 p3\nstep 1 4 6 lit 0 -\nstep 1 4 6 lit 0 -\nstep 6 0 0 lit 0 -\nhalt\n"},{"id":"T09","name":"Mica","description":"Acknowledge a wake-up request, then interleave a descending sequence with its previous neighbor.","source":"step 1 0 0 lit 0 -\nstep 5 0 0 lit 0 -\nwait 3 1 7\nstep 1 1 7 msb 0 -\nstep 1 1 7 msb 1 -\nstep 3 2 7 msb 0 p3\nstep 3 4 7 lsb 1 -\nstep 1 4 7 msb 1 -\nstep 2 6 7 lit 0 -\nstep 1 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 2 0 7 msb 1 -\nstep 1 2 7 msb 0 p3\nstep 2 2 7 msb 0 -\nstep 4 4 7 lsb 0 -\nstep 1 6 7 lit 0 -\nstep 2 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 2 0 7 msb 1 -\nstep 3 2 7 msb 0 p3\nstep 1 4 7 lsb 0 -\nstep 3 4 7 lsb 0 -\nstep 2 6 7 lit 0 -\nstep 1 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 msb 0 -\nstep 1 1 7 msb 1 -\nstep 3 2 7 msb 0 p3\nstep 4 5 7 lsb 0 -\nstep 3 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 1 7 msb 1 -\nstep 1 1 7 lsb 0 -\nstep 3 2 7 msb 0 p3\nstep 4 4 7 lsb 0 -\nstep 2 6 7 lit 0 -\nstep 1 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 1 7 msb 0 -\nstep 1 1 7 msb 1 -\nstep 2 3 7 msb 0 p3\nstep 1 3 7 msb 0 -\nstep 4 5 7 lsb 0 -\nstep 3 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 2 1 7 msb 1 -\nstep 2 3 7 msb 0 p3\nstep 1 2 7 msb 0 -\nstep 3 4 7 lsb 0 -\nstep 1 4 7 lsb 0 -\nstep 1 6 7 lit 0 -\nstep 2 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 2 0 7 msb 1 -\nstep 2 3 7 msb 0 p3\nstep 1 2 7 msb 0 -\nstep 4 5 7 lsb 0 -\nstep 3 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 msb 1 -\nstep 1 0 7 lsb 0 -\nstep 3 2 7 msb 0 p3\nstep 4 5 7 lsb 0 -\nstep 1 6 7 lit 0 -\nstep 2 6 7 lit 0 -\nstep 2 0 7 lit 0 -\nstep 2 1 7 msb 1 -\nstep 2 2 7 msb 1 p3\nstep 1 3 7 lsb 1 -\nstep 3 5 7 lsb 0 -\nstep 1 5 7 lsb 0 -\nstep 3 6 7 lit 0 -\nstep 2 0 7 lit 0 -\nstep 1 0 7 msb 1 -\nstep 1 0 7 lsb 0 -\nstep 3 2 7 msb 0 p3\nstep 2 4 7 lsb 0 -\nstep 2 5 7 lsb 0 -\nstep 1 6 7 lit 0 -\nstep 2 6 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 1 0 7 lit 0 -\nstep 2 0 0 lit 0 -\nstep 3 0 0 lit 0 -\nhalt\n"},{"id":"T10","name":"Reed","description":"Alternating polarity strobes carry different phases of a cyclic byte, with a repeated observation at each polarity.","source":"step 1 1 11 lsb 1 -\nstep 1 1 11 msb 0 -\nstep 2 3 11 msb 0 p2\nstep 1 2 11 msb 1 -\nstep 1 2 11 lsb 1 p2\nstep 3 3 11 msb 1 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 1 -\nstep 1 9 11 msb 1 -\nstep 2 8 11 lsb 0 -\nstep 1 11 11 lsb 0 p2\nstep 1 10 11 lsb 0 -\nstep 1 10 11 lsb 0 p2\nstep 2 11 11 lsb 1 -\nstep 1 8 11 lit 1 -\nstep 3 8 11 lit 0 -\nstep 1 1 11 msb 1 -\nstep 1 0 11 lsb 1 -\nstep 2 2 11 msb 0 p2\nstep 1 2 11 msb 0 -\nstep 2 3 11 msb 0 p2\nstep 2 3 11 msb 1 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 2 9 11 lsb 1 -\nstep 1 8 11 msb 1 -\nstep 1 11 11 lsb 0 p2\nstep 1 10 11 lsb 1 -\nstep 3 11 11 msb 0 p2\nstep 2 8 11 lit 1 -\nstep 2 8 11 lit 0 -\nstep 1 0 11 msb 0 -\nstep 1 0 11 msb 1 -\nstep 1 3 11 lsb 0 p2\nstep 2 2 11 lsb 1 -\nstep 4 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 1 9 11 lsb 0 -\nstep 2 8 11 lsb 1 -\nstep 2 11 11 msb 1 p2\nstep 2 10 11 lsb 1 p2\nstep 1 11 11 msb 0 -\nstep 4 8 11 lit 0 -\nstep 1 0 11 lsb 0 -\nstep 1 0 11 lsb 0 -\nstep 1 2 11 lsb 0 p2\nstep 2 2 11 lsb 1 -\nstep 4 2 11 msb 0 p2\nstep 2 0 11 lit 0 -\nstep 2 8 11 lsb 0 -\nstep 1 9 11 lsb 1 -\nstep 1 10 11 msb 1 p2\nstep 1 11 11 lsb 0 -\nstep 3 11 11 lsb 1 p2\nstep 3 8 11 lit 0 -\nstep 1 8 11 lit 0 -\nstep 1 1 11 lsb 1 -\nstep 1 0 11 msb 0 -\nstep 3 3 11 msb 1 p2\nstep 4 2 11 lsb 1 p2\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 1 9 11 msb 0 -\nstep 2 8 11 msb 0 -\nstep 2 10 11 msb 1 p2\nstep 1 11 11 lsb 0 p2\nstep 2 11 11 lsb 1 -\nstep 1 8 11 lit 1 -\nstep 3 8 11 lit 0 -\nstep 1 1 11 msb 1 -\nstep 1 0 11 lsb 1 -\nstep 3 2 11 msb 0 p2\nstep 4 2 11 msb 0 p2\nstep 2 0 11 lit 0 -\nstep 3 9 11 lsb 1 -\nstep 2 11 11 msb 1 p2\nstep 1 11 11 lsb 1 p2\nstep 2 10 11 msb 1 -\nstep 4 8 11 lit 1 -\nstep 1 0 11 lsb 1 -\nstep 1 1 11 msb 0 -\nstep 3 2 11 msb 0 p2\nstep 4 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 1 8 11 lsb 1 -\nstep 2 8 11 msb 1 -\nstep 1 11 11 lsb 1 p2\nstep 1 11 11 msb 1 -\nstep 2 11 11 lsb 1 p2\nstep 1 11 11 msb 1 -\nstep 4 8 11 lit 1 -\nstep 2 1 11 lsb 0 -\nstep 3 3 11 lsb 0 p2\nstep 3 2 11 lsb 0 p2\nstep 1 3 11 lsb 0 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 3 8 11 lsb 1 -\nstep 1 10 11 msb 0 p2\nstep 1 11 11 msb 0 -\nstep 3 11 11 msb 0 p2\nstep 4 8 11 lit 0 -\nstep 1 1 11 lsb 0 -\nstep 1 1 11 lsb 1 -\nstep 3 3 11 msb 0 p2\nstep 1 3 11 msb 0 p2\nstep 3 3 11 msb 1 -\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 3 8 11 lsb 0 -\nstep 2 11 11 lsb 1 p2\nstep 3 10 11 msb 0 p2\nstep 1 8 11 lit 0 -\nstep 3 8 11 lit 0 -\nstep 2 0 11 lsb 1 -\nstep 1 2 11 msb 0 p2\nstep 2 2 11 msb 0 -\nstep 4 2 11 msb 0 p2\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 3 9 11 msb 0 -\nstep 2 10 11 msb 1 p2\nstep 2 11 11 lsb 0 p2\nstep 1 10 11 lsb 1 -\nstep 4 8 11 lit 1 -\nstep 1 1 11 msb 1 -\nstep 1 1 11 lsb 0 -\nstep 2 3 11 lsb 0 p2\nstep 1 3 11 lsb 1 -\nstep 4 3 11 msb 1 p2\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 1 8 11 lsb 1 -\nstep 2 9 11 msb 1 -\nstep 2 11 11 lsb 0 p2\nstep 1 11 11 lsb 0 p2\nstep 2 11 11 lsb 0 -\nstep 3 8 11 lit 1 -\nstep 1 8 11 lit 1 -\nstep 1 0 11 msb 0 -\nstep 1 0 11 msb 1 -\nstep 3 3 11 lsb 1 p2\nstep 4 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 1 8 11 lsb 0 -\nstep 2 8 11 lsb 1 -\nstep 2 11 11 msb 1 p2\nstep 2 10 11 lsb 0 p2\nstep 1 10 11 lsb 1 -\nstep 4 8 11 lit 0 -\nhalt\n"},{"id":"T11","name":"Quartz","description":"A burst longer than one hardware repeat with a late marker and an asymmetric guard.","source":"step 3 8 13 lit 1 -\nstep 2 8 13 lit 0 -\nstep 3 0 13 msb 1 -\nstep 1 0 13 lsb 1 -\nstep 5 5 13 msb 1 p1\nstep 2 0 13 lit 1 -\nstep 4 1 13 lsb 1 -\nstep 3 5 13 msb 1 p1\nstep 2 4 13 lsb 1 -\nstep 2 0 13 lit 0 -\nstep 3 0 13 lsb 1 -\nstep 1 1 13 msb 1 -\nstep 5 4 13 lsb 1 p1\nstep 1 0 13 lit 1 -\nstep 1 0 13 lit 0 -\nstep 3 0 13 msb 0 -\nstep 1 1 13 msb 0 -\nstep 2 4 13 msb 0 p1\nstep 3 5 13 msb 1 -\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 1 1 13 lsb 0 -\nstep 3 0 13 lsb 1 -\nstep 5 4 13 msb 1 p1\nstep 2 0 13 lit 1 -\nstep 3 0 13 lsb 1 -\nstep 1 0 13 msb 1 -\nstep 3 4 13 lsb 0 p1\nstep 2 4 13 lsb 0 -\nstep 2 0 13 lit 1 -\nstep 4 0 13 lsb 1 -\nstep 2 5 13 msb 1 p1\nstep 3 4 13 lsb 0 -\nstep 1 0 13 lit 1 -\nstep 1 0 13 lit 0 -\nstep 4 0 13 lsb 1 -\nstep 2 4 13 msb 0 p1\nstep 3 4 13 msb 1 -\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 2 1 13 lsb 1 -\nstep 2 0 13 msb 1 -\nstep 2 4 13 lsb 1 p1\nstep 3 4 13 msb 0 -\nstep 1 0 13 lit 1 -\nstep 1 0 13 lit 0 -\nstep 3 1 13 msb 1 -\nstep 1 0 13 lsb 0 -\nstep 5 4 13 lsb 0 p1\nstep 1 0 13 lit 1 -\nstep 1 0 13 lit 1 -\nstep 1 0 13 msb 1 -\nstep 3 0 13 lsb 0 -\nstep 5 5 13 lsb 0 p1\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 4 0 13 lsb 1 -\nstep 4 5 13 msb 1 p1\nstep 1 4 13 lsb 0 -\nstep 2 0 13 lit 1 -\nstep 4 1 13 lsb 1 -\nstep 5 4 13 msb 0 p1\nstep 1 0 13 lit 1 -\nstep 1 0 13 lit 0 -\nstep 2 1 13 msb 0 -\nstep 2 1 13 msb 0 -\nstep 5 4 13 msb 1 p1\nstep 2 0 13 lit 1 -\nstep 3 0 13 lsb 0 -\nstep 1 0 13 lsb 0 -\nstep 5 5 13 lsb 1 p1\nstep 2 0 13 lit 1 -\nstep 3 1 13 msb 0 -\nstep 1 0 13 msb 0 -\nstep 1 5 13 msb 0 p1\nstep 4 4 13 msb 1 -\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 4 0 13 lsb 1 -\nstep 4 5 13 msb 1 p1\nstep 1 4 13 lsb 0 -\nstep 2 0 13 lit 1 -\nstep 4 0 13 lsb 1 -\nstep 3 4 13 msb 0 p1\nstep 2 5 13 msb 0 -\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 4 1 13 msb 1 -\nstep 5 4 13 lsb 0 p1\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 1 0 13 lsb 0 -\nstep 3 1 13 lsb 1 -\nstep 3 4 13 msb 1 p1\nstep 2 5 13 lsb 0 -\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 4 1 13 lsb 0 -\nstep 5 5 13 lsb 1 p1\nstep 2 0 13 lit 0 -\nstep 4 0 13 lsb 0 -\nstep 3 5 13 lsb 1 p1\nstep 2 5 13 msb 0 -\nstep 1 0 13 lit 0 -\nstep 1 0 13 lit 1 -\nstep 3 0 13 msb 0 -\nstep 1 0 13 msb 0 -\nstep 5 4 13 msb 0 p1\nstep 2 0 13 lit 1 -\nstep 2 8 13 lit 0 -\nstep 2 8 13 lit 0 -\nstep 2 12 13 msb 0 p1\nstep 1 13 13 msb 0 -\nhalt\n"},{"id":"T12","name":"Oriel","description":"Route the reply after a short preamble. One path reverses the last preamble bit and the other path waits for a grant.","source":"step 2 0 11 lsb 0 -\nstep 3 2 11 lit 1 -\nstep 2 1 11 lsb 0 -\nstep 3 2 11 lit 1 -\nstep 2 1 11 lsb 1 -\nstep 2 2 11 lit 1 -\nstep 1 2 11 lit 0 -\nstep 2 0 11 msb 1 -\nstep 3 2 11 lit 1 -\nwait 2 1 6\nbranch 2 1 other\nstep 4 8 11 msb 0 -\nstep 2 10 11 msb 1 p2\nstep 1 10 11 lsb 0 -\nstep 2 8 11 lit 0 -\nstep 4 9 11 msb 0 -\nstep 3 10 11 msb 1 p2\nstep 2 8 11 lit 0 -\nstep 1 8 11 msb 1 -\nstep 3 9 11 lsb 0 -\nstep 3 11 11 lsb 0 p2\nstep 2 8 11 lit 0 -\nstep 4 9 11 msb 0 -\nstep 3 10 11 msb 1 p2\nstep 1 8 11 lit 0 -\nstep 1 8 11 lit 0 -\nstep 3 0 0 lit 0 -\nhalt\nother:\nstep 2 1 11 lsb 0 -\nwait 2 0 5\nstep 2 3 11 lsb 1 p2\nstep 1 2 11 msb 1 -\nstep 3 0 11 lit 1 -\nstep 1 1 11 lsb 1 -\nstep 1 1 11 msb 1 -\nwait 2 0 5\nstep 3 3 11 lsb 1 p2\nstep 3 0 11 lit 1 -\nstep 2 1 11 msb 1 -\nwait 2 0 5\nstep 3 3 11 lsb 0 p2\nstep 3 0 11 lit 1 -\nstep 2 0 11 lsb 0 -\nwait 2 0 5\nstep 3 3 11 lsb 1 p2\nstep 3 0 11 lit 0 -\nstep 1 1 11 lsb 1 -\nstep 1 0 11 msb 1 -\nwait 2 0 5\nstep 3 3 11 lsb 0 p2\nstep 3 0 11 lit 1 -\nstep 2 8 11 lit 0 -\nhalt\n"}];
+const defaultContract={"clockHz":60000000,"minLow":3,"minHigh":3,"latestValid":5,"guard":1,"maxPhase":8,"frameGuard":6};
+const {assemble,listing}=require('./isa');
+const {optimize}=require('./optimizer');
+const {check}=require('./check');
+const {simulate}=require('./sim');
+const {reschedule}=require('./reschedule');
+const {prepare}=require('./quick');
+const $=id=>document.getElementById(id);
+const names={rz:'Return to zero',spi:'SPI',uart:'UART',i2c:'I²C',pulse:'Pulse',burst:'Burst'};
+const examplesOrder=[...new Set([...Object.keys(names),...Object.keys(examples)])].filter(k=>k in examples);
+const hex=(n,width=2)=>n.toString(16).toUpperCase().padStart(width,'0');
+const labels=['Expanded','Peephole','Search','Compact'];
+let which, images=null, trace=null;
+let first=0, end=0;
+const wire={};
+for(let mode=0;mode<4;mode++){
+  const idle=mode>>1, phase=mode&1;
+  wire['spi-mode'+mode]={
+    name:'SPI mode '+mode,
+    lanes:['MOSI','SCLK','/CS','MISO'], input:3,
+    hint:'5 MHz · CPOL '+idle+' · CPHA '+phase+'. Clock idles '+(idle?'high':'low')+
+      '. Capture on the '+(idle===phase?'rising':'falling')+' edge. Change TX to compare MOSI and MISO.',
+    description:'MISO supplies 0x96 MSB first. The core samples two clocks after each capture edge.',
+    read(t){
+      // One tick to the peer response, then two input synchronizer stages.
+      const bit=Math.floor((t-(phase?12:6)-3)/12);
+      return bit<0||bit>=8 ? 0 : ((0x96>>(7-bit))&1)<<3;
+    }
+  };
+}
+for(const rate of [115200,9600]){
+  const n=Math.round(60000000/rate);
+  wire['uart-tx-'+rate]={
+    name:'UART TX '+rate, lanes:['TX','P1','P2','P3'],
+    hint:'8N1 · '+n+' clocks per bit. P0 sends one idle bit, a start bit, eight data bits LSB first and a stop bit.',
+    description:'Edit TX hex to change the transmitted byte. HALT holds P0 high.',read:()=>0
+  };
+  wire['uart-rx-'+rate]={
+    name:'UART RX '+rate, lanes:['P0','RXD','P2','P3'], input:1, reverse:true,
+    hint:'8N1 · P1 receives a byte. Try input 0000 to trigger the idle timeout. TX is unused.',
+    description:'RXD sends 0x96 LSB first. The host reverses the raw RX bits after the stop check.',
+    read(t){
+      const bit=Math.floor((t-2)/n)-1;
+      return bit<0||bit>8 ? 2 : bit===0 ? 0 : ((0x96>>(bit-1))&1)<<1;
+    }
+  };
+}
+wire.jtag={
+  name:'JTAG USER1',lanes:['TDI','TCK','TMS','TDO'],input:3,reverse:true,
+  hint:'5 MHz · Reset the TAP, select USER1 through a six-bit instruction scan, exchange TX with an eight-bit register and return to Idle.',
+  description:'TDO shifts out IR capture 0x01 and data 0x4B LSB first. Only the eight data bits enter RX.',
+  read(t){
+    // TDO reaches the core three clocks after falling TCK. Pull high outside shifts.
+    const slot=Math.floor((t-3)/12);
+    if(slot>=10&&slot<16)return ((1>>(slot-10))&1)<<3;
+    if(slot>=21&&slot<29)return ((0x4b>>(slot-21))&1)<<3;
+    return 8;
+  }
+};
+wire.ws2812={
+  name:'WS2812B pixel',lanes:['DIN','P1','P2','P3'],
+  hint:'800 kbit/s · One pixel, green first. TX sets green. Red is 0x26 and blue is 0xC9 in this image. Each reset holds DIN low for 307.2 µs.',
+  description:'DIN encodes 0 with a 300 ns high pulse and 1 with a 633 ns high pulse. Zoom in to inspect the 24 bits.',
+  read:()=>0
+};
+for(const [id,info] of Object.entries(wire)){
+  const option=document.createElement('option');
+  option.value=id;
+  option.textContent=info.name;
+  $('protocol').append(option);
+}
+$('protocol').onchange=()=>preset($('protocol').value);
+const buttons={};
+function preset(name){
+  which=name;
+  for(const [id,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(id===name));
+  const task=tasks.find(t=>t.id===name);
+  const program=wire[name];
+  $('protocol').value=program?name:'';
+  $('protocol').classList.toggle('active',!!program);
+  $('task').value=task?name:'';
+  $('title').textContent=(task?task.name:program?program.name:names[name]||name)+' assembly';
+  $('source').value=task?task.source:program?protocols[name]:examples[name];
+  $('source').scrollTop=0;
+  $('tx').value=name==='i2c'?'A0':'A5';
+  $('pins').value='auto';
+  $('view').value='Compact';
+  $('hint').textContent=task?task.description:program?program.hint:name==='i2c'?'This address probe checks ACK and clock stretching. See protocols/i2c in the source archive for six linked read, write and combined transfers.':name==='rz'?'Compare Peephole and Search in the machine code menu. Moving the TX rotation lets one two-word loop cover all eight bits.':'Use the input menu to force four constant pin levels. Bit 0 is P0. Press Ctrl + Enter to run edits.';
+  run();
+}
+for(const task of tasks){
+  const item=document.createElement('option');
+  item.textContent=task.id+' · '+task.name;
+  item.value=task.id;
+  $('task').append(item);
+}
+$('task').onchange=()=>preset($('task').value);
+for(const name of examplesOrder){
+  const el=document.createElement('button');
+  el.textContent=names[name]||name;
+  el.onclick=()=>preset(name);
+  $('examples').append(el);
+  buttons[name]=el;
+}
+for(let i=0;i<16;i++){
+  const item=document.createElement('option');
+  item.textContent=i.toString(2).padStart(4,'0');
+  item.value=String(i);
+  $('pins').append(item);
+}
+function stimulus(){
+  const option=$('pins').value;
+  if(option!=='auto')return [()=>Number(option),'P3 through P0 held at '+Number(option).toString(2).padStart(4,'0')+'.'];
+  if(wire[which])return [wire[which].read,wire[which].description];
+  if(which==='spi')return [t=>t<6||t>=102?0:((0x96>>(7-Math.floor((t-6)/12)))&1)<<3,'P3 provides 0x96 MSB first, one bit every 12 clocks from cycle 6.'];
+  if(which==='pulse')return [t=>t<15?8:12,'P2 rises on cycle 15 with P3 high to request a long pulse.'];
+  if(which==='i2c')return [()=>2,'P1 is sampled high and P0 low for an ACK. Set inputs to 0000 to force a clock timeout.'];
+  if(which==='burst')return [t=>((0xB2>>(Math.floor(t/12)%8))&1)<<2,'P2 sends 0xB2 LSB first on repeat, one bit every 12 clocks.'];
+  if(which==='T05'||which==='T08')return [t=>t%4<2?8:0,'P3 grants readiness for two clocks out of four.'];
+  if(which==='T06')return [t=>(t%4<2?4:0)|(Math.floor(t/5)&1),'P2 alternates between acknowledgment and release every two clocks. P0 changes every five clocks.'];
+  if(which==='T09')return [t=>t<9?0:8,'P3 wakes the program on cycle 9.'];
+  if(which==='T12')return [t=>t>=22&&t%4>=2?4:0,'P2 rises on cycle 22, selects the grant path and toggles every two clocks.'];
+  if(which.startsWith('T'))return [t=>Math.floor(t/3)*5&15,'P3–P0 cycle through all 16 input patterns, changing every three clocks.'];
+  return [()=>0,'All input samples are low.'];
+}
+function clear(msg){
+  trace=images=null;
+  $('inspect').hidden=true;
+  $('result').hidden=true;
+  $('error').textContent=msg;
+  $('error').hidden=!msg;
+}
+function showListing(){
+  if(!images)return;
+  const selected=$('view').value;
+  $('listing').textContent=listing(images[selected]);
+  $('listing').scrollTop=$('listing').scrollLeft=0;
+  for(const row of $('stats').children)row.setAttribute('aria-pressed',String(row.value===selected));
+}
+function run(){
+  try{
+    const str=$('tx').value.trim();
+    if(!/^(0x)?[0-9a-f]{1,2}$/i.test(str))throw Error('Use a TX byte from 00 to FF.');
+    const tx=parseInt(str,16);
+    const src=assemble($('source').value);
+    if(src.length>160)throw Error('Browser demo limit of 160 expanded words exceeded. Use the command line for larger inputs.');
+    const local=optimize(src,'peephole').words;
+    const search=optimize(src,'search').words;
+    const {words:best,proof}=reschedule(src);
+    const quick=prepare(src);
+    for(const candidate of [local,search,best]){
+      const detailed=check(src,candidate),fast=quick(candidate);
+      for(const field of ['blocks','records']){
+        if(detailed[field]!==fast[field]||detailed[field]!==proof[field])throw Error('Equivalence reports disagree.');
+      }
+    }
+    images={Expanded:src,Peephole:local,Search:search,Compact:best};
+    const [read,description]=stimulus();
+    const a=simulate(src,tx,read,200000);
+    trace=simulate(best,tx,read,200000);
+    if(trace.cycles!==a.cycles||trace.fault!==a.fault||trace.txFinal!==a.txFinal||
+      ['rx','oe','value'].some(k=>a[k].some((v,i)=>v!==trace[k][i])))throw Error('The two simulated traces diverged.');
+    $('error').hidden=true;
+    $('error').textContent='';
+    $('inspect').hidden=$('result').hidden=false;
+    $('status').textContent='✓ Both checks passed';
+    $('stats').replaceChildren();
+    for(const name of labels){
+      const row=document.createElement('button');
+      row.value=name;
+      row.onclick=()=>{$('view').value=name;showListing();};
+      row.className='stat';
+      const n=images[name].length;
+      row.innerHTML='<span>'+name+'</span><span class="track"><i class="bar" style="width:'+100*n/src.length+'%"></i></span><b>'+n+'</b>';
+      $('stats').append(row);
+    }
+    $('saving').textContent=(100*(1-best.length/src.length)).toFixed(1)+'% smaller · '+(src.length-best.length)*4+' bytes saved';
+    $('scope').textContent=proof.blocks+' basic block'+(proof.blocks===1?'':'s')+' · '+proof.records+' symbolic records · '+(best.length<=64?best.length+' of 64 words used':'Exceeds the 64-word core');
+    $('summary').textContent=trace.cycles.toLocaleString('en-US')+' clocks · RX 0x'+hex(trace.rx.at(-1))+' · '+(trace.fault?'WAIT TIMEOUT':'HALT');
+    if(wire[which]?.reverse&&!trace.fault){
+      const reversed=trace.rx.at(-1).toString(2).padStart(8,'0').split('').reverse().join('');
+      $('summary').textContent+=' · Decoded 0x'+hex(parseInt(reversed,2));
+    }
+    $('summary').classList.toggle('warn',trace.fault);
+    $('stimulus').textContent=description+(wire[which]?.input!==undefined?' Blue shows synchronized input.':'')+
+      ' Gray dashes show released pins. Both programs produce this trace.';
+    $('zoom').hidden=which!=='ws2812'||$('source').value.replaceAll('\r','')!==protocols.ws2812.replaceAll('\r','');
+    showListing();
+    setWindow(!$('zoom').hidden);
+  }catch(e){clear(e.message);}
+}
+function setWindow(pixelData){
+  first=pixelData?18432:0;
+  end=pixelData?first+24*75:trace.cycles;
+  $('zoom').textContent=pixelData?'Show full frame':'Zoom to 24 bits';
+  $('cursor').min=first;
+  $('cursor').max=end-1;
+  $('cursor').value=first;
+  draw();
+}
+$('zoom').onclick=()=>setWindow(first===0);
+function draw(){
+  if(!trace)return;
+  const canvas=$('wave'),ctx=canvas.getContext('2d');
+  const width=canvas.clientWidth,height=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
+  ctx.scale(dpr,dpr);
+  const n=end-first, t=Number($('cursor').value);
+  const x=i=>50+(width-72)*(i-first)/n;
+  ctx.font='12px Consolas, monospace';
+  ctx.textBaseline='middle';
+  ctx.textAlign='center';
+  const count=Math.min(n,Math.max(2,Math.floor(width/110)));
+  for(let i=0;i<=count;i++){
+    const k=first+Math.round(n*i/count);
+    ctx.fillStyle='#e1e9ee';
+    ctx.fillRect(x(k),6,1,191);
+    ctx.fillStyle='#536b7c';
+    ctx.fillText(k,x(k),211);
+  }
+  function state(row,i){
+    if(row<4)return (trace.oe[i]>>row)&1?(trace.value[i]>>row)&1:
+      row===wire[which]?.input?(trace.pins[i]>>row)&1:2;
+    return (row===4?trace.oe:trace.rx)[i];
+  }
+  for(let row=0;row<6;row++){
+    const y=21+row*32;
+    ctx.fillStyle='#274153';ctx.textAlign='left';
+    ctx.fillText(wire[which]?.lanes[row]||['P0','P1','P2','P3','OE','RX'][row],3,y);
+    ctx.textAlign='center';
+    let start=first, prev=2;
+    while(start<first+n){
+      const v=state(row,start);
+      let end=start+1;
+      while(end<first+n && state(row,end)===v)end++;
+      const a=x(start),b=x(end);
+      if(row<4){
+        const level=bit=>y+(bit===2?0:bit===1?-9:9);
+        ctx.lineWidth=1.8;
+        ctx.strokeStyle=v===2?'#9bafbc':row===wire[which]?.input?'#245cb3':'#006b60';
+        ctx.setLineDash(v===2?[4,4]:[]);
+        ctx.beginPath();
+        ctx.moveTo(a,level(start===first?v:prev));ctx.lineTo(a,level(v));ctx.lineTo(b,level(v));ctx.stroke();
+        ctx.setLineDash([]);
+      }else{
+        ctx.fillStyle=row===4?'#e8eff6':'#dff4ef';
+        ctx.fillRect(a,y-10,Math.max(.5,b-a-1),20);
+        ctx.fillStyle='#244962';
+        if(b-a>25)ctx.fillText(hex(v,row===4?1:2),(a+b)/2,y);
+      }
+      prev=v;start=end;
+    }
+  }
+  ctx.fillStyle='#ce6400';
+  ctx.fillRect(x(t+.5)-.75,5,1.5,192);
+  $('readout').textContent='Cycle '+t+'    IN 0x'+hex(trace.pins[t],1)+'    VALUE 0x'+hex(trace.value[t],1)+'    OE 0x'+hex(trace.oe[t],1)+'    RX 0x'+hex(trace.rx[t]);
+}
+$('wave').onpointermove=e=>{
+  if(!trace)return;
+  const f=(e.offsetX-50)/($('wave').clientWidth-72);
+  $('cursor').value=Math.max(first,Math.min(end-1,first+Math.floor(f*(end-first))));
+  draw();
+};
+$('cursor').oninput=draw;
+$('run').onclick=run;
+$('view').onchange=showListing;
+$('reset').onclick=()=>preset(which);
+$('pins').onchange=run;
+$('tx').onchange=run;
+$('source').oninput=()=>clear('Assembly changed. Choose Optimize & check to update the results.');
+$('source').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run();}};
+window.addEventListener('resize',draw);
+preset('T10');
+function searchTimings(){
+  const panel=$('tunedListing'),results=$('frontier');
+  panel.hidden=true;
+  results.replaceChildren();
+  try{
+    if($('lag').value==='')throw Error('Enter an integer from 0 to 15.');
+    const latestValid=Number($('lag').value);
+    if(!Number.isInteger(latestValid)||latestValid<0||latestValid>15)throw Error('Enter an integer from 0 to 15.');
+    const result=require('./tune').tune({...defaultContract,latestValid});
+    $('feasible').textContent=result.legal+' schedules fit. Choose a result to inspect its code.';
+    for(const x of result.frontier){
+      const button=document.createElement('button');
+      button.textContent=x.size+' words  /  '+(x.rateHz/1e6).toFixed(2)+' MHz  /  '+x.cycles+' clocks per byte frame';
+      button.onclick=()=>{
+        panel.hidden=false;
+        panel.textContent='Low '+x.low+' clocks, high '+x.high+' clocks, sample '+x.offset+
+          ' clocks after the rising edge.\n'+listing(x.words);
+      };
+      results.append(button);
+    }
+  }catch(e){$('feasible').textContent=e.message;}
+}
+$('tune').onclick=searchTimings;
+$('lag').onchange=searchTimings;
+$('lag').value='5';
+searchTimings();
+
+</script>
+</body>
+</html>

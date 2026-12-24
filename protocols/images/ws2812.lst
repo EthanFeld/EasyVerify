@@ -1,0 +1,28 @@
+  0   004001ff   step 512 0 1 lit 0 -
+  1   004001ff   step 512 0 1 lit 0 -
+  2   004057ff   step 512 0 1 lit 0 -   ; repeat last 3 words 11 more times
+  3   04400011   step 18 1 1 lit 0 -
+  4   00680013   step 20 0 1 msb 1 -
+  5   00404e24   step 37 0 1 lit 0 -   ; repeat last 3 words 7 more times
+  6   04400011   step 18 1 1 lit 0 -
+  7   00402238   step 57 0 1 lit 0 -   ; repeat last 2 words 1 more times
+  8   04400025   step 38 1 1 lit 0 -
+  9   00400024   step 37 0 1 lit 0 -
+ 10   04400011   step 18 1 1 lit 0 -
+ 11   00400038   step 57 0 1 lit 0 -
+ 12   04400011   step 18 1 1 lit 0 -
+ 13   00400038   step 57 0 1 lit 0 -
+ 14   04400025   step 38 1 1 lit 0 -
+ 15   00400024   step 37 0 1 lit 0 -
+ 16   04400025   step 38 1 1 lit 0 -
+ 17   0040a224   step 37 0 1 lit 0 -   ; repeat last 6 words 1 more times
+ 18   04400011   step 18 1 1 lit 0 -
+ 19   00400038   step 57 0 1 lit 0 -
+ 20   04400011   step 18 1 1 lit 0 -
+ 21   00400038   step 57 0 1 lit 0 -
+ 22   04400025   step 38 1 1 lit 0 -
+ 23   0040a224   step 37 0 1 lit 0 -   ; repeat last 6 words 1 more times
+ 24   004001ff   step 512 0 1 lit 0 -
+ 25   004001ff   step 512 0 1 lit 0 -
+ 26   004057ff   step 512 0 1 lit 0 -   ; repeat last 3 words 11 more times
+ 27   c0000000   halt

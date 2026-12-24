@@ -1,0 +1,17 @@
+; 8N1 RX on P1, target 115200 baud, 521 clocks/bit at 60 MHz
+; Arm on mark, then detect space. Both waits use synchronized P1.
+wait 1 1 65536
+wait 1 0 65536
+; Verify start center. Each successful WAIT itself takes one clock.
+step 259 0 0
+wait 1 0 1
+step 512 0 0
+step 8 0 0
+; Sample eight LSB-first bits. Reverse the RX byte on the host.
+.times 8
+  step 512 0 0 lit 0 p1
+  step 9 0 0 lit
+.end
+; Stop center must be high. A low level raises the WAIT fault.
+wait 1 1 1
+halt

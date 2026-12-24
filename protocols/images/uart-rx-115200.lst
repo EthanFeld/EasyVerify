@@ -1,0 +1,10 @@
+  0   5800ffff   wait 1 1 65536
+  1   5000ffff   wait 1 0 65536
+  2   00000102   step 259 0 0 lit 0 -
+  3   50000000   wait 1 0 1
+  4   000001ff   step 512 0 0 lit 0 -
+  5   00000007   step 8 0 0 lit 0 -
+  6   000201ff   step 512 0 0 lit 0 p1
+  7   00002e08   step 9 0 0 lit 0 -   ; repeat last 2 words 7 more times
+  8   58000000   wait 1 1 1
+  9   c0000000   halt

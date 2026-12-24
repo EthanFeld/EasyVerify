@@ -1,0 +1,6 @@
+  0   11c00005   step 6 4 7 lit 0 -
+  1   01e00005   step 6 0 7 msb 0 -
+  2   09ec2e02   step 3 2 7 msb 1 p3   ; repeat last 2 words 7 more times
+  3   01c00005   step 6 0 7 lit 0 -
+  4   11c00005   step 6 4 7 lit 0 -
+  5   c0000000   halt

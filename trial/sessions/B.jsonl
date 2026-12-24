@@ -1,0 +1,38 @@
+{"event":"open","id":"T08","utcMs":1798134393728,"symbolic":false}
+{"event":"try","id":"T08","utcMs":1798134403914,"elapsedMs":10186,"eligible":true,"symbolic":false,"source":".times 4\nstep 3 0 7 lsb 1\nstep 4 2 7 lit 0 p3\nstep 2 0 7\n.end\nbranch 3 0 other\n.times 4\nstep 2 4 7 lsb\nwait 3 1 4\nstep 3 6 7 lsb 1 p3\nstep 2 4 7\n.end\nhalt\nother:\n.times 5\nstep 4 0 6 od\nstep 3 2 6 od 1 p3\nstep 2 4 6\n.end\nstep 6 0 0\nhalt\n","words":[30932994,163840003,29378049,2952790025,298844161,2013265923,433848322,297821697,3221225472,28311555,163315714,293619713,5,3221225472],"sizeOK":true,"publicPassed":4,"serviceMs":8}
+{"event":"close","id":"T08","utcMs":1798134407985,"elapsedMs":14257}
+{"event":"open","id":"T06","utcMs":1798134407988,"symbolic":true}
+{"event":"try","id":"T06","utcMs":1798134414031,"elapsedMs":6043,"eligible":true,"symbolic":true,"source":"step 4 8 10\n.times 9\nstep 3 0 10 od\nwait 2 0 4\nstep 3 2 10 od 1 p0\nstep 2 10 10\nwait 2 1 6\nstep 4 8 10 lit 0 p2\n.end\nstep 4 0 0\nhalt\n","words":[578813955,45088770,1610612739,179896322,713031681,1744830469,579055619,3,3221225472],"sizeOK":true,"publicPassed":4,"proof":{"blocks":1,"records":57},"symbolicUs":5578.8,"serviceMs":39}
+{"event":"close","id":"T06","utcMs":1798134417829,"elapsedMs":9841}
+{"event":"open","id":"T03","utcMs":1798134417830,"symbolic":false}
+{"event":"try","id":"T03","utcMs":1798134426559,"elapsedMs":8729,"eligible":true,"symbolic":false,"source":"step 3 12 13\n.times 13\nstep 4 4 13 lsb 1\nstep 5 0 13 lit 1 p1\nstep 2 8 13\nstep 3 12 13 msb\n.end\nstep 7 8 13\nhalt\n","words":[859832322,324534275,55181316,591396865,861960194,591396870,3221225472],"sizeOK":true,"publicPassed":4,"serviceMs":24}
+{"event":"close","id":"T03","utcMs":1798134431382,"elapsedMs":13552}
+{"event":"open","id":"T12","utcMs":1798134431384,"symbolic":true}
+{"event":"try","id":"T12","utcMs":1798134437875,"elapsedMs":6491,"eligible":true,"symbolic":true,"source":".times 4\nstep 2 0 11 lsb 1\nstep 3 2 11\n.end\nwait 2 1 6\nbranch 2 1 other\n.times 4\nstep 4 8 11 msb\nstep 3 10 11 msb 1 p2\nstep 2 8 11\n.end\nstep 3 0 0\nhalt\nother:\n.times 5\nstep 2 0 11 lsb\nwait 2 0 5\nstep 3 2 11 lsb 1 p2\nstep 3 0 11\n.end\nstep 2 8 11\nhalt\n","words":[47710209,180364802,1744830469,2818572297,585105411,720044034,583026177,2,3221225472,47185921,1610612740,182124546,46163970,583008257,3221225472],"sizeOK":true,"publicPassed":4,"proof":{"blocks":3,"records":46},"symbolicUs":1995.2,"serviceMs":21}
+{"event":"close","id":"T12","utcMs":1798134443395,"elapsedMs":12011}
+{"event":"open","id":"T02","utcMs":1798134443398,"symbolic":false}
+{"event":"try","id":"T02","utcMs":1798134449467,"elapsedMs":6069,"eligible":true,"symbolic":false,"source":"step 6 4 6\n.times 12\nstep 4 0 6 od\nstep 3 2 6 od 0 p3\nstep 2 0 6 od 1 p0\nstep 3 4 6\n.end\nstep 5 0 0\nhalt\n","words":[293601285,28311555,162791426,28901377,293631490,4,3221225472],"sizeOK":true,"publicPassed":4,"serviceMs":21}
+{"event":"close","id":"T02","utcMs":1798134454393,"elapsedMs":10995}
+{"event":"open","id":"T10","utcMs":1798134454395,"symbolic":true}
+{"event":"try","id":"T10","utcMs":1798134462048,"elapsedMs":7653,"eligible":true,"symbolic":true,"source":".times 12\nstep 2 0 11 lsb\nstep 3 2 11 lsb 0 p2\nstep 4 2 11 lsb 1 p2\nstep 2 0 11\nstep 3 8 11 lsb\nstep 2 10 11 lsb 0 p2\nstep 3 10 11 lsb 1 p2\nstep 4 8 11\n.end\nhalt\n","words":[47185921,181600258,182124547,46137345,584056834,718471169,718995458,583071235,3221225472],"sizeOK":true,"publicPassed":4,"proof":{"blocks":1,"records":97},"symbolicUs":6796.7,"serviceMs":42}
+{"event":"close","id":"T10","utcMs":1798134466521,"elapsedMs":12126}
+{"event":"open","id":"T07","utcMs":1798134466523,"symbolic":true}
+{"event":"try","id":"T07","utcMs":1798134472842,"elapsedMs":6319,"eligible":true,"symbolic":true,"source":"step 6 8 11\nbranch 2 1 other\n.times 6\nstep 3 0 11 lsb\nstep 4 2 11 lsb 1 p2\nstep 3 0 11\n.end\nhalt\nother:\n.times 6\nstep 2 8 11 msb 1\nstep 3 2 11 lit 0 p2\nstep 2 8 11\n.end\nstep 4 0 0\nhalt\n","words":[583008261,2818572294,47185922,182124547,46156290,3221225472,585629697,180551682,583027201,3,3221225472],"sizeOK":true,"publicPassed":4,"proof":{"blocks":3,"records":41},"symbolicUs":1241.3,"serviceMs":8}
+{"event":"close","id":"T07","utcMs":1798134477443,"elapsedMs":10920}
+{"event":"open","id":"T05","utcMs":1798134477445,"symbolic":false}
+{"event":"try","id":"T05","utcMs":1798134483475,"elapsedMs":6030,"eligible":true,"symbolic":false,"source":"step 6 2 7\n.times 10\nstep 4 0 7 lsb\nwait 3 1 5\nstep 2 4 7 lsb 1 p3\nstep 3 2 7\n.end\nstep 3 0 0\nhalt\n","words":[163577861,30408707,2013265924,299630593,163607042,2,3221225472],"sizeOK":true,"publicPassed":4,"serviceMs":12}
+{"event":"close","id":"T05","utcMs":1798134487231,"elapsedMs":9786}
+{"event":"open","id":"T11","utcMs":1798134487234,"symbolic":false}
+{"event":"try","id":"T11","utcMs":1798134494267,"elapsedMs":7033,"eligible":true,"symbolic":false,"source":"step 5 8 13\n.times 23\nstep 4 0 13 lsb\nstep 5 4 13 lsb 1 p1\nstep 2 0 13\n.end\nstep 4 8 13\nstep 3 12 13 msb 0 p1\nhalt\n","words":[591396868,55574531,324665348,54545409,55574531,324665348,54550017,591396867,862060546,3221225472],"sizeOK":true,"publicPassed":2,"firstFailure":"TX 85 value at tick 262 expected 12 got 13","serviceMs":12}
+{"event":"try","id":"T11","utcMs":1798134508395,"elapsedMs":21161,"eligible":true,"symbolic":false,"source":"step 5 8 13\n.times 23\nstep 4 0 13 lsb\nstep 5 4 13 lsb 1 p1\nstep 2 0 13\n.end\nstep 4 8 13 lit 1\nstep 3 12 13 msb 0 p1\nhalt\n","words":[591396868,55574531,324665348,54545409,55574531,324665348,54550017,591921155,862060546,3221225472],"sizeOK":true,"publicPassed":4,"serviceMs":15}
+{"event":"close","id":"T11","utcMs":1798134512475,"elapsedMs":25241}
+{"event":"open","id":"T09","utcMs":1798134512477,"symbolic":true}
+{"event":"try","id":"T09","utcMs":1798134518278,"elapsedMs":5801,"eligible":true,"symbolic":true,"source":"step 6 0 0\nwait 3 1 7\n.times 11\nstep 2 0 7 msb 1\nstep 3 2 7 msb 0 p3\nstep 4 4 7 lsb\nstep 3 6 7\nstep 2 0 7\n.end\nstep 5 0 0\nhalt\n","words":[5,2013265926,31981569,165937154,298844163,432013314,29398017,4,3221225472],"sizeOK":true,"publicPassed":4,"proof":{"blocks":1,"records":59},"symbolicUs":5097.6,"serviceMs":21}
+{"event":"close","id":"T09","utcMs":1798134522795,"elapsedMs":10318}
+{"event":"open","id":"T04","utcMs":1798134522797,"symbolic":false}
+{"event":"try","id":"T04","utcMs":1798134529774,"elapsedMs":6977,"eligible":true,"symbolic":false,"source":"step 4 8 11\n.times 7\nstep 6 0 11 lsb\nstep 3 2 11 lsb 1 p2\nstep 2 0 11\n.end\nstep 5 4 4\n.times 8\nstep 3 4 12 od\nstep 6 12 12 od 1 p1\nstep 2 4 12\n.end\nstep 7 0 0\nhalt\n","words":[583008259,47185925,182124546,46156801,285212676,321912834,859439109,318787073,6,3221225472],"sizeOK":true,"publicPassed":4,"serviceMs":11}
+{"event":"close","id":"T04","utcMs":1798134534215,"elapsedMs":11418}
+{"event":"open","id":"T01","utcMs":1798134534217,"symbolic":true}
+{"event":"try","id":"T01","utcMs":1798134540060,"elapsedMs":5843,"eligible":true,"symbolic":true,"source":"step 4 8 11\n.times 16\nstep 3 0 11 lsb\nstep 5 2 11 lsb 1 p2\nstep 4 0 11\n.end\nstep 3 8 11\nhalt\n","words":[583008259,47185922,182124548,46161411,583008258,3221225472],"sizeOK":true,"publicPassed":4,"proof":{"blocks":1,"records":51},"symbolicUs":3468.8,"serviceMs":24}
+{"event":"close","id":"T01","utcMs":1798134545479,"elapsedMs":11262}
+{"event":"done","utcMs":1798134545481}

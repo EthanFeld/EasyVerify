@@ -1,0 +1,221 @@
+{
+  "clockHz": 60000000,
+  "programs": {
+    "spi-0-3": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-0-6": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 257,
+      "faults": 0
+    },
+    "spi-0-30": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-0-512": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-1-3": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-1-6": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 257,
+      "faults": 0
+    },
+    "spi-1-30": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-1-512": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-2-3": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-2-6": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 257,
+      "faults": 0
+    },
+    "spi-2-30": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-2-512": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-3-3": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-3-6": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 257,
+      "faults": 0
+    },
+    "spi-3-30": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "spi-3-512": {
+      "expanded": 28,
+      "compact": 7,
+      "cases": 5,
+      "faults": 0
+    },
+    "tx-9600": {
+      "expanded": 144,
+      "compact": 23,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-9600": {
+      "expanded": 129,
+      "compact": 33,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-19200": {
+      "expanded": 78,
+      "compact": 14,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-19200": {
+      "expanded": 72,
+      "compact": 16,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-38400": {
+      "expanded": 45,
+      "compact": 11,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-38400": {
+      "expanded": 43,
+      "compact": 13,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-57600": {
+      "expanded": 34,
+      "compact": 10,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-57600": {
+      "expanded": 34,
+      "compact": 12,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-115200": {
+      "expanded": 23,
+      "compact": 9,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-115200": {
+      "expanded": 24,
+      "compact": 10,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-230400": {
+      "expanded": 12,
+      "compact": 5,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-230400": {
+      "expanded": 15,
+      "compact": 8,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-460800": {
+      "expanded": 12,
+      "compact": 5,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-460800": {
+      "expanded": 15,
+      "compact": 8,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-921600": {
+      "expanded": 12,
+      "compact": 5,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-921600": {
+      "expanded": 15,
+      "compact": 8,
+      "cases": 267,
+      "faults": 2
+    },
+    "tx-1000000": {
+      "expanded": 12,
+      "compact": 5,
+      "cases": 256,
+      "faults": 0
+    },
+    "rx-1000000": {
+      "expanded": 15,
+      "compact": 8,
+      "cases": 267,
+      "faults": 2
+    },
+    "rx-short-timeout": {
+      "expanded": 24,
+      "compact": 10,
+      "cases": 3,
+      "faults": 2
+    }
+  },
+  "cases": 5798,
+  "cycles": 69937260,
+  "rtl": {
+    "cases": 1101,
+    "cycles": 601341
+  }
+}

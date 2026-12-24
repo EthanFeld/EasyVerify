@@ -1,0 +1,13 @@
+; Request pulse. Wait for ready on p2 then choose pulse width with p3.
+step 10 0 1
+wait 2 1 100
+branch 3 1 long
+step 3 1 1
+step 4 1 1
+step 10 0 1
+halt
+long:
+step 3 1 1
+step 14 1 1
+step 10 0 1
+halt

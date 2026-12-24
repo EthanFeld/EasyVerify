@@ -1,0 +1,57 @@
+; Single TAP, USER1, six-bit IR, eight-bit read/write DR
+; P0 TDI, P1 TCK, P2 TMS, P3 TDO. TCK = 5 MHz at 60 MHz.
+; Five reset clocks, then Idle
+.times 5
+step 6 4 7
+step 6 6 7
+.end
+step 6 0 7
+step 6 2 7
+; Select DR, Select IR, Capture IR, Shift IR
+step 6 4 7
+step 6 6 7
+step 6 4 7
+step 6 6 7
+step 6 0 7
+step 6 2 7
+step 6 0 7
+step 6 2 7
+; Shift instruction LSB first, exit on bit 5
+step 6 0 7
+step 6 2 7
+step 6 1 7
+step 6 3 7
+step 6 0 7
+step 6 2 7
+step 6 0 7
+step 6 2 7
+step 6 0 7
+step 6 2 7
+step 6 4 7
+step 6 6 7
+; Update IR, Idle, Select DR, Capture DR, Shift DR
+step 6 4 7
+step 6 6 7
+step 6 0 7
+step 6 2 7
+step 6 4 7
+step 6 6 7
+step 6 0 7
+step 6 2 7
+step 6 0 7
+step 6 2 7
+; Shift TX into TDI and sample TDO on rising TCK
+.times 7
+step 6 0 7 lsb
+step 6 2 7 lsb 1 p3
+.end
+; Last bit enters Exit1 DR
+step 6 4 7 lsb
+step 6 6 7 lsb 1 p3
+; Update DR, Idle, park TCK low
+step 6 4 7
+step 6 6 7
+step 6 0 7
+step 6 2 7
+step 6 0 7
+halt

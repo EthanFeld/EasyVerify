@@ -1,0 +1,61 @@
+; 60 MHz nominal, 100 kHz I2C write. Compile with build.js.
+; P0 SDA, P1 SCL, external pull-ups. Use a free single-controller bus.
+; TX = data byte
+; START
+wait 1 1 6000
+wait 0 1 6000
+step 320 0 0
+step 284 0 1
+step 20 0 3
+; Send 0x80
+step 296 0 2
+step 1 0 0
+wait 1 1 6000
+step 280 0 0
+step 20 0 2
+.times 7
+step 296 0 3
+step 1 0 1
+wait 1 1 6000
+step 280 0 1
+step 20 0 3
+.end
+; Release SDA, then check target ACK while SCL is high
+step 296 0 2
+step 1 0 0
+wait 1 1 6000
+step 280 0 0
+branch 0 1 nack
+step 20 0 2
+; Send TX
+.times 8
+step 296 0 2 od
+step 1 0 0 od
+wait 1 1 6000
+step 280 0 0 od
+step 20 0 2 od 1
+.end
+; Release SDA, then check target ACK while SCL is high
+step 296 0 2
+step 1 0 0
+wait 1 1 6000
+step 280 0 0
+branch 0 1 nack
+step 20 0 2
+; STOP
+step 296 0 3
+step 1 0 1
+wait 1 1 6000
+step 280 0 1
+step 320 0 0
+halt
+nack:
+; STOP
+step 20 0 2
+step 296 0 3
+step 1 0 1
+wait 1 1 6000
+step 280 0 1
+step 320 0 0
+wait 1 0 1
+halt

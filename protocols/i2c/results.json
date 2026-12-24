@@ -1,0 +1,83 @@
+{
+  "nominalHz": 60000000,
+  "cases": 1730,
+  "cycles": 17798556,
+  "examples": [
+    {
+      "name": "write-100.ev",
+      "words": 46,
+      "cases": 282,
+      "nominal": {
+        "cycles": 12329,
+        "minLow": 316,
+        "minHigh": 284,
+        "minPeriod": 600,
+        "maxPeriod": 601
+      }
+    },
+    {
+      "name": "read-100.ev",
+      "words": 38,
+      "cases": 281,
+      "nominal": {
+        "cycles": 12328,
+        "minLow": 316,
+        "minHigh": 284,
+        "minPeriod": 600,
+        "maxPeriod": 601
+      }
+    },
+    {
+      "name": "combined-100.ev",
+      "words": 64,
+      "cases": 302,
+      "nominal": {
+        "cycles": 24070,
+        "minLow": 316,
+        "minHigh": 284,
+        "minPeriod": 600,
+        "maxPeriod": 920
+      }
+    },
+    {
+      "name": "write-400.ev",
+      "words": 46,
+      "cases": 282,
+      "nominal": {
+        "cycles": 3115,
+        "minLow": 90,
+        "minHigh": 60,
+        "minPeriod": 150,
+        "maxPeriod": 151
+      }
+    },
+    {
+      "name": "read-400.ev",
+      "words": 38,
+      "cases": 281,
+      "nominal": {
+        "cycles": 3114,
+        "minLow": 90,
+        "minHigh": 60,
+        "minPeriod": 150,
+        "maxPeriod": 151
+      }
+    },
+    {
+      "name": "combined-400.ev",
+      "words": 64,
+      "cases": 302,
+      "nominal": {
+        "cycles": 6086,
+        "minLow": 90,
+        "minHigh": 60,
+        "minPeriod": 150,
+        "maxPeriod": 250
+      }
+    }
+  ],
+  "icarus": {
+    "cases": 62,
+    "cycles": 596544
+  }
+}

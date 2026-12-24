@@ -1,0 +1,9 @@
+; 32 pulses with a live sample on p2 every 12 clocks.
+; Each group runs through all eight bits of TX, LSB first.
+.times 32
+  step 3 0 3 lsb
+  step 1 2 3 lsb 0 p2
+  step 4 2 3 lsb 1
+  step 4 0 3
+.end
+halt

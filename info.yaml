@@ -1,0 +1,41 @@
+# Adapted from the Tiny Tapeout IHP Verilog project template.
+project:
+  title: "EasyVerify"
+  author: "Ethan Feldman"
+  discord: ""
+  description: "A four-pin protocol engine with reloadable firmware and a cycle-exact optimizing assembler"
+  language: "Verilog"
+  clock_hz: 60000000
+  tiles: "8x4"
+  top_module: "tt_um_easyverify"
+  source_files:
+    - "ev_core.v"
+    - "tt_um_easyverify.v"
+
+pinout:
+  ui[0]: "Payload bit 0"
+  ui[1]: "Payload bit 1"
+  ui[2]: "Payload bit 2"
+  ui[3]: "Payload bit 3"
+  ui[4]: "Payload bit 4"
+  ui[5]: "Payload bit 5"
+  ui[6]: "Payload bit 6"
+  ui[7]: "Payload bit 7"
+  uo[0]: "RX0 / phase0"
+  uo[1]: "RX1 / phase1"
+  uo[2]: "RX2 / echo"
+  uo[3]: "RX3 / load error"
+  uo[4]: "RX4 / ready"
+  uo[5]: "RX5 / timeout"
+  uo[6]: "RX6 / done"
+  uo[7]: "RX7 / running"
+  uio[0]: "P0 data"
+  uio[1]: "P1 clock or data"
+  uio[2]: "P2 control or data"
+  uio[3]: "P3 input or data"
+  uio[4]: "Status select"
+  uio[5]: "Command bit 0"
+  uio[6]: "Command bit 1"
+  uio[7]: "Host request"
+
+yaml_version: 6

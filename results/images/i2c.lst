@@ -1,0 +1,16 @@
+  0   0000012b   step 300 0 0 lit 0 -
+  1   0040012b   step 300 0 1 lit 0 -
+  2   00b0012b   step 300 0 2 od 0 -
+  3   00300000   step 1 0 0 od 0 -
+  4   58000257   wait 1 1 600
+  5   00386f2b   step 300 0 0 od 1 -   ; repeat last 4 words 7 more times
+  6   0080012b   step 300 0 2 lit 0 -
+  7   00000000   step 1 0 0 lit 0 -
+  8   58000257   wait 1 1 600
+  9   0001012b   step 300 0 0 lit 0 p0
+ 10   00c0012b   step 300 0 3 lit 0 -
+ 11   00400000   step 1 0 1 lit 0 -
+ 12   58000257   wait 1 1 600
+ 13   0040012b   step 300 0 1 lit 0 -
+ 14   0000012b   step 300 0 0 lit 0 -
+ 15   c0000000   halt

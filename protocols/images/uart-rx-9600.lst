@@ -1,0 +1,33 @@
+  0   5800ffff   wait 1 1 65536
+  1   5000ffff   wait 1 0 65536
+  2   00000bff   step 512 0 0 lit 0 -   ; repeat last 1 words 5 more times
+  3   00000033   step 52 0 0 lit 0 -
+  4   50000000   wait 1 0 1
+  5   000017ff   step 512 0 0 lit 0 -   ; repeat last 1 words 11 more times
+  6   00000068   step 105 0 0 lit 0 -
+  7   000201ff   step 512 0 0 lit 0 p1
+  8   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+  9   00000069   step 106 0 0 lit 0 -
+ 10   000201ff   step 512 0 0 lit 0 p1
+ 11   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 12   00000069   step 106 0 0 lit 0 -
+ 13   000201ff   step 512 0 0 lit 0 p1
+ 14   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 15   00000069   step 106 0 0 lit 0 -
+ 16   000201ff   step 512 0 0 lit 0 p1
+ 17   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 18   00000069   step 106 0 0 lit 0 -
+ 19   000201ff   step 512 0 0 lit 0 p1
+ 20   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 21   00000069   step 106 0 0 lit 0 -
+ 22   000201ff   step 512 0 0 lit 0 p1
+ 23   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 24   00000069   step 106 0 0 lit 0 -
+ 25   000201ff   step 512 0 0 lit 0 p1
+ 26   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 27   00000069   step 106 0 0 lit 0 -
+ 28   000201ff   step 512 0 0 lit 0 p1
+ 29   000015ff   step 512 0 0 lit 0 -   ; repeat last 1 words 10 more times
+ 30   00000069   step 106 0 0 lit 0 -
+ 31   58000000   wait 1 1 1
+ 32   c0000000   halt

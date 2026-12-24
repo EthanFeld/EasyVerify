@@ -1,0 +1,9 @@
+  0   22800003   step 4 8 10 lit 0 -
+  1   02b00002   step 3 0 10 od 0 -
+  2   60000003   wait 2 0 4
+  3   0ab90002   step 3 2 10 od 1 p0
+  4   2a800001   step 2 10 10 lit 0 -
+  5   68000005   wait 2 1 6
+  6   2283b003   step 4 8 10 lit 0 p2   ; repeat last 6 words 8 more times
+  7   00000003   step 4 0 0 lit 0 -
+  8   c0000000   halt

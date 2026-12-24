@@ -1,0 +1,11 @@
+  0   22c00005   step 6 8 11 lit 0 -
+  1   a8000006   branch 2 1 @6
+  2   02d00002   step 3 0 11 lsb 0 -
+  3   0ad30003   step 4 2 11 lsb 0 p2
+  4   02c84a02   step 3 0 11 lit 1 -   ; repeat last 3 words 5 more times
+  5   c0000000   halt
+  6   22e80001   step 2 8 11 msb 1 -
+  7   0ac30002   step 3 2 11 lit 0 p2
+  8   22c04a01   step 2 8 11 lit 0 -   ; repeat last 3 words 5 more times
+  9   00000003   step 4 0 0 lit 0 -
+ 10   c0000000   halt

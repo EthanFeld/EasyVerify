@@ -1,0 +1,64 @@
+  0   5800176f   wait 1 1 6000
+  1   4800176f   wait 0 1 6000
+  2   00000063   step 100 0 0 lit 0 -
+  3   0040003b   step 60 0 1 lit 0 -
+  4   00c00013   step 20 0 3 lit 0 -
+  5   00b00045   step 70 0 2 od 0 -
+  6   00300000   step 1 0 0 od 0 -
+  7   5800176f   wait 1 1 6000
+  8   00300037   step 56 0 0 od 0 -
+  9   00b88e13   step 20 0 2 od 1 -   ; repeat last 5 words 7 more times
+ 10   00800045   step 70 0 2 lit 0 -
+ 11   00000000   step 1 0 0 lit 0 -
+ 12   5800176f   wait 1 1 6000
+ 13   00000037   step 56 0 0 lit 0 -
+ 14   88000038   branch 0 1 @56
+ 15   00c00059   step 90 0 3 lit 0 -
+ 16   00400000   step 1 0 1 lit 0 -
+ 17   5800176f   wait 1 1 6000
+ 18   00406e37   step 56 0 1 lit 0 -   ; repeat last 4 words 7 more times
+ 19   00c00013   step 20 0 3 lit 0 -
+ 20   00800045   step 70 0 2 lit 0 -
+ 21   00000000   step 1 0 0 lit 0 -
+ 22   5800176f   wait 1 1 6000
+ 23   00000037   step 56 0 0 lit 0 -
+ 24   88000038   branch 0 1 @56
+ 25   00800059   step 90 0 2 lit 0 -
+ 26   00000000   step 1 0 0 lit 0 -
+ 27   5800176f   wait 1 1 6000
+ 28   0000005f   step 96 0 0 lit 0 -
+ 29   0040003b   step 60 0 1 lit 0 -
+ 30   00c00013   step 20 0 3 lit 0 -
+ 31   00b00045   step 70 0 2 od 0 -
+ 32   00300000   step 1 0 0 od 0 -
+ 33   5800176f   wait 1 1 6000
+ 34   00300037   step 56 0 0 od 0 -
+ 35   00b88c13   step 20 0 2 od 1 -   ; repeat last 5 words 6 more times
+ 36   00800059   step 90 0 2 lit 0 -
+ 37   00000000   step 1 0 0 lit 0 -
+ 38   5800176f   wait 1 1 6000
+ 39   00006237   step 56 0 0 lit 0 -   ; repeat last 4 words 1 more times
+ 40   88000038   branch 0 1 @56
+ 41   00800059   step 90 0 2 lit 0 -
+ 42   00000000   step 1 0 0 lit 0 -
+ 43   5800176f   wait 1 1 6000
+ 44   00010037   step 56 0 0 lit 0 p0
+ 45   00800059   step 90 0 2 lit 0 -
+ 46   00006e00   step 1 0 0 lit 0 -   ; repeat last 4 words 7 more times
+ 47   5800176f   wait 1 1 6000
+ 48   00000037   step 56 0 0 lit 0 -
+ 49   00800013   step 20 0 2 lit 0 -
+ 50   00c00045   step 70 0 3 lit 0 -
+ 51   00400000   step 1 0 1 lit 0 -
+ 52   5800176f   wait 1 1 6000
+ 53   00400037   step 56 0 1 lit 0 -
+ 54   00000063   step 100 0 0 lit 0 -
+ 55   c0000000   halt
+ 56   00800013   step 20 0 2 lit 0 -
+ 57   00c00045   step 70 0 3 lit 0 -
+ 58   00400000   step 1 0 1 lit 0 -
+ 59   5800176f   wait 1 1 6000
+ 60   00400037   step 56 0 1 lit 0 -
+ 61   00000063   step 100 0 0 lit 0 -
+ 62   50000000   wait 1 0 1
+ 63   c0000000   halt

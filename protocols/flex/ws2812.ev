@@ -1,0 +1,50 @@
+; WS2812B-V5/W, P0 DIN, one pixel at 60 MHz
+; Reset low for 307.2 us before sending GRB, MSB first
+.times 36
+step 512 0 1
+.end
+; Green = runtime TX. Hold high 18 ticks, extend by 20 if TX[7] is set.
+.times 8
+step 18 1 1
+step 20 0 1 msb 1
+step 37 0 1
+.end
+; Red = 38
+step 18 1 1
+step 57 0 1
+step 18 1 1
+step 57 0 1
+step 38 1 1
+step 37 0 1
+step 18 1 1
+step 57 0 1
+step 18 1 1
+step 57 0 1
+step 38 1 1
+step 37 0 1
+step 38 1 1
+step 37 0 1
+step 18 1 1
+step 57 0 1
+; Blue = 201
+step 38 1 1
+step 37 0 1
+step 38 1 1
+step 37 0 1
+step 18 1 1
+step 57 0 1
+step 18 1 1
+step 57 0 1
+step 38 1 1
+step 37 0 1
+step 18 1 1
+step 57 0 1
+step 18 1 1
+step 57 0 1
+step 38 1 1
+step 37 0 1
+; Latch frame and remain low
+.times 36
+step 512 0 1
+.end
+halt

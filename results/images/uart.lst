@@ -1,0 +1,9 @@
+  0   044001ff   step 512 1 1 lit 0 -
+  1   04400008   step 9 1 1 lit 0 -
+  2   004001ff   step 512 0 1 lit 0 -
+  3   00400008   step 9 0 1 lit 0 -
+  4   005001ff   step 512 0 1 lsb 0 -
+  5   00582e08   step 9 0 1 lsb 1 -   ; repeat last 2 words 7 more times
+  6   044001ff   step 512 1 1 lit 0 -
+  7   04400008   step 9 1 1 lit 0 -
+  8   c0000000   halt

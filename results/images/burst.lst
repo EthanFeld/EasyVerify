@@ -1,0 +1,7 @@
+  0   00d00002   step 3 0 3 lsb 0 -
+  1   08d30004   step 5 2 3 lsb 0 p2
+  2   00c80003   step 4 0 3 lit 1 -
+  3   00d00002   step 3 0 3 lsb 0 -
+  4   08d30004   step 5 2 3 lsb 0 p2
+  5   00c8be03   step 4 0 3 lit 1 -   ; repeat last 6 words 15 more times
+  6   c0000000   halt

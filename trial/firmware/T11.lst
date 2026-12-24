@@ -1,0 +1,10 @@
+  0   23480004   step 5 8 13 lit 1 -
+  1   03600003   step 4 0 13 msb 0 -
+  2   13620004   step 5 4 13 msb 0 p1
+  3   03484c01   step 2 0 13 lit 1 -   ; repeat last 3 words 6 more times
+  4   03600003   step 4 0 13 msb 0 -
+  5   13620004   step 5 4 13 msb 0 p1
+  6   03485e01   step 2 0 13 lit 1 -   ; repeat last 3 words 15 more times
+  7   23400003   step 4 8 13 lit 0 -
+  8   33620002   step 3 12 13 msb 0 p1
+  9   c0000000   halt

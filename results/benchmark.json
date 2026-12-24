@@ -1,0 +1,128 @@
+{
+  "runtime": "v22.14.0",
+  "platform": "win32",
+  "unit": "microseconds",
+  "rounds": 9,
+  "programs": {
+    "burst": {
+      "expanded": 129,
+      "peephole": 7,
+      "search": 7,
+      "candidates": 5108,
+      "blocks": 1,
+      "records": 97,
+      "checkUs": 230.84,
+      "sweepUs": 15240.3,
+      "buildUs": 16059.75
+    },
+    "i2c": {
+      "expanded": 44,
+      "peephole": 16,
+      "search": 16,
+      "candidates": 183,
+      "blocks": 1,
+      "records": 44,
+      "checkUs": 72.19,
+      "sweepUs": 101373.5,
+      "buildUs": 2340.17
+    },
+    "pulse": {
+      "expanded": 11,
+      "peephole": 9,
+      "search": 9,
+      "candidates": 31,
+      "blocks": 3,
+      "records": 9,
+      "checkUs": 30.1,
+      "sweepUs": 7303.3,
+      "buildUs": 307.93
+    },
+    "rz": {
+      "expanded": 17,
+      "peephole": 5,
+      "search": 3,
+      "candidates": 190,
+      "blocks": 1,
+      "records": 17,
+      "checkUs": 21.84,
+      "sweepUs": 3741.1,
+      "buildUs": 809.36
+    },
+    "spi": {
+      "expanded": 28,
+      "peephole": 6,
+      "search": 6,
+      "candidates": 281,
+      "blocks": 1,
+      "records": 20,
+      "checkUs": 36.85,
+      "sweepUs": 4184.3,
+      "buildUs": 1826.61
+    },
+    "uart": {
+      "expanded": 23,
+      "peephole": 9,
+      "search": 9,
+      "candidates": 179,
+      "blocks": 1,
+      "records": 12,
+      "checkUs": 31.31,
+      "sweepUs": 67602.6,
+      "buildUs": 888.09
+    }
+  },
+  "tuner": {
+    "attempted": 288,
+    "legal": 162,
+    "frontier": [
+      {
+        "low": 6,
+        "high": 3,
+        "offset": 0,
+        "period": 9,
+        "cycles": 91,
+        "slack": {
+          "low": 3,
+          "high": 0,
+          "setup": 0,
+          "hold": 2
+        },
+        "rateHz": 6666666.666666667,
+        "size": 6,
+        "words": [
+          297795589,
+          31457285,
+          166473218,
+          29360133,
+          297795589,
+          3221225472
+        ]
+      },
+      {
+        "low": 3,
+        "high": 4,
+        "offset": 3,
+        "period": 7,
+        "cycles": 75,
+        "slack": {
+          "low": 0,
+          "high": 1,
+          "setup": 0,
+          "hold": 0
+        },
+        "rateHz": 8571428.57142857,
+        "size": 7,
+        "words": [
+          297795589,
+          31457282,
+          165675010,
+          166481408,
+          29360133,
+          297795589,
+          3221225472
+        ]
+      }
+    ],
+    "searchUs": 210400.7
+  }
+}

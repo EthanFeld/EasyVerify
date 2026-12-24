@@ -1,0 +1,28 @@
+{
+  "version": "Yosys 0.66+228 (git sha1 95b5e4360, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)",
+  "proof": [
+    "PASS 38 transition assertions",
+    "PASS coverage witness reached release and restart after a WAIT fault"
+  ],
+  "genericCells": 12714,
+  "cells": {
+    "$_ANDNOT_": 145,
+    "$_AND_": 1653,
+    "$_DFFE_PP_": 3985,
+    "$_DFF_P_": 2,
+    "$_MUX_": 2151,
+    "$_NAND_": 2158,
+    "$_NOR_": 248,
+    "$_NOT_": 23,
+    "$_ORNOT_": 1234,
+    "$_OR_": 867,
+    "$_SDFFCE_PN1P_": 1,
+    "$_SDFFE_PP0P_": 128,
+    "$_SDFF_PN0_": 11,
+    "$_SDFF_PP0_": 12,
+    "$_XNOR_": 46,
+    "$_XOR_": 48,
+    "$scopeinfo": 2
+  },
+  "genericNetlistTest": "PASS host: loader, handshake, TX/RX, repeat, WAIT, branch, abort, overflow, invalid images, recovery"
+}
