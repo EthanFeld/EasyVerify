@@ -34,7 +34,7 @@ Replace `images` with a suite from the table to run other checks. [Replay workfl
 
 The [official Tiny Tapeout flow](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) passed GDS, precheck and gate-level simulation on this revision. The [extracted reports](https://github.com/EthanFeld/EasyVerify/actions/runs/51669770922) show 40.04% core utilization with worst setup slack of +1.900 ns and worst hold slack of +0.081 ns across three corners at the 60 MHz target. There were no slew violations. Net690 reached 0.3134 pF against a 0.3000 pF limit, and ten nets exceeded the fanout target of eight. Four were clock nets and six included antenna protection cells. These are open electrical warnings even though timing and the official checks passed.
 
-All five jobs passed in the [functional replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51676454059) using [this audit revision](https://github.com/EthanFeld/EasyVerify/tree/5f9527e2d31f1b9811cfd1d3948dd37a24f6241a).
+All five jobs passed in the [active-response replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51678749040) using [audit revision a8673c0](https://github.com/EthanFeld/EasyVerify/tree/a8673c0b57286df53c2f83d889f3a28a1e032a6c).
 
 | Test | RTL and routed results |
 |---|---|
@@ -44,7 +44,7 @@ All five jobs passed in the [functional replay](https://github.com/EthanFeld/Eas
 | Paired UART | Seven cases over 100,621 execution clocks and a mid-frame abort and reuse check |
 | Two-chip SPI | 256 full-duplex exchanges at each of 1 and 2 MHz, plus two injected faults and recovery at each rate |
 
-The initial all-image trace used constant high inputs for MISO on the SPI controller images and TDO on JTAG. UART TX and WS2812 ran with passive peers. This check establishes agreement on these inputs. See the [protocol tests](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e/protocols) for separate checks of wire behavior.
+In the [earlier comparison](https://github.com/EthanFeld/EasyVerify/actions/runs/51676454059), constant-high MISO and TDO inputs could have hidden sampling mistakes. In the active-response test all four SPI controllers received 0x96, JTAG returned 0xD2 before host bit reversal, and the pin decoders rejected all 17 deliberately corrupted captures. See the [image log](https://github.com/EthanFeld/EasyVerify/actions/runs/51678749040/job/159748703710) and the [separate protocol tests](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e/protocols).
 
 | Artifact | SHA-256 |
 |---|---|
