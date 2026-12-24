@@ -13,8 +13,8 @@ permissions:
   actions: read
 
 env:
-  SOURCE_REVISION: 2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e
-  GDS_RUN: '51646662291'
+  SOURCE_REVISION: 8be93a1f1a532704a568357aac030dfba3a0fcaa
+  GDS_RUN: '51669989237'
 
 jobs:
   compare:
