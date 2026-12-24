@@ -12,7 +12,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: GDS_logs
-          run-id: 51645441726
+          run-id: 51646662291
           github-token: ${{ github.token }}
           path: reports
       - name: Inspect extracted timing and design rule limits
@@ -27,12 +27,28 @@ jobs:
                                  "design__die__area","design__core__area","design__instance__utilization",
                                  "design__instance__area","design__lvs_error","magic__drc_error")):
                   print(key, value)
+          import re, statistics
+          violations = set()
           for path in sorted(root.rglob("*-openroad-stapostpnr/*/checks.rpt")):
               print(path)
-              lines = path.read_text().splitlines()
-              for i, line in enumerate(lines):
-                  if "VIOLATED" in line or "max capacitance" in line.lower():
-                      print(*lines[max(i-3, 0):i+6], sep="\n")
-              if len(lines)<100:
-                  print(*lines, sep="\n")
+              for line in path.read_text().splitlines():
+                  if "(VIOLATED)" in line:
+                      print(line)
+                      violations.add(line.split()[0].split("/")[0])
+          netlist = next(root.rglob("final/nl/*.nl.v")).read_text()
+          lengths = list(csv.reader(next(root.rglob("wire_lengths.csv")).open()))
+          print("Wire report starts with", lengths[:3])
+          defdata = next(root.rglob("final/def/*.def")).read_text().split("\nNETS ")[-1]
+          for instance in sorted(violations):
+              m = re.search(r"(\w+)\s+" + re.escape(instance) + r"\s*\([^;]+;", netlist)
+              if not m:
+                  continue
+              print("Driver", " ".join(m.group().split())[:240])
+              pin = re.search(r"\.X\(([^)]+)\)",m.group())
+              if pin:
+                  net = pin.group(1).strip()
+                  print("Length",next((item for item in lengths if item[0].strip()==net), "unknown"))
+                  row = re.search(r"^\s*-\s+"+re.escape(net)+r"\s+([^;]+);",defdata,re.MULTILINE)
+                  if row:
+                      print("Loads", " ".join(row.group(1).split("+")[0].split())[:360])
           PY
