@@ -18,8 +18,13 @@ const mapped = netlist && [
   path.resolve(netlist)
 ];
 function command(program, args, cwd) {
-  return execFileSync(program, args, {cwd, encoding:'utf8', maxBuffer:96*1024*1024,
-    timeout:3600000, windowsHide:true});
+  try {
+    return execFileSync(program, args, {cwd, encoding:'utf8', maxBuffer:96*1024*1024,
+      timeout:3600000, windowsHide:true});
+  } catch (e) {
+    // A complete trace can take megabytes. Preserve the failing end.
+    throw new Error(e.message+'\n'+String(e.stdout || '').slice(-900));
+  }
 }
 function bench(name, file, params = [], cwd = base) {
   function simulate(sources) {
@@ -51,6 +56,8 @@ try {
     const text = fs.readFileSync(source, 'utf8');
     const manifest = JSON.parse(fs.readFileSync(path.join(images,'manifest.json')));
     assert.equal(manifest.length,17);
+    const names = manifest.map(entry=>entry.image.replace(/\.bin$/,''));
+    assert.equal(new Set(names).size, names.length, 'duplicate firmware image');
     for (const entry of manifest) {
       const hex = entry.image.replace(/\.bin$/, '.hex');
       assert(text.includes('exercise("'+hex.slice(0,-4)+'",'+entry.words+','), 'missing stimulus for ' + hex);
@@ -62,9 +69,10 @@ try {
     }
     const lines = bench('tb_images',source);
     const done = lines.filter(l => l.startsWith('IMAGE '));
-    assert.equal(done.length, manifest.length);
+    assert.deepEqual(done.map(s=>s.split(' ')[1]).sort(), names.sort(), 'firmware coverage');
     for (const line of done) console.log(line);
     const trace = lines.filter(l=>l.startsWith('TRACE '));
+    require('./decode')(base,lines);
     assert(trace.length > 100000);
     assert(lines.includes('PASS '+manifest.length+' firmware images, '+trace.length+' pin trace clocks'));
   } else if (suite === 'pins') {

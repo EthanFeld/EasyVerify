@@ -6,6 +6,7 @@ on:
       - .github/workflows/replay.yaml
       - tb_images.v
       - replay.js
+      - decode.js
 
 permissions:
   contents: read

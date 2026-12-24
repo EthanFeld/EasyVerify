@@ -15,6 +15,8 @@ This branch holds additional checks for Tiny Tapeout artifacts. The design remai
 | `duplex` | Seven UART cases and mid-frame abort with the distributed 115200-baud images. The bench checks every active clock. The runner checks cycle counts, fault types and healthy raw receive bytes against the recorded peer data. |
 | `spi1`, `spi2` | Two copies of each implementation exchange all 256 byte pairs selected by a permutation at each nominal SCLK rate, 1 or 2 MHz. Both test early deselection and a stopped clock before clean exchanges. The two endpoint clocks differ. |
 
+[Pin decoders](decode.js) check the observed outputs against the protocol as well as comparing implementations. The current image bench returns a changing MISO byte (0x96) in all four controller modes and a USER1 response (0x4B, raw 0xD2) during the JTAG scan. The decoder measures both SPI directions, UART frames, I²C transactions including ACK ownership and repeated START, JTAG state transitions and LED pulse widths. It reuses the design's UART, TAP and pixel peer models. Each image has a negative control. After checking the clean capture it flips one bit in a copy of the captured data and checks that the decoder rejects the change. The change does not reach the simulated design. The runner also rejects duplicate, missing or unexpected firmware names.
+
 Only the `images` suite emits a full per-clock trace. The other suites check their own assertions and compare result lines between implementations. A successful comparison shows agreement on these stimuli. Shared RTL and firmware errors can survive a comparison, so the suites also check expected values and independent peer behavior. The models are functional and use no SDF delays. The separate static timing reports supply setup and hold margins. No measurement here characterizes fabricated hardware.
 
 ## Reproduce
@@ -42,9 +44,13 @@ All five jobs passed in the [functional replay](https://github.com/EthanFeld/Eas
 | Paired UART | Seven cases over 100,621 execution clocks and a mid-frame abort and reuse check |
 | Two-chip SPI | 256 full-duplex exchanges at each of 1 and 2 MHz, plus two injected faults and recovery at each rate |
 
-The all-image trace uses constant high inputs for MISO on the SPI controller images and TDO on JTAG. UART TX and WS2812 run with passive peers. This check establishes agreement on these inputs. See the [protocol tests](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e/protocols) for separate checks of wire behavior.
+The initial all-image trace used constant high inputs for MISO on the SPI controller images and TDO on JTAG. UART TX and WS2812 ran with passive peers. This check establishes agreement on these inputs. See the [protocol tests](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e/protocols) for separate checks of wire behavior.
 
 | Artifact | SHA-256 |
 |---|---|
 | `tt_submission` ZIP | `3d7befd6e38b475723e61e0eaa1dc2988065564f108262767683996c3fe41fc0` |
 | Routed `tt_um_easyverify.v` | `2427063fb6092ac4386f6b3a51575b63741fb4c9d1e055d20e6d66abea5b4134` |
+
+## Offline demo
+
+[Chrome run 51678186031](https://github.com/EthanFeld/EasyVerify/actions/runs/51678186031) loaded the self-contained HTML file for `2955e4d` with network access disabled. [The test](workbench.js) checked the 151-to-9-word example, listing selection, SPI mode 3, UART timeout and recovery, invalid assembly and reset. The waveform canvas painted and the page stayed within its viewport at 320, 390, 851 and 1440 CSS pixels. The run includes a screenshot at each width. To repeat locally, install Chrome, Node 22 and `playwright-core@1.56.1` in this audit checkout. Run `node workbench.js /path/to/design/demo/EasyVerify.html`.

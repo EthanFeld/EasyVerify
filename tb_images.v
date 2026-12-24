@@ -6,7 +6,8 @@
 module tb_images;
     localparam [1:0] CLEAR=0, PUSH=1, RUN=2, ABORT=3;
     localparam PASSIVE=0, UART=1, COMBINED=2, READ_BYTE=3, WRITE_BYTE=4, TARGET=5;
-    localparam [7:0] PEER=8'h96;
+    localparam SPI0=6, SPI1=7, SPI2=8, SPI3=9, JTAG=10;
+    localparam [7:0] PEER=8'h96, DR=8'h4b;
     reg clk=0, rst_n=0, req=0, status=1;
     reg [1:0] cmd=0;
     reg [7:0] data=0;
@@ -97,6 +98,20 @@ module tb_images;
                     index=t<29 ? -1 : (t-29)/bit_ticks;
                     peer[1]=index!=0;
                     if (index>=1 && index<=8) peer[1]=PEER[index-1];
+                end else if (mode>=SPI0 && mode<=SPI3) begin
+                    // Respond one clock after /CS (CPHA 0) or the leading edge
+                    // (CPHA 1). A separate decoder checks both pad directions.
+                    start_data=(1+(mode-SPI0)%2)*bit_ticks+1;
+                    index=(t-start_data)/(2*bit_ticks);
+                    peer[3]=1;
+                    if (t>=start_data && index<8) peer[3]=PEER[7-index];
+                end else if (mode==JTAG) begin
+                    // USER1. TDO changes one tick after falling TCK. Check this
+                    // schedule against a TAP driven by the observed TMS and TDI.
+                    index=(t-1)/12;
+                    peer[3]=1;
+                    if (index>=10 && index<16) peer[3]=(index==10);
+                    if (index>=21 && index<29) peer[3]=DR[index-21];
                 end else if (mode==TARGET) begin
                     // External mode-0 controller, 30 clocks per SCLK period.
                     index=(t-20)/30;
@@ -138,10 +153,10 @@ module tb_images;
     initial begin
         repeat (5) @(negedge clk);
         rst_n=1;
-        exercise("spi-mode0",7,PASSIVE,0,8'hb2,8'hff);
-        exercise("spi-mode1",7,PASSIVE,0,8'h5c,8'hff);
-        exercise("spi-mode2",7,PASSIVE,0,8'h87,8'hff);
-        exercise("spi-mode3",7,PASSIVE,0,8'he9,8'hff);
+        exercise("spi-mode0",7,SPI0,6,8'hb2,PEER);
+        exercise("spi-mode1",7,SPI1,6,8'h5c,PEER);
+        exercise("spi-mode2",7,SPI2,6,8'h87,PEER);
+        exercise("spi-mode3",7,SPI3,6,8'he9,PEER);
         exercise("uart-rx-115200",10,UART,521,0,8'h69);
         exercise("uart-rx-9600",33,UART,6250,0,8'h69);
         exercise("uart-tx-115200",9,PASSIVE,0,8'h93,0);
@@ -152,7 +167,7 @@ module tb_images;
         exercise("read-400",38,READ_BYTE,0,8'ha5,PEER);
         exercise("write-100",46,WRITE_BYTE,0,8'h55,0);
         exercise("write-400",46,WRITE_BYTE,0,8'haa,0);
-        exercise("jtag",30,PASSIVE,0,8'hc1,8'hff);
+        exercise("jtag",30,JTAG,0,8'hc1,8'hd2);
         exercise("ws2812",28,PASSIVE,0,8'h49,0);
         exercise("spi-target-mode0",18,TARGET,0,8'h52,PEER);
         $display("PASS %0d firmware images, %0d pin trace clocks",id,cycle);
