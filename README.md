@@ -4,6 +4,45 @@
 
 This branch holds additional checks for Tiny Tapeout artifacts. The design remains on `main`. The checks read the selected build without changing the design, its timing constraints or the Tiny Tapeout workflow.
 
+## Results for [8be93a1](https://github.com/EthanFeld/EasyVerify/tree/8be93a1f1a532704a568357aac030dfba3a0fcaa)
+
+[Official flow](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237) · [Electrical reports](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955693) · [Routed replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754) · [Audit source](https://github.com/EthanFeld/EasyVerify/tree/9d2d0ccbde458a8a34ba9bf1eb8c93fddd460f75)
+
+The 350 µm repair setting let the resizer insert 892 buffers on 688 nets. [The change](https://github.com/EthanFeld/EasyVerify/compare/2955e4d...8be93a1) kept the RTL, clock constraint, firmware and project size fixed. The extra buffering cleared the capacitance violation and reduced the fanout count. It also increased core utilization by 0.67 percentage points and cost 0.016 ns of hold margin.
+
+| Routed metric | Original 2955e4d | Revised 8be93a1 |
+|---|---:|---:|
+| Core utilization | 40.04% | 40.70% |
+| Worst setup slack at 16.666 ns | +1.900 ns | +3.304 ns |
+| Worst hold slack | +0.081 ns | +0.066 ns |
+| Unique drivers exceeding the load limit | 1 | 0 |
+| Unique drivers exceeding the fanout target | 10 | 4 |
+| Slew violations | 0 | 0 |
+
+**Four clock buffers remain above the fanout target.** Each drives 16 inputs against a target of eight. All four are `sg13cmos5l_buf_8` clock-tree drivers. The same drivers appear in each of the three reports. The setup, hold, maximum capacitance and slew checks passed. The detailed router, Magic DRC and LVS each reported zero errors.
+
+| Process, supply and temperature | Setup | Hold |
+|---|---:|---:|
+| Fast, 1.32 V, −40 °C | +8.843 ns | +0.066 ns |
+| Typical, 1.20 V, 25 °C | +8.138 ns | +0.232 ns |
+| Slow, 1.08 V, 125 °C | +3.304 ns | +0.526 ns |
+
+The [GDS build](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237/job/159719704167), [precheck](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237/job/159755646605) and [gate-level test](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237/job/159755646669) passed. The [RTL test](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989158), [documentation build](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989145) and [firmware regressions](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989165) also passed on this exact commit. All five additional replay jobs passed on the new routed netlist.
+
+| Test | Result |
+|---|---|
+| [Image replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754/job/159755992060) | 17 of 17 images, zero differences in 253,304 sampled clocks, 17 of 17 corruptions rejected |
+| [Host, lane and mixed protocols](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754/job/159755991848) | Loader and error recovery passed. All 10 I²C plus UART cases passed across 66,644 execution clocks. |
+| [Paired UART](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754/job/159755991960) | Seven cases over 100,621 execution clocks plus abort and reuse |
+| [1 MHz](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754/job/159755991446) and [2 MHz](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754/job/159755991946) two-chip SPI | All 512 exchanges passed. Both speeds recovered after early deselection and a stopped clock. |
+
+The image trace includes 239,698 execution clocks and 13,606 clocks of host and control activity. These are functional simulations with static timing checked separately. The results do not establish physical board timing.
+
+| Artifact | SHA-256 |
+|---|---|
+| `tt_submission` ZIP | `0409296e7530923833f7036351d0832f40eaed388de0813ab8c64ef0d9d1961f` |
+| Routed `tt_um_easyverify.v` | `7e613b582f53314ef43cff7cb2840273364a52ff6d3823ddeba02808b285689b` |
+
 ## What is checked
 
 [replay.js](replay.js) compares the named revision with its own `tt_submission` artifact. The workflow first checks that the two RTL files and physical configuration match the files in the artifact. It selects the IHP SG13CMOS5L models recorded in the submission, then compiles the same public-pin bench separately with RTL and with the routed functional netlist.
@@ -30,9 +69,9 @@ node ../layout-audit/replay.js images /path/to/tt_submission/tt_um_easyverify.v 
 
 Replace `images` with a suite from the table to run other checks. [Replay workflow](.github/workflows/replay.yaml) records the exact source revision and run number. [Electrical audit](.github/workflows/timing.yaml) reads the routed metrics, checks per corner, netlist, DEF connectivity and wire lengths from `GDS_logs`. GitHub's artifacts expire. The results below identify the exact runs and submission ZIPs for archived copies.
 
-## Results for [2955e4d](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e)
+## Baseline for [2955e4d](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e)
 
-The [official Tiny Tapeout flow](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) passed GDS, precheck and gate-level simulation on this revision. The [extracted reports](https://github.com/EthanFeld/EasyVerify/actions/runs/51669770922) show 40.04% core utilization with worst setup slack of +1.900 ns and worst hold slack of +0.081 ns across three corners at the 60 MHz target. There were no slew violations. Net690 reached 0.3134 pF against a 0.3000 pF limit, and ten nets exceeded the fanout target of eight. Four were clock nets and six included antenna protection cells. These are open electrical warnings even though timing and the official checks passed.
+The [official Tiny Tapeout flow](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) passed GDS, precheck and gate-level simulation on this revision. The [extracted reports](https://github.com/EthanFeld/EasyVerify/actions/runs/51669770922) show 40.04% core utilization with worst setup slack of +1.900 ns and worst hold slack of +0.081 ns across three corners at the 60 MHz target. There were no slew violations. Net690 reached 0.3134 pF against a 0.3000 pF limit, and ten nets exceeded the fanout target of eight. Four were clock nets and six included antenna protection cells. The revised layout above removed this load violation and six of the ten fanout warnings.
 
 All five jobs passed in the [active-response replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51678749040) using [audit revision a8673c0](https://github.com/EthanFeld/EasyVerify/tree/a8673c0b57286df53c2f83d889f3a28a1e032a6c).
 
@@ -53,4 +92,4 @@ In the [earlier comparison](https://github.com/EthanFeld/EasyVerify/actions/runs
 
 ## Offline demo
 
-[Chrome run 51678186031](https://github.com/EthanFeld/EasyVerify/actions/runs/51678186031) loaded the self-contained HTML file for `2955e4d` with network access disabled. [The test](workbench.js) checked the 151-to-9-word example, listing selection, SPI mode 3, UART timeout and recovery, invalid assembly and reset. The waveform canvas painted and the page stayed within its viewport at 320, 390, 851 and 1440 CSS pixels. The run includes a screenshot at each width. To repeat locally, install Chrome, Node 22 and `playwright-core@1.56.1` in this audit checkout. Run `node workbench.js /path/to/design/demo/EasyVerify.html`.
+[Chrome run 51678186031](https://github.com/EthanFeld/EasyVerify/actions/runs/51678186031) loaded the self-contained HTML file for `2955e4d` with network access disabled. The demo files are unchanged in `8be93a1`. [The test](workbench.js) checked the 151-to-9-word example, listing selection, SPI mode 3, UART timeout and recovery, invalid assembly and reset. The waveform canvas painted and the page stayed within its viewport at 320, 390, 851 and 1440 CSS pixels. The run includes a screenshot at each width. To repeat locally, install Chrome, Node 22 and `playwright-core@1.56.1` in this audit checkout. Run `node workbench.js /path/to/design/demo/EasyVerify.html`.
