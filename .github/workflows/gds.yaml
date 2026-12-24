@@ -29,7 +29,13 @@ jobs:
               echo '### EasyVerify routed metrics'
               printf 'Commit `%s`\n' "$GITHUB_SHA"
               echo '~~~text'
-              grep -E '^(design__(die__area|core__area|instance__(area|count|utilization))|timing__(setup|hold)__(ws|tns|vio__count)|route__drc_errors|design__.*(drc|lvs).*errors)(,|__corner:)' "$metrics" || true
+              grep -E '^(design__(die__area|core__area|instance__(area|count|utilization))|timing__(setup|hold)__(ws|tns|vio__count)|route__drc_errors|magic__drc_error__count|design__lvs_error__count)(,|__corner:)' "$metrics" || true
+              echo 'Post-route electrical checks'
+              for report in runs/wokwi/*-openroad-stapostpnr/*/checks.rpt; do
+                [[ -f "$report" ]] || continue
+                echo "$report"
+                awk '/^max (fanout|capacitance|slew)/ {section=$0} /VIOLATED/ {print section, $0}' "$report"
+              done
               echo '~~~'
             } | tee -a "$GITHUB_STEP_SUMMARY"
           else
