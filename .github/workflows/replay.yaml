@@ -1,0 +1,68 @@
+name: Routed functional replay
+on:
+  push:
+    branches: [layout-audit]
+    paths:
+      - .github/workflows/replay.yaml
+      - tb_images.v
+      - replay.js
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SOURCE_REVISION: 2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e
+  GDS_RUN: '51646662291'
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [pins, images, duplex, spi1, spi2]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_REVISION }}
+          path: design
+          persist-credentials: false
+      - name: Fetch the selected Tiny Tapeout artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: tt_submission
+          run-id: ${{ env.GDS_RUN }}
+          github-token: ${{ github.token }}
+          path: routed
+      - name: Verify sources and select the artifact's PDK
+        run: |
+          cmp routed/src/ev_core.v design/src/ev_core.v
+          cmp routed/src/tt_um_easyverify.v design/src/tt_um_easyverify.v
+          cmp routed/src/config.json design/src/config.json
+          cd routed/tt_submission
+          test -s tt_um_easyverify.v
+          test "$(jq -r .PDK pdk.json)" = ihp-sg13cmos5l
+          version=$(jq -r .PDK_VERSION pdk.json)
+          [[ "$version" =~ ^[a-f0-9]{40}$ ]]
+          echo "PDK_VERSION=$version" >> "$GITHUB_ENV"
+          sha256sum tt_um_easyverify.v
+      - name: Install matching IHP models
+        uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: ihp-sg13cmos5l
+          pdk_version: ${{ env.PDK_VERSION }}
+          pdk_root: /home/runner/pdk
+      - name: Install the Tiny Tapeout simulator
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Compare RTL against routed functional netlist
+        working-directory: design
+        run: |
+          node ../replay.js "${{ matrix.suite }}" ../routed/tt_submission/tt_um_easyverify.v /home/runner/pdk/ihp-sg13cmos5l/libs.ref
