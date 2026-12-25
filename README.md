@@ -7,11 +7,22 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 [![RTL tests](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml)
 [![Firmware and hardware regressions](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml)
 
-Read an I²C sensor on P0 and P1 while a UART byte arrives on P3. The sensor can hold the clock low without delaying a single UART sample. Then replace both programs with a four-pin SPI target. The only thing the host changes is the firmware.
+**One launch updates 16 RGBW pixels while exchanging 64 bytes in each direction over UART.** The light strip needs a precise stream of 512 bits. The serial peer decides when each frame starts. A single clock drives two independent programs, so even a bad UART stop bit leaves every LED pulse on schedule.
 
 [Datasheet](docs/info.md) · [Architecture and ISA](DESIGN.md) · [Verification](docs/verification.md) · [Competition checklist](docs/competition.md) · [Apache 2.0](LICENSE)
 
 ## Try it
+
+Run `node protocols/burst/test.js` with Node.js 22 and Icarus Verilog. The [pin-level demo](protocols/burst/README.md) uses seven words of firmware for the LEDs and eleven for the 1 Mbaud UART. After loading data through the host port, the two programs finish in **38,741 clocks** (646 µs at 60 MHz). In a second run the UART stops on a deliberately damaged frame. The host can still read the preceding 13 bytes and every pixel finishes on time.
+
+| Capability | Earlier two-lane design | With autonomous bursts |
+|---|---|---|
+| Data per launch | One shared TX byte | Up to 64 independent TX bytes per lane |
+| Receive history | Last byte on each lane | Up to 64 indexed bytes per lane, retained through a peer fault |
+| Between transactions | Host issues another RUN | Each engine advances at its own HALT with no extra clock |
+| Program space | 64 words per lane | Same 64 words per lane, with separate data storage |
+
+The same chip can instead read an I²C sensor while receiving UART, or use all four pins for a single SPI target. Only the firmware and host data change.
 
 Download [the self-contained workbench](demo/EasyVerify.html) and open it locally. The default Reed program recreates a 151-instruction trace with nine words. Select a bar to inspect the machine code. Switch to SPI, UART, JTAG or addressable RGB, edit the program, and move the cursor over the waveform. The workbench models one engine. The dual-engine demonstration runs on actual RTL through the external loader interface.
 
@@ -26,7 +37,7 @@ node ev.js quick protocols/flex/jtag.ev out/jtag.hex
 node protocols/pack.js --check
 ```
 
-The first command runs the [simultaneous I²C and UART test](rtl/tb_mixed.v). The second exchanges asynchronous bytes in both directions. The third connects two copies of EasyVerify with different local clocks and checks both sides of an SPI transaction.
+The first command checks the [burst buffers](rtl/tb_burst.v) and [simultaneous I²C and UART](rtl/tb_mixed.v). The second exchanges asynchronous bytes in both directions. The third connects two copies of EasyVerify with different local clocks and checks both sides of an SPI transaction.
 
 ## Five protocol families, one instruction set
 
@@ -38,12 +49,13 @@ The first command runs the [simultaneous I²C and UART test](rtl/tb_mixed.v). Th
 | I2C | Controller, nominal 100 and 400 kHz, write, read and repeated START register read | 46 / 38 / 64 | [ACK, NACK, stretching and deadline checks](protocols/i2c/README.md) |
 | JTAG | One TAP, six-bit USER instruction, eight-bit data scan at 5 MHz | 30 | [TAP model](protocols/flex/README.md) |
 | WS2812B-V5/W | One GRB pixel, runtime green with firmware-selected red and blue | 28 | [Pulse-width model](protocols/flex/README.md) |
+| SK6812RGBW + UART | 16 RGBW pixels at 800 kbit/s and 64 full-duplex 8N1 exchanges at 1 Mbaud | 7 + 11 | [Simultaneous streams](protocols/burst/README.md) |
 
 All [17 loadable examples](protocols/images/manifest.json) are provided as little-endian binaries with hex and annotated listings. Run `node protocols/pack.js` to regenerate them, including the I2C examples whose ACK branches are linked after section compaction. The [host library](host/README.md) includes image validation and a paired UART example.
 
 ## How it works
 
-Each lane has 64 writable words, an eight-bit rotating TX register and an eight-bit receive register. A STEP drives a value and enable mask for 1–512 clocks. It can sample once, rotate TX and close a hardware loop. WAIT, BRANCH and HALT supply the rest of the control flow. In single mode A owns all four pins. In paired mode A and B each own two, start together with the same TX byte and run independently. Each can wait, halt or time out while the other continues.
+Each lane has 64 writable words, an eight-bit rotating TX register, an eight-bit receive register and two 64-byte data stores. A STEP drives a value and enable mask for 1–512 clocks. It can sample once, rotate TX and close a hardware loop. WAIT, BRANCH and HALT supply the rest of the control flow. In single mode A owns all four pins. In paired mode A and B each own two. They start together, with either the ordinary shared launch byte or separate staged payloads. Each can wait, advance or time out while the other continues.
 
 The host compiler moves rotations and finds repeated waveforms even when source instruction boundaries differ. A symbolic checker tracks original TX bits, output enables, ordered samples, deadlines and control flow. It can reject an incorrect rewrite without enumerating all input traces. The checker runs on the host, and the hardware executes only the selected image.
 
@@ -53,11 +65,11 @@ The host compiler moves rotations and finds repeated waveforms even when source 
 
 ## Implementation status
 
-The [baseline Tiny Tapeout run](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) at `2955e4d` passed GDS generation, precheck and routed gate-level simulation at a 60 MHz target. The implementation used 40.04% of the core area. The [physical design notes](docs/competition.md#routed-baseline) explain the remaining load warnings and the limits of those results. Check the [official build](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml) for the revision you use.
+The [pre-burst layout](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237) at `8be93a1` used 40.70% of the core at the 60 MHz target. Adding 2,048 data bits and independent sequencing increased local mapped area from 0.333 to 0.510 mm². The new design maps to 18,441 IHP standard cells. All four [mapped pin tests](results/cmos5l.json) passed, including full buffers, unequal lane speeds, refill, reuse, abort and isolated timeout.
 
-Separately, the local synthesis mapped the design to 13,163 IHP standard cells totaling 0.333 mm² before placement and routing. All three pin-level tests passed on that functional netlist, including 66,644 clocks of simultaneous I2C and UART traffic. No measured silicon performance is claimed.
+The [routed verification report](https://github.com/EthanFeld/EasyVerify/tree/layout-audit) identifies each tested revision and its timing, utilization and electrical warnings. Check the [official build](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml) for the exact revision you use. Mapped cell area excludes placement and routing. Simulation does not establish measured silicon performance.
 
-The design handles bounded transactions. The engines have no autonomous stream FIFO and share the launch byte. The bus demos are deliberate subsets. I2C uses external pull-ups, and UART RX requires host bit reversal. See the [pin-level host protocol](rtl/README.md) and [verification limits and AI use](docs/verification.md).
+The host stages a bounded batch before launch. It cannot refill a running lane. Paired batches have equal row counts but independent schedules. I2C uses external pull-ups, and UART RX requires host bit reversal. See the [pin-level host protocol](rtl/README.md) and [verification limits and AI use](docs/verification.md).
 
 ## Source map
 

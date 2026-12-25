@@ -3,7 +3,7 @@ project:
   title: "EasyVerify"
   author: "Ethan Feldman"
   discord: ""
-  description: "Two programmable protocol engines with four shared pins and a cycle-exact optimizing assembler"
+  description: "Two programmable protocol engines with independent 64-byte bursts and a cycle-exact optimizing assembler"
   language: "Verilog"
   clock_hz: 60000000
   tiles: "8x4"

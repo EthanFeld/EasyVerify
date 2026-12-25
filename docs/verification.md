@@ -19,8 +19,16 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 | Protocol behavior | Separate peer code observes time, levels, enable masks, serial data and error paths in the programmed engine. | Synchronized digital inputs. No analog timing model. |
 | Core RTL | Icarus compares pins, RX and execution state each cycle against test traces. | The protocol suites replay selected cases. Counts overlap software cases. |
 | Wrapper | External pin tests exercise reset, malformed images, echo, sticky errors, both directions of pairing, independent completion, faults, abort and re-use. A UART peer sends independent data while TX runs. | The black-box benches do not check internal signals. |
-| Formal | Yosys proves 38 one-edge assertions about the core and finds a recovery witness. | Scope is one engine. No universal proof of the loader, timing or protocol compliance. |
+| Formal | Yosys proves 43 one-edge assertions about the core, including chained HALT, and finds a recovery witness. | Scope is one engine. No universal proof of the loader, timing or protocol compliance. |
 | Mapped logic | Yosys and ABC map the full top using IHP CMOS5L cells. The host, pair and mixed-protocol tests all pass on the resulting functional netlist. | No extracted delays or routing. |
+
+## What 64 autonomous rows change
+
+The [two-stream test](../protocols/burst/README.md) sends three independent sequences through the pins. A emits all 512 bits for 16 RGBW pixels on a fixed 75-clock bit period. B receives 64 bytes at irregular start times and shifts out 64 preloaded replies. No host command intervenes. A finishes at 38,400 clocks and B at 38,741. Counting both separately would take 77,141 execution clocks. This comparison excludes setup, LED reset time and readback.
+
+The second run changes just the stop level on UART byte 14. B must release its output and expose the first 13 results. The check compares every LED drive and enable against the original schedule, including after the fault. This catches a shared progress counter or global halt that a successful transfer could miss.
+
+The [burst bench](../rtl/tb_burst.v) also exercises one-word programs that complete one row per clock, two unequal schedules, early abort, reuse, invalid lengths and deselection. The [Python bridge](../host/test_rtl.py) clocks actual driver calls against Icarus, including UART loopback and a partial failure on the opposite lane. The [official wrapper test](../test/test.py) exchanges 64 distinct full-duplex SPI frames and reads their results in a different order.
 
 ## Protocol regression record
 
@@ -59,6 +67,8 @@ Run from the project root. Use Node 22, Icarus Verilog and VVP. Python 3 exercis
 node test/release.js
 node protocols/pack.js --check
 python3 -B host/test_host.py
+python3 -B host/test_rtl.py
+node protocols/burst/test.js
 node protocols/duplex/test.js
 node protocols/target/test.js
 node protocols/serial/test.js --rtl

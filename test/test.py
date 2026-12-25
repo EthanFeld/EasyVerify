@@ -156,6 +156,45 @@ async def check_pair(host):
     host.pins = 0
 
 
+async def check_burst(host):
+    # Reuse the preceding SPI image. The host makes no requests between
+    # the first and the 64th transaction. The peer returns unrelated data.
+    outgoing = [(37 * k + 0xA3) & 255 for k in range(64)]
+    replies = [(109 * k + 0x5D) & 255 for k in range(64)]
+    assert await host.send(CLEAR, 0xB0) == 0
+    for tx in outgoing:
+        assert await host.send(PUSH, tx) == READY
+    assert await host.begin(RUN) == BUSY | READY | ECHO
+    host.request = False
+    host.drive()
+    for frame, (tx, reply) in enumerate(zip(outgoing, replies)):
+        for tick in range(115):
+            status = await host.tick()
+            expected = READY | (DONE if frame == 63 and tick == 114 else BUSY)
+            if frame == 0 and tick < 2:
+                expected |= ECHO
+            assert status == expected, (frame, tick, status)
+            if 6 <= tick < 102:
+                bit, phase = divmod(tick - 6, 12)
+                host.expect_pins(7, (2 if phase >= 6 else 0) | (tx >> (7-bit) & 1))
+                if phase == 0:
+                    host.pins = (reply >> (7-bit) & 1) << 3
+                    host.drive()
+            else:
+                host.expect_pins(7, 0 if 102 <= tick < 108 else 4)
+
+    # Read out of order to catch a shift register masquerading as storage.
+    host.op = 0
+    host.drive(read_rx=True)
+    for address in [0x80] + [k * 17 % 64 for k in range(64)]:
+        host.dut.ui_in.value = address
+        await host.tick()
+        await host.tick()
+        assert await host.tick() == (64 if address == 0x80 else replies[address])
+    assert await host.send(CLEAR, 0xB1) == READY
+    host.expect_pins(0)
+
+
 @cocotb.test()
 async def test_easyverify(dut):
     host = Host(dut)
@@ -185,6 +224,7 @@ async def test_easyverify(dut):
     # Asymmetric response bytes also catch accidental bit reversal.
     await check_spi(host, 0x96, 0xA7)
     await check_spi(host, 0x55, 0x4A)
+    await check_burst(host)
     dut.rst_n.value = 0
     assert await host.tick() == 0
     host.expect_pins(0)

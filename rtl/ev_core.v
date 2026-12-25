@@ -9,6 +9,8 @@ module ev_core (
     input  wire [5:0]  wr_addr,
     input  wire [31:0] wr_data,
     input  wire        start,
+    input  wire        chain,
+    output wire        retire,
     input  wire [7:0]  tx,
     input  wire [3:0]  pins,
     output reg  [3:0]  value,
@@ -31,6 +33,8 @@ module ev_core (
             mem[wr_addr] <= wr_data;
 
     wire [31:0] insn = mem[pc];
+    // The wrapper commits RX on this edge, before a chained byte clears it.
+    assign retire = running && insn[31:30] == HALT;
     wire [1:0] mode = insn[21:20];
     wire [2:0] sample = insn[18:16];
     wire [1:0] sample_idx = sample[1:0] - 2'd1;
@@ -110,8 +114,17 @@ module ev_core (
                 end
                 BRANCH: pc <= match_pin ? insn[5:0] : next_pc;
                 HALT: begin
-                    running <= 1'b0;
-                    done <= 1'b1;
+                    // Keep both pad latches unchanged, even between bytes.
+                    if (chain) begin
+                        pc <= 6'd0;
+                        elapsed <= 16'd0;
+                        remaining <= 4'd0;
+                        shift <= tx;
+                        rx <= 8'd0;
+                    end else begin
+                        running <= 1'b0;
+                        done <= 1'b1;
+                    end
                 end
             endcase
         end

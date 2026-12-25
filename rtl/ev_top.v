@@ -49,19 +49,26 @@ module tt_um_easyverify (
     // into stale or uninitialized program storage, including after CLEAR.
     reg [5:0] furthest;
     reg [2:0] span;
-    wire ready = ends_in_halt && !load_error && (phase == 2'd0)
-                 && (words > {1'b0, furthest});
+    reg burst, half_row;
+    reg [6:0] rows;
+    wire image_ready = ends_in_halt && !load_error && (phase == 2'd0)
+                       && (words > {1'b0, furthest});
+    wire ready = image_ready && (!burst || (rows != 0 && !half_row));
     wire request = synced[4] && !echo;
     wire [1:0] cmd = uio_in[6:5];
-    wire clear_image = request && cmd == CLEAR;
+    wire clear_cmd = request && cmd == CLEAR;
+    wire mode_cmd = ui_in[7:1] == 7'h58;  // B0 begin/refill, B1 leave
+    wire change_mode = clear_cmd && mode_cmd && image_ready && !running;
+    wire clear_image = clear_cmd && !change_mode;
     wire abort_run = request && cmd == ABORT;
     wire push_byte = request && cmd == PUSH && !running && !load_error;
     wire launch = request && cmd == RUN && !running;
-    wire write_word = push_byte && !words[6] && phase == 2'd3;
+    wire push_row = burst && push_byte;
+    wire write_word = !burst && push_byte && !words[6] && phase == 2'd3;
     wire [31:0] assembled = {ui_in, staging};
     wire [1:0] op = assembled[31:30];
     wire pair_request = ui_in == 8'ha5;
-    wire can_pair = ready && !running && !paired && !uses_upper;
+    wire can_pair = ready && !burst && !running && !paired && !uses_upper;
     wire upper_access = op == 2'd0 ?
         ((|assembled[25:24]) || (assembled[18:16] > 3'd2)) :
         ((op != 2'd3) && assembled[29]);
@@ -79,11 +86,13 @@ module tt_um_easyverify (
             phase <= 2'd0;
             staging <= 24'd0;
             ends_in_halt <= 1'b0;
-            load_error <= active && pair_request && !can_pair;
+            load_error <= active && (mode_cmd || (pair_request && !can_pair));
             paired <= active && pair_request && can_pair;
             uses_upper <= 1'b0;
             furthest <= 6'd0;
             span <= 3'd0;
+        end else if (push_row) begin
+            if (rows[6]) load_error <= 1'b1;
         end else if (push_byte) begin
             if (words[6]) begin
                 load_error <= 1'b1;
@@ -108,30 +117,113 @@ module tt_um_easyverify (
         end
     end
 
-    wire keep = active && !clear_image && !abort_run;
+    // A row contains one byte per active lane. Only a complete row can
+    // make the batch executable. The host never writes during execution.
+    reg [7:0] tx_mem_a [0:63];
+    reg [7:0] tx_mem_b [0:63];
+    reg [7:0] rx_mem_a [0:63];
+    reg [7:0] rx_mem_b [0:63];
+    always @(posedge clk) begin
+        if (!active || clear_cmd) begin
+            burst <= active && change_mode && !ui_in[0];
+            half_row <= 1'b0;
+            rows <= 7'd0;
+        end else if (push_row && !rows[6]) begin
+            half_row <= paired && !half_row;
+            if (!paired || half_row) rows <= rows + 7'd1;
+        end
+        if (active && push_row && !rows[6]) begin
+            if (half_row) tx_mem_b[rows[5:0]] <= ui_in;
+            else tx_mem_a[rows[5:0]] <= ui_in;
+        end
+    end
+
+    // Completed rows are independent. A slow WAIT or a fault in one
+    // machine neither stalls the other nor commits an incomplete RX byte.
+    wire keep = active && !clear_cmd && !abort_run && !push_row;
+    wire retire_a, retire_b;
+    reg [6:0] count_a, count_b;
+    wire [6:0] next_a = count_a + 7'd1;
+    wire [6:0] next_b = count_b + 7'd1;
+    // Keep the index increment off the 64:1 TX mux path. The launch
+    // consumes slot zero. During execution the mux previews the next slot.
+    reg [5:0] ahead_a, ahead_b;
+    wire [5:0] fetch_a = running_a ? ahead_a : 6'd0;
+    wire [5:0] fetch_b = running_b ? ahead_b : 6'd0;
+    wire [7:0] tx_a = burst ? tx_mem_a[fetch_a] : ui_in;
+    wire [7:0] tx_b = burst ? tx_mem_b[fetch_b] : ui_in;
+    // Stage the write so HALT decode does not fan out through an entire
+    // RX bank. Data reaches the bank before a host read can complete.
+    reg commit_a, commit_b;
+    reg [5:0] slot_a, slot_b;
+    reg [7:0] saved_a, saved_b;
+    always @(posedge clk) begin
+        if (commit_a) rx_mem_a[slot_a] <= saved_a;
+        if (commit_b) rx_mem_b[slot_b] <= saved_b;
+        commit_a <= keep && burst && retire_a;
+        commit_b <= keep && burst && retire_b;
+        if (!keep || launch) begin
+            count_a <= 7'd0;
+            count_b <= 7'd0;
+            ahead_a <= 6'd1;
+            ahead_b <= 6'd1;
+        end else begin
+            if (burst && retire_a) begin
+                saved_a <= rx_a;
+                slot_a <= count_a[5:0];
+                ahead_a <= ahead_a + 6'd1;
+                count_a <= next_a;
+            end
+            if (burst && retire_b) begin
+                saved_b <= rx_b;
+                slot_b <= count_b[5:0];
+                ahead_b <= ahead_b + 6'd1;
+                count_b <= next_b;
+            end
+        end
+    end
+
+    // Register the unstrobed host address and result. Unwritten storage
+    // is masked by the committed count, including after a shorter refill.
+    reg [7:0] address, result;
+    reg read_b;
+    wire [6:0] completed = read_b ? count_b : count_a;
+    wire [7:0] selected = read_b ? rx_mem_b[address[5:0]] : rx_mem_a[address[5:0]];
+    always @(posedge clk) begin
+        address <= ui_in;
+        read_b <= paired && uio_in[5];
+        if (!keep || launch || !burst || running || commit_a || commit_b)
+            result <= 8'd0;
+        else if (address[7]) result <= {read_b ? fault_b : fault_a, completed};
+        else result <= address[6:0] < completed ? selected : 8'd0;
+    end
+
     ev_core lane_a (
         .clk(clk), .rst_n(keep),
         .wr(write_word && !malformed && !paired), .wr_addr(words[5:0]), .wr_data(assembled),
-        .start(launch && ready), .tx(ui_in), .pins(synced[3:0]),
+        .start(launch && ready), .tx(tx_a), .pins(synced[3:0]),
+        .chain(burst && next_a < rows), .retire(retire_a),
         .value(value_a), .oe(oe_a), .rx(rx_a), .running(running_a),
         .done(done_a), .fault(fault_a), .pc(pc_a_unused)
     );
     ev_core lane_b (
         .clk(clk), .rst_n(keep && paired),
         .wr(write_word && !malformed && paired), .wr_addr(words[5:0]), .wr_data(assembled),
-        .start(launch && ready && paired), .tx(ui_in), .pins({2'b00, synced[3:2]}),
+        .start(launch && ready && paired), .tx(tx_b), .pins({2'b00, synced[3:2]}),
+        .chain(burst && next_b < rows), .retire(retire_b),
         .value(value_b), .oe(oe_b), .rx(rx_b), .running(running_b),
         .done(done_b), .fault(fault_b), .pc(pc_b_unused)
     );
 
     wire [3:0] value = paired ? {value_b[1:0],value_a[1:0]} : value_a;
     wire [3:0] oe = paired ? {oe_b[1:0],oe_a[1:0]} : oe_a;
-    wire [7:0] rx = paired && uio_in[5] ? rx_b : rx_a;
+    wire [7:0] rx = burst ? result : (paired && uio_in[5] ? rx_b : rx_a);
+    wire [1:0] load_phase = burst ? {1'b0,half_row} : phase;
     wire _unused = &{1'b0, value_b[3:2], oe_b[3:2], pc_a_unused, pc_b_unused};
     assign uio_out = {4'b0, value};
     assign uio_oe = {4'b0, (active ? oe : 4'b0)};
     assign uo_out = uio_in[4] ? {running, done, fault, ready,
-                                  load_error, echo, phase}
+                                  load_error, echo, load_phase}
                               : rx;
 endmodule
 

@@ -1,0 +1,11 @@
+; One MSB-first SK6812RGBW color channel on local P0 at 60 MHz.
+; 18 or 36 high clocks per 75-clock bit. The final HALT holds low.
+.times 7
+step 18 1 1
+step 18 0 1 msb 1
+step 39 0 1
+.end
+step 18 1 1
+step 18 0 1 msb 1
+step 38 0 1
+halt

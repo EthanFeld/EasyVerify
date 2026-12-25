@@ -1,12 +1,12 @@
 // The Yosys script exposes four internal wires as observation ports.
 // They are driven by the original implementation, including instruction RAM.
 module ev_properties (
-    input wire clk, rst_n, wr, start,
+    input wire clk, rst_n, wr, start, chain,
     input wire [5:0] wr_addr,
     input wire [31:0] wr_data,
     input wire [7:0] tx,
     input wire [3:0] pins,
-    output wire running, done, fault,
+    output wire running, done, fault, retire,
     output wire [3:0] value, oe,
     output wire [5:0] pc,
     output wire [7:0] rx,
@@ -26,7 +26,7 @@ module ev_properties (
     wire [48:0] state = {running, done, fault, pc, elapsed, io_state};
 
     // Snapshots let the solver examine one transition from any state.
-    reg prior_legal, reset, active, launch, write_zero;
+    reg prior_legal, reset, active, launch, write_zero, advance;
     reg [48:0] before_state;
     reg [31:0] word, written;
     reg [7:0] data;
@@ -36,6 +36,7 @@ module ev_properties (
         reset <= !rst_n;
         active <= running;
         launch <= start;
+        advance <= chain;
         write_zero <= wr && wr_addr == 0;
         before_state <= state;
         word <= insn;
@@ -55,6 +56,7 @@ module ev_properties (
     // First time step is deliberately skipped. Every assertion is about
     // state after exactly one edge and its pre-edge snapshot.
     always @* begin
+        assert(retire == (running && insn[31:30] == 3));
         if (reset || prior_legal)
             assert(legal);
         if (reset) begin
@@ -70,7 +72,8 @@ module ev_properties (
         end else begin
             // Even a write targeting the executing word cannot alter it.
             if (pc == addr) assert(insn == word);
-            if (word[31:30] != 0) assert(remaining == repeats);
+            if (word[31:30] != 0 && !(word[31:30] == 3 && advance))
+                assert(remaining == repeats);
             case (word[31:30])
                 0: begin
                     assert(running);
@@ -121,7 +124,14 @@ module ev_properties (
                     assert(pc == (hit ? word[5:0] : addr + 6'd1));
                 end
                 3: begin
-                    assert(!running && done && pc == addr && io_state == before_state[23:0]);
+                    if (advance) begin
+                        assert(running && pc == 0 && done == before_state[47]);
+                        assert(elapsed == 0 && remaining == 0);
+                        assert({value,oe} == before_state[23:16]);
+                        assert(rx == 0 && shift == data);
+                    end else begin
+                        assert(!running && done && pc == addr && io_state == before_state[23:0]);
+                    end
                     if (prior_legal) assert(!fault);
                 end
             endcase

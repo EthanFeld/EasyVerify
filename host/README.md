@@ -7,7 +7,7 @@ ascending bit order using the board schematic.
 
 | List | Host direction | Bus |
 |---|---|---|
-| `ui` | Output | UI0–7, payload |
+| `ui` | Output | UI0-7, payload or burst read address |
 | `uo` | Input | UO0–7, status or RX |
 | `control` | Output | UIO4 status select, UIO5 and UIO6 command, UIO7 request |
 
@@ -98,6 +98,72 @@ it for the write address, then issues a repeated START for the read.
 The [mixed RTL test](../rtl/tb_mixed.v) drives both peers without a board.
 Either fault makes `run_pair` raise, even if the other lane succeeded.
 
+### One launch for up to 64 transfers per lane
+
+Load the firmware once. Use `load_burst` to supply a byte string of 1 to 64
+TX values per lane. A pair takes two equally long strings with independent
+contents. At each HALT the chip saves that lane's raw RX and, if more rows
+remain, loads the next TX and returns to word zero. The pins keep their
+last drive until the next firmware step changes them. Each lane advances
+at its own pace. Only the first row starts in lockstep.
+
+For example, put two I²C targets with readable register zero at addresses
+0x40 and 0x41 on P0/P1 with external pull-ups. Attach a 115200-baud UART
+receiver to P2. Use these files from [the image directory](../protocols/images).
+
+```python
+from easyverify import BurstFault
+
+with open("combined-400.bin", "rb") as f:
+    i2c = f.read()
+with open("uart-tx-115200.bin", "rb") as f:
+    uart_tx = f.read()
+dev.load_pair(i2c, uart_tx)
+dev.load_burst(bytes([0x40 << 1, 0x41 << 1]) * 32, b"AB" * 32)
+try:
+    registers, uart_raw = dev.run_burst()
+    print(registers[0::2], registers[1::2])
+except BurstFault as exc:
+    print("Completed rows", len(exc.rx_a), len(exc.rx_b))
+    print("Timeout flags", exc.fault_a, exc.fault_b)
+```
+
+One RUN now asks the two devices for 32 readings each while the UART sends
+64 bytes. The UART sends the preloaded message independently of the sensor
+data. Its firmware never samples, so its raw results are all zero. If I²C
+stalls or times out, the UART can still finish. This example assumes the
+targets tolerate back-to-back transactions and do not need a delay between
+readings. Firmware must supply every required inter-frame gap.
+
+For a single lane, use `dev.load(image)`, then `dev.load_burst(b"Hello")`.
+`dev.run_burst()` returns one byte string, or a pair of byte strings after
+`load_pair`. An RX byte is the raw register at HALT. Apply `reverse8` to
+each result when receiving LSB first. A UART RX program still needs one TX
+placeholder per byte, such as `bytes(64)`.
+
+| Call | Effect |
+|---|---|
+| `load_burst(a, b=None)` | Replace payloads without reloading firmware. Send CLEAR 0xB0, then PUSH each row in A, B order or A alone. |
+| `run_burst()` | Launch and wait. Repeat the call to replay the same payloads. |
+| `start_burst()` | Launch without blocking. Poll bit 6 of `dev.status()` with a host deadline, then call `burst_results()`. |
+| `burst_results()` | Read completed results again. Raises `DeviceError` if still running. |
+| `abort()` | Stop both lanes, release outputs and discard the results. Firmware and staged TX survive. |
+| `end_burst()` | Send CLEAR 0xB1 while idle to discard the batch and restore ordinary `run` and `run_pair`. |
+
+Firmware WAIT timeout raises `BurstFault`, a `DeviceError` subclass. It
+retains the successful prefixes in `rx_a` and `rx_b` and identifies each
+failed lane with `fault_a` and `fault_b`. For a single lane, `rx_b` is
+`None` and `fault_b` is false. The first failed row has index equal to
+the length of that lane's prefix. By contrast, a blocking host deadline
+expires with `HostTimeout` and ABORT. Budget the deadline for the entire
+batch, including any expected clock stretching.
+
+During burst readback the driver leaves request low, selects RX with UIO4
+low and selects lane B with UIO5 high. UI=0x80 reads the timeout bit and
+seven-bit completion count. UI=0..63 selects a stored result. The driver
+waits three settling intervals after selecting each address and reads only
+committed slots. Keep the core clock running through readback.
+
 ### Timing and errors
 
 The receiver must see idle high and then a start bit. Each initial WAIT
@@ -120,8 +186,24 @@ and payload stable through both echo edges. Use one caller at a time.
   command outcome is unknown. Restore the clock, reset and reload before
   issuing more commands. Reset also clears the image.
 
-Run `python -B host/test_host.py` from the project root. Tests use a fake
-transport with delayed echo and a virtual clock under CPython. They cover
-single and paired loading, restrictions on local pins, independent RX
-reads, abort, timeout and return to single mode. No board or MicroPython runtime
-was available for physical validation.
+### Checking the host against the chip
+
+Run both commands with CPython from the project root.
+
+```sh
+python -B host/test_host.py
+python -B host/test_rtl.py
+```
+
+The first uses a fake transport with delayed echo and a virtual clock. It
+covers all 64 batch lengths, single and paired loading, validation, split
+GPIO reads, abort, timeout and mode changes.
+
+The second needs Icarus Verilog and VVP on PATH. It connects the Python
+driver directly to the simulated top-level pins. The test loops back 64
+different bytes on each lane, refills with one byte and replays after
+ABORT. It then stalls A after its second successful row and checks that B
+returns all 64 bytes. Finally it loads the packaged UART TX and RX images,
+connects P0 to P3, and recovers `EasyVerify` followed by 0x00 and 0xFF on
+the receive lane. These are digital checks. Board timing and MicroPython
+GPIO behavior still need physical validation.

@@ -1,0 +1,18 @@
+; 1 Mbaud 8N1. A falling RX edge triggers a preloaded TX reply.
+; Local P0 = TX, local P1 = RX. P2 and P3 on lane B.
+step 1 1 1
+wait 1 1 60
+wait 1 0 65536
+; Start TX low. Check the center of the incoming start bit.
+step 29 0 1
+wait 1 0 1
+step 30 0 1
+; Launch each bit LSB first, sample its counterpart and rotate TX.
+.times 8
+step 29 0 1 lsb
+step 31 0 1 lsb 1 p1
+.end
+; TX stays high across HALT and rearming. Reject a low stop bit.
+step 29 1 1
+wait 1 1 1
+halt

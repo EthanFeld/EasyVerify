@@ -20,6 +20,7 @@ jobs:
           node trial/search-freeze.js
           node protocols/pack.js --check
           python3 -B host/test_host.py
+          python3 -B host/test_rtl.py
           node demo/smoke.js
       - name: Check protocol engines
         run: |
@@ -29,6 +30,7 @@ jobs:
           node protocols/flex/test.js --rtl
           node protocols/duplex/test.js
           node protocols/target/test.js
+          node protocols/burst/test.js
       - name: Differential verification and replay
         run: |
           node trial/verify.js

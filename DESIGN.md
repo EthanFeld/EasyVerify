@@ -48,6 +48,29 @@ halt
 
 The host assembler accepts at most 512 expanded instructions, or 64 with branches. The emitted image must fit 64. Only the host tools validate the code structure. Load trusted programs.
 
+## Repeating a transaction with new data
+
+Each lane has two additional 64 × 8 arrays. One holds host-supplied TX
+bytes. The other records successful RX bytes. Across the two lanes this
+adds 2,048 payload bits alongside the existing 4,096 program bits. The
+host fills the arrays once through the [burst commands](rtl/README.md#autonomous-bursts).
+Programs retain all 64 instruction slots. Their binary format is unchanged.
+
+Each lane tracks a separate completion count. The current TX register
+feeds the running program while the next byte is available at the store's
+read port. On HALT, the wrapper captures the old RX and its slot, then
+writes the array on the next clock. A nonfinal HALT starts a new invocation
+with fresh TX, zero RX and zero loop state. It leaves the pad latches
+alone. For a waveform that spans several invocations the firmware must
+budget one clock for HALT. The [RGBW program](protocols/burst/rgbw.ev)
+shortens its last low interval by precisely that clock.
+
+At the first WAIT timeout the lane stops without committing its partial
+result. The other engine's count and pin timing remain independent. The
+read path waits for pending writes and masks entries outside the committed
+prefix. Validity comes from counts, so the arrays need no power-up contents.
+The interface accepts a bounded batch, with no host refill during execution.
+
 ## Why the search can find a shorter loop
 
 The `rz` example drives one data bit and then a fixed zero. Rotation may occur when the bit is issued or when zero is issued. Alternating these choices gives a four-word repeating pattern after ordinary loop packing. Moving every rotation to the zero phase produces a two-word pattern. Both programs consume 64 drive clocks and one HALT.

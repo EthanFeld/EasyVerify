@@ -16,6 +16,8 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 
 ## Where the programmability shows
 
+**Start with [the autonomous two-stream test](../protocols/burst/README.md).** The design spends its additional area on two TX and two RX banks, each 64 bytes deep. With 18 program words across both engines, one launch produces a 16-pixel RGBW stream and 64 simultaneous UART exchanges. The LED output keeps its exact bit period when a bad stop bit ends the UART program on frame 14. The host can inspect all completed bytes without disturbing that timing. Run `node protocols/burst/test.js`.
+
 1. **Change roles.** Two instances of the same chip exchange SPI bytes. One generates SCLK and the other waits on it. The latter is an [18-word program](../protocols/target/spi-target-mode0.ev) that uses the same WAIT as the UART receiver. Run `node protocols/target/test.js` to try the two roles at different local clock rates.
 2. **Run unrelated protocols together.** The [mixed test](../rtl/tb_mixed.v) uses all 64 words of one lane to read an I2C register. A ten-word program receives UART on the other. Neither the I2C clock stretch nor a fault changes the other lane's schedule. Run `node test/release.js` to check this with the lane assignments swapped as well.
 3. **Fit a program that initially exceeds the memory budget.** The [verification report](verification.md) follows a 151-word trace down to nine words and shows a different case where a one-bit change survived the public examples. Matching the visible examples alone would have missed it.
@@ -24,7 +26,14 @@ The remaining examples cover JTAG and pulse-width color encoding. USB and Ethern
 
 ## Area and sign-off
 
-The previous single-lane mapping used 176,026 µm². The two-lane top mapped to 13,163 standard cells totaling 333,104 µm². The increase buys a second program store and independent control flow. Using the organizer's rough estimate of 32 tiles of 202 × 155 µm gives 33.25%. The [CMOS5L 8×4 outline](https://github.com/TinyTapeout/tt-support-tools/blob/18d837117bb87eb958fb0bd8702b498aed1652f7/tech/ihp-sg13cmos5l/tile_sizes.yaml) measures 1,724.16 × 710.64 µm, giving 27.19% of its gross area. Neither percentage measures post-route utilization. The 60 MHz target corresponds to a 16.666 ns constraint. Consult the official build for routing and timing.
+| Revision | IHP cells before placement | Local mapped cell area | Capability |
+|---|---:|---:|---|
+| Two engines, shared TX | 13,163 | 333,104 µm² | One transaction per lane |
+| Two engines, autonomous bursts | 18,441 | 510,290 µm² | 64 rows per lane with 128 TX and 128 RX bytes across both lanes |
+
+The additional 177,186 µm² buys independent transmit data, receive history and local sequencing. The clock target and 8×4 envelope are unchanged. [Routed measurements and tests](https://github.com/EthanFeld/EasyVerify/tree/layout-audit) give utilization, slack and checks for each tested revision.
+
+The [CMOS5L 8×4 outline](https://github.com/TinyTapeout/tt-support-tools/blob/18d837117bb87eb958fb0bd8702b498aed1652f7/tech/ihp-sg13cmos5l/tile_sizes.yaml) measures 1,724.16 × 710.64 µm. The usable core is smaller and the physical flow adds cells for clock distribution, buffering and hold repair. The 60 MHz target corresponds to a 16.666 ns constraint.
 
 To reproduce the estimate, use the [IHP PDK source revision](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell). Pass its standard-cell directory to `node test/map.js /path/to/sg13cmos5l_stdcell`. The JSON [results](../results/cmos5l.json) identify each input blob. The raw cell models require an Icarus version that supports the delayed input nets. The Windows Icarus 12 development build failed the reset test. All three mapped benches passed under Icarus 14 with unchanged library files. The clock target passed to ABC is an optimization constraint. There is no extracted timing result in this estimate.
 
@@ -40,7 +49,7 @@ Tiny Tapeout [run 51646662291](https://github.com/EthanFeld/EasyVerify/actions/r
 
 The [electrical report](https://github.com/EthanFeld/EasyVerify/actions/runs/51669770922) shows a separate load issue. The smallest buffer on net690 drove eight inputs over 1.461 mm of total wire. Extracted load reached 0.3134 pF versus a 0.3000 pF limit. Ten nets exceeded the fanout target of eight. Four belong to the clock tree and six include antenna protection cells. These warnings should be reviewed even when the official checks pass.
 
-The [first repair experiment](https://github.com/EthanFeld/EasyVerify/actions/runs/51655747755) enabled global-route repair with a 20% capacitance margin. The resizer changed no cells and the extracted load stayed the same. The next experiment sets a 350 µm wire-length limit during that repair step so long connections can be buffered. Compare the electrical checks in the GDS job summary and the setup and hold margins at all three corners. The same clock, firmware, RTL and verification checks apply. Each timing result belongs to its own commit.
+The [first repair experiment](https://github.com/EthanFeld/EasyVerify/actions/runs/51655747755) enabled global-route repair with a 20% capacitance margin. The resizer changed no cells and the extracted load stayed the same. The [350 µm repair experiment](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237) at `8be93a1` removed the capacitance violation and six fanout warnings. Four clock buffers remained over the fanout target. Worst setup was +3.304 ns, hold +0.066 ns and core utilization 40.70%. Both of these runs predate the autonomous buffers.
 
 ## Final checks
 

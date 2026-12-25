@@ -9,7 +9,7 @@ yosys -Q -s prove.ys
 
 The script requires a modern Yosys with `chformal -lower`. On Yosys
 0.66+228 it returned exit code zero with both PASS messages. The first
-SAT query found no violating transition across 38 assertions. The second
+SAT query found no violating transition across 43 assertions. The second
 query deliberately uses `-falsify` to **require** a witness. Yosys prints
 `model found: FAIL!` when it refutes the claim that recovery is impossible.
 The script stops with a nonzero exit code if either check is unsuccessful.
@@ -22,7 +22,7 @@ All 64 writable words are included. There are no memory cut points.
 
 * The first query uses two time steps, representing one rising edge.
   Step 1 allows any initial register and RAM values, reset, write,
-  address, data, start, TX and synchronized pins. Step 2 compares the
+  address, data, start, chain, TX and synchronized pins. Step 2 compares the
   resulting state with snapshots of step 1. The first step is skipped
   only because no previous edge exists yet.
 * Synchronous reset establishes the `legal` invariant, and every transition
@@ -33,7 +33,11 @@ All 64 writable words are included. There are no memory cut points.
 * Local assertions check idle retention, restart, write-at-launch to word
   zero, stability of the active word on a stationary PC, drive and sample
   modes, TX rotation, STEP holds, repeat arithmetic, WAIT match priority
-  and timeout, branch targets and HALT. They do not prove all possible RAM
+  and timeout, branch targets and HALT. A chained HALT must retain both pad
+  latches, load the next TX, zero RX, clear repeat and duration counters
+  and restart at word zero. The retirement signal identifies exactly
+  running HALT cycles. The wrapper's payload banks and their indexing are
+  checked separately in simulation. The assertions do not prove all possible RAM
   read-after-write relationships.
 * The second query starts with reset, loads two instructions via the write
   port and launches on the second write. The solver chooses the words and

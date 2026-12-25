@@ -13,7 +13,7 @@ module tb_compare;
 
     ev_core dut (
         .clk(clk), .rst_n(rst_n), .wr(wr), .wr_addr(wr_addr), .wr_data(wr_data),
-        .start(start), .tx(tx), .pins(pins), .value(value), .oe(oe), .rx(rx),
+        .start(start), .chain(1'b0), .retire(), .tx(tx), .pins(pins), .value(value), .oe(oe), .rx(rx),
         .running(running), .done(done), .fault(fault), .pc(pc)
     );
 

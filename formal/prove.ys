@@ -7,11 +7,11 @@ memory_map
 opt_clean
 chformal -lower
 check -assert
-select -assert-count 38 t:$assert
+select -assert-count 43 t:$assert
 
 # A universal one-edge check from arbitrary state. No reset assumption.
 sat -verify -seq 2 -prove-skip 1 -prove-asserts -show-ports
-log PASS 38 transition assertions
+log PASS 43 transition assertions
 
 # A proof that recovery is impossible must FAIL. Force loading two words
 # through the real port and launch on the second write. The solver picks

@@ -4,6 +4,8 @@ EasyVerify replays firmware on a 60 MHz target clock. Four programmable pins can
 
 Firmware defines the protocol. The same hardware can control four-mode SPI, act as a mode 0 SPI target, exchange UART frames, read an I2C register, shift JTAG data or send a color word to an addressable LED. The host compacts firmware and compares symbolic pin expressions and sampling times before loading it. The optimizer runs on the host. The ASIC executes the resulting words.
 
+In burst mode each engine gets its own 64-byte transmit store and 64-byte receive store. One launch can send a continuous 512-bit RGBW frame on P0 while exchanging 64 UART bytes on P2 and P3. Each engine advances at its own HALT. During that clock it holds the pins, captures RX and prepares the next TX byte. A firmware timeout ends only the affected lane. The good prefix of its receive buffer remains available.
+
 The eight dedicated inputs carry one payload byte. UIO0 through UIO3 are protocol pins P0 through P3. UIO4 high selects status on the eight dedicated outputs. UIO6 and UIO5 select a command. UIO7 is the request. With UIO4 low, the outputs return the receive byte for A when UIO5 is low or B when UIO5 is high in paired mode.
 
 Status bits from high to low are busy, done, timeout, image ready, loader error, request echo, phase 1 and phase 0. Busy means either engine is running. Done requires every active engine to finish. A timed-out lane releases its own pins and the other can continue. Samples pass through two input registers. Allow external signals to settle before the intended sampling edge.
@@ -16,7 +18,10 @@ Status bits from high to low are busy, done, timeout, image ready, loader error,
 4. Send command 2 with payload 0 to start. Expect status `50` hex after completion. P0 should remain high. Command 3 aborts and releases the pins, retaining the image. Keep P0 free of competing drivers.
 5. For full duplex, load the supplied UART TX image first. Once ready, issue command 0 with payload `A5` hex to keep A and prepare B. Load the UART RX image, then launch both with command 2. Observe TX on P0 and feed an independent 8N1 frame on P3. Read B after done, reversing the eight bits on the host. Command 0 with zero restores ordinary loading.
 
-Both lanes see the same launch byte and can run different programs. Each paired program addresses only local pins 0 and 1. They correspond to P0 and P1 on A and P2 and P3 on B. SPI and JTAG use the four-pin mode. The program store is volatile. The supplied host driver and loader images are in the repository.
+6. To repeat a loaded program autonomously, send command 0 with payload `B0` hex while idle. Send command 1 for each TX byte, alternating A then B if paired. Load 1 to 64 complete rows. Ready is low between the two bytes of a pair. Launch the whole batch with command 2 and payload zero. Wait for done even if timeout is high.
+7. For burst results, hold request and UIO4 low. Select the lane with UIO5. Set the dedicated inputs to `80` hex for that lane's timeout flag in bit 7 and successful count in bits 6 through 0. Addresses 0 through 63 select individual raw RX bytes. Wait at least three rising clocks after each selection. Restore UIO4 high before the next command. Repeat RUN to reuse the payload or send command 0 with payload `B1` hex to return to ordinary mode.
+
+Ordinary mode shares the launch byte. Burst mode supplies independent data. Each paired program addresses local pins 0 and 1, corresponding to P0 and P1 on A and P2 and P3 on B. SPI and JTAG use four-pin mode. Program and payload stores are volatile. The repository includes a host driver and example firmware.
 
 ## External hardware
 

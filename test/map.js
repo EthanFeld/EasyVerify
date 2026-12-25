@@ -60,9 +60,10 @@ try{
     assert(result,'no successful mapped simulation of '+bench);
     return result;
   }
-  const gate=simulate('tb_host'),pair=simulate('tb_pair'),mixed=simulate('tb_mixed');
+  const gate=simulate('tb_host'),pair=simulate('tb_pair'),mixed=simulate('tb_mixed'),burst=simulate('tb_burst');
   const report={tool:run('yosys',['-V']).trim(),iverilog:run('iverilog',['-V']).split(/\r?\n/)[0],
-    pairedFunctionalSimulation:pair,mixedFunctionalSimulation:mixed,inputs,synthesis,cellCount:total,areaUm2:area,
+    pairedFunctionalSimulation:pair,mixedFunctionalSimulation:mixed,burstFunctionalSimulation:burst,
+    inputs,synthesis,cellCount:total,areaUm2:area,
     nominalTileAreaUm2:32*202*155,nominalAreaPercent:+(100*area/(32*202*155)).toFixed(2),
     mappedFunctionalSimulation:gate,cells,scope:'Pre-layout estimate. No placement, clock tree, routing, extraction or timing closure.'};
   console.log(JSON.stringify(report,null,2));

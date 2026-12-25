@@ -44,6 +44,8 @@ project or resetting it clears the loader. Reload before use.
 | --- | --- | --- |
 | 00 CLEAR | 0x00 | Stop, release pins, clear errors and start a new four-pin A image |
 | 00 CLEAR | 0xA5 | Retain a ready, idle, pairable A image and prepare to load B |
+| 00 CLEAR | 0xB0 | Enter burst mode with the loaded image or pair and empty all rows |
+| 00 CLEAR | 0xB1 | Exit burst mode, keeping the loaded firmware |
 | 01 PUSH | Next program byte | Append one byte while idle. Every four bytes commit one instruction, least significant byte first |
 | 10 RUN | TX byte | Launch at word zero while idle. Clear RX, done, fault and pin drives |
 | 11 ABORT | Unused | Stop and release pins, clearing the execution state while retaining the image |
@@ -72,10 +74,10 @@ into the interior of a repeat or prove termination. Use the host validator.
 Load A normally. For two engines, issue CLEAR with byte 0xA5 after A is ready
 and idle, then push a complete B image. Both programs must limit input pin
 selection and output enables to local pins 0 and 1. An illegal pairing sets
-loader error. Recover with CLEAR and zero. Use only the two documented CLEAR
-payloads. The hardware treats other values as zero for ordinary loading.
+loader error. Recover with CLEAR and zero. The two other defined CLEAR
+payloads select the burst behavior below. Use zero for ordinary loading.
 
-RUN starts both machines on the same edge with the same TX byte. They have
+Ordinary RUN starts both machines on the same edge with the same TX byte. They have
 independent instruction stores, counters, waits, receive registers and halts.
 A owns P0 and P1. B maps local 0 and 1 to P2 and P3. Drive ownership never
 overlaps. A timeout releases that lane while its peer continues. ABORT stops
@@ -84,6 +86,46 @@ keep request low, select RX with UIO4 low and read A with UIO5 low or B with
 UIO5 high. Restore the status selection before issuing the next transaction.
 Normal mode always returns A. See the [full-duplex test](../protocols/duplex/README.md)
 and [host library](../host/README.md).
+
+## Autonomous bursts
+
+1. Load one image or a pair as above. While idle, send CLEAR with
+   payload `0xB0`. Both programs stay loaded. The pins release, prior
+   results become invalid and READY goes low until the first complete row.
+2. PUSH between 1 and 64 rows. In single mode each byte is a row.
+   In paired mode push A then B for each row. Phase is 1 while waiting
+   for B and 0 otherwise. READY requires at least one row and no partial
+   pair. Both lanes have the same row count and independent data.
+3. RUN starts row zero on both engines. Its payload is ignored. At each
+   HALT that lane records its RX byte. If rows remain, it preserves
+   the output value and enable mask, loads the next TX byte, clears
+   the shift-in result and counters, and executes word zero on the
+   very next clock. HALT itself still occupies one clock. A WAIT timeout
+   releases that lane, excludes its failing row and leaves its peer running.
+4. Wait for DONE, even after FAULT. Keep request low, set UIO4 low
+   and select A or B with UIO5. Set the address on UI and wait at least
+   three rising edges with the address and selection stable before reading
+   UO. Keep the chip clock running. A single lane always selects A.
+
+| UI address | UO after completion |
+|---|---|
+| 0x00–0x3F | Raw RX byte at this index, zero beyond the successful count |
+| 0x40–0x7F | Zero |
+| 0x80–0xFF | Bit 7 gives that lane's timeout flag. Bits 6–0 give its successful count from 0 through 64. |
+
+Restore UIO4 high for commands. Repeat RUN to replay the payload.
+ABORT discards results, releases the pins and retains both programs
+and the staged payload. Appending an idle row also invalidates previous
+results and releases outputs. CLEAR 0xB0 replaces the payload. CLEAR
+0xB1 restores ordinary RUN with a shared byte. Both mode commands require
+valid idle firmware. Pair the images before arming a burst. A 65th row,
+RUN on an empty or partial batch, an illegal mode change or an invalid
+pairing sets loader error. Recover by issuing CLEAR 0x00 and reloading.
+PUSH and RUN while busy remain ignored. Reset or deselection invalidates
+the programs and payloads.
+
+See the [two-stream example](../protocols/burst/README.md) and the
+[independent lane and recovery checks](tb_burst.v).
 
 ## Timing assumptions
 

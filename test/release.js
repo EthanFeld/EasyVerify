@@ -29,7 +29,7 @@ function run(tool,args){
   return p.stdout;
 }
 try{
-  for(const bench of ['tb_host','tb_pair','tb_mixed']){
+  for(const bench of ['tb_host','tb_pair','tb_mixed','tb_burst']){
     const image=path.join(tmp,bench+'.vvp');
     run('iverilog',['-g2012','-s',bench,'-o',image,...files.map(f=>'src/'+f),'rtl/'+bench+'.v']);
     const out=run('vvp',[image]); assert.match(out,/PASS/);console.log(out.trim());
