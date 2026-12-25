@@ -1,0 +1,75 @@
+name: Post-route delay replay
+on:
+  push:
+    paths:
+      - 'timing/**'
+      - '.github/workflows/timing.yaml'
+  workflow_dispatch:
+    inputs:
+      gds_run:
+        description: Successful GDS run for the same design files
+        type: string
+        default: '51735538056'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sdf:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        corner: [nom_fast_1p32V_m40C, nom_typ_1p20V_25C, nom_slow_1p08V_125C]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Match RTL and technology to the routed submission
+        uses: actions/download-artifact@v8
+        with:
+          name: tt_submission
+          run-id: ${{ inputs.gds_run || '51735538056' }}
+          github-token: ${{ github.token }}
+          path: routed
+      - name: Select the exact PDK
+        run: |
+          for f in ev_core.v tt_um_easyverify.v config.json; do cmp "src/$f" "routed/src/$f"; done
+          cd routed/tt_submission
+          test "$(jq -r .PDK pdk.json)" = ihp-sg13cmos5l
+          version=$(jq -r .PDK_VERSION pdk.json)
+          [[ "$version" =~ ^[a-f0-9]{40}$ ]]
+          echo "PDK_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: ihp-sg13cmos5l
+          pdk_version: ${{ env.PDK_VERSION }}
+          pdk_root: /home/runner/pdk
+      - name: Fetch final flat netlist and SDF from the same GDS run
+        uses: actions/download-artifact@v8
+        with:
+          name: GDS_logs
+          run-id: ${{ inputs.gds_run || '51735538056' }}
+          github-token: ${{ github.token }}
+          path: reports
+      - name: Install Tiny Tapeout Icarus
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Replay paired and buffered traffic with annotated delays
+        env:
+          CORNER: ${{ matrix.corner }}
+        shell: bash
+        run: |
+          netlist=$(find reports -path '*/final/nl/tt_um_easyverify.nl.v')
+          test -s "$netlist"
+          final=${netlist%/nl/*}
+          sha256sum "$netlist" "$final/sdf/$CORNER/"*.sdf
+          cells=/home/runner/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+          node timing/run.js "$final" "$CORNER" "$cells" | tee replay.log
+          { echo "### $CORNER"; echo '~~~'; tail -n 14 replay.log; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
