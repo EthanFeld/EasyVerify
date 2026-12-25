@@ -4,6 +4,18 @@
 
 This branch holds additional checks for Tiny Tapeout artifacts. The design remains on `main`. The checks read the selected build without changing the design, its timing constraints or the Tiny Tapeout workflow.
 
+## Two streams from one launch
+
+[Download the standalone waveform viewer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/layout-audit/EasyVerify-Streams.html) and open the HTML file locally. Select **Bad stop bit** and then **Normal traffic**. At clock 8,490 the first capture shows the UART driver release TX. In both captures lane A continues to drive the same pixel stream. Use the clock slider or select any pixel to inspect its bits.
+
+![Side-by-side timing for simultaneous RGBW and UART, including an isolated UART fault](overlap.svg)
+
+[Design e6abe64](https://github.com/EthanFeld/EasyVerify/tree/e6abe648d8edd127b446b3f72a11e88cd9315461) · [Demonstration firmware and bench](https://github.com/EthanFeld/EasyVerify/tree/e6abe648d8edd127b446b3f72a11e88cd9315461/protocols/burst) · [Host driver](https://github.com/EthanFeld/EasyVerify/tree/e6abe648d8edd127b446b3f72a11e88cd9315461/host)
+
+[The recorder](observe.v) samples the fixture's public connections for 44,400 clocks in each of two RTL runs. [The decoder](capture.js) reads the observed pulses and serial data, checks all 16 RGBW pixels, the staged replies and incoming bytes, and compares DIN on every clock. The UART replies are preloaded. The timeline ends at DONE, near the middle of the final stop bit. The 77,141-clock figure adds the two schedules for comparison. It is not a benchmark of an earlier chip.
+
+To reproduce the viewer and chart, check out the named design revision, put this audit checkout alongside it, then run `node ../layout-audit/capture.js` from the design root. With Node 22, Git, Icarus and VVP, this compares both files byte for byte. Use `--build` to regenerate them. The [viewer checks](.github/workflows/streams.yaml) run offline interactions in Chrome.
+
 ## Results for [8be93a1](https://github.com/EthanFeld/EasyVerify/tree/8be93a1f1a532704a568357aac030dfba3a0fcaa)
 
 [Official flow](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237) · [Electrical reports](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955693) · [Routed replay](https://github.com/EthanFeld/EasyVerify/actions/runs/51680955754) · [Audit source](https://github.com/EthanFeld/EasyVerify/tree/9d2d0ccbde458a8a34ba9bf1eb8c93fddd460f75)

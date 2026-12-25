@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="704" viewBox="0 0 960 704" role="img" aria-labelledby="title desc">
+<title id="title">One launch, 64 bytes per lane</title>
+<desc id="desc">At 60 MHz, the two simulated schedules total 77,141 clocks in sequence and 38,741 clocks together. A UART stop error at zero-based clock 8,490 preserves 13 received bytes. All 16 RGBW pixels finish in 38,400 clocks.</desc>
+<rect width="960" height="704" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112e40">
+<rect x="40" y="25" width="32" height="32" fill="#006f62"/>
+<path d="M44 46h6V35h7v11h6V35h5" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="82" y="48" font-size="21" font-weight="700" fill="#112e40" text-anchor="start">EasyVerify</text>
+<text x="920" y="47" font-size="17" font-weight="400" fill="#4c6270" text-anchor="end">60 MHz nominal   ·   e6abe64</text>
+<text x="40" y="105" font-size="40" font-weight="700" fill="#112e40" text-anchor="start">One launch, 64 bytes per lane</text>
+<text x="40" y="141" font-size="21" font-weight="400" fill="#4c6270" text-anchor="start">Drive 16 RGBW pixels while exchanging 64 UART bytes in each direction.</text>
+<text x="198" y="188" font-size="15" font-weight="700" fill="#4c6270" text-anchor="start">EXECUTION CLOCKS</text>
+<text x="920" y="188" font-size="15" font-weight="700" fill="#4c6270" text-anchor="end">TOTAL</text>
+<text x="40" y="223" font-size="20" font-weight="700" fill="#112e40" text-anchor="start">Sequential</text>
+<text x="40" y="246" font-size="16" font-weight="400" fill="#4c6270" text-anchor="start">Calculated sum</text>
+<text x="920" y="223" font-size="23" font-weight="700" fill="#112e40" text-anchor="end">77,141</text>
+<text x="920" y="246" font-size="17" font-weight="400" fill="#4c6270" text-anchor="end">1,285.68 µs</text>
+<rect x="198" y="204" width="277.76668697579754" height="42" fill="#006f62"/>
+<text x="214" y="232" font-size="18" font-weight="700" fill="#fff" text-anchor="start">RGBW</text>
+<text x="459.76668697579754" y="232" font-size="19" font-weight="700" fill="#fff" text-anchor="end">38,400</text>
+<rect x="475.76668697579754" y="204" width="280.23331302420246" height="42" fill="#3156a0"/>
+<text x="491.76668697579754" y="232" font-size="18" font-weight="700" fill="#fff" text-anchor="start">UART</text>
+<text x="740" y="232" font-size="19" font-weight="700" fill="#fff" text-anchor="end">38,741</text>
+<text x="40" y="318" font-size="20" font-weight="700" fill="#112e40" text-anchor="start">Concurrent</text>
+<text x="40" y="341" font-size="16" font-weight="400" fill="#4c6270" text-anchor="start">Pin simulation</text>
+<text x="920" y="318" font-size="23" font-weight="700" fill="#112e40" text-anchor="end">38,741</text>
+<text x="920" y="341" font-size="17" font-weight="400" fill="#4c6270" text-anchor="end">645.68 µs</text>
+<rect x="198" y="274" width="277.76668697579754" height="42" fill="#006f62"/>
+<text x="214" y="302" font-size="18" font-weight="700" fill="#fff" text-anchor="start">RGBW</text>
+<text x="459.76668697579754" y="302" font-size="19" font-weight="700" fill="#fff" text-anchor="end">38,400</text>
+<rect x="198" y="324" width="280.23331302420246" height="42" fill="#3156a0"/>
+<text x="214" y="352" font-size="18" font-weight="700" fill="#fff" text-anchor="start">UART</text>
+<text x="462.23331302420246" y="352" font-size="19" font-weight="700" fill="#fff" text-anchor="end">38,741</text>
+<line x1="478.23331302420246" y1="261" x2="756" y2="261" stroke="#006f62" stroke-width="1.6"/>
+<line x1="478.23331302420246" y1="255" x2="478.23331302420246" y2="267" stroke="#006f62" stroke-width="1.6"/>
+<line x1="756" y1="255" x2="756" y2="267" stroke="#006f62" stroke-width="1.6"/>
+<text x="617.1166565121013" y="311" font-size="23" font-weight="700" fill="#006f62" text-anchor="middle">49.8% less time</text>
+<text x="617.1166565121013" y="338" font-size="17" font-weight="400" fill="#4c6270" text-anchor="middle">38,400 clocks saved</text>
+<line x1="40" y1="398" x2="920" y2="398" stroke="#cfdbdf" stroke-width="1"/>
+<text x="40" y="441" font-size="29" font-weight="700" fill="#112e40" text-anchor="start">A UART fault leaves LED timing intact</text>
+<text x="40" y="474" font-size="19" font-weight="400" fill="#4c6270" text-anchor="start">The receiver stops on byte 14. The LED output matches the clean run clock for clock.</text>
+<text x="198" y="518" font-size="16" font-weight="400" fill="#4c6270" text-anchor="start">0</text>
+<line x1="198" y1="524" x2="198" y2="532" stroke="#4c6270" stroke-width="1"/>
+<text x="378.5" y="518" font-size="16" font-weight="400" fill="#4c6270" text-anchor="middle">9,600</text>
+<line x1="378.5" y1="524" x2="378.5" y2="532" stroke="#4c6270" stroke-width="1"/>
+<text x="559" y="518" font-size="16" font-weight="400" fill="#4c6270" text-anchor="middle">19,200</text>
+<line x1="559" y1="524" x2="559" y2="532" stroke="#4c6270" stroke-width="1"/>
+<text x="739.5" y="518" font-size="16" font-weight="400" fill="#4c6270" text-anchor="middle">28,800</text>
+<line x1="739.5" y1="524" x2="739.5" y2="532" stroke="#4c6270" stroke-width="1"/>
+<text x="920" y="518" font-size="16" font-weight="400" fill="#4c6270" text-anchor="end">38,400 clocks</text>
+<line x1="920" y1="524" x2="920" y2="532" stroke="#4c6270" stroke-width="1"/>
+<text x="40" y="560" font-size="19" font-weight="700" fill="#112e40" text-anchor="start">RGBW pixel</text>
+<rect x="198" y="532" width="722" height="42" fill="#006f62"/>
+<text x="220.5625" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<line x1="243.125" y1="537" x2="243.125" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="265.6875" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<line x1="288.25" y1="537" x2="288.25" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="310.8125" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<line x1="333.375" y1="537" x2="333.375" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="355.9375" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<line x1="378.5" y1="537" x2="378.5" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="401.0625" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<line x1="423.625" y1="537" x2="423.625" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="446.1875" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<line x1="468.75" y1="537" x2="468.75" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="491.3125" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<line x1="513.875" y1="537" x2="513.875" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="536.4375" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<line x1="559" y1="537" x2="559" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="581.5625" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<line x1="604.125" y1="537" x2="604.125" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="626.6875" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<line x1="649.25" y1="537" x2="649.25" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="671.8125" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<line x1="694.375" y1="537" x2="694.375" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="716.9375" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<line x1="739.5" y1="537" x2="739.5" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="762.0625" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">13</text>
+<line x1="784.625" y1="537" x2="784.625" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="807.1875" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">14</text>
+<line x1="829.75" y1="537" x2="829.75" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="852.3125" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">15</text>
+<line x1="874.875" y1="537" x2="874.875" y2="569" stroke="#6eb5aa" stroke-width="1"/>
+<text x="897.4375" y="560" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">16</text>
+<text x="40" y="620" font-size="19" font-weight="700" fill="#112e40" text-anchor="start">UART RX</text>
+<rect x="198" y="592" width="159.6296875" height="42" fill="#3156a0"/>
+<text x="277.81484375" y="620" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">13 bytes kept</text>
+<line x1="357.6296875" y1="574" x2="357.6296875" y2="637" stroke="#b03918" stroke-width="2"/>
+<circle cx="357.6296875" cy="613" r="6" fill="#b03918" stroke="#fff" stroke-width="2"/>
+<text x="374.6296875" y="620" font-size="18" font-weight="700" fill="#b03918" text-anchor="start">Low stop bit at clock 8,490 (zero-based)</text>
+<line x1="40" y1="656" x2="920" y2="656" stroke="#cfdbdf" stroke-width="1"/>
+<text x="40" y="686" font-size="17" font-weight="400" fill="#4c6270" text-anchor="start">Execution times exclude payload upload, result readback and the LED reset interval.</text>
+</g>
+</svg>
