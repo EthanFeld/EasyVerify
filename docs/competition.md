@@ -10,9 +10,13 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 | RTL, tests and pinout | [Sources](../src), [wrapper bench](../test/test.py), [datasheet](info.md), [verification write-up](verification.md) | Included |
 | ISA, toolchain and programs | [ISA](../DESIGN.md), [assembler](../ev.js), [image index](../protocols/images/manifest.json), [host](../host) | Included |
 | AI use explained | [Methods and limitations](verification.md) | Included |
-| GDS and official precheck | [Tiny Tapeout jobs](../.github/workflows/gds.yaml) | Require green GDS and precheck at the submitted revision |
-| Gate-level simulation, recommended | [Local mapped evidence](../results/cmos5l.json), official GL job | Local functional models passed. Verify routed netlist separately. |
-| Optional demo | [Offline workbench](../demo/EasyVerify.html) | Download and open locally |
+| GDS and official precheck | [Tiny Tapeout jobs](../.github/workflows/gds.yaml) | [Frozen design passed](https://github.com/EthanFeld/EasyVerify/actions/runs/51735538056). Check the final commit before submitting |
+| Gate-level simulation, recommended | [Local mapped evidence](../results/cmos5l.json), official GL job | [Routed functional comparisons](https://github.com/EthanFeld/EasyVerify/actions/runs/51745339035) and [propagation-delay replay](../timing) |
+| Optional demo | [One-bit experiment](../demo/proof) and [workbench](../demo/EasyVerify.html) | Download and open locally |
+
+## After the hardware freeze
+
+Read the [submission](submission.md). The [preregistered selection](../challenge) changed firmware on a locked design, including the compiler and checker. All twelve selected operations passed their pin tests. The [USB experiment](../protocols/usb) adds two fixed IN transactions on paired chip instances. The [live UART bridge](../protocols/bridge) computes responses to arbitrary incoming bits. The [FPGA build](../fpga) packages a two-chip fault experiment for ULX3S.
 
 ## Where the programmability shows
 
@@ -22,7 +26,7 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 2. **Run unrelated protocols together.** The [mixed test](../rtl/tb_mixed.v) uses all 64 words of one lane to read an I2C register. A ten-word program receives UART on the other. Neither the I2C clock stretch nor a fault changes the other lane's schedule. Run `node test/release.js` to check this with the lane assignments swapped as well.
 3. **Fit a program that initially exceeds the memory budget.** The [verification report](verification.md) follows a 151-word trace down to nine words and shows a different case where a one-bit change survived the public examples. Matching the visible examples alone would have missed it.
 
-The remaining examples cover JTAG and pulse-width color encoding. USB and Ethernet are optional stretch goals and are outside this implementation. No protocol has a mandated clock rate.
+The remaining examples cover JTAG and pulse-width color encoding. The Manchester demonstration transmits a 256-bit frame prefix. Full Ethernet and USB enumeration are outside the demonstrated scope.
 
 ## Area and sign-off
 
@@ -37,7 +41,17 @@ The [CMOS5L 8×4 outline](https://github.com/TinyTapeout/tt-support-tools/blob/1
 
 To reproduce the estimate, use the [IHP PDK source revision](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell). Pass its standard-cell directory to `node test/map.js /path/to/sg13cmos5l_stdcell`. The JSON [results](../results/cmos5l.json) identify each input blob. The raw cell models require an Icarus version that supports the delayed input nets. The Windows Icarus 12 development build failed the reset test. All three mapped benches passed under Icarus 14 with unchanged library files. The clock target passed to ABC is an optimization constraint. There is no extracted timing result in this estimate.
 
-## Routed baseline
+## Frozen hardware used by the firmware experiments
+
+The [official build](https://github.com/EthanFeld/EasyVerify/actions/runs/51735538056) at `e6abe64` passed GDS, precheck and the gate-level test. Routing, Magic DRC and LVS reported zero errors. Utilization reached 65.787%. The [electrical audit](https://github.com/EthanFeld/EasyVerify/actions/runs/51745339042) found no slew or capacitance violations. Buffer `fanout1213` still drives eight logic loads plus one antenna cell against the target of eight.
+
+| Process, supply and temperature | Setup | Hold |
+|---|---:|---:|
+| Fast, 1.32 V, −40 °C | +8.312 ns | +0.085 ns |
+| Typical, 1.20 V, 25 °C | +7.532 ns | +0.263 ns |
+| Slow, 1.08 V, 125 °C | +4.156 ns | +0.570 ns |
+
+## Earlier layouts before burst memory
 
 Tiny Tapeout [run 51646662291](https://github.com/EthanFeld/EasyVerify/actions/runs/51646662291) for [2955e4d](https://github.com/EthanFeld/EasyVerify/tree/2955e4d08ad27aa992e5bcfb159c1f63a9f24b8e) passed GDS, precheck and gate-level simulation. It used 40.04% of the core area. The detailed router reported zero design-rule errors. The 16.666 ns constraint yielded these worst slacks in nanoseconds.
 

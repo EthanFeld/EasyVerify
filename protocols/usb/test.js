@@ -102,7 +102,7 @@ if (args.length && (args[0]!=='--routed' || args.length!==3))
   throw Error('Usage: node protocols/usb/test.js [--routed netlist libs.ref]');
 const gates = args.length ? require('../../challenge/routed')(args[1],args[2]) : null;
 function run(tool, args) {
-  return execFileSync(tool, args, {cwd, encoding:'utf8', timeout:120000, windowsHide:true});
+  return execFileSync(tool, args, {cwd, encoding:'utf8', timeout:480000, windowsHide:true});
 }
 function write(name, lines) {
   fs.writeFileSync(path.join(cwd, name+'.hex'), lines.join('\n')+'\n');

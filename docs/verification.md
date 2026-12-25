@@ -10,6 +10,19 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 - [Recorded examples of missed faults](../trial/results/coverage.json)
 - [Paired experiments, clocks, failure cases and limitations](../trial/REPORT.md)
 
+[Explore the Vela and Reed replays](../demo/proof). A further [1-Wire regression](../challenge#a-missed-error-worth-keeping) changes a timing boundary while preserving every observed transition in the nominal run. A shorter reset pulse separates the two programs.
+
+## Tests after the hardware freeze
+
+| Test | Coverage and scope |
+|---|---|
+| [Twelve selected tasks](../challenge) | 216,135 nominal execution clocks, 12 visible mutants, one more masked by the nominal reset and three bad peers |
+| [UART bridge](../protocols/bridge) | 262,144 interpreter combinations and a separate dual-lane 1,024-frame RTL test |
+| [USB](../protocols/usb) | Two fixed low-speed transactions, ten good exchanges across five clock ratios, 408 negative trials |
+| [Board simulation](../fpga) | A loader, two chip instances and receiver-side fault injection. No board measurements |
+| [Routed firmware](https://github.com/EthanFeld/EasyVerify/actions/runs/51757736079) | Functional cell models. USB runs three clean ratios per pair here. The larger fault sweep runs on RTL |
+| [Delayed replay](../timing) | An independent test of selected paired and burst traffic with SDF-derived propagation delays |
+
 ## Checks at different levels
 
 | Level | What runs | Boundaries |
@@ -85,4 +98,4 @@ The [cocotb 2.1 wrapper test](../test/test.py) exercises the loader, WAIT deadli
 
 ## AI use
 
-Ethan Feldman directed the project. AI coding agents wrote and revised the Verilog, firmware, optimizer, host software, tests and documentation. Separate agents implemented wire specifications and protocol peers. Other agents attempted the timed optimization challenges without access to hidden results through the trial interface. The experiments measure these agents on supplied programs. They cannot establish general human productivity gains. The generated tests and design may share assumptions, so this repository retains the inputs, counterexamples, limits and runnable checks.
+Ethan Feldman directed the project. AI coding agents wrote and revised the Verilog, firmware, optimizer, host software, tests and documentation. Separate agents implemented wire specifications and protocol peers. Agents also generated the post-layout pool, firmware, independent monitor code, USB compiler survey, interactive replay, SDF adapter and FPGA fixture. GitHub supplied the run ID used for the draw. The experiment was designed by the project, without an external judge. Other agents attempted the timed optimization challenges without access to hidden results through the trial interface. The experiments measure these agents on supplied programs. They cannot establish general human productivity gains. The generated tests and design may share assumptions, so this repository retains the inputs, counterexamples, limits and runnable checks.

@@ -31,6 +31,14 @@ jobs:
           node protocols/duplex/test.js
           node protocols/target/test.js
           node protocols/burst/test.js
+      - name: Check the post-layout firmware and proof viewer
+        run: |
+          node demo/proof/build.js --check
+          node challenge/run.js
+          node protocols/bridge/test.js
+          node protocols/usb/test.js
+          node protocols/usb/survey/run.js --quick
+          node fpga/build.js
       - name: Differential verification and replay
         run: |
           node trial/verify.js

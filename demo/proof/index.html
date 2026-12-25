@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyVerify · Firmware lab</title>
+<style>
+:root{--paper:#f5f6f2;--ink:#112d32;--muted:#506667;--teal:#006b59;--line:#d4deda;--sea:#83f7d2;--red:#ab3727;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,-apple-system,sans-serif}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:transparent;padding:.6em .8em;font-size:.88rem;font-weight:600}
+button:hover,select:hover{background:#e9f0ed}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #3383ef;outline-offset:3px}
+a{color:inherit;text-underline-offset:4px}
+main,header,footer{max-width:1224px;margin:auto;padding:0 32px}
+header,footer,nav,.line,.logo,.switches,.scopefoot,.tickbox{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-block:22px;border-bottom:1px solid var(--line)}
+.logo{font-size:1.28rem;letter-spacing:-.05em;font-weight:740;gap:10px}
+.logo svg{width:38px;height:38px}
+.logo small{border-left:1px solid #bccbc7;padding-left:12px;letter-spacing:0;font-size:.84rem;font-weight:550;color:var(--muted)}
+nav{gap:4px}
+nav button{border-color:transparent}
+.hero{padding:34px 0 26px}
+.tag,.label,.status{font:600 .74rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag{color:var(--teal)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.13;letter-spacing:-.053em;font-weight:660;margin:10px 0 13px;text-wrap:balance}
+.hero p{max-width:850px;font-size:1.05rem;color:var(--muted);text-wrap:pretty}
+.grid{display:grid;grid-template-columns:minmax(346px, .73fr) minmax(0,1.27fr);gap:18px;align-items:stretch}
+.panel{border-radius:18px;background:white;padding:24px;border:1px solid var(--line);min-width:0}
+h2{font-size:1.18rem;letter-spacing:-.025em;font-weight:660}
+.label{color:var(--muted);margin-bottom:8px}
+.switches{gap:5px;margin:14px 0 16px}
+.switches button{padding:.66em .25em;flex:1;font-size:.81rem;min-height:41px}
+.code{background:#f2f5f3;border-radius:10px;padding:14px;font:normal .9rem/1.5 var(--mono)}
+.word{display:flex;gap:10px;justify-content:space-between}
+.word+.word{margin-top:4px}
+mark{background:#fbd9cc;color:#853225;border-radius:3px;font-weight:700}
+.hint{color:var(--muted);font-size:.9rem;line-height:1.52}
+#change{margin-top:12px;min-height:3em}
+.metric{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.good{color:var(--teal)}
+.bad{color:var(--red)}
+.metric b{font-size:.91rem;font-weight:640}
+.metric p{margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.stats button{font-family:var(--mono);color:var(--teal);background:#edf7f3;border:1px solid transparent;font-size:.78rem;padding:.55em .2em}
+.stats button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.stats button:hover{background:#d1eee4}
+.bars{margin:18px 0}
+.baritem{margin:12px 0;font-size:.9rem;font-weight:550}
+.track{background:#eff1ef;height:11px;border-radius:3px;position:relative;margin-top:5px}
+.bar{height:100%;border-radius:3px;background:#a2b6b6}
+.track:after{content:"";position:absolute;border-left:1px solid #394e53;left:var(--limit);inset-block:-3px}
+.scope{background:#0b252e;color:#effdfa;border-color:#183940;box-shadow:0 6px 16px #123a420b;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.scope .label{color:#b7d4d7;margin:0}
+.scope .line{flex-wrap:wrap}
+.scope select,.scope button{background:#14343e;color:#effdfa;border-color:#34545f;font-size:.83rem}
+.scope button:hover,.scope select:hover{background:#244552}
+.scope :focus-visible{outline-color:var(--sea)}
+.scopehead{display:flex;align-items:center;gap:9px}
+.scopehead svg{color:var(--sea)}
+#notice{color:#ff9e7d}
+#notice.ok{color:var(--sea)}
+#scopeText{color:#acc7cc;font-size:.86rem;max-width:65ch}
+.trace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px}
+#labels{display:grid;grid-template-rows:repeat(4,1fr);padding-bottom:22px}
+.name{display:flex;align-items:center;font:600 .8rem var(--mono)}
+#plot{min-width:0}
+#graph{display:block;width:100%;height:180px;cursor:crosshair;touch-action:pan-y}
+#scale{position:relative;height:22px;font:normal .7rem var(--mono);color:#b1c9cd}
+#scale span{position:absolute;transform:translate(-50%);top:6px}
+.tickbox{font:normal .85rem var(--mono);gap:10px}
+.tickbox label{white-space:nowrap}
+input[type=range]{accent-color:var(--sea);margin:0;width:100%;min-width:0;height:24px;cursor:ew-resize}
+#jump{padding:6px 10px;white-space:nowrap;font-family:inherit;font-size:.8rem}
+.scopefoot{border-top:1px solid #2c4750;padding-top:15px}
+.scopefoot div{flex:1}
+.scopefoot span{display:block;color:#aec7ce;font-size:.74rem;margin-bottom:4px}
+.scopefoot b{font:500 .92rem var(--mono);color:#f1fffc;white-space:nowrap}
+#details{margin:20px 0 24px;border-bottom:1px solid var(--line);padding:0 2px 15px}
+summary{cursor:pointer;font-weight:610;font-size:.92rem}
+.bodycopy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+.bodycopy p{margin-top:7px;font-size:.91rem}
+code,pre{font-family:var(--mono)}
+pre{overflow:auto;max-width:100%;font-size:.8rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#e9efed;border-radius:6px}
+footer{padding-bottom:28px;font-size:.84rem;color:var(--muted);flex-wrap:wrap}
+@media(max-width:920px){
+ main,header,footer{padding-inline:20px}
+ .grid{grid-template-columns:minmax(294px,.82fr) minmax(0,1.18fr);gap:12px}
+ .panel{padding:16px}.scopefoot b{font-size:.79rem}.scopefoot{gap:5px}
+ .switches button{font-size:.78rem}.logo small{display:none}
+}
+@media(max-width:740px){
+ main,header,footer{padding-inline:15px}
+ .grid,.bodycopy{grid-template-columns:1fr}
+ .hero{padding:24px 0 20px}.hero p{font-size:.96rem}
+ header{padding-block:13px;flex-wrap:wrap}.logo{font-size:1.06rem;gap:6px}.logo svg{width:29px;height:29px}
+ nav button{padding:8px;font-size:.78rem}
+ .switches button{font-size:.83rem}
+ .scopefoot{display:grid;grid-template-columns:1fr 1fr;row-gap:10px}
+ .name{font-size:.72rem}.trace{gap:8px}
+ #jump{font-size:.73rem;padding:6px}
+ .scope{gap:15px}
+}
+@media(max-width:450px){
+ header,nav{justify-content:center}
+ header{gap:9px}.logo small{display:inline}
+ .scope select{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b3437"/><path d="M5 23h6V12h8v16h8V17h8" fill="none" stroke="#87f6d4" stroke-width="3" stroke-linejoin="round"/></svg>
+    EasyVerify <small>Firmware lab</small>
+  </div>
+  <nav aria-label="Experiment">
+    <button id="vela">01 &nbsp; Catch a fault</button>
+    <button id="reed">02 &nbsp; Fit a program</button>
+  </nav>
+</header>
+<main>
+  <noscript>Please enable JavaScript to run the local compiler and checker.</noscript>
+  <div class="hero">
+    <div id="tag" class="tag"></div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </div>
+  <div class="grid">
+    <section class="panel" aria-label="Firmware">
+      <div id="editor">
+        <h2>Change one instruction</h2>
+        <div class="switches" role="group" aria-label="Candidate firmware">
+          <button id="clean">Original</button>
+          <button id="wait">Flip bit 29</button>
+          <button id="sample">Flip bit 17</button>
+        </div>
+        <div class="code">
+          <div class="label" id="word"></div>
+          <div id="before" class="word"></div>
+          <div id="after" class="word"></div>
+        </div>
+        <p class="hint" id="change"></p>
+        <div class="line metric"><b>Public tests</b><strong class="good" id="total"></strong></div>
+        <div class="stats" role="group" aria-label="Replay a public test">
+          <button id="case0"></button><button id="case1"></button>
+          <button id="case2"></button><button id="case3"></button>
+        </div>
+      </div>
+      <div id="compression" hidden>
+        <div class="line"><h2>Instruction memory</h2><span class="status">64 words</span></div>
+        <div id="bars" class="bars"></div>
+        <p class="hint" id="saving"></p>
+      </div>
+      <div class="metric" aria-live="polite">
+        <div class="line"><b>Symbolic check</b><strong id="verdict"></strong></div>
+        <p class="hint" id="explain"></p>
+      </div>
+    </section>
+    <section class="panel scope" aria-label="Hardware replay">
+      <div class="line">
+        <div class="scopehead">
+          <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M0 9h5l3-7 6 14 3-7h7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <h2>RTL replay</h2>
+        </div>
+        <select id="stimulus" aria-label="Input pattern">
+          <option value="4">Held-out stream · TX 00</option>
+          <option value="0">1 · All low · TX 00</option>
+          <option value="1">2 · All high · TX FF</option>
+          <option value="2">3 · Alternating · TX 55</option>
+          <option value="3">4 · Ramp · TX AA</option>
+        </select>
+      </div>
+      <div aria-live="polite">
+        <div id="notice" class="status"></div>
+        <p id="scopeText"></p>
+      </div>
+      <div class="trace">
+        <div id="labels" aria-hidden="true"></div>
+        <div id="plot">
+          <svg id="graph" preserveAspectRatio="none" role="img" aria-label="Digital trace. Scrub with the clock control below."></svg>
+          <div id="scale" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="tickbox">
+        <label for="clock">Tick <output id="tick" for="clock"></output></label>
+        <input type="range" id="clock" min="0" step="1">
+        <button id="jump"></button>
+      </div>
+      <div class="scopefoot" id="readout" aria-live="polite"></div>
+    </section>
+  </div>
+  <details id="details">
+    <summary>Inspect the checker output, machine code and test method</summary>
+    <div class="bodycopy">
+      <div>
+        <h2>Translation check</h2>
+        <p>The browser assembles the reference and runs the project optimizer and symbolic checker. They compare drive values, output enables, samples, waits, branches and transmit bit order within each control-flow block.</p>
+        <p>This checks one translation against its source. An equivalent program with a different block structure can be rejected. The checker cannot tell whether the original meets a protocol specification.</p>
+        <pre id="diagnostic"></pre>
+      </div>
+      <div>
+        <h2>Reproduce the replay</h2>
+        <p>These are synthetic trial programs. Icarus Verilog runs each packed image on the EasyVerify core with synchronized inputs. The build checks each clock against the interpreter and checks the reference against a separate wire model.</p>
+        <p>Ticks start at zero. Timeouts count as matches when both traces time out identically. Each trace ends at its own fault or HALT. The scope covers their shared duration. No analog effects, physical delays or silicon measurements are included.</p>
+        <pre>node demo/proof/build.js --check</pre>
+      </div>
+    </div>
+    <div class="label" id="listingLabel"></div>
+    <pre id="listing"></pre>
+  </details>
+</main>
+<footer><span>EasyVerify &nbsp;/&nbsp; Ethan Feldman</span><a href="https://github.com/EthanFeld/EasyVerify/tree/main/demo/proof">Source and reproduction instructions ↗</a></footer>
+<script>
+'use strict';
+const modules=Object.create(null), require=id=>modules[id];
+(function(module){
+'use strict';
+// Numeric words are unsigned. All clocks refer to the synchronized core boundary.
+function integer(v, max, name, min = 0) {
+  if (!Number.isInteger(v) || v < min || v > max) throw Error(name+' must be '+min+'..'+max+' (got '+v+')');
+  return v;
+}
+function step(t, v, e, m = 0, r = 0, s = 0) {
+  return (integer(v,15,'value')<<26 | integer(e,15,'oe')<<22 |
+    integer(m,3,'mode')<<20 | integer(r,1,'rotate')<<19 | integer(s,4,'sample')<<16 |
+    (integer(t,512,'duration',1)-1)) >>> 0;
+}
+function wait(pin, level, limit) {
+  return (0x40000000 | integer(pin,3,'pin')<<28 | integer(level,1,'level')<<27 |
+    (integer(limit,65536,'timeout',1)-1)) >>> 0;
+}
+function branch(pin, level, addr) {
+  return (0x80000000 | integer(pin,3,'pin')<<28 | integer(level,1,'level')<<27 | integer(addr,63,'address')) >>> 0;
+}
+function loop(w, width, trips) {
+  if ((w>>>30)!==0 || (w&0xfe00)!==0) throw Error('Repeat must end on a plain STEP');
+  return w | ((integer(width,8,'span',1)-1)<<13) | ((integer(trips,16,'trips',2)-1)<<9);
+}
+const halt = 0xc0000000;
+function describe(w) {
+  const pin=w>>>28&3, level=w>>>27&1;
+  switch(w>>>30){
+    case 0: {
+      const extra=w>>>9&15;
+      return ['step',(w&511)+1,w>>>26&15,w>>>22&15,['lit','lsb','msb','od'][w>>>20&3],
+        w>>>19&1,(w>>>16&7)?'p'+((w>>>16&7)-1):'-'].join(' ') +
+        (extra?'   ; repeat last '+((w>>>13&7)+1)+' words '+extra+' more times':'');
+    }
+    case 1: return ['wait',pin,level,(w&65535)+1].join(' ');
+    case 2: return ['branch',pin,level,'@'+(w&63)].join(' ');
+    case 3: return 'halt';
+  }
+}
+function listing(words) {
+  return words.map((w,i)=>String(i).padStart(3)+'   '+hex(w)+'   '+describe(w)).join('\n')+'\n';
+}
+function hex(w) {return (w>>>0).toString(16).padStart(8,'0');}
+
+// .times is intentionally just source expansion. Hardware repeat fields belong to the optimizer.
+function assemble(src) {
+  const statements=[], labels=new Map();
+  let group=null;
+  for(const [k,raw] of src.split(/\r?\n/).entries()){
+    let line=raw.split(';')[0].trim();
+    if(!line) continue;
+    const lineno=k+1;
+    const fail=msg=>{throw Error('line '+lineno+': '+msg);};
+    if(/^[A-Za-z_]\w*:$/.test(line)){
+      const label=line.slice(0,-1);
+      if(group||labels.has(label))fail('invalid or duplicate label '+label);
+      labels.set(label,statements.length);
+      continue;
+    }
+    const tokens=line.split(/\s+/);
+    if(tokens[0]==='.times'){
+      if(group||tokens.length!==2) fail('use .times count, no nesting');
+      group={count:integer(Number(tokens[1]),64,'repeat count',1),body:[]};
+    } else if(tokens[0]==='.end'){
+      if(!group||tokens.length!==1||!group.body.length)fail('unmatched or empty .end');
+      if(group.count*group.body.length>512)fail('expansion exceeds 512 words');
+      for(let i=0;i<group.count;i++) statements.push(...group.body);
+      group=null;
+    } else (group?group.body:statements).push({tokens,lineno});
+    if(statements.length>512)fail('source exceeds 512 expanded words');
+  }
+  if(group)throw Error('missing .end');
+  const words=statements.map(({tokens,lineno})=>{
+    const [op,...a]=tokens;
+    try {
+      if(op==='halt'&&a.length===0)return halt;
+      if(op==='wait'&&a.length===3)return wait(...a.map(Number));
+      if(op==='branch'&&a.length===3&&labels.has(a[2]))return branch(+a[0],+a[1],labels.get(a[2]));
+      if(op==='step'&&a.length>=3&&a.length<=6){
+        const m=['lit','lsb','msb','od'].indexOf(a[3]??'lit');
+        const s=['-','p0','p1','p2','p3'].indexOf(a[5]??'-');
+        return step(+a[0],+a[1],+a[2],m,+(a[4]??0),s);
+      }
+      throw Error('unknown instruction, wrong operands or undefined label');
+    }catch(e){throw Error('line '+lineno+': '+e.message);}
+  });
+  if(words.at(-1)!==halt)throw Error('program must end with halt');
+  if(words.length>64&&words.some(w=>w>>>30===2))throw Error('branching source must fit 64 words');
+  split(words);
+  return words;
+}
+
+// Build ordered basic blocks. No jump into an active repeat or overlapping repeats.
+function split(words) {
+  if(!Array.isArray(words)||!words.length||words.length>512||words.at(-1)!==halt)throw Error('invalid program length or missing halt');
+  const cuts=new Set([0,words.length]);
+  words.forEach((w,i)=>{
+    integer(w,0xffffffff,'word');
+    const op=w>>>30;
+    if(op===2){
+      if((w&63)>=words.length||(w&0x07ffffc0))throw Error('invalid branch at '+i);
+      cuts.add(w&63);
+    }
+    if(op>=2)cuts.add(i+1);
+    if(op===3&&w!==halt || op===1&&(w&0x07ff0000) || op===0&&((w>>>16&7)>4||(!(w&0x1e00)&&(w&0xe000))))
+      throw Error('reserved bits at '+i);
+  });
+  const order=[...cuts].sort((a,b)=>a-b);
+  return order.slice(0,-1).map((start,i)=>{
+    const seq=words.slice(start,order[i+1]);
+    const term=(seq.at(-1)>>>30)>=2?seq.pop():null;
+    let used=-1;
+    seq.forEach((w,k)=>{
+      if(w>>>30===0&&(w&0x1e00)){
+        if(k-(w>>>13&7)<=used)throw Error('repeat overlaps another repeat or basic block boundary');
+        used=k;
+      }
+    });
+    return {seq,term,target:term!==null&&term>>>30===2?order.indexOf(term&63):null};
+  });
+}
+module.exports={step,wait,branch,loop,halt,hex,listing,assemble,split};
+
+modules["./isa"]=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Translation validation. No call to the optimizer or the interpreter.
+// Each block starts with arbitrary output latches, arbitrary TX and arbitrary
+// RX. Represent TX by a deque of labels, and compare maximal constant runs.
+// A wait is a barrier, checked exactly, including its inclusive timeout.
+// RX is observationally identical if the ordered sample pins AND times match.
+const {split}=require('./isa');
+function canonical(block) {
+  const bits=['b0','b1','b2','b3','b4','b5','b6','b7'];
+  const runs=[];
+  let offset=0, region=0;
+  function emit(w) {
+    if(w>>>30===1){
+      runs.push({wait:(w>>>28)&3,level:(w>>>27)&1,limit:(w&0xffff)+1,tx:bits.join(',')});
+      region++;
+      offset=0;
+      return;
+    }
+    const v=w>>>26&15, e=w>>>22&15, m=w>>>20&3, t=(w&511)+1;
+    const pin0=[String(v&1),bits[0],bits[7],'0'][m];
+    const en0=m===3?'!'+bits[7]:String(e&1);
+    const bus=[v>>1,pin0,e>>1,en0].join('/');
+    const prev=runs.at(-1);
+    const s=w>>>16&7;
+    if(!s&&prev&&prev.bus===bus)prev.ticks+=t;
+    else runs.push({region,offset,bus,sample:s?s-1:null,ticks:t});
+    offset+=t;
+    if(w&(1<<19)){
+      if(m===2||m===3)bits.unshift(bits.pop());
+      else bits.push(bits.shift());
+    }
+  }
+  for(let i=0;i<block.seq.length;i++){
+    const w=block.seq[i];
+    emit(w);
+    if(w>>>30===0){
+      const count=(w>>9)&15, first=i-((w>>13)&7);
+      for(let t=0;t<count;t++)for(let k=first;k<=i;k++)emit(block.seq[k]);
+    }
+  }
+  const terminator=block.term===null?'next':block.target===null?'halt':
+    ['branch',block.term>>>28&3,block.term>>>27&1,block.target].join(' ');
+  runs.push({tx:bits.join(','),terminator});
+  return runs;
+}
+function check(before,after){
+  const left=split(before), right=split(after);
+  if(left.length!==right.length)throw Error('different control-flow partition');
+  let records=0;
+  for(let i=0;i<left.length;i++){
+    const x=canonical(left[i]),y=canonical(right[i]);
+    for(let j=0;j<Math.max(x.length,y.length);j++){
+      const a=x[j],b=y[j];
+      if(!a||!b||a.ticks!==b.ticks||a.sample!==b.sample||a.bus!==b.bus||
+         a.region!==b.region||a.offset!==b.offset||a.wait!==b.wait||a.level!==b.level||
+         a.limit!==b.limit||a.tx!==b.tx||a.terminator!==b.terminator){
+        throw Error('equivalence failed in block '+i+', record '+j+'\n  expected '+
+          JSON.stringify(a)+'\n  observed '+JSON.stringify(b));
+      }
+      records++;
+    }
+  }
+  return {blocks:left.length,records};
+}
+module.exports={check};
+
+modules["./check"]=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+const {step,loop,split}=require('./isa');
+
+// Symbols 0 and 1 are constants, 2..9 are TX bits, 10..17 are inverted TX bits.
+// q is the index of the original TX bit now occupying position zero.
+function events(seq) {
+  let q=0;
+  const a=seq.map(w=>{
+    if(w>>>30===1)return {wait:w,q};
+    if(w&0xfe00)throw Error('optimizer input must be unrolled');
+    const m=w>>>20&3, v=w>>>26&15, e=w>>>22&15;
+    const event={v:v&14,e:e&14,lo:[v&1,2+q,2+((q+7)&7),0][m],
+      en:m===3?10+((q+7)&7):e&1, sample:w>>>16&7, ticks:1+(w&511)};
+    if(w&0x80000)q=(q+(m>=2?7:1))&7;
+    return event;
+  });
+  return {a,exit:q};
+}
+function same(x,y,d) {
+  if(x.wait||y.wait)return x.wait===y.wait && ((x.q+d)&7)===y.q;
+  return x.e===y.e && x.v===y.v && sym(x.lo,d)===y.lo && sym(x.en,d)===y.en;
+}
+function sym(x,d){return x<2?x:(x>=10?10:2)+((x-2+d)&7);}
+function better(old,words,issues) {
+  return !old||words<old.cost||(words===old.cost&&issues<old.issues);
+}
+
+// Bounded minimum-word search over the following grammar:
+//   merge adjacent source events with equal drives and no internal samples,
+//   reschedule TX rotations between wait barriers, and tile with single-level
+//   translated repeats of equally partitioned source events.
+// We do not invent new time boundaries or cross block ends.
+function search(seq,stats) {
+  const {a,exit}=events(seq), n=a.length;
+  const edges=new Map(), memo=new Map();
+  function moves(i,q){
+    const key=i*8+q;
+    if(edges.has(key))return edges.get(key);
+    const out=[], x=a[i];
+    if(x.wait){
+      if(q===x.q)out.push([i+1,q,x.wait]);
+    }
+    else{
+      let mode=0;
+      if(x.en>=10) mode=x.en===10+((q+7)&7)?3:-1;
+      else if(x.lo>=2) mode=x.lo===2+q?1:x.lo===2+((q+7)&7)?2:-1;
+      if(mode>=0){
+        let ticks=0;
+        for(let k=i;k<n;k++){
+          if(k>i&&(a[k].sample||!same(x,a[k],0)))break;
+          ticks+=a[k].ticks;
+          if(ticks>512)break;
+          const word=step(ticks,x.v|(x.lo<2?x.lo:0),x.e|(x.en<2?x.en:0),mode,0,x.sample);
+          out.push([k+1,q,word],[k+1,(q+(mode>=2?7:1))&7,word|0x80000]);
+        }
+      }
+    }
+    stats.transitions+=out.length;
+    edges.set(key,out);
+    return out;
+  }
+  // Later trips may use different TX bits. Translation by the body's net
+  // rotation is what makes the same machine words legal on every trip.
+  function match(i,j,d) {
+    const key=(i*(n+1)+j)*8+d;
+    if(memo.has(key))return memo.get(key);
+    let count=1;
+    const len=j-i;
+    outer: for(;count<16 && i+(count+1)*len<=n;count++){
+      for(let k=i;k<j;k++){
+        const x=a[k],y=a[k+count*len];
+        if(x.ticks!==y.ticks||x.sample!==y.sample||!same(x,y,count*d))break outer;
+      }
+    }
+    memo.set(key,count);
+    return count;
+  }
+  const dp=Array.from({length:n+1},()=>new Array(8));
+  dp[0][0]={cost:0,issues:0,words:[]};
+  for(let i=0;i<n;i++)for(let q=0;q<8;q++){
+    const base=dp[i][q];
+    if(!base)continue;
+    function append(j,r,words,trips){
+      stats.candidates++;
+      const cost=base.cost+words.length, issues=base.issues+words.length*trips;
+      if(!better(dp[j][r],cost,issues))return;
+      const body=words.slice();
+      if(trips>1)body[body.length-1]=loop(body.at(-1),body.length,trips);
+      dp[j][r]={cost,issues,prev:base,words:body};
+    }
+    // Breadth first search in a local graph without nested hardware repeats.
+    // The shortest body reaching (end, rotation) dominates all longer bodies.
+    const queue=[[i,q,[]]], seen=new Set();
+    for(let h=0;h<queue.length;h++){
+      const [pos,state,path]=queue[h];
+      for(const [j,r,word] of moves(pos,state)){
+        const id=8*j+r;
+        if(seen.has(id))continue;
+        seen.add(id);
+        const body=path.concat(word), len=j-i, d=(r-q)&7;
+        if(!path.length)append(j,r,body,1);
+        if(word>>>30===0 && j+len<=n){
+          const count=match(i,j,d);
+          for(let t=2;t<=count;t++)append(i+t*len,(q+t*d)&7,body,t);
+        }
+        if(body.length<8 && j+len<=n)queue.push([j,r,body]);
+      }
+    }
+  }
+  let tail=dp[n][exit];
+  if(!tail)throw Error('no legal schedule');
+  const blocks=[];
+  for(;tail.prev;tail=tail.prev)blocks.push(tail.words);
+  return blocks.reverse().flat();
+}
+
+// A practical baseline: greedily fuse compatible holds and find the shortest
+// packing of byte-identical repeating instructions. Never moves a rotation.
+function peephole(seq){
+  const merged=[];
+  for(const w of seq){
+    const u=merged.at(-1);
+    if(merged.length&&w>>>30===0&&u>>>30===0&&!(u&0x80000)&&!(w&0x70000)&&
+       (w>>>20)===(u>>>20)&&(u&511)+(w&511)+2<=512){
+      merged[merged.length-1]=u+(w&511)+1+(w&0x80000);
+    }else merged.push(w);
+  }
+  const best=[[]];
+  for(let i=0;i<merged.length;i++){
+    function record(end,body){
+      if(!best[end]||best[end].length>best[i].length+body.length)best[end]=best[i].concat(body);
+    }
+    record(i+1,[merged[i]]);
+    for(let len=1;len<=8&&i+2*len<=merged.length;len++){
+      const body=merged.slice(i,i+len);
+      if(body.at(-1)>>>30!==0)continue;
+      for(let count=2;count<=16&&i+len*count<=merged.length;count++){
+        const k=i+(count-1)*len;
+        if(!body.every((w,p)=>w===merged[k+p]))break;
+        record(k+len,body.slice(0,-1).concat(loop(body.at(-1),len,count)));
+      }
+    }
+  }
+  return best.at(-1);
+}
+function optimize(words,strategy='search'){
+  if(!['search','peephole'].includes(strategy))throw Error('unknown optimizer');
+  const stats={transitions:0,candidates:0};
+  const blocks=split(words);
+  let offset=0;
+  for(const b of blocks){
+    b.pos=offset;
+    if(b.seq.some(w=>w>>>30===0&&(w&0xfe00)))throw Error('optimizer input must be unrolled');
+    const local=peephole(b.seq);
+    const sem=strategy==='peephole'||local.length<2?local:search(b.seq,stats);
+    if(strategy==='search'&&sem.length>local.length)stats.localFallback=(stats.localFallback||0)+1;
+    b.body=strategy==='peephole'||sem.length>local.length?local:sem;
+    offset+=b.body.length+(b.term!==null?1:0);
+  }
+  const out=[];
+  for(const b of blocks){
+    out.push(...b.body);
+    if(b.term!==null){
+      if(b.target===null)out.push(b.term);
+      else out.push(((b.term&~63)|blocks[b.target].pos)>>>0);
+    }
+  }
+  return {words:out,stats};
+}
+module.exports={optimize};
+
+modules["./optimizer"]=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Additional optimization strategy. Keep the original optimizer unmodified so
+// that all timing and quality baselines can be rerun on the exact same engine.
+const {step,split}=require('./isa');
+const {optimize}=require('./optimizer');
+const {check}=require('./check');
+
+// Map a sequence of issued steps to observable intervals. q is the input bit
+// currently at TX[0]. Samples start new intervals even for a constant bus.
+// A wait or a block boundary is a hard barrier, including for TX orientation.
+function rewriteSegment(seq){
+  let q=0;
+  const runs=[];
+  for(const w of seq){
+    const mode=w>>>20&3, ticks=(w&511)+1, sample=w>>>16&7;
+    const v=(w>>>26)&(mode?14:15), e=(w>>>22)&(mode===3?14:15);
+    const bit=mode===0?-1:mode===1?q:(q+7)&7;
+    const od=mode===3, prev=runs.at(-1);
+    if(prev&&!sample&&prev.v===v&&prev.e===e&&prev.bit===bit&&prev.od===od){
+      prev.ticks+=ticks;
+    }else runs.push({ticks,v,e,bit,od,sample});
+    if(w&0x80000)q=(q+(mode>=2?7:1))&7;
+  }
+
+  // Encode the fewest possible steps per interval. A long hold is split
+  // deterministically. Try both rotate choices at *every* step. Keeping one
+  // predecessor per reachable orientation suffices for finding a witness.
+  let states=new Map([[0,null]]);
+  for(const x of runs){
+    for(let remaining=x.ticks;remaining>0;remaining-=512){
+      const next=new Map();
+      for(const [pos,prev] of states){
+        let mode;
+        if(x.bit<0)mode=0;
+        else if(!x.od&&x.bit===pos)mode=1;
+        else if(x.bit===((pos+7)&7))mode=x.od?3:2;
+        else continue;
+        const base=step(Math.min(512,remaining),x.v,x.e,mode,0,remaining===x.ticks?x.sample:0);
+        const shifted=(pos+(mode>=2?7:1))&7;
+        if(!next.has(pos))next.set(pos,{prev,word:base});
+        if(!next.has(shifted))next.set(shifted,{prev,word:base|0x80000});
+      }
+      if(next.size===0)return seq;
+      states=next;
+    }
+  }
+  // Some source splits were essential to perform enough rotates.
+  if(!states.has(q))return seq;
+  const out=[];
+  for(let p=states.get(q);p;p=p.prev)out.push(p.word);
+  return out.reverse();
+}
+function normalize(input){
+  const blocks=split(input);
+  let length=0;
+  for(const block of blocks){
+    block.start=length;
+    const body=[];
+    let segment=[];
+    for(const w of block.seq){
+      if(w>>>30===1){
+        body.push(...rewriteSegment(segment),w);
+        segment=[];
+      }else{
+        if(w&0xfe00)throw Error('reschedule expects unrolled input');
+        segment.push(w);
+      }
+    }
+    body.push(...rewriteSegment(segment));
+    block.body=body;
+    length+=body.length+Number(block.term!==null);
+  }
+  const words=[];
+  for(const b of blocks){
+    words.push(...b.body);
+    if(b.term!==null)words.push(b.target===null?b.term:((b.term&~63)|blocks[b.target].start)>>>0);
+  }
+  return words;
+}
+
+// Always retain the old answer if removing boundaries lost a better tiling.
+// A rejected translation is a compiler failure, never an unchecked fallback.
+function reschedule(input){
+  const initial=optimize(input,'search');
+  const normalized=normalize(input);
+  const changed=normalized.length!==input.length||normalized.some((w,i)=>w!==input[i]);
+  const revised=changed?optimize(normalized,'search'):initial;
+  const selected=revised.words.length<initial.words.length?revised:initial;
+  const proof=check(input,selected.words);
+  return {words:selected.words,proof,normalized:normalized.length,
+    previous:initial.words.length,usedNormalized:selected!==initial};
+}
+module.exports={normalize,reschedule};
+
+modules["./reschedule"]=module.exports;})({exports:{}});
+(function(module){
+'use strict';
+// Direct clock-by-clock interpreter. It decodes the packed image in place.
+// The host supplies already synchronized pin samples. The trace includes halt.
+function simulate(words,tx=0,read=()=>0,limit=1000000){
+  if(!Number.isInteger(tx)||tx<0||tx>255)throw Error('invalid TX byte');
+  if(!Number.isSafeInteger(limit)||limit<=0||limit>10000000)throw Error('bad simulation limit');
+  let cap=Math.min(limit,words.some(w=>w>>>30===0&&(w&511)>=64)?8192:512);
+  let value=new Uint8Array(cap),oe=new Uint8Array(cap),pins=new Uint8Array(cap),rx=new Uint8Array(cap);
+  let pc=0,remain=0,repeat=0,cycles=0,v=0,e=0,b=0,done=false,fault=false,issued=0;
+  function grow(a){const next=new Uint8Array(cap);next.set(a);return next;}
+  while(!done){
+    if(cycles===limit)throw Error('cycle bound reached at pc '+pc);
+    if(cycles===cap){
+      cap=Math.min(limit,cap*2);value=grow(value);oe=grow(oe);rx=grow(rx);pins=grow(pins);
+    }
+    const w=words[pc], input=read(cycles);
+    if(w===undefined)throw Error('PC outside program: '+pc);
+    if(!Number.isInteger(input)||input<0||input>15)throw Error('bad pin sample at cycle '+cycles);
+    if(!remain)issued++;
+    const match=(((input>>>(w>>>28&3))&1)===(w>>>27&1));
+    switch(w>>>30){
+      case 0:{
+        if(!remain){
+          remain=1+(w&511);
+          v=w>>>26&15;e=w>>>22&15;
+          const mode=w>>>20&3, s=w>>>16&7;
+          if(mode===1)v=(v&14)|(tx&1);
+          if(mode===2)v=(v&14)|(tx>>>7);
+          if(mode===3){v&=14;e=(e&14)|(1^(tx>>>7));}
+          if(s&&s<=4)b=(b*2+(input>>(s-1)&1))&255;
+          if(w&0x80000)tx=mode>=2?((tx<<1)&255)|(tx>>>7):(tx>>>1)|((tx&1)<<7);
+        }
+        if(!--remain){
+          const trips=w>>>9&15;
+          if(trips){
+            if(!repeat)repeat=trips+1;
+            if(--repeat){pc-=w>>>13&7;break;}
+          }
+          pc++;
+        }
+        break;
+      }
+      case 1:
+        if(!remain)remain=(w&65535)+1;
+        if(match){pc++;remain=0;}
+        else if(!--remain){done=fault=true;v=e=0;}
+        break;
+      case 2: pc=match?w&63:pc+1;break;
+      case 3: done=true;break;
+    }
+    value[cycles]=v;oe[cycles]=e;rx[cycles]=b;pins[cycles]=input;cycles++;
+  }
+  return {value:value.subarray(0,cycles),oe:oe.subarray(0,cycles),pins:pins.subarray(0,cycles),
+    rx:rx.subarray(0,cycles),fault,cycles,issued,txFinal:tx};
+}
+module.exports={simulate};
+
+modules["./sim"]=module.exports;})({exports:{}});
+const records={"vela":{"id":"T06","source":"step 3 8 10 lit 0 -\nstep 1 8 10 lit 0 -\nstep 1 1 10 od 0 -\nstep 2 1 10 od 0 -\nwait 2 0 4\nstep 2 2 11 od 0 p0\nstep 1 3 10 od 1 -\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 1 1 10 od 0 -\nstep 2 1 11 od 0 -\nwait 2 0 4\nstep 1 2 10 od 0 p0\nstep 2 2 11 od 1 -\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 1 0 11 od 0 -\nstep 2 0 11 od 0 -\nwait 2 0 4\nstep 3 2 11 od 1 p0\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 3 8 10 lit 0 p2\nstep 1 8 10 lit 0 -\nstep 1 0 11 od 0 -\nstep 2 0 11 od 0 -\nwait 2 0 4\nstep 3 2 11 od 1 p0\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 1 1 10 od 0 -\nstep 2 1 11 od 0 -\nwait 2 0 4\nstep 3 3 11 od 1 p0\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 2 0 11 od 0 -\nstep 1 0 10 od 0 -\nwait 2 0 4\nstep 3 3 10 od 1 p0\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 4 8 10 lit 0 p2\nstep 2 1 11 od 0 -\nstep 1 0 10 od 0 -\nwait 2 0 4\nstep 1 3 11 od 0 p0\nstep 2 2 11 od 1 -\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 1 8 10 lit 0 p2\nstep 3 8 10 lit 0 -\nstep 3 1 10 od 0 -\nwait 2 0 4\nstep 1 3 11 od 0 p0\nstep 2 2 10 od 1 -\nstep 2 10 10 lit 0 -\nwait 2 1 6\nstep 1 8 10 lit 0 p2\nstep 3 8 10 lit 0 -\nstep 1 1 10 od 0 -\nstep 2 1 10 od 0 -\nwait 2 0 4\nstep 3 2 11 od 1 p0\nstep 1 10 10 lit 0 -\nstep 1 10 10 lit 0 -\nwait 2 1 6\nstep 1 8 10 lit 0 p2\nstep 3 8 10 lit 0 -\nstep 1 0 0 lit 0 -\nstep 3 0 0 lit 0 -\nhalt\n","images":[{"change":null,"words":[578813955,45088770,1610612739,179896322,713031681,1744830469,579055619,3,3221225472],"traces":[{"tx":0,"pins":"0000000000000000000","txFinal":0,"fault":true,"bus":"8a008a008a008a000b000b000b000b002b002b002b00aa00aa00aa00aa00aa00aa00aa000000"},{"tx":255,"pins":"fffffffffff","txFinal":255,"fault":true,"bus":"8a008a008a008a000a000a000a000a000a000a000000"},{"tx":85,"pins":"a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a","txFinal":170,"fault":false,"bus":"8a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa01aa018a028a028a028a020a020a020a020a020a022a052a052a05aa05aa05aa05aa058a0a8a0a8a0a8a0a0b0a0b0a0b0a0b0a0b0a2b152b152b15aa15aa15aa15aa158a2a8a2a8a2a8a2a0a2a0a2a0a2a0a2a0a2a2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa00aa00aa00aa00aa00aa"},{"tx":170,"pins":"69cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258","txFinal":85,"fault":false,"bus":"8a008a008a008a000a000a000a000a002a002a002a00aa00aa00aa008a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa01aa018a028a028a028a020a020a020a020a020a022a052a052a05aa05aa05aa05aa058a0a8a0a8a0a8a0a0b0a0b0a0b0a0b0a0b0a2b152b152b15aa15aa15aa15aa158a2a8a2a8a2a8a2a0a2a0a2a0a2a0a2a0a2a2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa00aa00aa00aa00aa00aa"},{"tx":0,"pins":"8b8b7c0e27fbd5d987af90158f80bf6306c9b776f","txFinal":0,"fault":true,"bus":"8a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa018a028a028a028a020b020b020b020b022b052b052b05aa05aa05aa05aa058a0b8a0b8a0b8a0b0b0b0b0b0b0b0b0b0b0b0b0b000b"}]},{"change":{"pc":5,"bit":29},"words":[578813955,45088770,1610612739,179896322,713031681,1207959557,579055619,3,3221225472],"traces":[{"tx":0,"pins":"0000000000000000000","txFinal":0,"fault":true,"bus":"8a008a008a008a000b000b000b000b002b002b002b00aa00aa00aa00aa00aa00aa00aa000000"},{"tx":255,"pins":"fffffffffff","txFinal":255,"fault":true,"bus":"8a008a008a008a000a000a000a000a000a000a000000"},{"tx":85,"pins":"a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a","txFinal":170,"fault":false,"bus":"8a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa01aa018a028a028a028a020a020a020a020a020a022a052a052a05aa05aa05aa05aa058a0a8a0a8a0a8a0a0b0a0b0a0b0a0b0a0b0a2b152b152b15aa15aa15aa15aa158a2a8a2a8a2a8a2a0a2a0a2a0a2a0a2a0a2a2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa00aa00aa00aa00aa00aa"},{"tx":170,"pins":"69cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258","txFinal":85,"fault":false,"bus":"8a008a008a008a000a000a000a000a002a002a002a00aa00aa00aa008a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa01aa018a028a028a028a020a020a020a020a020a022a052a052a05aa05aa05aa05aa058a0a8a0a8a0a8a0a0b0a0b0a0b0a0b0a0b0a2b152b152b15aa15aa15aa15aa158a2a8a2a8a2a8a2a0a2a0a2a0a2a0a2a0a2a2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa00aa00aa00aa00aa00aa"},{"tx":0,"pins":"8b8b7c0e27fbd5d987af90158f80bf6306c9b776f3e33f50c7031728bd75cff8354928e8be6882c","txFinal":0,"fault":true,"bus":"8a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa018a028a028a028a020b020b020b020b022b052b052b05aa05aa05aa058a0b8a0b8a0b8a0b0b0b0b0b0b0b0b0b2b172b172b17aa17aa17aa17aa178a2e8a2e8a2e8a2e0b2e0b2e0b2e0b2e2b5d2b5d2b5daa5daa5daa5d8abb8abb8abb8abb0bbb0bbb0bbb0bbb0bbb0bbb2b762b762b76aa76aa76aa76aa76aa76aa76aa760076"}]},{"change":{"pc":6,"bit":17},"words":[578813955,45088770,1610612739,179896322,713031681,1744830469,578924547,3,3221225472],"traces":[{"tx":0,"pins":"0000000000000000000","txFinal":0,"fault":true,"bus":"8a008a008a008a000b000b000b000b002b002b002b00aa00aa00aa00aa00aa00aa00aa000000"},{"tx":255,"pins":"fffffffffff","txFinal":255,"fault":true,"bus":"8a008a008a008a000a000a000a000a000a000a000000"},{"tx":85,"pins":"a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a","txFinal":170,"fault":false,"bus":"8a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa01aa018a028a028a028a020a020a020a020a020a022a052a052a05aa05aa05aa05aa058a0a8a0a8a0a8a0a0b0a0b0a0b0a0b0a0b0a2b152b152b15aa15aa15aa15aa158a2a8a2a8a2a8a2a0a2a0a2a0a2a0a2a0a2a2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa00aa00aa00aa00aa00aa"},{"tx":170,"pins":"69cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258","txFinal":85,"fault":false,"bus":"8a008a008a008a000a000a000a000a002a002a002a00aa00aa00aa008a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa01aa018a028a028a028a020a020a020a020a020a022a052a052a05aa05aa05aa05aa058a0a8a0a8a0a8a0a0b0a0b0a0b0a0b0a0b0a2b152b152b15aa15aa15aa15aa158a2a8a2a8a2a8a2a0a2a0a2a0a2a0a2a0a2a2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa0baa0baa0baa0baa0baa2b552b552b55aa55aa55aa55aa558aaa8aaa8aaa8aaa0aaa0aaa0aaa0aaa0aaa2a552a552a55aa55aa55aa55aa558aaa8aaa8aaa8aaa00aa00aa00aa00aa00aa"},{"tx":0,"pins":"8b8b7c0e27fbd5d987af90158f80bf6306c9b776f","txFinal":0,"fault":true,"bus":"8a008a008a008a000b000b000b000b000b002b012b012b01aa01aa01aa018a038a038a038a030b030b030b030b032b072b072b07aa07aa07aa07aa078a0e8a0e8a0e8a0e0b0e0b0e0b0e0b0e0b0e0b0e000e"}]}]},"reed":{"id":"T10","source":"step 1 1 11 lsb 1 -\nstep 1 1 11 msb 0 -\nstep 2 3 11 msb 0 p2\nstep 1 2 11 msb 1 -\nstep 1 2 11 lsb 1 p2\nstep 3 3 11 msb 1 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 1 -\nstep 1 9 11 msb 1 -\nstep 2 8 11 lsb 0 -\nstep 1 11 11 lsb 0 p2\nstep 1 10 11 lsb 0 -\nstep 1 10 11 lsb 0 p2\nstep 2 11 11 lsb 1 -\nstep 1 8 11 lit 1 -\nstep 3 8 11 lit 0 -\nstep 1 1 11 msb 1 -\nstep 1 0 11 lsb 1 -\nstep 2 2 11 msb 0 p2\nstep 1 2 11 msb 0 -\nstep 2 3 11 msb 0 p2\nstep 2 3 11 msb 1 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 2 9 11 lsb 1 -\nstep 1 8 11 msb 1 -\nstep 1 11 11 lsb 0 p2\nstep 1 10 11 lsb 1 -\nstep 3 11 11 msb 0 p2\nstep 2 8 11 lit 1 -\nstep 2 8 11 lit 0 -\nstep 1 0 11 msb 0 -\nstep 1 0 11 msb 1 -\nstep 1 3 11 lsb 0 p2\nstep 2 2 11 lsb 1 -\nstep 4 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 1 9 11 lsb 0 -\nstep 2 8 11 lsb 1 -\nstep 2 11 11 msb 1 p2\nstep 2 10 11 lsb 1 p2\nstep 1 11 11 msb 0 -\nstep 4 8 11 lit 0 -\nstep 1 0 11 lsb 0 -\nstep 1 0 11 lsb 0 -\nstep 1 2 11 lsb 0 p2\nstep 2 2 11 lsb 1 -\nstep 4 2 11 msb 0 p2\nstep 2 0 11 lit 0 -\nstep 2 8 11 lsb 0 -\nstep 1 9 11 lsb 1 -\nstep 1 10 11 msb 1 p2\nstep 1 11 11 lsb 0 -\nstep 3 11 11 lsb 1 p2\nstep 3 8 11 lit 0 -\nstep 1 8 11 lit 0 -\nstep 1 1 11 lsb 1 -\nstep 1 0 11 msb 0 -\nstep 3 3 11 msb 1 p2\nstep 4 2 11 lsb 1 p2\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 1 9 11 msb 0 -\nstep 2 8 11 msb 0 -\nstep 2 10 11 msb 1 p2\nstep 1 11 11 lsb 0 p2\nstep 2 11 11 lsb 1 -\nstep 1 8 11 lit 1 -\nstep 3 8 11 lit 0 -\nstep 1 1 11 msb 1 -\nstep 1 0 11 lsb 1 -\nstep 3 2 11 msb 0 p2\nstep 4 2 11 msb 0 p2\nstep 2 0 11 lit 0 -\nstep 3 9 11 lsb 1 -\nstep 2 11 11 msb 1 p2\nstep 1 11 11 lsb 1 p2\nstep 2 10 11 msb 1 -\nstep 4 8 11 lit 1 -\nstep 1 0 11 lsb 1 -\nstep 1 1 11 msb 0 -\nstep 3 2 11 msb 0 p2\nstep 4 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 1 8 11 lsb 1 -\nstep 2 8 11 msb 1 -\nstep 1 11 11 lsb 1 p2\nstep 1 11 11 msb 1 -\nstep 2 11 11 lsb 1 p2\nstep 1 11 11 msb 1 -\nstep 4 8 11 lit 1 -\nstep 2 1 11 lsb 0 -\nstep 3 3 11 lsb 0 p2\nstep 3 2 11 lsb 0 p2\nstep 1 3 11 lsb 0 -\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 3 8 11 lsb 1 -\nstep 1 10 11 msb 0 p2\nstep 1 11 11 msb 0 -\nstep 3 11 11 msb 0 p2\nstep 4 8 11 lit 0 -\nstep 1 1 11 lsb 0 -\nstep 1 1 11 lsb 1 -\nstep 3 3 11 msb 0 p2\nstep 1 3 11 msb 0 p2\nstep 3 3 11 msb 1 -\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 3 8 11 lsb 0 -\nstep 2 11 11 lsb 1 p2\nstep 3 10 11 msb 0 p2\nstep 1 8 11 lit 0 -\nstep 3 8 11 lit 0 -\nstep 2 0 11 lsb 1 -\nstep 1 2 11 msb 0 p2\nstep 2 2 11 msb 0 -\nstep 4 2 11 msb 0 p2\nstep 1 0 11 lit 1 -\nstep 1 0 11 lit 0 -\nstep 3 9 11 msb 0 -\nstep 2 10 11 msb 1 p2\nstep 2 11 11 lsb 0 p2\nstep 1 10 11 lsb 1 -\nstep 4 8 11 lit 1 -\nstep 1 1 11 msb 1 -\nstep 1 1 11 lsb 0 -\nstep 2 3 11 lsb 0 p2\nstep 1 3 11 lsb 1 -\nstep 4 3 11 msb 1 p2\nstep 1 0 11 lit 0 -\nstep 1 0 11 lit 1 -\nstep 1 8 11 lsb 1 -\nstep 2 9 11 msb 1 -\nstep 2 11 11 lsb 0 p2\nstep 1 11 11 lsb 0 p2\nstep 2 11 11 lsb 0 -\nstep 3 8 11 lit 1 -\nstep 1 8 11 lit 1 -\nstep 1 0 11 msb 0 -\nstep 1 0 11 msb 1 -\nstep 3 3 11 lsb 1 p2\nstep 4 2 11 msb 1 p2\nstep 2 0 11 lit 1 -\nstep 1 8 11 lsb 0 -\nstep 2 8 11 lsb 1 -\nstep 2 11 11 msb 1 p2\nstep 2 10 11 lsb 0 p2\nstep 1 10 11 lsb 1 -\nstep 4 8 11 lit 0 -\nhalt\n","images":[{"change":null,"words":[47185921,181600258,181600259,46661633,584056834,718471169,718471170,583595523,3221225472],"traces":[{"tx":0,"pins":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","txFinal":0,"fault":false,"bus":"0b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b000b000b002b002b002b002b002b002b002b000b000b008b008b008b00ab00ab00ab00ab00ab008b008b008b008b008b00"},{"tx":255,"pins":"fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","txFinal":255,"fault":false,"bus":"1b001b003b013b013b013b033b033b033b030b030b039b039b039b03bb07bb07bb0fbb0fbb0f8b0f8b0f8b0f8b0f1b0f1b0f3b1f3b1f3b1f3b3f3b3f3b3f3b3f0b3f0b3f9b3f9b3f9b3fbb7fbb7fbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff1bff1bff3bff3bff3bff3bff3bff3bff3bff0bff0bff9bff9bff9bffbbffbbffbbffbbffbbff8bff8bff8bff8bff8bff"},{"tx":85,"pins":"a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a","txFinal":85,"fault":false,"bus":"1b001b003b003b003b003b013b013b013b010b010b018b018b018b01ab02ab02ab04ab04ab048b048b048b048b041b041b043b093b093b093b123b123b123b120b120b128b128b128b12ab25ab25ab4bab4bab4b8b4b8b4b8b4b8b4b1b4b1b4b3b963b963b963b2d3b2d3b2d3b2d0b2d0b2d8b2d8b2d8b2dab5aab5aabb4abb4abb48bb48bb48bb48bb41bb41bb43b693b693b693bd23bd23bd23bd20bd20bd28bd28bd28bd2aba5aba5ab4bab4bab4b8b4b8b4b8b4b8b4b1b4b1b4b3b963b963b963b2d3b2d3b2d3b2d0b2d0b2d8b2d8b2d8b2dab5aab5aabb4abb4abb48bb48bb48bb48bb41bb41bb43b693b693b693bd23bd23bd23bd20bd20bd28bd28bd28bd2aba5aba5ab4bab4bab4b8b4b8b4b8b4b8b4b1b4b1b4b3b963b963b963b2d3b2d3b2d3b2d0b2d0b2d8b2d8b2d8b2dab5aab5aabb4abb4abb48bb48bb48bb48bb41bb41bb43b693b693b693bd23bd23bd23bd20bd20bd28bd28bd28bd2aba5aba5ab4bab4bab4b8b4b8b4b8b4b8b4b1b4b1b4b3b963b963b963b2d3b2d3b2d3b2d0b2d0b2d8b2d8b2d8b2dab5aab5aabb4abb4abb48bb48bb48bb48bb41bb41bb43b693b693b693bd23bd23bd23bd20bd20bd28bd28bd28bd2aba5aba5ab4bab4bab4b8b4b8b4b8b4b8b4b1b4b1b4b3b963b963b963b2d3b2d3b2d3b2d0b2d0b2d8b2d8b2d8b2dab5aab5aabb4abb4abb48bb48bb48bb48bb41bb41bb43b693b693b693bd23bd23bd23bd20bd20bd28bd28bd28bd2aba5aba5ab4bab4bab4b8b4b8b4b8b4b8b4b8b4b"},{"tx":170,"pins":"69cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf258be147ad0369cf2","txFinal":170,"fault":false,"bus":"0b000b002b012b012b012b032b032b032b030b030b039b039b039b03bb06bb06bb0dbb0dbb0d8b0d8b0d8b0d8b0d0b0d0b0d2b1a2b1a2b1a2b342b342b342b340b340b349b349b349b34bb69bb69bbd2bbd2bbd28bd28bd28bd28bd20bd20bd22ba52ba52ba52b4b2b4b2b4b2b4b0b4b0b4b9b4b9b4b9b4bbb96bb96bb2cbb2cbb2c8b2c8b2c8b2c8b2c0b2c0b2c2b582b582b582bb12bb12bb12bb10bb10bb19bb19bb19bb1bb63bb63bbc7bbc7bbc78bc78bc78bc78bc70bc70bc72b8e2b8e2b8e2b1c2b1c2b1c2b1c0b1c0b1c9b1c9b1c9b1cbb39bb39bb72bb72bb728b728b728b728b720b720b722be52be52be52bcb2bcb2bcb2bcb0bcb0bcb9bcb9bcb9bcbbb96bb96bb2dbb2dbb2d8b2d8b2d8b2d8b2d0b2d0b2d2b5a2b5a2b5a2bb42bb42bb42bb40bb40bb49bb49bb49bb4bb69bb69bbd3bbd3bbd38bd38bd38bd38bd30bd30bd32ba72ba72ba72b4e2b4e2b4e2b4e0b4e0b4e9b4e9b4e9b4ebb9cbb9cbb38bb38bb388b388b388b388b380b380b382b712b712b712be32be32be32be30be30be39be39be39be3bbc6bbc6bb8dbb8dbb8d8b8d8b8d8b8d8b8d0b8d0b8d2b1a2b1a2b1a2b342b342b342b340b340b349b349b349b34bb69bb69bbd2bbd2bbd28bd28bd28bd28bd20bd20bd22ba52ba52ba52b4b2b4b2b4b2b4b0b4b0b4b9b4b9b4b9b4bbb96bb96bb2cbb2cbb2c8b2c8b2c8b2c8b2c0b2c0b2c2b582b582b582bb12bb12bb12bb10bb10bb19bb19bb19bb1bb63bb63bbc7bbc7bbc78bc78bc78bc78bc78bc7"},{"tx":0,"pins":"8b8b7c0e27fbd5d987af90158f80bf6306c9b776f3e33f50c7031728bd75cff8354928e8be6882c56ad4f3f1da3f90ff52d75d52c058d59c350b0f202a83241f4c90b58852e3b21ee97d7f3c94e09b86ab2901a2aac1984167fa0a22408fbbe57f8cf29ceb023ff99f8058a15ee7c7629c4004d69aaecb34560c4b1dd7ae7cccc3fe0d9b8dc60f3cc4d79","txFinal":0,"fault":false,"bus":"0b000b002b002b002b002b012b012b012b010b010b018b018b018b01ab03ab03ab06ab06ab068b068b068b068b060b060b062b0d2b0d2b0d2b1a2b1a2b1a2b1a0b1a0b1a8b1a8b1a8b1aab35ab35ab6bab6bab6b8b6b8b6b8b6b8b6b0b6b0b6b2bd72bd72bd72bae2bae2bae2bae0bae0bae8bae8bae8baeab5dab5dabbbabbbabbb8bbb8bbb8bbb8bbb0bbb0bbb2b762b762b762bed2bed2bed2bed0bed0bed8bed8bed8bedabdbabdbabb6abb6abb68bb68bb68bb68bb60bb60bb62b6d2b6d2b6d2bda2bda2bda2bda0bda0bda8bda8bda8bdaabb5abb5ab6bab6bab6b8b6b8b6b8b6b8b6b0b6b0b6b2bd72bd72bd72bae2bae2bae2bae0bae0bae8bae8bae8baeab5dab5dabbaabbaabba8bba8bba8bba8bba0bba0bba2b742b742b742be92be92be92be90be90be98be98be98be9abd2abd2aba5aba5aba58ba58ba58ba58ba50ba50ba52b4a2b4a2b4a2b942b942b942b940b940b948b948b948b94ab28ab28ab51ab51ab518b518b518b518b510b510b512ba22ba22ba22b442b442b442b440b440b448b448b448b44ab88ab88ab11ab11ab118b118b118b118b110b110b112b232b232b232b472b472b472b470b470b478b478b478b47ab8fab8fab1eab1eab1e8b1e8b1e8b1e8b1e0b1e0b1e2b3c2b3c2b3c2b792b792b792b790b790b798b798b798b79abf3abf3abe6abe6abe68be68be68be68be60be60be62bcd2bcd2bcd2b9b2b9b2b9b2b9b0b9b0b9b8b9b8b9b8b9bab37ab37ab6fab6fab6f8b6f8b6f8b6f8b6f8b6f"}]}]}};
+// The only pre-recorded values here are pin stimuli and Icarus traces. Run the
+// compiler, translation checker and trace comparisons again in the browser.
+const {assemble,hex,listing} = require('./isa');
+const {reschedule} = require('./reschedule');
+const {check} = require('./check');
+const {simulate} = require('./sim');
+const $ = id => document.getElementById(id);
+const set = (id,text) => { $(id).textContent=text; };
+const pressed = (id,flag) => $(id).setAttribute('aria-pressed',String(flag));
+const byte = n => '0x'+n.toString(16).toUpperCase().padStart(2,'0');
+const isReed = () => task===records.reed;
+const programs = [records.vela,records.reed];
+const changes = ['clean','wait','sample'];
+let task=records.vela, variant=1, pattern=4, view, position, left, count;
+
+function compile(program) {
+  program.input=assemble(program.source);
+  const result=reschedule(program.input);
+  program.previous=result.previous;
+  for(const image of program.images){
+    const words=result.words.slice();
+    if(image.change){
+      const {pc,bit}=image.change;
+      words[pc]=(words[pc] ^ (1<<bit))>>>0;
+    }
+    if(words.join()!==image.words.join()) throw Error('RTL replay does not match this firmware');
+  }
+}
+function unpack(capture) {
+  // Each tick is four hex digits concatenating value, enable and RX.
+  const ticks=capture.bus.match(/..../g).map((v,i) => ({
+    pins:parseInt(capture.pins[i],16),value:parseInt(v[0],16),
+    oe:parseInt(v[1],16),rx:parseInt(v.slice(2),16)
+  }));
+  return {...capture,ticks};
+}
+function compare(index) {
+  const after=unpack(task.images[variant].traces[index]);
+  let before=unpack(task.images[0].traces[index]);
+  // The 151-word reference cannot be loaded. Replay the expanded image in
+  // the interpreter against the very same inputs as the 9-word hardware run.
+  if(isReed()){
+    const trace=simulate(task.input,after.tx,t=>after.ticks[t].pins);
+    before={fault:trace.fault,txFinal:trace.txFinal,ticks:Array.from(trace.pins,(pins,i) =>
+      ({pins,value:trace.value[i],oe:trace.oe[i],rx:trace.rx[i]}))};
+  }
+  const length=Math.min(before.ticks.length,after.ticks.length);
+  let first=-1;
+  for(let t=0;t<length;t++){
+    const a=before.ticks[t],b=after.ticks[t];
+    if(a.pins!==b.pins) throw Error('Mismatched input stream');
+    if(first<0 && (a.value!==b.value||a.oe!==b.oe||a.rx!==b.rx)) first=t;
+  }
+  const same=first<0 && before.ticks.length===after.ticks.length &&
+    before.fault===after.fault && before.txFinal===after.txFinal;
+  return {before,after,same,first,length};
+}
+function instruction(id,w,other) {
+  const chars=[...hex(w).toUpperCase()].map((v,i) =>
+    v===hex(other).toUpperCase()[i] ? v : '<mark>'+v+'</mark>').join('');
+  const text=listing([w]).split(';')[0].trim().split(/\s+/).slice(2).join(' ');
+  $(id).innerHTML='<span>0x'+chars+'</span><span>'+text+'</span>';
+}
+function displayVela(image){
+  changes.forEach((id,i)=>pressed(id,i===variant));
+  const pc=image.change?.pc ?? 5;
+  const word=task.images[0].words[pc];
+  set('word','Word '+pc+' · original / candidate');
+  instruction('before',word,word);
+  instruction('after',image.words[pc],word);
+  set('change',[
+    'Both images use the original wait. The core checks P2 for a high level for up to six clocks.',
+    'The core now waits for a high level on P0. It should wait on P2. The six-clock deadline stays the same.',
+    'After the wait, the core now shifts P0 into the receive register. It should sample P2.'
+  ][variant]);
+  let passes=0;
+  for(let i=0;i<4;i++){
+    const {same,after}=compare(i);
+    passes+=Number(same);
+    set('case'+i,(same?'✓ ':'× ')+byte(after.tx).slice(2));
+    $('case'+i).setAttribute('aria-label','Replay public test '+(i+1)+', TX '+byte(after.tx)+
+      (same?' passed':' failed'));
+  }
+  set('total',passes+' / 4 match');
+}
+function displayReed(image){
+  const size=task.input.length;
+  const lengths=[size,task.previous,image.words.length];
+  $('bars').innerHTML=lengths.map((n,i)=>
+    '<div class="baritem"><div class="line"><span>'+['Expanded source','Earlier optimizer','EasyVerify compact'][i]+
+    '</span><b>'+n+' words</b></div><div class="track" style="--limit:'+64/size*100+
+    '%"><div class="bar" style="width:'+n/size*100+'%;background:'+
+    ['#9ab3b4','#5d7f84','#008268'][i]+'"></div></div></div>').join('');
+  set('saving','The vertical line marks the 64-word limit. The earlier version exceeded it by '+
+    (task.previous-64)+' words. The new version leaves '+(64-image.words.length)+' free.');
+}
+function verify(image) {
+  let result, diagnostic;
+  try{
+    result=check(task.input,image.words);
+    diagnostic=JSON.stringify(result,null,2);
+  }catch(err){
+    if(!err.message.startsWith('equivalence failed'))throw err;
+    diagnostic=err.message;
+  }
+  set('diagnostic',diagnostic);
+  set('verdict',result?'✓ Equivalent':'× Rejected');
+  $('verdict').className=result?'good':'bad';
+  set('explain',result?
+    'All '+result.records+' symbolic records match, including sample times and transmit bit order.' :
+    'The '+(variant===1?'wait':'sample')+' pin differs in '+diagnostic.split('\n')[0].split(' in ')[1]+
+      '. No test pattern was needed to flag the change.');
+  set('listingLabel',task.id+' · '+image.words.length+' loaded words · zero-based index');
+  set('listing',listing(image.words));
+}
+function render() {
+  const reed=isReed();
+  pressed('vela',!reed);
+  pressed('reed',reed);
+  $('editor').hidden=reed;
+  $('compression').hidden=!reed;
+  const image=task.images[variant];
+  set('tag',reed?'Reed  /  T10     ·     Compaction':'Vela  /  T06     ·     Fault injection');
+  set('title',reed?'From '+task.input.length+' words to '+image.words.length+'. Same waveform.':
+    'A one-bit error survived four tests.');
+  set('intro',reed?
+    'The optimizer joins identical drive intervals and moves transmit rotations to expose an eight-word loop. Compare the expanded program with the packed version running on a 64-word core.':
+    'Flip a bit in a handshake program. The four public examples still match, but a symbolic check catches the wrong pin. Replay a fifth input to see where the two executions diverge.');
+  if(reed)displayReed(image);
+  else displayVela(image);
+  verify(image);
+  selectPattern(pattern);
+}
+function selectPattern(i) {
+  pattern=i;
+  $('stimulus').value=String(i);
+  for(let j=0;j<4;j++)pressed('case'+j,j===i);
+  view=compare(i);
+  const {same,first,length,before,after}=view;
+  set('notice',same?'All '+length+' clocks match':first>=0?'First difference · tick '+first:'Different termination');
+  $('notice').className='status'+(same?' ok':'');
+  let summary;
+  if(isReed()){
+    summary='Expanded model and compact RTL agree on drive, enable and receive state. Each strobe pair takes 23 clocks.';
+  }else if(first>=0){
+    const a=before.ticks[first],b=after.ticks[first];
+    summary=variant===1?
+      'At tick '+(first-1)+', P0 rises before P2. The candidate drops P1 one clock early. Its output changes to '+byte(b.value)+' while the original holds '+byte(a.value)+'.':
+      'P0 and P2 disagree at the sample. The candidate receives '+byte(b.rx)+' while the original receives '+byte(a.rx)+'.';
+  }else{
+    summary=before.fault?'Both programs time out on the same tick. Matching a timeout counts as passing the test.':
+      'Both programs finish with identical outputs, enable masks and receive bytes.';
+    if(i!==4 && variant)summary+=' Select the held-out stream to expose the fault.';
+  }
+  set('scopeText',summary);
+  $('clock').max=String(length-1);
+  set('jump',first>=0?'First error':!isReed()&&i!==4?'Held-out':'Start');
+  $('jump').onclick=()=>first>=0?seek(first):!isReed()&&i!==4?selectPattern(4):seek(0);
+  seek(first>=0 ? first : 0);
+}
+
+function seek(t) {
+  const {before,after,first,length,same}=view;
+  position=Math.max(0,Math.min(t,length-1));
+  $('clock').value=String(position);
+  set('tick',position);
+  const a=before.ticks[position], b=after.ticks[position];
+  const sample=variant===2;
+  const values=isReed()?
+    [['P2 input',(a.pins>>2)&1],['Strobe P1',(b.value>>1)&1],['Model P0',a.value&1],['RTL P0',b.value&1]]:
+    [['P2 input',(a.pins>>2)&1],['P0 input',a.pins&1],['Original '+(sample?'RX':'OUT'),byte(sample?a.rx:a.value)],
+      ['Candidate '+(sample?'RX':'OUT'),byte(sample?b.rx:b.value)]];
+  $('readout').innerHTML=values.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  $('clock').setAttribute('aria-valuetext','Tick '+position+', '+values.map(([k,v])=>k+' '+v).join(', '));
+  const colors=['#9abcfb','#d1adff','#82f5d1',same?'#f2fafa':'#ff9e7d'];
+  const names=isReed()?['P2 input','P1 strobe','Model P0','RTL P0']:
+    ['P2 input','P0 input','Ref '+(sample?'RX₀':'P1'),'Test '+(sample?'RX₀':'P1')];
+  $('labels').innerHTML=names.map((name,k)=>'<div class="name" style="color:'+colors[k]+'">'+name+'</div>').join('');
+  const width=$('plot').clientWidth || 500;
+  count=Math.min(length,width<340?12:isReed()?26:20);
+  left=Math.min(length-count,Math.max(0,position-Math.floor(count/2)));
+  const cell=width/count;
+  let drawing='', scale='';
+  for(let x=0;x<count;x++){
+    const px=cell*x, tick=left+x;
+    const major=tick%(cell>22?2:4)===0;
+    if(tick===first) drawing+='<rect x="'+px+'" width="'+cell+'" height="180" fill="#fd8c61" opacity=".16"/>';
+    drawing+='<path d="M'+px+' 0v180" stroke="'+(major?'#34545f':'#1d4049')+'"/>';
+    if(major)scale+='<span style="left:'+((x+.5)*100/count)+'%">'+tick+'</span>';
+  }
+  const raw=Array.from({length:count},(_,x)=>{
+    const r=before.ticks[left+x],s=after.ticks[left+x];
+    return isReed()?[(r.pins>>2)&1,(s.value>>1)&1,r.value&1,s.value&1]:
+      [(r.pins>>2)&1,r.pins&1,sample?r.rx&1:(r.value>>1)&1,sample?s.rx&1:(s.value>>1)&1];
+  });
+  const focus=position-left, cx=cell*(focus+.5);
+  drawing+='<path d="M'+cx+' 0v180" stroke="#eafffa" stroke-dasharray="3 3"/>';
+  for(let k=0;k<4;k++){
+    const y=x=>k*45+(raw[x][k]?11:34);
+    const path=raw.map((_,x)=>(x?' V'+y(x):'M0 '+y(x))+' H'+(x+1)*cell).join('');
+    drawing+='<path d="'+path+'" fill="none" stroke="'+colors[k]+'" stroke-width="2"/>'+
+      '<circle cx="'+cx+'" cy="'+y(focus)+'" r="4" fill="'+colors[k]+'" stroke="#0b252e"/>';
+  }
+  $('graph').setAttribute('viewBox','0 0 '+width+' 180');
+  $('graph').innerHTML=drawing;
+  $('scale').innerHTML=scale;
+}
+programs.forEach(compile);
+changes.forEach((id,i)=>$(id).onclick=()=>{variant=i;pattern=4;render();});
+for(let i=0;i<4;i++)$('case'+i).onclick=()=>selectPattern(i);
+$('vela').onclick=()=>{task=records.vela;variant=1;pattern=4;render();};
+$('reed').onclick=()=>{task=records.reed;variant=0;pattern=3;render();};
+$('stimulus').onchange=()=>selectPattern(Number($('stimulus').value));
+$('clock').oninput=()=>seek(Number($('clock').value));
+$('graph').onclick=event=>{
+  const box=$('graph').getBoundingClientRect();
+  seek(left+Math.min(count-1,Math.floor(count*(event.clientX-box.left)/box.width)));
+};
+window.addEventListener('resize',()=>seek(position));
+render();
+
+</script>
+</body>
+</html>

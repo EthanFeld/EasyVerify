@@ -6,6 +6,8 @@ Firmware defines the protocol. The same hardware can control four-mode SPI, act 
 
 In burst mode each engine gets its own 64-byte transmit store and 64-byte receive store. One launch can send a continuous 512-bit RGBW frame on P0 while exchanging 64 UART bytes on P2 and P3. Each engine advances at its own HALT. During that clock it holds the pins, captures RX and prepares the next TX byte. A firmware timeout ends only the affected lane. The good prefix of its receive buffer remains available.
 
+A UART bridge uses equal-duration branches to echo or modify each arriving bit on both lanes. Other firmware recognizes fixed low-speed USB packets. It handles those exchanges only. The digital pins require an appropriate physical interface for a real peripheral.
+
 The eight dedicated inputs carry one payload byte. UIO0 through UIO3 are protocol pins P0 through P3. UIO4 high selects status on the eight dedicated outputs. UIO6 and UIO5 select a command. UIO7 is the request. With UIO4 low, the outputs return the receive byte for A when UIO5 is low or B when UIO5 is high in paired mode.
 
 Status bits from high to low are busy, done, timeout, image ready, loader error, request echo, phase 1 and phase 0. Busy means either engine is running. Done requires every active engine to finish. A timed-out lane releases its own pins and the other can continue. Samples pass through two input registers. Allow external signals to settle before the intended sampling edge.

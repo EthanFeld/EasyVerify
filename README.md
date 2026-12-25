@@ -7,11 +7,40 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 [![RTL tests](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml)
 [![Firmware and hardware regressions](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml)
 
+**What if the firmware is three times bigger than the chip's memory?** A low-speed USB host exchange takes 194 instructions. EasyVerify packs it into exactly 64 and checks the timing of every drive, sample and wait against the source. A second copy of the chip runs the device in 59 words. A one-bit error that escapes four examples is the fastest way to see why that check matters.
+
+[Read the submission](docs/submission.md) · [Open the experiment guide](demo/proof) · [Reproduce the draw](challenge) · [Architecture](DESIGN.md) · [Datasheet](docs/info.md) · [Verification](docs/verification.md) · [Apache 2.0](LICENSE)
+
+[![EasyVerify interactive experiment showing a one-bit mistake that passes four examples](demo/proof/preview.png)](demo/proof/index.html)
+
+Download the [standalone experiment](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/proof/index.html) and open the saved file in a browser. Compare the Vela traces on the four visible examples, try the hidden input, then inspect Reed's nine-word loop. No server or installation is required.
+
+## What can change after layout?
+
+| Load new firmware to… | What happened in simulation |
+|---|---|
+| [Answer a low-speed USB request](protocols/usb) | Two chips exchange IN → DATA0 FF → ACK or IN → NAK. Ten clean exchanges at five clock ratios. All 408 corrupted or misaddressed trials rejected. Fixed packets, no enumeration. |
+| [Forward data the host has never seen](protocols/bridge) | Two 1 Mbaud UART streams react to each incoming bit in 33 clocks. Echo, XOR, AND and OR run on the same engines. Four images, 262,144 interpreter cases and 1,024 good RTL frames. |
+| [Take a post-layout challenge](challenge) | Twelve selected operations from PS/2 to I²S passed at the pins. Five sources exceeded the store. Every packed image fit in 36 words or fewer. The 10 Mbit/s Manchester example is a frame prefix. |
+| [Run both chips on one FPGA](fpga) | The ULX3S experiment fits a 25F and routes at 60 MHz. The simulated sequencer checks good traffic, corrupts one request and one response, then checks recovery. Physical testing remains open. |
+
+### Run the new experiments
+
+Use Node 22 and Icarus Verilog with VVP on PATH. No npm packages are needed.
+
+```sh
+node demo/proof/build.js --check
+node challenge/run.js --emit
+node protocols/bridge/test.js
+node protocols/usb/test.js
+node fpga/build.js
+```
+
+## What if one device fails mid-transfer?
+
 **One launch updates 16 RGBW pixels while exchanging 64 bytes in each direction over UART.** The light strip needs a precise stream of 512 bits. The serial peer decides when each frame starts. A single clock drives two independent programs, so even a bad UART stop bit leaves every LED pulse on schedule.
 
-[Datasheet](docs/info.md) · [Architecture and ISA](DESIGN.md) · [Verification](docs/verification.md) · [Competition checklist](docs/competition.md) · [Apache 2.0](LICENSE)
-
-## Try it
+[Inspect the normal and damaged waveforms](https://github.com/EthanFeld/EasyVerify/tree/layout-audit)
 
 Run `node protocols/burst/test.js` with Node.js 22 and Icarus Verilog. The [pin-level demo](protocols/burst/README.md) uses seven words of firmware for the LEDs and eleven for the 1 Mbaud UART. After loading data through the host port, the two programs finish in **38,741 clocks** (646 µs at 60 MHz). In a second run the UART stops on a deliberately damaged frame. The host can still read the preceding 13 bytes and every pixel finishes on time.
 
@@ -26,7 +55,7 @@ The same chip can instead read an I²C sensor while receiving UART, or use all f
 
 Download [the self-contained workbench](demo/EasyVerify.html) and open it locally. The default Reed program recreates a 151-instruction trace with nine words. Select a bar to inspect the machine code. Switch to SPI, UART, JTAG or addressable RGB, edit the program, and move the cursor over the waveform. The workbench models one engine. The dual-engine demonstration runs on actual RTL through the external loader interface.
 
-With Node.js 22, Icarus Verilog and VVP on PATH, run the following from the repository root. No npm packages are needed.
+Run the original interface tests and compile a JTAG image from the repository root.
 
 ```sh
 node test/release.js
@@ -39,7 +68,7 @@ node protocols/pack.js --check
 
 The first command checks the [burst buffers](rtl/tb_burst.v) and [simultaneous I²C and UART](rtl/tb_mixed.v). The second exchanges asynchronous bytes in both directions. The third connects two copies of EasyVerify with different local clocks and checks both sides of an SPI transaction.
 
-## Five protocol families, one instruction set
+## Core protocol examples
 
 | Program | Demonstration at a nominal 60 MHz | Words | Evidence |
 |---|---|---:|---|
@@ -51,7 +80,7 @@ The first command checks the [burst buffers](rtl/tb_burst.v) and [simultaneous I
 | WS2812B-V5/W | One GRB pixel, runtime green with firmware-selected red and blue | 28 | [Pulse-width model](protocols/flex/README.md) |
 | SK6812RGBW + UART | 16 RGBW pixels at 800 kbit/s and 64 full-duplex 8N1 exchanges at 1 Mbaud | 7 + 11 | [Simultaneous streams](protocols/burst/README.md) |
 
-All [17 loadable examples](protocols/images/manifest.json) are provided as little-endian binaries with hex and annotated listings. Run `node protocols/pack.js` to regenerate them, including the I2C examples whose ACK branches are linked after section compaction. The [host library](host/README.md) includes image validation and a paired UART example.
+The original [17 loadable examples](protocols/images/manifest.json) are provided as little-endian binaries with hex and annotated listings. Run `node protocols/pack.js` to regenerate them, including the I2C examples whose ACK branches are linked after section compaction. The [host library](host/README.md) includes image validation and a paired UART example.
 
 ## How it works
 
@@ -65,7 +94,7 @@ The host compiler moves rotations and finds repeated waveforms even when source 
 
 ## Implementation status
 
-The [pre-burst layout](https://github.com/EthanFeld/EasyVerify/actions/runs/51669989237) at `8be93a1` used 40.70% of the core at the 60 MHz target. Adding 2,048 data bits and independent sequencing increased local mapped area from 0.333 to 0.510 mm². The new design maps to 18,441 IHP standard cells. All four [mapped pin tests](results/cmos5l.json) passed, including full buffers, unequal lane speeds, refill, reuse, abort and isolated timeout.
+The frozen [Tiny Tapeout build](https://github.com/EthanFeld/EasyVerify/actions/runs/51735538056) passed GDS, precheck and gate-level simulation. It uses **65.787% of the core** at 60 MHz, up from 40.704% before the four 64-byte stores. Worst setup and hold slacks were +4.156 ns and +0.085 ns. One buffer drives nine loads against a target of eight, including an antenna cell. See the [competition checklist](docs/competition.md), [three-corner experiment](timing) and [routed firmware jobs](https://github.com/EthanFeld/EasyVerify/actions/runs/51757736079).
 
 The [routed verification report](https://github.com/EthanFeld/EasyVerify/tree/layout-audit) identifies each tested revision and its timing, utilization and electrical warnings. Check the [official build](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml) for the exact revision you use. Mapped cell area excludes placement and routing. Simulation does not establish measured silicon performance.
 

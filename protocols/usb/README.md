@@ -56,6 +56,10 @@ DATA0 and 165 for NAK. A bad token suppresses the reply. A bad response
 faults the host and suppresses ACK. Each pair then succeeds again without
 reloading either image.
 
+The [capacity survey](survey) checks 7,620 candidate images. Across 1,905
+address and endpoint combinations, both sides fit in 1,655 cases for NAK
+and 110 for DATA0 FF with ACK. These counts measure compilation only.
+
 This is a fixed transaction recognizer. Address 109 was selected because
 the stuffed DATA0 exchange fits both stores. Different packets need new
 images and might exceed the word limit. CRC arithmetic and stuffing happen
