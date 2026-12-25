@@ -13,15 +13,15 @@ permissions:
   actions: read
 
 env:
-  SOURCE_REVISION: 8be93a1f1a532704a568357aac030dfba3a0fcaa
-  GDS_RUN: '51669989237'
+  SOURCE_REVISION: e6abe648d8edd127b446b3f72a11e88cd9315461
+  GDS_RUN: '51735538056'
 
 jobs:
   compare:
     strategy:
       fail-fast: false
       matrix:
-        suite: [pins, images, duplex, spi1, spi2]
+        suite: [pins, images, duplex, spi1, spi2, streams]
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
@@ -66,4 +66,10 @@ jobs:
       - name: Compare RTL against routed functional netlist
         working-directory: design
         run: |
-          node ../replay.js "${{ matrix.suite }}" ../routed/tt_submission/tt_um_easyverify.v /home/runner/pdk/ihp-sg13cmos5l/libs.ref
+          netlist=../routed/tt_submission/tt_um_easyverify.v
+          cells=/home/runner/pdk/ihp-sg13cmos5l/libs.ref
+          if [[ "${{ matrix.suite }}" == streams ]]; then
+            node ../capture.js "$netlist" "$cells"
+          else
+            node ../replay.js "${{ matrix.suite }}" "$netlist" "$cells"
+          fi

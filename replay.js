@@ -76,7 +76,7 @@ try {
     assert(trace.length > 100000);
     assert(lines.includes('PASS '+manifest.length+' firmware images, '+trace.length+' pin trace clocks'));
   } else if (suite === 'pins') {
-    for (const name of ['tb_host','tb_pair','tb_mixed']) {
+    for (const name of ['tb_host','tb_pair','tb_mixed','tb_burst']) {
       bench(name, path.join(base,'rtl',name+'.v'));
     }
   } else if (suite === 'duplex') {
