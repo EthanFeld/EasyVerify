@@ -3,7 +3,7 @@
 // Rebuild every image, recheck the public and hidden results, retain failures.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {assemble}=require('../lib/isa'),{simulate}=require('../lib/sim');
-const {check}=require('../lib/check'),cosim=require('../test/cosim');
+const {check}=require('../lib/check'),cosim=require('./frozen/test/cosim');
 const {design,limitMs,attempts,evaluate,diff}=require('./common');
 const {stats,sum}=require('./stats');
 const makeVectors=require('./private/vectors');

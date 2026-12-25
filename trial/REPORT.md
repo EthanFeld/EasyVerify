@@ -79,6 +79,8 @@ On the 244 held-out inputs, the median fell from 29 to 9 words and 229 images sh
 
 Run from the project root with Node 22. Icarus Verilog and VVP on PATH are needed only for the optional hardware runs. Keep the frozen files byte-identical, including line endings.
 
+The [original hardware replay inputs](frozen) are archived from `8be93a1`. The original SHA-256 values, schedules and session logs are unchanged. The two score commands use the archived core, Icarus bench and runner so that the experiment remains reproducible after adding autonomous bursts. The [current protocol regressions](../docs/verification.md) use the live core and separately check the new wrapper.
+
 ```sh
 node trial/freeze.js
 node trial/search-freeze.js
