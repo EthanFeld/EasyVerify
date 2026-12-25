@@ -1,0 +1,74 @@
+name: Routed firmware checks
+on:
+  push:
+    paths:
+      - 'challenge/*.js'
+      - 'challenge/*.v'
+      - 'protocols/bridge/*.js'
+      - 'protocols/bridge/*.v'
+      - 'protocols/usb/*.js'
+      - 'protocols/usb/*.v'
+      - '.github/workflows/firmware-gates.yaml'
+  workflow_dispatch:
+    inputs:
+      gds_run:
+        description: Successful GDS run for the same design files
+        type: string
+        default: '51735538056'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  firmware:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [draw, usb, bridge]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Match RTL and technology to the routed submission
+        uses: actions/download-artifact@v8
+        with:
+          name: tt_submission
+          run-id: ${{ inputs.gds_run || '51735538056' }}
+          github-token: ${{ github.token }}
+          path: routed
+      - name: Select the exact PDK
+        run: |
+          for f in ev_core.v tt_um_easyverify.v config.json; do cmp "src/$f" "routed/src/$f"; done
+          cd routed/tt_submission
+          test "$(jq -r .PDK pdk.json)" = ihp-sg13cmos5l
+          version=$(jq -r .PDK_VERSION pdk.json)
+          [[ "$version" =~ ^[a-f0-9]{40}$ ]]
+          echo "PDK_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: TinyTapeout/ciel-action@v1
+        with:
+          pdk_name: ihp-sg13cmos5l
+          pdk_version: ${{ env.PDK_VERSION }}
+          pdk_root: /home/runner/pdk
+      - name: Install Tiny Tapeout Icarus
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Check firmware on routed gates
+        env:
+          SUITE: ${{ matrix.test }}
+        run: |
+          netlist=routed/tt_submission/tt_um_easyverify.v
+          cells=/home/runner/pdk/ihp-sg13cmos5l/libs.ref
+          test -s "$netlist"
+          sha256sum "$netlist"
+          case "$SUITE" in
+            draw) node challenge/run.js --routed "$netlist" "$cells" ;;
+            usb) node protocols/usb/test.js --routed "$netlist" "$cells" ;;
+            bridge) node protocols/bridge/test.js "$netlist" "$cells" ;;
+          esac

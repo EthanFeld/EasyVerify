@@ -1,0 +1,186 @@
+{
+  "freeze": "e6abe648d8edd127b446b3f72a11e88cd9315461",
+  "runID": "51756246359",
+  "results": [
+    {
+      "name": "microwire",
+      "hz": 60000000,
+      "sourceWords": 47,
+      "words": 16,
+      "rows": 0,
+      "records": 47,
+      "ticks": 2281,
+      "decoded": "READ 0x35 -> 0xb6",
+      "rejected": {
+        "word": 12,
+        "bit": 18
+      },
+      "timeout": false
+    },
+    {
+      "name": "ps2",
+      "hz": 60000000,
+      "sourceWords": 33,
+      "words": 12,
+      "rows": 0,
+      "records": 33,
+      "ticks": 44204,
+      "decoded": "0x6b, 11 clock pulses",
+      "rejected": {
+        "word": 4,
+        "bit": 16
+      },
+      "timeout": true
+    },
+    {
+      "name": "i2s",
+      "hz": 60000000,
+      "sourceWords": 68,
+      "words": 32,
+      "rows": 0,
+      "records": 68,
+      "ticks": 1341,
+      "decoded": "left 0x96ac, right 0x53e1",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    },
+    {
+      "name": "rc5",
+      "hz": 500000,
+      "sourceWords": 30,
+      "words": 16,
+      "rows": 0,
+      "records": 24,
+      "ticks": 12448,
+      "decoded": "toggle 0, address 5, command 33",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    },
+    {
+      "name": "ws2801",
+      "hz": 60000000,
+      "sourceWords": 120,
+      "words": 33,
+      "rows": 0,
+      "records": 50,
+      "ticks": 37441,
+      "decoded": "RGB 25 a7 49, 600 us latch",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    },
+    {
+      "name": "wiegand",
+      "hz": 250000,
+      "sourceWords": 53,
+      "words": 25,
+      "rows": 0,
+      "records": 53,
+      "ticks": 13001,
+      "decoded": "facility 23, card 50338, parity OK",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    },
+    {
+      "name": "onewire",
+      "hz": 60000000,
+      "sourceWords": 81,
+      "words": 14,
+      "rows": 0,
+      "records": 8,
+      "ticks": 39042,
+      "decoded": "30 us delay, 120 us presence",
+      "rejected": {
+        "word": 10,
+        "bit": 0
+      },
+      "timeout": true
+    },
+    {
+      "name": "midi",
+      "hz": 60000000,
+      "sourceWords": 41,
+      "words": 9,
+      "rows": 3,
+      "records": 11,
+      "ticks": 57600,
+      "decoded": "90 3c 60 at 31,250 baud",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    },
+    {
+      "name": "apa102",
+      "hz": 60000000,
+      "sourceWords": 194,
+      "words": 36,
+      "rows": 0,
+      "records": 194,
+      "ticks": 2317,
+      "decoded": "brightness 15, BGR 13 2b 57",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    },
+    {
+      "name": "pdm",
+      "hz": 60000000,
+      "sourceWords": 17,
+      "words": 5,
+      "rows": 8,
+      "records": 17,
+      "ticks": 1920,
+      "decoded": "64 samples at 2 MHz",
+      "rejected": {
+        "word": 1,
+        "bit": 16
+      },
+      "timeout": false
+    },
+    {
+      "name": "hx711",
+      "hz": 60000000,
+      "sourceWords": 78,
+      "words": 30,
+      "rows": 0,
+      "records": 78,
+      "ticks": 3004,
+      "decoded": "sample 33 cc aa, 25 clocks",
+      "rejected": {
+        "word": 0,
+        "bit": 26
+      },
+      "timeout": true
+    },
+    {
+      "name": "manchester",
+      "hz": 60000000,
+      "sourceWords": 9,
+      "words": 3,
+      "rows": 64,
+      "records": 9,
+      "ticks": 1536,
+      "decoded": "256 bits at 10 Mbit/s",
+      "rejected": {
+        "word": 0,
+        "bit": 0
+      },
+      "timeout": false
+    }
+  ]
+}
