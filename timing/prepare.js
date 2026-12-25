@@ -9,8 +9,11 @@ function prepare(netlist, sdf, models) {
   const ps = Number(scale[1]) * (scale[2].toLowerCase() === 'ns' ? 1000 : 1);
   assert(sdf.includes('"' + top + '"'), 'wrong design');
   const clean = s => s.replaceAll('\\', '');
-  let clipped = 0, zero = 0, merged = 0, paths = 0, connected = 0;
+  let clipped = 0, zero = 0, merged = 0, paths = 0, connected = 0, empty = 0;
+  const divider = sdf.match(/\(DIVIDER\s+([./])\)/)?.[1] ?? '/';
   function delay(s) {
+    // Some arcs, such as a reset, have no opposite-polarity transition.
+    if (!s.trim()) { empty++; return 0; }
     const values = s.split(':').map(t => t.trim()).filter(Boolean).map(Number);
     assert(values.length && values.every(Number.isFinite), 'bad SDF delay ' + s);
     const n = Math.round(Math.max(...values) * ps);
@@ -68,7 +71,7 @@ function prepare(netlist, sdf, models) {
         assert(/_(?:antenna|tiehi|tielo|fill|decap)/.test(type), 'missing delays for '+type+' '+name);
       }
       const linked = ports.replace(/\.(\w+)\s*\(([^()]*)\)/g, (orig, pin, src) => {
-        const key = name+'/'+pin, delay = wires.get(key);
+        const key = name+divider+pin, delay = wires.get(key);
         if (!delay) return orig;
         wires.delete(key);
         if (!(delay[0] || delay[1])) return orig;
@@ -104,6 +107,7 @@ function prepare(netlist, sdf, models) {
   assert.equal(arcs.size, 0, 'missing IHP model ' + arcs.keys().next().value);
   return {chip, cells, sdf:normalized.join('\n')+'\n',
     report:{timedCells:count, rawIOPaths:paths, interconnect:connected, nonzeroSinkWires:nets.length,
-      omittedOutputWires:wires.size, mergedRecords:merged, clippedNegativeDelays:clipped, zeroDelayArcs:zero}};
+      omittedOutputWires:wires.size, mergedRecords:merged, clippedNegativeDelays:clipped,
+      emptyTransitions:empty, zeroDelayArcs:zero}};
 }
 module.exports = prepare;

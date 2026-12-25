@@ -71,5 +71,6 @@ jobs:
           final=${netlist%/nl/*}
           sha256sum "$netlist" "$final/sdf/$CORNER/"*.sdf
           cells=/home/runner/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+          node timing/test.js "$cells"
           node timing/run.js "$final" "$CORNER" "$cells" | tee replay.log
           { echo "### $CORNER"; echo '~~~'; tail -n 14 replay.log; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
