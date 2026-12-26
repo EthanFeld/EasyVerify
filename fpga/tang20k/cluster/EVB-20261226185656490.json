@@ -1,0 +1,2351 @@
+{
+  "image": "EVB",
+  "clockHz": 27000000,
+  "settings": {
+    "baudRate": 115200,
+    "dataBits": 8,
+    "stopBits": 1,
+    "parity": "none",
+    "flowControl": "none"
+  },
+  "started": "2026-12-26T18:56:24.580Z",
+  "records": [
+    {
+      "kind": "ping",
+      "input": 90,
+      "started": "2026-12-26T18:56:43.914Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:43.925Z",
+      "roundTripMs": 11.5,
+      "raw": "455642005aff6e01ac37"
+    },
+    {
+      "kind": "vote",
+      "input": 0,
+      "started": "2026-12-26T18:56:47.725Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.733Z",
+      "roundTripMs": 8.300000011920929,
+      "raw": "4556420100006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 1,
+      "started": "2026-12-26T18:56:47.733Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.750Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "4556420201006e01ac91"
+    },
+    {
+      "kind": "vote",
+      "input": 2,
+      "started": "2026-12-26T18:56:47.750Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.767Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556420302006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 3,
+      "started": "2026-12-26T18:56:47.767Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.784Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556420403226e01acb7"
+    },
+    {
+      "kind": "vote",
+      "input": 4,
+      "started": "2026-12-26T18:56:47.784Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.801Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556420504006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 5,
+      "started": "2026-12-26T18:56:47.801Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.818Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556420605666e01acf7"
+    },
+    {
+      "kind": "vote",
+      "input": 6,
+      "started": "2026-12-26T18:56:47.818Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.835Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556420706446e01acd7"
+    },
+    {
+      "kind": "vote",
+      "input": 7,
+      "started": "2026-12-26T18:56:47.835Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.852Z",
+      "roundTripMs": 17,
+      "raw": "4556420807666e01acfb"
+    },
+    {
+      "kind": "vote",
+      "input": 8,
+      "started": "2026-12-26T18:56:47.852Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.869Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556420908006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 9,
+      "started": "2026-12-26T18:56:47.869Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.886Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556420a09ee6e01ac7f"
+    },
+    {
+      "kind": "vote",
+      "input": 10,
+      "started": "2026-12-26T18:56:47.886Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.903Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556420b0acc6e01ac5f"
+    },
+    {
+      "kind": "vote",
+      "input": 11,
+      "started": "2026-12-26T18:56:47.903Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.920Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556420c0bee6e01ac7b"
+    },
+    {
+      "kind": "vote",
+      "input": 12,
+      "started": "2026-12-26T18:56:47.920Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.937Z",
+      "roundTripMs": 17,
+      "raw": "4556420d0c886e01ac1b"
+    },
+    {
+      "kind": "vote",
+      "input": 13,
+      "started": "2026-12-26T18:56:47.937Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.954Z",
+      "roundTripMs": 17,
+      "raw": "4556420e0dee6e01ac7f"
+    },
+    {
+      "kind": "vote",
+      "input": 14,
+      "started": "2026-12-26T18:56:47.954Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.971Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556420f0ecc6e01ac5f"
+    },
+    {
+      "kind": "vote",
+      "input": 15,
+      "started": "2026-12-26T18:56:47.971Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:47.988Z",
+      "roundTripMs": 17,
+      "raw": "455642100fee6e01ac63"
+    },
+    {
+      "kind": "vote",
+      "input": 16,
+      "started": "2026-12-26T18:56:47.988Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.005Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "4556421110006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 17,
+      "started": "2026-12-26T18:56:48.005Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.022Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556421211ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 18,
+      "started": "2026-12-26T18:56:48.022Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.039Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556421312dd6e01ac4e"
+    },
+    {
+      "kind": "vote",
+      "input": 19,
+      "started": "2026-12-26T18:56:48.039Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.056Z",
+      "roundTripMs": 17,
+      "raw": "4556421413ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 20,
+      "started": "2026-12-26T18:56:48.056Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.073Z",
+      "roundTripMs": 17,
+      "raw": "4556421514996e01ac0a"
+    },
+    {
+      "kind": "vote",
+      "input": 21,
+      "started": "2026-12-26T18:56:48.073Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.090Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556421615ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 22,
+      "started": "2026-12-26T18:56:48.090Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.107Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556421716dd6e01ac4e"
+    },
+    {
+      "kind": "vote",
+      "input": 23,
+      "started": "2026-12-26T18:56:48.107Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.124Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "4556421817ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 24,
+      "started": "2026-12-26T18:56:48.124Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.141Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556421918116e01ac82"
+    },
+    {
+      "kind": "vote",
+      "input": 25,
+      "started": "2026-12-26T18:56:48.141Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.158Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556421a19ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 26,
+      "started": "2026-12-26T18:56:48.158Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.175Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "4556421b1add6e01ac4e"
+    },
+    {
+      "kind": "vote",
+      "input": 27,
+      "started": "2026-12-26T18:56:48.175Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.192Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556421c1bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 28,
+      "started": "2026-12-26T18:56:48.192Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.209Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556421d1c996e01ac0a"
+    },
+    {
+      "kind": "vote",
+      "input": 29,
+      "started": "2026-12-26T18:56:48.209Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.226Z",
+      "roundTripMs": 17.299999982118607,
+      "raw": "4556421e1dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 30,
+      "started": "2026-12-26T18:56:48.226Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.243Z",
+      "roundTripMs": 17,
+      "raw": "4556421f1edd6e01ac4e"
+    },
+    {
+      "kind": "vote",
+      "input": 31,
+      "started": "2026-12-26T18:56:48.243Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.260Z",
+      "roundTripMs": 16.5,
+      "raw": "455642201fff6e01ac52"
+    },
+    {
+      "kind": "vote",
+      "input": 32,
+      "started": "2026-12-26T18:56:48.260Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.277Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556422120006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 33,
+      "started": "2026-12-26T18:56:48.277Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.294Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556422221dd6e01ac4c"
+    },
+    {
+      "kind": "vote",
+      "input": 34,
+      "started": "2026-12-26T18:56:48.294Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.311Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556422322ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 35,
+      "started": "2026-12-26T18:56:48.311Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.328Z",
+      "roundTripMs": 17,
+      "raw": "4556422423ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 36,
+      "started": "2026-12-26T18:56:48.328Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.345Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556422524bb6e01ac28"
+    },
+    {
+      "kind": "vote",
+      "input": 37,
+      "started": "2026-12-26T18:56:48.345Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.362Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556422625ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 38,
+      "started": "2026-12-26T18:56:48.362Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.379Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556422726ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 39,
+      "started": "2026-12-26T18:56:48.379Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.396Z",
+      "roundTripMs": 17,
+      "raw": "4556422827ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 40,
+      "started": "2026-12-26T18:56:48.396Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.413Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556422928336e01aca0"
+    },
+    {
+      "kind": "vote",
+      "input": 41,
+      "started": "2026-12-26T18:56:48.413Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.430Z",
+      "roundTripMs": 17,
+      "raw": "4556422a29ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 42,
+      "started": "2026-12-26T18:56:48.430Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.447Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556422b2aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 43,
+      "started": "2026-12-26T18:56:48.447Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.464Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556422c2bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 44,
+      "started": "2026-12-26T18:56:48.464Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.481Z",
+      "roundTripMs": 17,
+      "raw": "4556422d2cbb6e01ac28"
+    },
+    {
+      "kind": "vote",
+      "input": 45,
+      "started": "2026-12-26T18:56:48.481Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.498Z",
+      "roundTripMs": 17,
+      "raw": "4556422e2dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 46,
+      "started": "2026-12-26T18:56:48.498Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.515Z",
+      "roundTripMs": 17,
+      "raw": "4556422f2eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 47,
+      "started": "2026-12-26T18:56:48.515Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.532Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642302fff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 48,
+      "started": "2026-12-26T18:56:48.532Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.549Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556423130226e01acb1"
+    },
+    {
+      "kind": "vote",
+      "input": 49,
+      "started": "2026-12-26T18:56:48.549Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.566Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556423231ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 50,
+      "started": "2026-12-26T18:56:48.566Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.583Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556423332ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 51,
+      "started": "2026-12-26T18:56:48.583Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.600Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556423433ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 52,
+      "started": "2026-12-26T18:56:48.600Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.617Z",
+      "roundTripMs": 17,
+      "raw": "4556423534bb6e01ac28"
+    },
+    {
+      "kind": "vote",
+      "input": 53,
+      "started": "2026-12-26T18:56:48.617Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.634Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556423635ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 54,
+      "started": "2026-12-26T18:56:48.634Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.651Z",
+      "roundTripMs": 17,
+      "raw": "4556423736ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 55,
+      "started": "2026-12-26T18:56:48.651Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.668Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556423837ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 56,
+      "started": "2026-12-26T18:56:48.668Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.685Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "4556423938336e01aca0"
+    },
+    {
+      "kind": "vote",
+      "input": 57,
+      "started": "2026-12-26T18:56:48.685Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.702Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556423a39ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 58,
+      "started": "2026-12-26T18:56:48.702Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.719Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556423b3aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 59,
+      "started": "2026-12-26T18:56:48.719Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.736Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "4556423c3bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 60,
+      "started": "2026-12-26T18:56:48.736Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.753Z",
+      "roundTripMs": 17,
+      "raw": "4556423d3cbb6e01ac28"
+    },
+    {
+      "kind": "vote",
+      "input": 61,
+      "started": "2026-12-26T18:56:48.753Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.770Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "4556423e3dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 62,
+      "started": "2026-12-26T18:56:48.770Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.787Z",
+      "roundTripMs": 17,
+      "raw": "4556423f3eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 63,
+      "started": "2026-12-26T18:56:48.787Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.804Z",
+      "roundTripMs": 17,
+      "raw": "455642403fff6e01ac12"
+    },
+    {
+      "kind": "vote",
+      "input": 64,
+      "started": "2026-12-26T18:56:48.804Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.821Z",
+      "roundTripMs": 17,
+      "raw": "4556424140006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 65,
+      "started": "2026-12-26T18:56:48.821Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.838Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556424241996e01ac08"
+    },
+    {
+      "kind": "vote",
+      "input": 66,
+      "started": "2026-12-26T18:56:48.838Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.855Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "4556424342bb6e01ac28"
+    },
+    {
+      "kind": "vote",
+      "input": 67,
+      "started": "2026-12-26T18:56:48.855Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.872Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556424443bb6e01ac2e"
+    },
+    {
+      "kind": "vote",
+      "input": 68,
+      "started": "2026-12-26T18:56:48.872Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.889Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "4556424544ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 69,
+      "started": "2026-12-26T18:56:48.889Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.906Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556424645ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 70,
+      "started": "2026-12-26T18:56:48.906Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.923Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "4556424746ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 71,
+      "started": "2026-12-26T18:56:48.923Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.940Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556424847ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 72,
+      "started": "2026-12-26T18:56:48.940Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.957Z",
+      "roundTripMs": 17,
+      "raw": "4556424948776e01ace4"
+    },
+    {
+      "kind": "vote",
+      "input": 73,
+      "started": "2026-12-26T18:56:48.957Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.974Z",
+      "roundTripMs": 17,
+      "raw": "4556424a49ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 74,
+      "started": "2026-12-26T18:56:48.974Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:48.991Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556424b4aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 75,
+      "started": "2026-12-26T18:56:48.991Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.008Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556424c4bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 76,
+      "started": "2026-12-26T18:56:49.008Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.025Z",
+      "roundTripMs": 17,
+      "raw": "4556424d4cff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 77,
+      "started": "2026-12-26T18:56:49.025Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.042Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556424e4dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 78,
+      "started": "2026-12-26T18:56:49.042Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.059Z",
+      "roundTripMs": 17,
+      "raw": "4556424f4eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 79,
+      "started": "2026-12-26T18:56:49.059Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.076Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455642504fff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 80,
+      "started": "2026-12-26T18:56:49.076Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.093Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556425150666e01acf5"
+    },
+    {
+      "kind": "vote",
+      "input": 81,
+      "started": "2026-12-26T18:56:49.093Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.110Z",
+      "roundTripMs": 17.30000001192093,
+      "raw": "4556425251ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 82,
+      "started": "2026-12-26T18:56:49.110Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.127Z",
+      "roundTripMs": 16.5,
+      "raw": "4556425352ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 83,
+      "started": "2026-12-26T18:56:49.127Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.144Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556425453ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 84,
+      "started": "2026-12-26T18:56:49.144Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.161Z",
+      "roundTripMs": 17,
+      "raw": "4556425554ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 85,
+      "started": "2026-12-26T18:56:49.161Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.178Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556425655ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 86,
+      "started": "2026-12-26T18:56:49.178Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.195Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556425756ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 87,
+      "started": "2026-12-26T18:56:49.195Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.212Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556425857ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 88,
+      "started": "2026-12-26T18:56:49.212Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.229Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "4556425958776e01ace4"
+    },
+    {
+      "kind": "vote",
+      "input": 89,
+      "started": "2026-12-26T18:56:49.229Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.246Z",
+      "roundTripMs": 16.19999998807907,
+      "raw": "4556425a59ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 90,
+      "started": "2026-12-26T18:56:49.246Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.263Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "4556425b5aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 91,
+      "started": "2026-12-26T18:56:49.263Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.280Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556425c5bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 92,
+      "started": "2026-12-26T18:56:49.280Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.297Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556425d5cff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 93,
+      "started": "2026-12-26T18:56:49.297Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.314Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556425e5dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 94,
+      "started": "2026-12-26T18:56:49.314Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.331Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556425f5eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 95,
+      "started": "2026-12-26T18:56:49.331Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.348Z",
+      "roundTripMs": 17,
+      "raw": "455642605fff6e01ac52"
+    },
+    {
+      "kind": "vote",
+      "input": 96,
+      "started": "2026-12-26T18:56:49.348Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.365Z",
+      "roundTripMs": 17,
+      "raw": "4556426160446e01acd7"
+    },
+    {
+      "kind": "vote",
+      "input": 97,
+      "started": "2026-12-26T18:56:49.365Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.382Z",
+      "roundTripMs": 17,
+      "raw": "4556426261dd6e01ac4c"
+    },
+    {
+      "kind": "vote",
+      "input": 98,
+      "started": "2026-12-26T18:56:49.382Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.399Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556426362ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 99,
+      "started": "2026-12-26T18:56:49.399Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.416Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556426463ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 100,
+      "started": "2026-12-26T18:56:49.416Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.433Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556426564ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 101,
+      "started": "2026-12-26T18:56:49.433Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.450Z",
+      "roundTripMs": 17,
+      "raw": "4556426665ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 102,
+      "started": "2026-12-26T18:56:49.450Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.467Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556426766ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 103,
+      "started": "2026-12-26T18:56:49.467Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.484Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556426867ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 104,
+      "started": "2026-12-26T18:56:49.484Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.501Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556426968776e01ace4"
+    },
+    {
+      "kind": "vote",
+      "input": 105,
+      "started": "2026-12-26T18:56:49.501Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.518Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556426a69ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 106,
+      "started": "2026-12-26T18:56:49.518Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.535Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "4556426b6aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 107,
+      "started": "2026-12-26T18:56:49.535Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.552Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556426c6bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 108,
+      "started": "2026-12-26T18:56:49.552Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.569Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556426d6cff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 109,
+      "started": "2026-12-26T18:56:49.569Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.586Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "4556426e6dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 110,
+      "started": "2026-12-26T18:56:49.586Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.603Z",
+      "roundTripMs": 17,
+      "raw": "4556426f6eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 111,
+      "started": "2026-12-26T18:56:49.603Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.620Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642706fff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 112,
+      "started": "2026-12-26T18:56:49.620Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.637Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427170666e01acf5"
+    },
+    {
+      "kind": "vote",
+      "input": 113,
+      "started": "2026-12-26T18:56:49.637Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.654Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556427271ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 114,
+      "started": "2026-12-26T18:56:49.654Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.671Z",
+      "roundTripMs": 17,
+      "raw": "4556427372ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 115,
+      "started": "2026-12-26T18:56:49.671Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.688Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "4556427473ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 116,
+      "started": "2026-12-26T18:56:49.688Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.705Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427574ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 117,
+      "started": "2026-12-26T18:56:49.705Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.722Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427675ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 118,
+      "started": "2026-12-26T18:56:49.722Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.739Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "4556427776ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 119,
+      "started": "2026-12-26T18:56:49.739Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.756Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427877ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 120,
+      "started": "2026-12-26T18:56:49.756Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.773Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427978776e01ace4"
+    },
+    {
+      "kind": "vote",
+      "input": 121,
+      "started": "2026-12-26T18:56:49.773Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.790Z",
+      "roundTripMs": 17,
+      "raw": "4556427a79ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 122,
+      "started": "2026-12-26T18:56:49.790Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.807Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427b7aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 123,
+      "started": "2026-12-26T18:56:49.807Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.824Z",
+      "roundTripMs": 17,
+      "raw": "4556427c7bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 124,
+      "started": "2026-12-26T18:56:49.824Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.841Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556427d7cff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 125,
+      "started": "2026-12-26T18:56:49.841Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.858Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556427e7dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 126,
+      "started": "2026-12-26T18:56:49.858Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.875Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556427f7eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 127,
+      "started": "2026-12-26T18:56:49.875Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.892Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642807fff6e01ac92"
+    },
+    {
+      "kind": "vote",
+      "input": 128,
+      "started": "2026-12-26T18:56:49.892Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.909Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "4556428180006e01ac93"
+    },
+    {
+      "kind": "vote",
+      "input": 129,
+      "started": "2026-12-26T18:56:49.909Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.926Z",
+      "roundTripMs": 17,
+      "raw": "4556428281116e01ac80"
+    },
+    {
+      "kind": "vote",
+      "input": 130,
+      "started": "2026-12-26T18:56:49.926Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.943Z",
+      "roundTripMs": 17,
+      "raw": "4556428382336e01aca0"
+    },
+    {
+      "kind": "vote",
+      "input": 131,
+      "started": "2026-12-26T18:56:49.943Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.960Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556428483336e01aca6"
+    },
+    {
+      "kind": "vote",
+      "input": 132,
+      "started": "2026-12-26T18:56:49.960Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.977Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556428584776e01ace4"
+    },
+    {
+      "kind": "vote",
+      "input": 133,
+      "started": "2026-12-26T18:56:49.977Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:49.994Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556428685776e01ace6"
+    },
+    {
+      "kind": "vote",
+      "input": 134,
+      "started": "2026-12-26T18:56:49.994Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.011Z",
+      "roundTripMs": 17,
+      "raw": "4556428786776e01ace4"
+    },
+    {
+      "kind": "vote",
+      "input": 135,
+      "started": "2026-12-26T18:56:50.011Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.027Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556428887776e01acea"
+    },
+    {
+      "kind": "vote",
+      "input": 136,
+      "started": "2026-12-26T18:56:50.028Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.045Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "4556428988ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 137,
+      "started": "2026-12-26T18:56:50.045Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.062Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "4556428a89ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 138,
+      "started": "2026-12-26T18:56:50.062Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.079Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556428b8aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 139,
+      "started": "2026-12-26T18:56:50.079Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.095Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "4556428c8bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 140,
+      "started": "2026-12-26T18:56:50.096Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.112Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556428d8cff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 141,
+      "started": "2026-12-26T18:56:50.113Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.129Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556428e8dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 142,
+      "started": "2026-12-26T18:56:50.130Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.147Z",
+      "roundTripMs": 17,
+      "raw": "4556428f8eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 143,
+      "started": "2026-12-26T18:56:50.147Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.164Z",
+      "roundTripMs": 17,
+      "raw": "455642908fff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 144,
+      "started": "2026-12-26T18:56:50.164Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.181Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556429190ee6e01ac7d"
+    },
+    {
+      "kind": "vote",
+      "input": 145,
+      "started": "2026-12-26T18:56:50.181Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.198Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556429291ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 146,
+      "started": "2026-12-26T18:56:50.198Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.215Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556429392ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 147,
+      "started": "2026-12-26T18:56:50.215Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.232Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556429493ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 148,
+      "started": "2026-12-26T18:56:50.232Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.249Z",
+      "roundTripMs": 16.5,
+      "raw": "4556429594ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 149,
+      "started": "2026-12-26T18:56:50.249Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.266Z",
+      "roundTripMs": 17,
+      "raw": "4556429695ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 150,
+      "started": "2026-12-26T18:56:50.266Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.283Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556429796ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 151,
+      "started": "2026-12-26T18:56:50.283Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.300Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "4556429897ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 152,
+      "started": "2026-12-26T18:56:50.300Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.317Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556429998ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 153,
+      "started": "2026-12-26T18:56:50.317Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.334Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556429a99ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 154,
+      "started": "2026-12-26T18:56:50.334Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.351Z",
+      "roundTripMs": 17,
+      "raw": "4556429b9aff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 155,
+      "started": "2026-12-26T18:56:50.351Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.368Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556429c9bff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 156,
+      "started": "2026-12-26T18:56:50.368Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.385Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556429d9cff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 157,
+      "started": "2026-12-26T18:56:50.385Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.402Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "4556429e9dff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 158,
+      "started": "2026-12-26T18:56:50.402Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.419Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556429f9eff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 159,
+      "started": "2026-12-26T18:56:50.419Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.436Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642a09fff6e01ac52"
+    },
+    {
+      "kind": "vote",
+      "input": 160,
+      "started": "2026-12-26T18:56:50.436Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.453Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642a1a0cc6e01ac5f"
+    },
+    {
+      "kind": "vote",
+      "input": 161,
+      "started": "2026-12-26T18:56:50.453Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.470Z",
+      "roundTripMs": 17,
+      "raw": "455642a2a1dd6e01ac4c"
+    },
+    {
+      "kind": "vote",
+      "input": 162,
+      "started": "2026-12-26T18:56:50.470Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.487Z",
+      "roundTripMs": 17,
+      "raw": "455642a3a2ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 163,
+      "started": "2026-12-26T18:56:50.487Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.504Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642a4a3ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 164,
+      "started": "2026-12-26T18:56:50.504Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.521Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642a5a4ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 165,
+      "started": "2026-12-26T18:56:50.521Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.538Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642a6a5ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 166,
+      "started": "2026-12-26T18:56:50.538Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.555Z",
+      "roundTripMs": 17,
+      "raw": "455642a7a6ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 167,
+      "started": "2026-12-26T18:56:50.555Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.572Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455642a8a7ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 168,
+      "started": "2026-12-26T18:56:50.572Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.589Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642a9a8ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 169,
+      "started": "2026-12-26T18:56:50.589Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.606Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642aaa9ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 170,
+      "started": "2026-12-26T18:56:50.606Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.623Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642abaaff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 171,
+      "started": "2026-12-26T18:56:50.623Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.640Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642acabff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 172,
+      "started": "2026-12-26T18:56:50.640Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.657Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642adacff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 173,
+      "started": "2026-12-26T18:56:50.657Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.674Z",
+      "roundTripMs": 17,
+      "raw": "455642aeadff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 174,
+      "started": "2026-12-26T18:56:50.674Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.691Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642afaeff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 175,
+      "started": "2026-12-26T18:56:50.691Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.708Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642b0afff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 176,
+      "started": "2026-12-26T18:56:50.708Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.725Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642b1b0ee6e01ac7d"
+    },
+    {
+      "kind": "vote",
+      "input": 177,
+      "started": "2026-12-26T18:56:50.725Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.742Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642b2b1ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 178,
+      "started": "2026-12-26T18:56:50.742Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.759Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642b3b2ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 179,
+      "started": "2026-12-26T18:56:50.759Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.776Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642b4b3ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 180,
+      "started": "2026-12-26T18:56:50.776Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.793Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642b5b4ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 181,
+      "started": "2026-12-26T18:56:50.793Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.810Z",
+      "roundTripMs": 17,
+      "raw": "455642b6b5ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 182,
+      "started": "2026-12-26T18:56:50.810Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.827Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642b7b6ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 183,
+      "started": "2026-12-26T18:56:50.827Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.844Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642b8b7ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 184,
+      "started": "2026-12-26T18:56:50.844Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.861Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642b9b8ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 185,
+      "started": "2026-12-26T18:56:50.861Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.878Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642bab9ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 186,
+      "started": "2026-12-26T18:56:50.878Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.895Z",
+      "roundTripMs": 17,
+      "raw": "455642bbbaff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 187,
+      "started": "2026-12-26T18:56:50.895Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.912Z",
+      "roundTripMs": 17,
+      "raw": "455642bcbbff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 188,
+      "started": "2026-12-26T18:56:50.912Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.929Z",
+      "roundTripMs": 17,
+      "raw": "455642bdbcff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 189,
+      "started": "2026-12-26T18:56:50.929Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.946Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642bebdff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 190,
+      "started": "2026-12-26T18:56:50.946Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.962Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "455642bfbeff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 191,
+      "started": "2026-12-26T18:56:50.963Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.979Z",
+      "roundTripMs": 17,
+      "raw": "455642c0bfff6e01ac12"
+    },
+    {
+      "kind": "vote",
+      "input": 192,
+      "started": "2026-12-26T18:56:50.980Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:50.997Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "455642c1c0886e01ac1b"
+    },
+    {
+      "kind": "vote",
+      "input": 193,
+      "started": "2026-12-26T18:56:50.997Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.014Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642c2c1996e01ac08"
+    },
+    {
+      "kind": "vote",
+      "input": 194,
+      "started": "2026-12-26T18:56:51.014Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.031Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642c3c2bb6e01ac28"
+    },
+    {
+      "kind": "vote",
+      "input": 195,
+      "started": "2026-12-26T18:56:51.031Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.048Z",
+      "roundTripMs": 17,
+      "raw": "455642c4c3bb6e01ac2e"
+    },
+    {
+      "kind": "vote",
+      "input": 196,
+      "started": "2026-12-26T18:56:51.048Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.065Z",
+      "roundTripMs": 17,
+      "raw": "455642c5c4ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 197,
+      "started": "2026-12-26T18:56:51.065Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.082Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642c6c5ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 198,
+      "started": "2026-12-26T18:56:51.082Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.099Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455642c7c6ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 199,
+      "started": "2026-12-26T18:56:51.099Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.116Z",
+      "roundTripMs": 17,
+      "raw": "455642c8c7ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 200,
+      "started": "2026-12-26T18:56:51.116Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.133Z",
+      "roundTripMs": 17,
+      "raw": "455642c9c8ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 201,
+      "started": "2026-12-26T18:56:51.133Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.150Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455642cac9ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 202,
+      "started": "2026-12-26T18:56:51.150Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.167Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642cbcaff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 203,
+      "started": "2026-12-26T18:56:51.167Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.184Z",
+      "roundTripMs": 17,
+      "raw": "455642cccbff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 204,
+      "started": "2026-12-26T18:56:51.184Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.201Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642cdccff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 205,
+      "started": "2026-12-26T18:56:51.201Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.218Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642cecdff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 206,
+      "started": "2026-12-26T18:56:51.218Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.235Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642cfceff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 207,
+      "started": "2026-12-26T18:56:51.235Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.252Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642d0cfff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 208,
+      "started": "2026-12-26T18:56:51.252Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.269Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642d1d0ee6e01ac7d"
+    },
+    {
+      "kind": "vote",
+      "input": 209,
+      "started": "2026-12-26T18:56:51.269Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.286Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642d2d1ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 210,
+      "started": "2026-12-26T18:56:51.286Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.302Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642d3d2ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 211,
+      "started": "2026-12-26T18:56:51.303Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.320Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "455642d4d3ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 212,
+      "started": "2026-12-26T18:56:51.320Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.337Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642d5d4ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 213,
+      "started": "2026-12-26T18:56:51.337Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.353Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455642d6d5ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 214,
+      "started": "2026-12-26T18:56:51.354Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.371Z",
+      "roundTripMs": 17,
+      "raw": "455642d7d6ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 215,
+      "started": "2026-12-26T18:56:51.371Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.388Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642d8d7ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 216,
+      "started": "2026-12-26T18:56:51.388Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.405Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455642d9d8ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 217,
+      "started": "2026-12-26T18:56:51.405Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.422Z",
+      "roundTripMs": 17,
+      "raw": "455642dad9ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 218,
+      "started": "2026-12-26T18:56:51.422Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.439Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642dbdaff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 219,
+      "started": "2026-12-26T18:56:51.439Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.455Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455642dcdbff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 220,
+      "started": "2026-12-26T18:56:51.456Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.473Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642dddcff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 221,
+      "started": "2026-12-26T18:56:51.473Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.489Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642deddff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 222,
+      "started": "2026-12-26T18:56:51.490Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.507Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642dfdeff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 223,
+      "started": "2026-12-26T18:56:51.507Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.523Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642e0dfff6e01ac52"
+    },
+    {
+      "kind": "vote",
+      "input": 224,
+      "started": "2026-12-26T18:56:51.523Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.540Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455642e1e0cc6e01ac5f"
+    },
+    {
+      "kind": "vote",
+      "input": 225,
+      "started": "2026-12-26T18:56:51.541Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.557Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642e2e1dd6e01ac4c"
+    },
+    {
+      "kind": "vote",
+      "input": 226,
+      "started": "2026-12-26T18:56:51.557Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.574Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642e3e2ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 227,
+      "started": "2026-12-26T18:56:51.575Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.591Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642e4e3ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 228,
+      "started": "2026-12-26T18:56:51.592Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.609Z",
+      "roundTripMs": 17,
+      "raw": "455642e5e4ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 229,
+      "started": "2026-12-26T18:56:51.609Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.626Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642e6e5ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 230,
+      "started": "2026-12-26T18:56:51.626Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.642Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455642e7e6ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 231,
+      "started": "2026-12-26T18:56:51.642Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.660Z",
+      "roundTripMs": 17,
+      "raw": "455642e8e7ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 232,
+      "started": "2026-12-26T18:56:51.660Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.677Z",
+      "roundTripMs": 17,
+      "raw": "455642e9e8ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 233,
+      "started": "2026-12-26T18:56:51.677Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.694Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642eae9ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 234,
+      "started": "2026-12-26T18:56:51.694Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.710Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642ebeaff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 235,
+      "started": "2026-12-26T18:56:51.711Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.728Z",
+      "roundTripMs": 17,
+      "raw": "455642ecebff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 236,
+      "started": "2026-12-26T18:56:51.728Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.744Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642edecff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 237,
+      "started": "2026-12-26T18:56:51.744Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.761Z",
+      "roundTripMs": 17,
+      "raw": "455642eeedff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 238,
+      "started": "2026-12-26T18:56:51.762Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.778Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642efeeff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 239,
+      "started": "2026-12-26T18:56:51.779Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.795Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642f0efff6e01ac72"
+    },
+    {
+      "kind": "vote",
+      "input": 240,
+      "started": "2026-12-26T18:56:51.796Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.812Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642f1f0ee6e01ac7d"
+    },
+    {
+      "kind": "vote",
+      "input": 241,
+      "started": "2026-12-26T18:56:51.812Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.829Z",
+      "roundTripMs": 17,
+      "raw": "455642f2f1ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 242,
+      "started": "2026-12-26T18:56:51.829Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.846Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642f3f2ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 243,
+      "started": "2026-12-26T18:56:51.846Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.863Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642f4f3ff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 244,
+      "started": "2026-12-26T18:56:51.863Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.881Z",
+      "roundTripMs": 17,
+      "raw": "455642f5f4ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 245,
+      "started": "2026-12-26T18:56:51.881Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.897Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455642f6f5ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 246,
+      "started": "2026-12-26T18:56:51.898Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.914Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642f7f6ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 247,
+      "started": "2026-12-26T18:56:51.915Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.931Z",
+      "roundTripMs": 17,
+      "raw": "455642f8f7ff6e01ac62"
+    },
+    {
+      "kind": "vote",
+      "input": 248,
+      "started": "2026-12-26T18:56:51.932Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.948Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642f9f8ff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 249,
+      "started": "2026-12-26T18:56:51.949Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.965Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642faf9ff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 250,
+      "started": "2026-12-26T18:56:51.965Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.982Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455642fbfaff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 251,
+      "started": "2026-12-26T18:56:51.982Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:51.999Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455642fcfbff6e01ac6a"
+    },
+    {
+      "kind": "vote",
+      "input": 252,
+      "started": "2026-12-26T18:56:51.999Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:52.016Z",
+      "roundTripMs": 17,
+      "raw": "455642fdfcff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 253,
+      "started": "2026-12-26T18:56:52.016Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:52.033Z",
+      "roundTripMs": 17,
+      "raw": "455642fefdff6e01ac6e"
+    },
+    {
+      "kind": "vote",
+      "input": 254,
+      "started": "2026-12-26T18:56:52.034Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:52.051Z",
+      "roundTripMs": 17,
+      "raw": "455642fffeff6e01ac6c"
+    },
+    {
+      "kind": "vote",
+      "input": 255,
+      "started": "2026-12-26T18:56:52.051Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:52.068Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "45564200ffff6e01ac92"
+    },
+    {
+      "kind": "timeout",
+      "input": 255,
+      "started": "2026-12-26T18:56:52.068Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:52.084Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455642ffff008f01e13e"
+    },
+    {
+      "kind": "recovery",
+      "input": 3,
+      "started": "2026-12-26T18:56:52.085Z",
+      "ok": true,
+      "finished": "2026-12-26T18:56:52.101Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556420003226e01acb3"
+    }
+  ],
+  "errors": [],
+  "usb": {
+    "usbProductId": 24592,
+    "usbVendorId": 1027
+  },
+  "finished": "2026-12-26T18:56:52.101Z"
+}

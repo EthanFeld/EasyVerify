@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · New protocols on a frozen chip</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050d13;color:#edf4ee;font:16px Arial,sans-serif}
+main{width:min(100%,1440px,calc((100vh - 86px)*16/9))}
+canvas{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
+nav{display:flex;align-items:center;gap:12px;padding:12px 4px;font:14px Consolas,monospace}
+button,select{color:#f4f5ef;background:#152732;border:1px solid #345361;border-radius:6px;font:inherit;padding:10px;cursor:pointer}
+button:hover,select:hover{border-color:#72ecc2}#play{background:#72ecc2;color:#0a161d;font-weight:bold;width:88px}
+input{flex:1;min-width:32px;accent-color:#72ecc2}select{max-width:32%}
+@media(max-width:720px){nav{gap:4px;font-size:12px}main{width:100%}button,select{padding:7px}#play{width:60px}#full{display:none}}
+</style>
+<main>
+<canvas id="screen" width="1280" height="720" tabindex="0" aria-label="EasyVerify. Use space to play or pause and the arrow keys to seek."></canvas>
+<nav aria-label="Playback">
+<button id="play">Play</button>
+<select aria-label="Chapter" id="menu"></select>
+<input type="range" id="seek" min="0" max="180" step=".1" value="0" aria-label="Position">
+<span id="time">0:00 / 3:00</span>
+<button id="full">Full screen</button>
+</nav>
+<div id="caption" aria-live="polite" style="position:absolute;clip-path:inset(100%)"></div>
+</main>
+<script id="story">
+'use strict';
+const cut=[0,8,21,36,50,63,78,93,106,120,135,150,171,180];
+const names=['EasyVerify','Architecture','Live UART','Fault isolation','Compaction',
+  'A one-bit error','Frozen draw','Fixed USB on FPGA','Streaming USB in RTL',
+  'Tree verification','End-to-end proof','Live UART on FPGA','Reproduce'];
+// Asserted against challenge/results.json, demo/proof/index.html and the
+// archived serial capture by check.js. Run it after changing the script.
+const draw=[['Microwire',47,16],['PS/2',33,12],['I²S',68,32],['RC5',30,16],
+ ['WS2801',120,33],['Wiegand',53,25],['1-Wire',81,14],['MIDI',41,9],
+ ['APA102',194,36],['PDM',17,5],['HX711',78,30],['Manchester',9,3]];
+const traces=['0000000001111110000000011111110000000000','0000000001111110000000011111100000000111'];
+const usb=[['Clean',2160,1800],['Bad request',1400,0],['Bad reply',1400,1800]];
+const dataBits='0111111S11110',dPlus='1111111000001';
+const answers='000000220066446600eeccee88eeccee00ffddff99ffddff11ffddff99ffddff00ddffffbbffffff33ffffffbbffffff22ffffffbbffffff33ffffffbbffffff0099bbbbffffffff77ffffffffffffff66ffffffffffffff77ffffffffffffff44ddffffffffffff77ffffffffffffff66ffffffffffffff77ffffffffffffff0011333377777777ffffffffffffffffeeffffffffffffffffffffffffffffffccddffffffffffffffffffffffffffffeeffffffffffffffffffffffffffffff8899bbbbffffffffffffffffffffffffeeffffffffffffffffffffffffffffffccddffffffffffffffffffffffffffffeeffffffffffffffffffffffffffffff';
+const captions=[
+ [['What can one chip do after the gates are frozen?',
+   'Ethan Feldman   /   Jane Street Protocol Emulator ASIC Competition']],
+ [['Load a new program through the pins to change the protocol.',
+   'Two lanes can use two pins each. A single lane can use all four.'],
+  ['Each lane has 64 instructions, 64 transmit bytes and 64 receive bytes.',
+   'Both share a 60 MHz clock, but each advances on its own schedule.']],
+ [['At 1 Mbaud, each UART bit lasts 60 clocks. The bridge starts sending',
+   '33 clocks after the incoming start edge, before the first data bit.'],
+  ['The XOR program flips bit 5 as the byte arrives. Here A becomes a.',
+   'A branch selects each outgoing bit while both paths keep the same timing.']],
+ [['One launch sends 16 RGBW pixels while a UART exchanges bytes.',
+   'The LED lane emits 512 bits. The host stays out of the timing loop.'],
+  ['Force the stop bit low on byte 14. The UART keeps 13 complete bytes.',
+   'All 512 LED bits still finish in 38,400 clocks.']],
+ [['An unrolled program can exceed the 64-word store. The optimizer',
+   'searches for loops and moves rotations to expose repeating patterns.'],
+  ['A separate checker compares pin drives, sample times and waits.',
+   'It checks whether the two programs agree. A bad specification can still pass.']],
+ [['Flip bit 29 in word 5. A WAIT now watches P0 instead of P2.',
+   'All four public inputs pass. These traces use the fifth input.'],
+  ['The P1 outputs first disagree at tick 29. The checker rejects the edit',
+   'without needing to find the input that exposes it.']],
+ [['After routing, we published 16 tasks and a selection rule. A GitHub run',
+   'number chose 12. The gates and compiler stayed fixed through the trial.'],
+  ['Five source programs exceeded the store. All 12 packed images passed',
+   'their pin tests. The largest occupied just 36 words.']],
+ [['Two copies on one FPGA run a fixed low-speed USB exchange.',
+   'The host requests a byte. The device replies FF. The host sends ACK.'],
+  ['A damaged request silences the device. A damaged reply removes',
+   '760 host clocks of ACK. All 32 serial polls matched the expected counts.']],
+ [['Now change the payload without reloading the 62-word serializer.',
+   'After six ones, firmware inserts a transition. The receiver discards that cell.'],
+  ['The same programs handle different lengths, addresses and endpoints.',
+   'The host supplies raw bits and CRC. This tests digital coding in simulation.']],
+ [['One ready replica per group is enough. The same firmware image',
+   'runs at every node of a given height, with different inputs.'],
+  ['At 4,096 leaves, reuse reduces 49,140 local test cases to 96.',
+   'The proof assumes a regular tree, correct wiring and bounded link delays.']],
+ [['For two groups of two voters, we proved that every delivered result',
+   'combines the correct pair of votes, even across independent clocks.'],
+  ['The proof covers all tag wraps and stalls in this six-chip configuration.',
+   'A stopped clock can prevent progress. The final AND runs outside the ASIC.']],
+ [['Two seven-chip groups vote on one FPGA. Two more copies run UART.',
+   'An FTDI bridge sends all 256 bytes. Eight rotations give 2,048 decisions.'],
+  ['All decisions matched. Repeating FF delays one group past the deadline.',
+   'The FPGA rejects that batch, resets the groups and answers the next byte.']],
+ [['Start with the one-bit experiment. Then load a protocol of your own.',
+   'The RTL, assembler, test inputs and recorded results are open source.']]
+];
+const bg='091821',panel='102630',grid='28414a',fg='f4f4eb',muted='9cb4ba',
+      mint='70ecc0',orange='ffac73',blue='91bcff',warn='ff817e',dim='425e65';
+const clamp=n=>Math.min(1,Math.max(0,n));
+const ease=n=>(n=clamp(n), n*n*(3-2*n));
+const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function state(t){
+ const i=cut.findIndex((u,j)=>t>=u&&t<cut[j+1]);
+ const scene=i<0?names.length-1:i, local=t-cut[scene], length=cut[scene+1]-cut[scene];
+ return {scene,local,caption:captions[scene][+(local>length*.50 && captions[scene].length>1)]};
+}
+function frame(t,emit){
+ const {scene:i,local:u,caption}=state(t), length=cut[i+1]-cut[i];
+ function R(color,x,y,w,h){if(w>0&&h>0)emit('R',color,x,y,w,h)}
+ function L(color,x,y,a,b,w=2){emit('L',color,x,y,a,b,w)}
+ function O(color,x,y,r){emit('O',color,x,y,r)}
+ function T(msg,x,y,size=24,color=fg,style=0,w=1160,align=0){
+   emit('T',color,x,y,size,style,align,w,msg)
+ }
+ function label(msg,x,y,color=muted,w=1160,align=0){T(msg,x,y,19,color,2,w,align)}
+ function header(msg){T(msg,60,131,48,fg,1)}
+ function block(x,y,w,h,line,fill=panel){
+   R(line,x,y,w,h);R(fill,x+2,y+2,w-4,h-4)
+ }
+ function wave(bits,x,y,step,height,color,progress=1,thick=4){
+   let a=x;
+   for(let k=0;k<bits.length;k++){
+     const b=a+step*clamp(progress*bits.length-k), z=y-bits[k]*height;
+     if(b<=a)break;
+     if(k)L(color,a,y-bits[k-1]*height,a,z,thick);
+     L(color,a,z,b,z,thick);a+=step;
+   }
+ }
+ function gridLines(x,y,w,h,n){for(let j=0;j<=n;j++)R(grid,x+j*w/n,y,1,h)}
+ function track(x,y,w,h,color,n){R(grid,x,y,w,h);R(color,x,y,w*clamp(n),h)}
+ function packet(x,y,a,b,color,p){L(grid,x,y,a,b,3);O(color,x+(a-x)*p,y+(b-y)*p,6)}
+ const phase=u/length;
+ R(bg,0,0,1280,720);
+ // Common time ruler and chapter header
+ wave([0,1,0,1,1,0],60,53,7,18,mint,1,3);
+ label('EASYVERIFY',124,44,fg);
+ label(String(i+1).padStart(2,'0')+'   /   '+names[i].toUpperCase(),1220,44,muted,420,2);
+ R(grid,60,77,1160,1);
+ if(i===0){
+   const w=418,x=742,y=174,h=274;
+   T('EasyVerify',55,227,106,fg,1,659);
+   T('New protocols on a frozen chip',60,318,39,mint,0,650);
+   label('IHP CMOS5L    /    8 × 4 TILES    /    60 MHz',62,397,muted,635);
+   for(let j=0;j<8;j++){
+     const a=x+34+j*50;
+     R(dim,a,y-20,13,20);R(dim,a,y+h,13,20);
+     const b=j%2?mint:blue;
+     for(const sign of [-1,1]){
+       const yy=sign===1?y+h+22:y-22;
+       L(grid,a+6,yy,a+6,yy+sign*(18+(j%3)*8));
+       O(b,a+6,yy+sign*(18+j%3*8),3+1.8*Math.sin(u*3+j));
+     }
+   }
+   for(let j=0;j<4;j++){R(dim,x-20,y+50+j*53,20,13);R(dim,x+w,y+50+j*53,20,13)}
+   block(x,y,w,h,dim);
+   O(mint,x+22,y+22,5);
+   gridLines(x+39,y+58,340,157,17);
+   const bits=Array.from('11010011001010111',Number);
+   [0,1].forEach(k=>wave(bits.map(z=>z^k),x+39,y+111+83*k,20,47,k?blue:mint,1,4));
+   R(fg,x+39+340*((u/5)%1),y+56,2,162);
+ }else if(i===1){
+   header('Two engines, four instructions');
+   const ops=[['STEP','Drive or sample'],['WAIT','Watch a pin'],['BRANCH','Choose a path'],['HALT','Finish a row']];
+   ops.forEach(([a,b],j)=>{
+     R(grid,60,199+80*j,385,1);
+     T(a,60,239+80*j,23,mint,2,122);
+     T(b,187,239+80*j,24,fg,0,251);
+   });
+   [mint,blue].forEach((col,j)=>{
+     const y=197+j*174;
+     block(528,y,554,145,grid);
+     T('LANE '+(j?'B':'A'),555,y+39,22,col,2);
+     label('64 WORDS  /  TX 64 B  /  RX 64 B',1055,y+40,fg,374,2);
+     for(let k=0;k<64;k++) R(k===Math.floor(u*(j?3:8))%64?fg:k<(j?11:7)?col:dim,555+k*7.8,y+77,5.7,38);
+     for(let p=0;p<2;p++){
+       const yy=y+46+55*p;
+       packet(1082,yy,1166,yy,col,(u*(j?.6:1.25)+p/3)%1);
+       label('P'+(2*j+p),1183,yy,col);
+     }
+   });
+   label('Example load    /    7 words for LEDs, 11 for UART',528,544,muted,666);
+ }else if(i===2){
+   header('Start forwarding before the byte arrives');
+   const x=220,step=92,dx=step*33/60;
+   const a=[0,1,0,0,0,0,0,1,0,1],b=a.map((v,k)=>v^+(k===6));
+   const progress=ease((u-.6)/6);
+   gridLines(x,246,step*10,237,10);
+   for(let k=0;k<10;k++)label(k===0?'START':k===9?'STOP':'D'+(k-1),x+step*(k+.5),216,k===6?orange:muted,80,1);
+   R('3e302e',x+6*step,246,step,92);
+   R('3e302e',x+6*step+dx,376,step,104);
+   [a,b].forEach((bits,j)=>{
+     const col=j?blue:mint, yy=325+133*j, start=x+j*dx;
+     label(j?'OUT  0x61':'IN   0x41',60,yy-32,col,146);
+     L(col,177,yy-60,start,yy-60,4);
+     if(progress>j*.055)L(col,start,yy-60,start,yy,4);
+     wave(bits,start,yy,step,60,col,progress*1.055-j*.055);
+   });
+   L(orange,x,350,x+dx,350,3);O(orange,x,350,4);O(orange,x+dx,350,4);
+   T('33 clocks   /   550 ns',x+dx+20,350,21,orange,2);
+   label('8N1    /    LEAST SIGNIFICANT BIT FIRST    /    XOR 0x20',x,532,fg);
+ }else if(i===3){
+   header('A bad stop bit on one lane');
+   const x=274,w=910;
+   const t=ease((u-1)/9), count=Math.floor(512*t);
+   const fault=t>14/64;
+   label('A   RGBW',60,252,mint);label('B   UART',60,404,blue);
+   for(let k=0;k<64;k++){
+     const xx=x+w*k/64;
+     R(k*8<count?mint:grid,xx,228,w/64-(k%4===3?5:2),57);
+     R(k===13&&fault?warn:k<13&&k/64<t?blue:grid,xx,380,w/64-2,57);
+   }
+   T(count+' / 512 bits',x,317,24,fg,2);
+   T('16 pixels',x+w,317,24,mint,2,240,2);
+   T(Math.min(13,Math.floor(t*64))+' complete bytes',x,470,24,fg,2);
+   if(fault){
+     L(warn,x+13.4*w/64,371,x+13.4*w/64,350);
+     T('Framing fault at byte 14',x+14*w/64+6,351,22,warn,1);
+     T('RX stopped',x+w,470,24,warn,2,200,2);
+   }
+   label('Schematic replay   /   64 payload rows per lane',x,537);
+ }else if(i===4){
+   header('Which programs fit in 64 words?');
+   const x=360,per=4;
+   label('INSTRUCTIONS',60,202);
+   for(const n of [0,64,128,192])label(String(n),x+n*per,202,n===64?orange:muted,60,1);
+   const rows=[['Reed trace',151,9],['USB host',194,64]];
+   rows.forEach(([name,n,m],j)=>{
+     const y=249+148*j;
+     T(name,60,y+29,32,fg,1,270);
+     [[n,dim],[m,mint]].forEach(([v,col],k)=>{
+       const p=ease((u-.25-j*2-k*2)/1.6);
+       R(col,x,y+47*k-10,v*per*p,28);
+       T(String(v),x+v*per+15,y+47*k+3,23,k?mint:fg,2,65);
+     });
+   });
+   L(orange,x+64*per,224,x+64*per,493,2);
+   R(dim,360,518,22,16);label('Expanded',397,526);
+   R(mint,569,518,22,16);label('Packed and checked',605,526,fg);
+ }else if(i===5){
+   header('Four passing tests can miss one bit');
+   const x=213,w=960,s=w/40;
+   gridLines(x,251,w,213,20);
+   for(let j=0;j<=40;j+=5)label(String(j),x+j*s,226,muted,60,1);
+   const p=clamp((u-.5)/8);
+   if(p>=29/40)R('5a3435',x+29*s,243,s,229);
+   [[mint,'Source'],[warn,'Edited']].forEach(([col,n],j)=>{
+     const y=328+j*124;
+     T(n,61,y-29,25,col,1,135);
+     wave(traces[j],x,y,s,57,col,p);
+   });
+   if(p>=29/40){L(orange,x+29*s,243,x+29*s,475,2);label('First difference   /   29',x+29*s,501,orange,360,1)}
+   else L(fg,x+p*w,248,x+p*w,471,2);
+   label('VELA   /   RTL OUTPUT P1   /   TICKS 0–39',60,542);
+ }else if(i===6){
+   header('A firmware challenge after layout');
+   for(let j=0;j<2;j++){
+     const x=60+j*594;
+     label('OPERATION',x,203);label('SOURCE',x+285,203,muted,95,2);
+     label('PACKED',x+521,203,mint,90,2);
+     for(let k=0;k<6;k++){
+       const row=6*j+k,[n,v,m]=draw[row],y=250+k*49;
+       R(grid,x,y-24,538,1);
+       T(n,x,y,23,fg,0,192);
+       T(v,x+285,y,23,v>64?orange:muted,2,91,2);
+       track(x+316,y-6,130,12,mint,ease((u-.45*row)/1.1)*m/64);
+       T(m,x+521,y,23,mint,2,65,2);
+     }
+   }
+   label('12 / 12 passed    •    216,135 nominal clocks    •    draw 51756246359',60,545,fg);
+ }else if(i===7){
+   header('One fixed USB request, three outcomes');
+   label('TANG NANO 20K   /   60 MHz   /   INTERNAL DIGITAL BUS',60,197,mint);
+   label('HOST DRIVE CLOCKS',363,258);label('DEVICE DRIVE CLOCKS',797,258);
+   usb.forEach(([name,h,d],k)=>{
+     const y=313+79*k;
+     T(name,60,y,27,k?orange:fg,1,280);
+     [h,d].forEach((v,j)=>{
+       const x=363+j*434;
+       track(x,y-16,287,32,j?blue:mint,v/2160*ease((u-2.8*k-j)/1.3));
+       T(num(v),x+379,y,25,v?fg:warn,2,91,2);
+     });
+   });
+   label('IN token   /   DATA0 FF   /   ACK        •        32 serial polls',60,543,fg);
+ }else if(i===8){
+   header('The firmware decides when to stuff a bit');
+   label('LOW-SPEED USB   /   DATA0 FF EXCERPT   /   40 CLOCKS PER CELL AT 60 MHz',60,191,mint);
+   const x=246,w=72,p=clamp((u-.3)/6);
+   R('46362d',x+7*w,236,w,262);
+   gridLines(x,236,w*13,262,13);
+   label('Wire bit',60,269);label('D+',60,351,mint);label('D−',60,442,blue);
+   for(let j=0;j<13;j++)T(dataBits[j]==='S'?'0':dataBits[j],x+(j+.5)*w,269,27,
+      j===7?orange:fg,2,60,1);
+   wave(dPlus,x,379,w,54,mint,p);
+   wave(Array.from(dPlus,b=>1-b),x,470,w,54,blue,p);
+   if(p<1)L(fg,x+w*13*p,289,x+w*13*p,491,2);
+   L(orange,x+7.5*w,498,x+7.5*w,523);
+   label('Stuffed zero',x+7.5*w,547,orange,246,1);
+   label('62 TX words   /   58 RX words',60,546,fg);
+ }else if(i===9){
+   header('How much of a proof can we reuse?');
+   const pt=(d,n)=>[60+660*(n+.5)/2**d,222+95*d];
+   for(let d=1;d<=3;d++)for(let n=0;n<2**d;n++){
+     const [x,y]=pt(d,n),[a,b]=pt(d-1,n>>1);
+     if(phase<.55)packet(x,y,a,b,mint,clamp(phase*6-(3-d)));
+     else packet(a,b,x,y,blue,clamp((phase-.55)*8-(d-1)));
+   }
+   for(let d=0;d<=3;d++)for(let n=0;n<2**d;n++){
+     const [x,y]=pt(d,n);
+     O(d===3?mint:d===0?orange:blue,x,y,24);
+     T(d===3?String([1,0,1,0,0,1,0,0][n]):d?'OR':'AND',x,y,18,bg,1,48,1);
+   }
+   T('8-leaf readiness example',390,552,21,muted,0,622,1);
+   R(grid,737,193,1,356);
+   label('AT 4,096 LEAVES',793,207,fg);
+   T('49,140',793,277,65,muted,1,417);
+   T('cases if checked per chip',793,338,25,muted,0,423);
+   T('96',793,428,74,mint,1,422);
+   T('cases if checked per level',793,493,25,fg,0,427);
+ }else if(i===10){
+   header('Both groups must agree on the turn');
+   label('LOCAL PROGRAMS',60,197);label('MAILBOXES',493,197);label('CONSUMER CLOCK',886,197);
+   const turn=Math.floor(u/2.8),beat=(u/2.8)%1,tag=turn%4;
+   const values=[[0,1,1,0],[1,0,0,0],[1,1,0,1],[0,0,0,1]][tag];
+   const valid=beat>.65;
+   [mint,blue].forEach((col,j)=>{
+     const y=291+153*j, arrived=beat>(j?.65:.4);
+     for(let k=0;k<2;k++){
+       const yy=y-32+64*k;
+       packet(145,yy,294,y,col,clamp(beat*5));
+       O(col,121,yy,24);T(values[2*j+k],121,yy,25,bg,1,32,1);
+     }
+     packet(323,y,493,y,col,clamp((beat-.2)/(j?.45:.2)));
+     O(col,300,y,35);T('OR',300,y,23,bg,1,53,1);
+     block(493,y-37,230,74,arrived?col:grid);
+     T(arrived?'tag '+tag+'    bit '+(values[2*j]|values[2*j+1]):'waiting',608,y,22,arrived?col:muted,2,207,1);
+     packet(723,y,913,368,col,valid?clamp((beat-.65)*6):0);
+   });
+   block(913,326,111,84,valid?mint:grid);
+   T('AND',968,368,28,fg,1,100,1);
+   L(grid,1024,368,1126,368,3);
+   O(valid?mint:grid,1164,368,38);
+   T(valid?((values[0]|values[1])&(values[2]|values[3])):'–',1164,368,31,valid?bg:fg,1,60,1);
+   label('DIGITAL SAFETY PROOF   /   TWO-BIT TAGS   /   ONE ROW PER TURN',60,546);
+ }else if(i===11){
+   header('Every input byte, tested on the board');
+   label('TANG NANO 20K   /   SHARED 27 MHz CLOCK   /   FTDI UART AT 115,200 BAUD',60,191,mint);
+   const count=Math.min(256,Math.floor(clamp(u/8)*256));
+   const cell=31;
+   for(let k=0;k<256;k++){
+     const x=60+(k%32)*cell,y=252+Math.floor(k/32)*cell;
+     const byte=parseInt(answers.slice(2*k,2*k+2),16);
+     const n=byte.toString(2).split('1').length-1;
+     R(k>=count?grid:n===8?mint:n===0?orange:blue,x,y,25,25);
+   }
+   T(num(8*count),1138,308,51,mint,1,167,1);
+   label('correct',1138,360,fg,140,1);
+   label('decisions',1138,385,fg,140,1);
+   if(u<10.5){
+      for(const [idx,c,v] of [[0,orange,'0 yes'],[1,blue,'Some yes'],[2,mint,'All 8 yes']]){
+        R(c,60+idx*212,529,18,18);label(v,94+idx*212,538,fg);
+      }
+      label('One square per input byte',727,538);
+   }else{
+      label('FF    normal reply',60,539,mint);
+      label('FF    LATE GROUP REJECTED',365,539,orange);
+      if(u>=14)label('03    recovered reply 22 (hex)',780,539,mint);
+   }
+ }else{
+   T('Try the hidden input.',57,194,77,fg,1,1155);
+   T('Then change the firmware.',57,287,77,mint,1,1155);
+   T('github.com/EthanFeld/EasyVerify',60,409,39,fg,2,1100);
+   label('Open demo/proof/index.html    /    Run node challenge/run.js --emit',62,492);
+ }
+ R(grid,60,584,1160,1);
+ caption.forEach((line,j)=>T(line,60,622+37*j,i===0&&j===1?23:27,j===0?fg:'c3d4d4',0,1160));
+ R(grid,0,714,1280,6);
+ R(mint,0,714,1280*t/180,6);
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const canvas=el('screen'),ctx=canvas.getContext('2d');
+const menu=el('menu'),seek=el('seek'),play=el('play'),clock=el('time');
+names.forEach((s,j)=>menu.add(new Option((j+1)+'  '+s,j)));
+const clockText=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let pos=0,running=false,ref=0,animation=0;
+function paint(op,col,x,y,a,b,c,d,value){
+ ctx.fillStyle=ctx.strokeStyle='#'+col;
+ if(op==='R')ctx.fillRect(x,y,a,b);
+ if(op==='O'){ctx.beginPath();ctx.arc(x,y,a,0,2*Math.PI);ctx.fill()}
+ if(op==='L'){ctx.lineWidth=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+ if(op==='T'){
+   ctx.font=(b===1?'bold ':'')+a+'px '+(b===2?'Consolas, monospace':'Arial, sans-serif');
+   ctx.textAlign=['left','center','right'][c];ctx.textBaseline='middle';
+   ctx.fillText(value,x,y,d)
+ }
+}
+function render(){
+ frame(pos,paint);seek.value=pos;
+ const {scene,caption}=state(pos);
+ if(menu.selectedIndex!==scene)menu.selectedIndex=scene;
+ const txt=caption.join(' ');
+ if(el('caption').textContent!==txt)el('caption').textContent=txt;
+ clock.textContent=clockText(pos)+' / 3:00';
+ play.textContent=running?'Pause':pos>=180?'Replay':'Play';
+}
+function update(){
+ pos=Math.min(180,(performance.now()-ref)/1000);
+ if(pos>=180)running=false;
+ render();
+ if(running)animation=requestAnimationFrame(update);
+}
+function go(t){pos=Math.min(180,Math.max(0,t));ref=performance.now()-pos*1000;render()}
+function toggle(){
+ cancelAnimationFrame(animation);
+ running=!running;
+ if(running){go(pos>=180?0:pos);animation=requestAnimationFrame(update)}
+ else render()
+}
+play.onclick=canvas.onclick=toggle;
+seek.oninput=()=>go(+seek.value);
+menu.onchange=()=>go(cut[menu.selectedIndex]);
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('main').requestFullscreen();
+document.onkeydown=e=>{
+ if(['SELECT','INPUT'].includes(e.target.tagName))return;
+ if(e.key===' '){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight')go(pos+5);
+ if(e.key==='ArrowLeft')go(pos-5);
+};
+render()
+</script>
+</html>

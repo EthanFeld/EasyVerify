@@ -12,11 +12,24 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 | AI use explained | [Methods and limitations](verification.md) | Included |
 | GDS and official precheck | [Tiny Tapeout jobs](../.github/workflows/gds.yaml) | [Frozen design passed](https://github.com/EthanFeld/EasyVerify/actions/runs/51735538056). Check the final commit before submitting |
 | Gate-level simulation, recommended | [Local mapped evidence](../results/cmos5l.json), official GL job | [Routed functional comparisons](https://github.com/EthanFeld/EasyVerify/actions/runs/51745339035) and [propagation-delay replay](../timing) |
-| Optional demo | [One-bit experiment](../demo/proof) and [workbench](../demo/EasyVerify.html) | Download and open locally |
+| Optional demo | [Three-minute walkthrough](../demo/showcase), [one-bit experiment](../demo/proof) and [workbench](../demo/EasyVerify.html) | Download and open locally |
 
 ## After the hardware freeze
 
 Read the [submission](submission.md). The [preregistered selection](../challenge) changed firmware on a locked design, including the compiler and checker. All twelve selected operations passed their pin tests. The [USB experiment](../protocols/usb) adds two fixed IN transactions on paired chip instances. The [live UART bridge](../protocols/bridge) computes responses to arbitrary incoming bits. A [Tang Nano 20K hardware run](../fpga/tang20k) checks the clean exchange and two injected faults. The [ULX3S build](../fpga) also routes at 60 MHz.
+
+In the [streaming USB experiment](../protocols/usb/live), changing TX
+data changes the packet and the hardware executes the stuffing decisions
+in firmware. The [second Tang Nano capture](../fpga/tang20k/cluster)
+uses the same core for a real external UART and two concurrent voting
+trees. The [end-to-end proof](../cluster/fabric/endtoend) applies to a
+smaller, independently clocked configuration.
+
+The [shared UART](../cluster/route/bus) pairs a request program with
+an independent transmitter on each sensor. The [hardware replay](../demo/grants)
+shows why three observations can help when a grant wire is corrupted.
+This application and its [service guarantees](../cluster/route) use
+external scheduling on the same frozen chip interface.
 
 ## Where the programmability shows
 

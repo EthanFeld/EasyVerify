@@ -19,7 +19,16 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 | [Twelve selected tasks](../challenge) | 216,135 nominal execution clocks, 12 visible mutants, one more masked by the nominal reset and three bad peers |
 | [UART bridge](../protocols/bridge) | 262,144 interpreter combinations and a separate dual-lane 1,024-frame RTL test |
 | [USB](../protocols/usb) | Two fixed low-speed transactions, ten good exchanges across five clock ratios, 408 negative trials |
+| [Streaming USB](../protocols/usb/live) | The extended RTL suite checked 2,410 transmissions and nine injected receiver errors. Induction checks the preloaded serializer core with arbitrary synchronized input bits. CRC comes from the host. |
+| [UART and voting on the Tang Nano 20K](../fpga/tang20k/cluster) | All 256 bytes crossed the physical UART. The recorded replies matched 2,048 decisions, a deliberate deadline miss and recovery. The two trees share one board clock. |
 | [Tang Nano 20K hardware](../fpga/tang20k) | 32 serial polls, each with three snapshots of the internal bus experiment. All 96 matched simulated drive, interval and fault durations. No external USB peripheral was attached to the test bus. |
+| [Distributed readiness](../cluster) | Composition over a regular tree, 60 RTL launch scenarios on up to 15 chips and bounded SAT on three preloaded cores. The proof needs bounded launch skew, link delay and a fixed clock frequency. |
+| [Multiple clock domains](../cluster/fabric) | Up to [112 simulated wrappers](../cluster/fabric/large.md) and a separate seven-failure suite. Physical clock crossings and whole-system progress under unbounded stalls remain outside the result. |
+| [End-to-end digital proof](../cluster/fabric/endtoend) | Six wrappers with single-row OR images and two-bit tags. Checks loading, votes, matching, delivery bounds in clock edges and stalls. Includes two deliberately broken designs. |
+| [Arbitration and exclusive scans](../cluster/route/rtl.md) | 4,880 RTL rows with 46,896 leaf observations. The 64-client induction proof separately checks rotating priority and a bound on consecutive misses. |
+| [Weighted service](../cluster/route) | Checks intervals on controller RTL including rollover. Four classes covering 1,048,576 clients require five reservation blocks. The large tree is represented by 21 checked roles. |
+| [Paired transmitter and receiver](../cluster/route/bus) | Local induction on preloaded cores checks arbitrary payloads, sampled grant histories and receive framing. The RTL error sweep covers 256 joint error patterns on four final links. |
+| [Shared UART hardware](../fpga/tang20k/grant) | Ten wrappers on a single 27 MHz board. All 240 internal frames and 16 idle slots matched over 256 physical requests. Faults are digitally injected on the last hop. |
 | [Routed firmware](https://github.com/EthanFeld/EasyVerify/actions/runs/51757736079) | Functional cell models. USB runs three clean ratios per pair here. The larger fault sweep runs on RTL |
 | [Delayed replay](../timing) | An independent test of selected paired and burst traffic with SDF-derived propagation delays |
 
@@ -97,5 +106,15 @@ node demo/smoke.js
 The [cocotb 2.1 wrapper test](../test/test.py) exercises the loader, WAIT deadline, paired outputs, separate RX registers, return to four-pin operation and two SPI replies. [Native RTL simulation](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml) and [post-route simulation](https://github.com/EthanFeld/EasyVerify/actions/workflows/gds.yaml) use the same test. The latter uses the netlist and PDK from the Tiny Tapeout build.
 
 ## AI use
+
+For the streaming USB experiment, AI agents implemented the firmware
+generators, wire checkers and serializer proof. They also built the FPGA
+fixture, capture page, independent replay and video. The board results
+are measured. The USB streaming traces are simulated.
+
+For the optional multi-chip experiments, AI agents implemented the
+program generator, binary checker, external controllers, formal harnesses
+and integration tests. The same project defined the timing assumptions
+and evaluated the results. The largest multi-clock run used simulated RTL.
 
 Ethan Feldman directed the project. AI coding agents wrote and revised the Verilog, firmware, optimizer, host software, tests and documentation. Separate agents implemented wire specifications and protocol peers. Agents also generated the post-layout pool, firmware, independent monitor code, USB compiler survey, interactive replay, SDF adapter and FPGA fixture. GitHub supplied the run ID used for the draw. The experiment was designed by the project, without an external judge. Other agents attempted the timed optimization challenges without access to hidden results through the trial interface. The experiments measure these agents on supplied programs. They cannot establish general human productivity gains. The generated tests and design may share assumptions, so this repository retains the inputs, counterexamples, limits and runnable checks.

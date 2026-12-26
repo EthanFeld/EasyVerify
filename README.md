@@ -15,14 +15,29 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 
 Download the [standalone experiment](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/proof/index.html) and open the saved file in a browser. Compare the Vela traces on the four visible examples, try the hidden input, then inspect Reed's nine-word loop. No server or installation is required.
 
+**[Watch the three-minute video](https://github.com/EthanFeld/EasyVerify/raw/refs/heads/main/demo/showcase/EasyVerify.mp4)** or use the [offline
+player](demo/showcase). Jump to 1:46 for USB line coding or 2:30 for a replay of the
+physical UART test on the Tang Nano 20K.
+
 ## What can change after layout?
+
+**[Four senders, one wire](demo/grants).** Try input FF in the offline
+hardware replay. Three senders see a false permission bit at the ordinary
+sample time, yet only the fourth transmits. Six extra firmware words let
+each transmitter reject a one-clock error without delaying the UART start.
+The [Tang Nano 20K](fpga/tang20k/grant) passed all 256 cases.
 
 | Experiment | Result |
 |---|---|
+| [Share the link fairly](cluster/route) | A 64-client proof bounds waiting to 64 accepted slots. Weighted reservations let sensors ask for different intervals. A 128-slot RTL test awarded 120 grants. Fixed slots would have served 64 of the same requests. |
+| [Send a byte to the FPGA](fpga/tang20k/cluster) | Two EasyVerify programs handle an external UART. Fourteen more instances process eight rotations of each input. The Tang Nano 20K passed all 2,048 decisions, rejected a late group and recovered. |
+| [Change USB packets without reloading](protocols/usb/live) | A 62-word program encodes data and inserts stuff bits at runtime. A 58-word listener decodes the wire. Across three feeder rates the RTL passed 2,410 transmissions and rejected nine injected errors. The host supplies CRC. |
 | [Answer a low-speed USB request](protocols/usb) | Two chips exchange IN → DATA0 FF → ACK or IN → NAK. Ten clean exchanges at five clock ratios. All 408 corrupted or misaddressed trials rejected. Fixed packets, no enumeration. |
 | [Forward data the host has never seen](protocols/bridge) | Two 1 Mbaud UART streams react to each incoming bit in 33 clocks. Echo, XOR, AND and OR run on the same engines. Four images, 262,144 interpreter cases and 1,024 good RTL frames. |
 | [Take a post-layout challenge](challenge) | Twelve selected operations from PS/2 to I²S passed at the pins. Five sources exceeded the store. Every packed image fit in 36 words or fewer. The 10 Mbit/s Manchester example is a frame prefix. |
 | [Run both chips on a Tang Nano 20K](fpga/tang20k) | On the board, a damaged request silenced the device and a damaged reply suppressed the host ACK. All 32 serial samples matched simulation across three repeating cases. The USB signals stayed inside the FPGA. |
+| [Can every replica start the job?](cluster) | A distributed program combines readiness votes and returns the decision to every leaf. The checker reuses proofs by tree level. A 15-chip RTL test exercises the public ports, and a three-core SAT check finds and repairs a timing failure. |
+| [What if groups run at different speeds?](cluster/fabric) | A [112-chip simulation](cluster/fabric/large.md) checked 768 group results and 48 final decisions. A [six-chip proof](cluster/fabric/endtoend) covers every digital clock interleaving, including stalls and tag wrap. External logic checks timing and combines matching batches. |
 
 ### Run the new experiments
 
@@ -33,8 +48,16 @@ node demo/proof/build.js --check
 node challenge/run.js --emit
 node protocols/bridge/test.js
 node protocols/usb/test.js
+node protocols/usb/live/test.js
 node fpga/tang20k/check.js
 node fpga/tang20k/sim.js
+node fpga/tang20k/cluster/check.js
+node demo/showcase/check.js
+node cluster/test.js
+node cluster/rtl.js --ready
+node fpga/tang20k/grant/check.js
+node cluster/route/test.js
+node cluster/route/bus/noise.js
 ```
 
 ## What if one device fails mid-transfer?

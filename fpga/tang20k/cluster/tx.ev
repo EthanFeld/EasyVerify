@@ -1,0 +1,7 @@
+; 27 MHz, 115200 baud. The mark interval also covers idle between RUNs.
+step 234 0 1
+.times 8
+  step 234 0 1 lsb 1
+.end
+step 234 1 1
+halt

@@ -1,5 +1,13 @@
 # EasyVerify on a Tang Nano 20K
 
+The [four-sender experiment](grant) uses ten instances at 27 MHz. A
+single grant sample gave the wrong answer on 64 of 256 physical
+requests. The three-sample transmitters delivered every expected frame.
+
+The [second board experiment](cluster) uses programmable UART firmware
+on physical pins and 14 cooperating instances on a 27 MHz clock. The
+measurements below refer to the original 60 MHz internal USB test.
+
 **All 32 hardware samples matched simulation.** On 26 December 2026, two
 copies of the [tapeout RTL](../../src) ran a fixed low-speed USB exchange
 on a single FPGA. The host requested one byte from address 109, endpoint 1.

@@ -1,0 +1,10 @@
+; 27 MHz, 115200 baud. Board edge detector starts RUN at the falling edge.
+; Sample start near center, shift in eight bits on P1 and check stop.
+step 110 0 0
+wait 1 0 1
+step 233 0 0
+.times 8
+  step 234 0 0 lit 0 p1
+.end
+wait 1 1 1
+halt

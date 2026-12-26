@@ -3,6 +3,32 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  arbitration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Icarus Verilog and Yosys
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Check role binaries, reservations and public pin traffic
+        run: |
+          node cluster/route/test.js
+          node cluster/route/rtl.js --full
+          node cluster/route/bus/test.js
+          node cluster/route/bus/noise.js
+      - name: Prove scheduling, service and UART behavior
+        run: |
+          node cluster/route/prove-calendar.js
+          node cluster/route/formal/prove.js
+          node cluster/route/bus/prove.js
+      - name: Replay the ten-wrapper board experiment
+        run: |
+          node fpga/tang20k/grant/check.js
+          node fpga/tang20k/grant/sim.js --reference
+          node demo/grants/build.js --check
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -11,8 +37,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Install Icarus Verilog
-        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install Icarus Verilog and Yosys
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - name: Check packaging and replay proof inputs
         run: |
           node test/release.js
@@ -38,8 +64,28 @@ jobs:
           node protocols/bridge/test.js
           node protocols/usb/test.js
           node protocols/usb/survey/run.js --quick
+          node protocols/usb/live/test.js
+          node protocols/usb/live/prove.js
           node fpga/tang20k/check.js
           node fpga/tang20k/sim.js --reference
+          node fpga/tang20k/cluster/check.js
+          node fpga/tang20k/cluster/sim.js --reference
+          node demo/showcase/check.js
+      - name: Check distributed programs, public ports and three-core SAT witnesses
+        run: |
+          node cluster/test.js
+          node cluster/rtl.js
+          node cluster/formal/prove.js
+      - name: Check launch, link timing and independent-clock groups
+        run: |
+          node cluster/fabric/launch.js
+          node cluster/fabric/path.js
+          node cluster/fabric/elastic.js
+          node cluster/fabric/join.js
+          node cluster/fabric/skew.js
+          node cluster/fabric/test.js
+          node cluster/fabric/large.js
+          node cluster/fabric/endtoend/prove.js
       - name: Differential verification and replay
         run: |
           node trial/verify.js

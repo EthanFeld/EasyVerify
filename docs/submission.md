@@ -1,12 +1,24 @@
-# Can we trust a smaller protocol program?
+# EasyVerify — new protocols on a frozen chip
 
 **Ethan Feldman · EasyVerify · Jane Street Protocol Emulator ASIC Competition**
 
-A low-speed USB host needs 194 instructions to ask for a particular byte,
-check the answer and acknowledge it. The chip stores 64. Dropping one wait
-can make the program fit and still leave it wrong for the next device.
-EasyVerify instead searches for a smaller implementation and compares
-the two programs before either can reach the chip.
+EasyVerify fits two programmable protocol engines in one 8×4 Tiny Tapeout slot.
+Load new firmware through its pins to [read an I²C register](../protocols/i2c)
+while receiving UART, or give one engine all four pins and turn it into
+an [SPI target](../protocols/target). After routing, we chose twelve more
+[operations](../challenge) by a published draw. All twelve passed their
+pin tests with the hardware and compiler frozen.
+
+[Watch the three-minute demonstration](../demo/showcase). At 1:46 a
+program decides when to insert an extra bit in a USB packet. At 2:30
+the player replays 256 requests sent over a physical UART.
+
+## Can we trust a smaller protocol program?
+
+Our program for one low-speed USB host exchange starts at 194 instructions.
+One engine stores 64. Dropping one wait can make a program fit and still
+leave it wrong for the next device. The compiler searches for a smaller
+implementation and checks its pin timing against the source before loading.
 
 The [host fits in exactly 64 words](../protocols/usb). The corresponding
 device fits in 59. Two copies of the same design exchange an IN token, a
@@ -92,7 +104,7 @@ chosen by the project and the pass rate applies only to those tests.
 [Draw, source, limits and reproduction](../challenge)
 
 The 10 Mbit/s test generates 256 Manchester bits of a frame prefix from
-host-encoded half bits. The USB experiments recognize particular packets
+host-encoded half bits. The two fixed USB exchanges recognize particular packets
 and compute CRCs and stuffing when building firmware. They do not implement
 enumeration or a general packet receiver. The two USB pairs passed at
 five clock ratios. Another 408 trials injected corrupted symbols or valid
@@ -104,6 +116,99 @@ over 1,905 combinations. For NAK, both images fit in 1,655 cases. With
 DATA0 FF and ACK, both fit in only 110. Each transaction needs its own
 pair of images. The payload, stuffing and token pattern all affect the
 space cost. This is a capacity test, separate from the two wire tests.
+
+## Change a packet without changing firmware
+
+The [streaming USB experiment](../protocols/usb/live) moves the line
+coding into the running program. A 12-word feeder supplies raw bits.
+The 62-word transmitter tracks the line polarity and consecutive ones.
+After six ones it pauses the feeder and inserts a transition. A 58-word
+listener removes that extra bit and faults if the transition is missing.
+Changing the payload now means writing data through the ordinary loader.
+
+The RTL passed **2,410 transmissions** across three feeder rates and
+rejected nine injected errors. The tests include all 2,048 encodings
+of the IN address and endpoint fields and every one-byte DATA0 payload.
+Temporal induction checks the transmitter against an independent model
+for arbitrary synchronized input bits. The host supplies PID and CRC.
+The transmitter and listener share a clock in this digital experiment.
+USB electrical compliance and enumeration remain outside its scope.
+
+## An optional experiment with multiple copies of the ASIC
+
+### When exactly one node should transmit
+
+Four sensors have a byte ready for the same UART. Each reports its
+request through a [tree of programmable chips](../cluster/route).
+The top node permits one requesting subtree. Each relay repeats that
+choice. At the winning leaf, the second engine can start its UART frame
+on the clock after it samples permission. No CPU reads the decision
+or selects a payload. A [burst test](../cluster/route/bus) ran 64 slots
+with one launch, including a weighted allocation of 32, 16, 8 and 8.
+
+**What if two transmitters think they won?** In RTL, a one-clock error
+made sensors 0 and 3 drive together. Six more words of firmware let
+each transmitter use a majority of three observations in the same time.
+In the [hardware replay](../demo/grants), choose FF. The raw permission
+mask is 7. Only sensor 3 drove and the receiver got 3B. The Tang Nano
+passed [all 256 cases](../fpga/tang20k/grant). The shared line and
+fault injection are inside the FPGA. The external UART carries commands
+and measurements. Two bad samples can still defeat the majority.
+
+For equal rotation, the [64-client proof](../cluster/route/formal)
+shows a persistent requester wins within 64 accepted slots. Freezing
+the priority can preserve exclusivity while starving another sender.
+The deadline counts slots and assumes a working priority source.
+
+### When every node needs the same answer
+
+In the [distributed readiness program](../cluster), four replicas form
+a group. One must be ready in every group. Ordinary firmware passes the
+votes up a binary tree and the decision back down. Each level uses one
+image. Its proof covers arbitrary child votes and a fresh return bit,
+so two copies of a subtree can share a proof while receiving different data.
+
+On a template for 4,096 leaves, that reuse reduces 49,140 local cases
+to 96. The physical assumptions are explicit. If one link takes an extra
+clock, a three-core SAT check shows how both leaves can get the wrong
+answer. Retiming the same operation from 17 to 19 clocks restores the
+guarantee for that delay. The largest [single-tree readiness test](../cluster/rtl.js)
+uses 15 chips. A separate [arbitration and scan test](../cluster/route/rtl.md)
+uses 31. The million-client figures describe a conditional proof.
+
+The [largest simulation](../cluster/fabric/large.md) runs 16 independently
+clocked groups of seven chips. Each group checks its launch and wire timing.
+All 768 group answers and 48 final decisions matched a separate reference.
+The consumer combines only matching batches. In the two-group experiment,
+a seven-clock link caused the hardware to withhold the batch. Changing
+the row period from 33 to 41 clocks restored all 256 readiness decisions.
+The submitted chip runs the wire protocol in firmware. The launch
+controllers, monitors, mailboxes and final AND sit outside the ASIC.
+The monitors use internal output-enable signals that cannot be read
+directly from bonded pins. The UART, SPI and I²C examples run independently
+of this infrastructure.
+
+The [end-to-end proof](../cluster/fabric/endtoend) covers a smaller
+configuration with two three-chip groups, one row, two-bit tags and no
+arrival deadline. For arbitrary digital clock interleavings, every
+offered decision combines the oldest accepted votes from both groups,
+even after stalls and tag wrap. Once both mailboxes accept a result, it
+becomes visible within three subsequent consumer clock edges. A stopped
+clock can still prevent progress.
+
+## A request on a real wire
+
+On a [Tang Nano 20K](../fpga/tang20k/cluster), a six-word program listens
+to the board's external UART and a four-word program sends the reply.
+Fourteen other copies run two voting trees. All 16 share one 27 MHz
+clock. A board controller supplies eight rotations of each input byte,
+so a single request tests eight ways to split the votes between groups.
+
+All **256 input bytes** returned the expected results, covering 2,048
+decisions with repetition. Each batch took 366 cycles (13.56 µs) excluding
+startup and serial transport. A second consecutive FF deliberately held
+one group back. The board reported a timeout at 399 cycles. The next
+request, 03, returned 22 at sequence zero, confirming recovery.
 
 ## Evidence at each boundary
 
@@ -121,11 +226,32 @@ Use Node.js 22, Icarus Verilog and VVP on PATH. No npm install is needed.
 
 ```sh
 node demo/proof/build.js --check
+node test/release.js
+node protocols/target/test.js
+node protocols/i2c/test.js --rtl
 node challenge/run.js --emit
 node protocols/usb/test.js
+node protocols/usb/live/test.js --all-rtl
 node protocols/bridge/test.js
 node fpga/tang20k/check.js
 node fpga/tang20k/sim.js
+node fpga/tang20k/cluster/check.js
+node fpga/tang20k/cluster/sim.js --reference
+node fpga/tang20k/grant/check.js
+node cluster/route/bus/noise.js
+node demo/grants/build.js --check
+node cluster/fabric/large.js
+node demo/showcase/check.js
+```
+
+With Yosys and yosys-abc also on PATH, run the formal checks.
+
+```sh
+node protocols/usb/live/prove.js
+node cluster/fabric/endtoend/prove.js
+node cluster/route/formal/prove.js
+node cluster/route/prove-calendar.js
+node cluster/route/bus/prove.js
 ```
 
 [Verification, AI assistance and limitations](verification.md) ·

@@ -1,0 +1,66 @@
+{
+  "board": "Sipeed Tang Nano 20K",
+  "device": "GW2AR-LV18QN88C8/I7 revision C",
+  "tool": "Gowin V1.9.11.03 Education (81398)",
+  "top": "tang_grant",
+  "build": "evg02",
+  "chipSourceCommit": "b183cba9a883008eb7c19fa533d797d0c19a060e",
+  "bitstream": {
+    "file": "impl/pnr/grant.fs",
+    "sha256": "65e7e563e20f2554a3b4fd3c0778890042f0f7d8da22e129cc80f58401aff5fa",
+    "binaryFile": "impl/pnr/grant.bin",
+    "binarySha256": "76dccde35011f019b57d789403162ea1d35a0464ca2e08e79d5ee9864f8fca58"
+  },
+  "inputsSha256": {
+    "board.cst": "3860d72f3100925b0436c4ffcea56bb1366451c300ab21d15436c062c3f00acb",
+    "board.sv": "f30f393971da5292a10bf95982da95196ef651876aa73626cde710734b5961bd",
+    "build.tcl": "2981a1cfd306313647488f36c6f2656269d37ab627e5ad1f987ce3a44e229057",
+    "clock.sdc": "728c83afb884554416e05fbc075f6f0753f5136b4fa56479b16b2d414f9d6720",
+    "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "grant_rom.vh": "8f09c6250da48e951f5a05201583ec471d89e848e1a25d0a840dc5d6016d99a2",
+    "network.sv": "69ca7a5e999c8dd0a5ea95d79c0142eedf5ecf01d0aaf9fa1b56d2ecbef62555",
+    "serial.vh": "4eb5aa254223743d82a18e0e413ae4de327e0ecb8aadcdc76ba34264702d8696",
+    "serial_engine.sv": "9af884f3f50f7ed7952b0c25a36a06d8e076ab27a8cd858bcd9dc788bd1d5abd",
+    "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
+  },
+  "implementation": {
+    "logic": 8188,
+    "registers": 2238,
+    "bsram": 18,
+    "clockMHz": 27,
+    "estimatedFmaxMHz": 62.762,
+    "setupSlackNs": 21.104,
+    "holdSlackNs": 0.077,
+    "clockWarning": "PR1014 generic routing on clk27_d"
+  },
+  "programming": {
+    "programmer": "Gowin Programmer V1.9.11.03 Education (2536) GUI",
+    "operation": "SRAM Program",
+    "cable": "USB Debugger A",
+    "cableIndex": 4,
+    "channel": 0,
+    "location": 8977,
+    "jtagMHz": 2.5,
+    "device": "GW2AR-18C",
+    "idCode": "0x0000081B",
+    "userCode": "0x000094DA",
+    "status": "0x00006020",
+    "result": "Finished.",
+    "durationSeconds": 5.16,
+    "exitCode": null,
+    "source": "Transcribed from Gowin Programmer. The GUI provides no process exit code. CLI discovery failed with exit 48. The GUI scan found one device."
+  },
+  "capture": {
+    "file": "EVG-20261226192558127.json",
+    "sha256": "50b6f6be75f64badfe58a85412d57e7a5add7e4d22ddba96da83b3eb3709d76a",
+    "port": "COM6",
+    "interface": "USB Debugger B",
+    "baud": 115200,
+    "transport": "Chrome Web Serial",
+    "ping": 1,
+    "requests": 256,
+    "frames": 240,
+    "idle": 16,
+    "alteredRawMasks": 64
+  }
+}

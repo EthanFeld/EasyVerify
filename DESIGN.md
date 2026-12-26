@@ -91,6 +91,46 @@ Equal records imply identical pin values and enables at each tick, identical rec
 
 This is translation validation inside the specified digital semantics. Both tools use the same basic-block parser. Errors in a shared specification remain possible. The separately written protocol tests, RTL comparisons and formal checks address different failure modes.
 
+## Programming a cluster
+
+The [distributed compiler](cluster) uses three of the four pins of an
+unpaired lane. A parent reads its children on P1 and P2. It sends a result
+on P0, releases that wire, then reads the return value there. It sends
+that value to both children. Branches choose data while all paths preserve
+the same drive and read times. A chained HALT starts the next vote.
+
+This discipline lets the [binary checker](cluster/proof.js) establish a
+local truth table and fixed timing intervals for each height. Adjacent
+levels must meet both the sampling and pad-release bounds, including
+the transition to the next row. The composition argument assumes a
+common clock with bounded start offsets, correct wiring and identical
+images at each height. No inter-chip timing guarantee follows from
+single-engine translation validation alone.
+
+In the [multi-clock experiment](cluster/fabric), the fixed-time contract
+ends at a group boundary. Every controller loads the same checked images,
+monitors the drive and read schedule, and waits for all leaf RX bytes to
+agree before sending a vector. A sequence-checked handshake crosses clock
+domains. An atomic AND tree delivers the decision to one consumer. This
+trades global broadcast for independent local clocks. The additional
+controllers and internal routes are separate from the tapeout RTL.
+
+### Different answers on the return path
+
+The [routing compiler](cluster/route) lets an interior program remember
+its inputs through the branch path it takes. On the return pass it can
+send different values to its two children. An exclusive scan uses this
+to propagate the fold of all earlier leaves. An arbiter passes permission
+to only one requesting child, using P3 to break ties. The binary checker
+verifies the timing window for that external priority input across all
+heights, including accumulated startup skew.
+
+At a sensor leaf, the [transmitter](cluster/route/bus) on lane B can
+branch on the same signal that lane A records. Its 22-word variant
+makes the decision by majority across three sample times before starting
+a frame. This adds no state to the silicon. The shortest return pulse
+must cover all three sampling times under the deployed timing budget.
+
 ## Timing synthesis
 
 The timing tuner is separate from exact equivalence. It enumerates low and high phases of 1 to `maxPhase` clocks, sampling once at an integer offset in the high phase. For a low phase L, high phase H and offset D it requires the following.

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyVerify · Who gets the wire?</title>
+<style>
+:root{color-scheme:dark;--bg:#091720;--panel:#10232e;--mint:#70ebc2;--orange:#ffad75;--blue:#9bc3ff;--ink:#f6f5e9;--muted:#a8bfc5;--line:#29434e;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{width:min(1064px,94%);margin:auto;padding-bottom:30px}
+header,section,footer,.row{display:flex;gap:14px;justify-content:space-between;align-items:center}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font:bold 17px var(--mono);letter-spacing:1px}
+.brand svg{vertical-align:middle;margin-right:9px}
+.eyebrow,small{font:12px/1.4 var(--mono);color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(35px,5vw,58px);line-height:1.1;letter-spacing:-.047em}
+h2,h3,p{margin:0}
+h2{font-size:21px;letter-spacing:-.02em}
+h3{font-size:15px}
+p{color:var(--muted);font-size:15px}
+section{margin:24px 0}
+section p{max-width:460px}
+.mint{color:var(--mint)}.orange{color:var(--orange)}.blue{color:var(--blue)}
+.layout{display:grid;grid-template-columns:37% 1fr;gap:16px}
+article,aside{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+button{cursor:pointer;color:var(--muted);background:var(--bg);border:1px solid #3c5965;font:600 16px var(--mono);border-radius:7px;padding:10px 4px;min-height:42px}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+button[aria-pressed=true]{background:var(--mint);color:#0c211e;border-color:var(--mint)}
+#priority button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#fault button[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{font:14px "Segoe UI",Arial;padding:7px 12px;min-height:36px;border-radius:20px}
+.token{font:bold 22px var(--mono)}
+.divider{border-top:1px solid var(--line);padding-top:16px}
+.results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0}
+.reading{min-width:0;display:flex;flex-direction:column;gap:6px}
+.value{font:600 clamp(32px,4.4vw,51px)/1.1 var(--mono);letter-spacing:.02em}
+.caption{font-size:14px;color:var(--muted)}
+.diagnosis{background:#0b1e26;border-left:3px solid var(--mint);padding:12px 15px;border-radius:0 9px 9px 0;font-size:15px;min-height:68px;display:flex;align-items:center}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sample{border:1px solid var(--line);background:var(--bg);padding:10px 0;border-radius:6px;text-align:center}
+.sample b{display:block;font:600 19px var(--mono);color:var(--mint);margin-top:5px}
+.sample.bad{border-color:var(--orange);background:#302521}
+.sample.bad b,.sample.bad small{color:var(--orange)}
+.explain p{font-size:14px}
+.explain h3{margin-bottom:6px}
+.illustration{margin-top:7px;font-size:11px;display:block}
+.record{margin-top:16px}
+.packet{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr 1fr 1.3fr 1fr 1fr;margin:14px 0;gap:4px}
+.packet div{text-align:center;background:var(--bg);border-radius:5px;padding:9px 0}
+.packet span{display:block;font:13px "Segoe UI",Arial;color:var(--muted)}
+.packet b{font:600 19px/1.7 var(--mono);white-space:nowrap}
+.record p,footer{font-size:13px;color:var(--muted)}
+footer{align-items:flex-start;margin-top:16px;gap:24px}
+footer>div{max-width:640px}
+code{font-family:var(--mono)}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.value{font-size:43px}section,footer{flex-direction:column;align-items:flex-start}section p{max-width:none}aside{display:grid;grid-template-columns:1fr 1fr}aside>.row,aside>.presets{grid-column:1/-1}.packet b{font-size:16px}.packet span{font-size:12px}}
+@media(max-width:620px){aside{display:flex}article,aside{padding:16px}.results{gap:8px}.reading small{font-size:10px;letter-spacing:0}.value{font-size:clamp(24px,7.4vw,39px)}.caption{font-size:12px}.explain{grid-template-columns:1fr;gap:12px}.packet{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}.packet div:nth-last-child(-n+4){grid-row:2}.row{flex-wrap:wrap;gap:6px}header small{text-align:right;font-size:10px}.brand{font-size:14px}.brand svg{width:28px}h2{font-size:19px}.record p{overflow-wrap:anywhere}section{margin:18px 0}}
+</style>
+<main>
+  <header>
+    <div class="brand"><svg width="42" height="22" viewBox="0 0 42 22" aria-hidden="true"><path d="M0 19H7V3H15V19H24V3H32V19H42" stroke="#70ebc2" stroke-width="3" fill="none"/></svg>EASYVERIFY</div>
+    <small>Offline replay · <span class="mint">Tang Nano 20K</span></small>
+  </header>
+  <section>
+    <h1>Who gets the wire?</h1>
+    <p>Four sensors share one UART inside an FPGA. Flip each sensor’s grant for one clock. Each setting opens a real board reply from a 256-request sweep.</p>
+  </section>
+  <div class="layout">
+    <aside>
+      <div class="row"><h2>Choose a request</h2><span class="token mint" id="token"></span></div>
+      <div role="group" aria-label="Requesting sensors">
+        <div class="row"><h3>Requesting sensors</h3><small>Toggle each</small></div>
+        <div class="grid"><button id="r3">S3</button><button id="r2">S2</button><button id="r1">S1</button><button id="r0">S0</button></div>
+      </div>
+      <div role="group" aria-label="Preferred sensor">
+        <h3>First priority</h3>
+        <div class="grid" id="priority"><button id="p3">S3</button><button id="p2">S2</button><button id="p1">S1</button><button id="p0">S0</button></div>
+      </div>
+      <div role="group" aria-label="One-clock fault timing">
+        <h3>Invert grants for one clock</h3>
+        <div class="grid" id="fault"><button id="f0">Off</button><button id="f1">29</button><button id="f2">30</button><button id="f3">31</button></div>
+      </div>
+      <div class="presets divider"><button id="all">Three false grants</button><button id="idle">Idle wire</button><button id="fallback">Priority idle</button></div>
+    </aside>
+    <article aria-live="polite">
+      <div class="row"><h2>What the board saw</h2><small class="mint" id="check"></small></div>
+      <div class="results">
+        <div class="reading"><small>Raw at tick 31</small><b class="value" id="raw"></b><span class="caption" id="claims"></span></div>
+        <div class="reading"><small>Actual drivers</small><b class="value mint" id="drivers"></b><span class="caption" id="who"></span></div>
+        <div class="reading"><small>Listener byte</small><b class="value blue" id="byte"></b><span class="caption" id="frame"></span></div>
+      </div>
+      <div class="diagnosis" id="summary"></div>
+      <div class="explain divider">
+        <div>
+          <div class="steps">
+            <div class="sample" id="s1"><small>29</small><b id="a1"></b></div>
+            <div class="sample" id="s2"><small>30</small><b id="a2"></b></div>
+            <div class="sample" id="s3"><small>31</small><b id="a3"></b></div>
+          </div>
+          <small class="illustration">Illustration · bits S3 to S0</small>
+        </div>
+        <div><h3>Two out of three</h3>
+          <p>Each sender follows the majority of three ticks. One bad tick leaves two correct votes. A separate lane records only tick 31. Two bad ticks can defeat the vote.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  <article class="record">
+    <div class="row"><h2>Recorded reply</h2><small id="time"></small></div>
+    <div class="packet" aria-label="Raw twelve-byte packet, in hexadecimal">
+      <div><b id="magic"></b><span>EVG</span></div>
+      <div><b id="seq"></b><span>Seq.</span></div>
+      <div><b id="echo"></b><span>Input</span></div>
+      <div><b><span style="display:inline;font:inherit;color:var(--orange)" id="hi"></span><span style="display:inline;font:inherit;color:var(--mint)" id="lo"></span></b><span>Masks</span></div>
+      <div><b class="blue" id="data"></b><span>Data</span></div>
+      <div><b id="flags"></b><span>Flags</span></div>
+      <div><b id="cycles"></b><span>Clocks</span></div>
+      <div><b id="error"></b><span>Error</span></div>
+      <div><b id="xor"></b><span>XOR</span></div>
+    </div>
+    <p>The masks byte packs the <span class="orange">raw sample</span> above the <span class="mint">driver mask</span>. The preferred requester wins. If absent, the smallest sensor ID XOR priority wins among requesters. Each sensor sends the input XOR its own constant.</p>
+  </article>
+  <footer>
+    <div><strong>256 captured inputs · 240 frames · 16 idle slots · 64 incorrect raw masks.</strong><br>Ten EasyVerify wrappers on one FPGA share a 27 MHz clock. The host used a physical UART. The sensors, shared line and digital faults were internal. The three-tick diagram is reconstructed from the request.</div>
+    <code>26 Dec 2026 · EVG / evg02</code>
+  </footer>
+</main>
+<script>
+'use strict';
+const replies=[["455647010000ff03750100dd",3.300000011920929],["455647020111300175010003",16.299999982118607],["455647030222600175010062",17],["455647040311320175010005",16.899999976158142],["4556470504449701750100f3",17],["455647060511340175010007",16.900000005960464],["455647070622640175010066",16.69999998807907],["455647080711360175010009",16.799999982118607],["455647090888cc0175010064",17],["4556470a091138017501000b",17],["4556470b0a2268017501006a",17],["4556470c0b113a017501000d",16.599999994039536],["4556470d0c449f01750100fb",17],["4556470e0d113c017501000f",17],["4556470f0e226c017501006e",16.799999982118607],["455647100f113e0175010011",17],["455647111000ff03750100dd",16.899999976158142],["455647121111200175010013",16.899999976158142],["455647131222700175010072",17.100000023841858],["455647141322710175010075",17],["4556471514448701750100e3",16.400000005960464],["455647161511240175010017",17],["455647171622740175010076",16.69999998807907],["455647181722750175010079",17],["455647191888dc0175010074",16.799999982118607],["4556471a191128017501001b",16.69999998807907],["4556471b1a2278017501007a",17.099999994039536],["4556471c1b2279017501007d",17],["4556471d1c88d80175010070",17],["4556471e1d112c017501001f",16.900000005960464],["4556471f1e227c017501007e",16.899999976158142],["455647201f227d0175010041",16.899999976158142],["455647212000ff03750100dd",16.799999982118607],["455647222111100175010023",17],["455647232222400175010042",16.900000005960464],["455647242311120175010025",17],["455647252444b701750100d3",17.099999994039536],["455647262544b601750100d0",16.69999998807907],["455647272644b501750100d1",16.899999976158142],["455647282744b401750100de",16.69999998807907],["455647292888ec0175010044",17],["4556472a2988ed0175010047",17],["4556472b2a88ee0175010046",16.80000001192093],["4556472c2b88ef0175010041",16.69999998807907],["4556472d2c44bf01750100db",16.899999976158142],["4556472e2d44be01750100d8",16.899999976158142],["4556472f2e44bd01750100d9",16.900000005960464],["455647302f44bc01750100c6",17],["455647313000ff03750100dd",16.69999998807907],["455647323111000175010033",17],["455647333222500175010052",17],["455647343322510175010055",16.69999998807907],["455647353444a701750100c3",16.900000005960464],["455647363544a601750100c0",16.899999976158142],["455647373644a501750100c1",17],["455647383744a401750100ce",16.899999976158142],["455647393888fc0175010054",16.900000005960464],["4556473a3988fd0175010057",16.80000001192093],["4556473b3a88fe0175010056",17.200000017881393],["4556473c3b88ff0175010051",16.799999982118607],["4556473d3c88f80175010050",17],["4556473e3d88f90175010053",16.69999998807907],["4556473f3e88fa0175010052",16.900000005960464],["455647403f88fb017501002d",17],["455647414000ff03750100dd",17],["455647424111700175010043",16.900000005960464],["455647434222200175010022",17],["455647444311720175010045",16.69999998807907],["455647454444d701750100b3",17.200000017881393],["455647464511740175010047",17],["455647474622240175010026",16.899999976158142],["455647484711760175010049",16.799999982118607],["4556474948888c0175010024",16.799999982118607],["4556474a491178017501004b",16.900000005960464],["4556474b4a2228017501002a",17.100000023841858],["4556474c4b117a017501004d",16.799999982118607],["4556474d4c44df01750100bb",17],["4556474e4d117c017501004f",16.69999998807907],["4556474f4e222c017501002e",17.200000017881393],["455647504f117e0175010051",16.900000005960464],["455647515000ff03750100dd",16.69999998807907],["455647525111600175010053",17],["455647535222300175010032",16.69999998807907],["455647545322310175010035",17],["455647555444c701750100a3",16.80000001192093],["455647565511640175010057",17.200000017881393],["455647575622340175010036",16.799999982118607],["455647585722350175010039",17],["4556475958889c0175010034",17.200000017881393],["4556475a591168017501005b",16.69999998807907],["4556475b5a2238017501003a",17],["4556475c5b2239017501003d",16.900000005960464],["4556475d5c88980175010030",16.900000005960464],["4556475e5d116c017501005f",16.900000005960464],["4556475f5e223c017501003e",17.099999994039536],["455647605f223d0175010001",16.69999998807907],["455647616000ff03750100dd",17.099999994039536],["455647626111500175010063",16.900000005960464],["455647636222000175010002",17],["455647646311520175010065",16.900000005960464],["455647656444f70175010093",16.799999982118607],["455647666544f60175010090",16.69999998807907],["455647676644f50175010091",16.900000005960464],["455647686744f4017501009e",16.900000005960464],["455647696888ac0175010004",17],["4556476a6988ad0175010007",17.099999994039536],["4556476b6a88ae0175010006",16.599999994039536],["4556476c6b88af0175010001",17.099999994039536],["4556476d6c44ff017501009b",17],["4556476e6d44fe0175010098",16.900000005960464],["4556476f6e44fd0175010099",16.900000005960464],["455647706f44fc0175010086",17],["455647717000ff03750100dd",16.900000005960464],["455647727111400175010073",17],["455647737222100175010012",16.600000023841858],["455647747322110175010015",17],["455647757444e70175010083",17],["455647767544e60175010080",16.80000001192093],["455647777644e50175010081",16.900000005960464],["455647787744e4017501008e",17],["455647797888bc0175010014",16.799999982118607],["4556477a7988bd0175010017",16.69999998807907],["4556477b7a88be0175010016",17],["4556477c7b88bf0175010011",16.900000005960464],["4556477d7c88b80175010010",17],["4556477e7d88b90175010013",16.80000001192093],["4556477f7e88ba0175010012",17],["455647807f88bb01750100ed",17.100000023841858],["455647818000ff03750100dd",16.80000001192093],["455647828111b00175010083",16.69999998807907],["455647838222e001750100e2",16.700000017881393],["455647848311b20175010085",17.299999982118607],["455647858444170175010073",16.80000001192093],["455647868511b40175010087",16.900000005960464],["455647878622e401750100e6",17],["455647888711b60175010089",16.80000001192093],["4556478988884c01750100e4",16.80000001192093],["4556478a8911b8017501008b",16.80000001192093],["4556478b8a22e801750100ea",17.19999998807907],["4556478c8b11ba017501008d",16.900000005960464],["4556478d8c441f017501007b",16.899999976158142],["4556478e8d11bc017501008f",16.69999998807907],["4556478f8e22ec01750100ee",17],["455647908f11be0175010091",17],["455647919000ff03750100dd",16.900000005960464],["455647929111a00175010093",16.80000001192093],["455647939222f001750100f2",16.900000005960464],["455647949322f101750100f5",17.19999998807907],["455647959444070175010063",17.200000017881393],["455647969511a40175010097",16.400000005960464],["455647979622f401750100f6",16.900000005960464],["455647989722f501750100f9",17],["4556479998885c01750100f4",17.099999994039536],["4556479a9911a8017501009b",16.80000001192093],["4556479b9a22f801750100fa",16.700000017881393],["4556479c9b22f901750100fd",17.099999994039536],["4556479d9c885801750100f0",16.900000005960464],["4556479e9d11ac017501009f",16.80000001192093],["4556479f9e22fc01750100fe",17.099999994039536],["455647a09f22fd01750100c1",17],["455647a1a000ff03750100dd",17],["455647a2a1119001750100a3",16.599999994039536],["455647a3a222c001750100c2",17],["455647a4a3119201750100a5",17],["455647a5a444370175010053",17],["455647a6a544360175010050",16.80000001192093],["455647a7a644350175010051",17],["455647a8a74434017501005e",16.900000005960464],["455647a9a8886c01750100c4",17],["455647aaa9886d01750100c7",16.700000017881393],["455647abaa886e01750100c6",16.900000005960464],["455647acab886f01750100c1",16.80000001192093],["455647adac443f017501005b",17.099999994039536],["455647aead443e0175010058",16.900000005960464],["455647afae443d0175010059",16.80000001192093],["455647b0af443c0175010046",16.900000005960464],["455647b1b000ff03750100dd",17],["455647b2b1118001750100b3",17.299999982118607],["455647b3b222d001750100d2",17.100000023841858],["455647b4b322d101750100d5",16.69999998807907],["455647b5b444270175010043",16.80000001192093],["455647b6b544260175010040",16.900000005960464],["455647b7b644250175010041",16.900000005960464],["455647b8b74424017501004e",17],["455647b9b8887c01750100d4",17],["455647bab9887d01750100d7",16.700000017881393],["455647bbba887e01750100d6",17.099999994039536],["455647bcbb887f01750100d1",16.80000001192093],["455647bdbc887801750100d0",16.700000017881393],["455647bebd887901750100d3",16.80000001192093],["455647bfbe887a01750100d2",17],["455647c0bf887b01750100ad",16.900000005960464],["455647c1c0f0ff037501002d",16.80000001192093],["455647c2c1e1f00175010033",17],["455647c3c2d2a00175010052",16.900000005960464],["455647c4c3e1f20175010035",16.900000005960464],["455647c5c4b45701750100c3",16.80000001192093],["455647c6c5e1f40175010037",17],["455647c7c6d2a40175010056",16.900000005960464],["455647c8c7e1f60175010039",17],["455647c9c8780c0175010054",16.900000005960464],["455647cac9e1f8017501003b",17.099999994039536],["455647cbcad2a8017501005a",16.900000005960464],["455647cccbe1fa017501003d",16.900000005960464],["455647cdccb45f01750100cb",17],["455647cecde1fc017501003f",17.099999994039536],["455647cfced2ac017501005e",16.700000017881393],["455647d0cfe1fe0175010021",17],["455647d1d0f0ff037501002d",16.80000001192093],["455647d2d1e1e00175010023",17],["455647d3d2d2b00175010042",17],["455647d4d3d2b10175010045",16.80000001192093],["455647d5d4b44701750100d3",16.900000005960464],["455647d6d5e1e40175010027",17.099999994039536],["455647d7d6d2b40175010046",16.900000005960464],["455647d8d7d2b50175010049",17.099999994039536],["455647d9d8781c0175010044",16.900000005960464],["455647dad9e1e8017501002b",16.80000001192093],["455647dbdad2b8017501004a",16.80000001192093],["455647dcdbd2b9017501004d",17.19999998807907],["455647dddc78180175010040",16.700000017881393],["455647dedde1ec017501002f",17.099999994039536],["455647dfded2bc017501004e",16.600000023841858],["455647e0dfd2bd0175010071",17],["455647e1e0f0ff037501002d",16.80000001192093],["455647e2e1e1d00175010013",17],["455647e3e2d2800175010072",17],["455647e4e3e1d20175010015",16.80000001192093],["455647e5e4b47701750100e3",17],["455647e6e5b47601750100e0",16.700000017881393],["455647e7e6b47501750100e1",17.19999998807907],["455647e8e7b47401750100ee",16.80000001192093],["455647e9e8782c0175010074",16.900000005960464],["455647eae9782d0175010077",16.600000023841858],["455647ebea782e0175010076",16.900000005960464],["455647eceb782f0175010071",16.899999976158142],["455647edecb47f01750100eb",16.799999982118607],["455647eeedb47e01750100e8",17],["455647efeeb47d01750100e9",16.80000001192093],["455647f0efb47c01750100f6",17],["455647f1f0f0ff037501002d",17.099999994039536],["455647f2f1e1c00175010003",16.80000001192093],["455647f3f2d2900175010062",17],["455647f4f3d2910175010065",16.80000001192093],["455647f5f4b46701750100f3",16.899999976158142],["455647f6f5b46601750100f0",17],["455647f7f6b46501750100f1",17],["455647f8f7b46401750100fe",17],["455647f9f8783c0175010064",16.900000005960464],["455647faf9783d0175010067",17.099999994039536],["455647fbfa783e0175010066",16.900000005960464],["455647fcfb783f0175010061",17],["455647fdfc78380175010060",17],["455647fefd78390175010063",16.900000005960464],["455647fffe783a0175010062",16.80000001192093],["45564700ff783b017501009d",17]];
+const $=id=>document.getElementById(id);
+const hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
+const bits=n=>n.toString(2).padStart(4,'0');
+const write=(id,v)=>{$(id).textContent=v;};
+let token=255;
+function show(t){
+  token=t;
+  const [packet,ms]=replies[t];
+  const b=packet.toUpperCase().match(/../g);
+  const priority=t>>4&3, fault=t>>6;
+  const raw=parseInt(b[5][0],16), owners=parseInt(b[5][1],16);
+  const active=[0,1,2,3].filter(i=>t&(1<<i));
+  const claims=[0,1,2,3].filter(i=>raw&(1<<i));
+  const winner=owners?Math.log2(owners):-1;
+  write('token','0x'+hex(t));
+  for(let i=0;i<4;i++){
+    $('r'+i).setAttribute('aria-pressed',String(active.includes(i)));
+    $('p'+i).setAttribute('aria-pressed',String(i===priority));
+    $('f'+i).setAttribute('aria-pressed',String(i===fault));
+  }
+  write('raw',bits(raw));$('raw').className='value '+(raw===owners?'':'orange');
+  write('drivers',bits(owners));
+  write('claims',claims.length+' apparent '+(claims.length===1?'owner':'owners'));
+  write('who',owners?'Sensor '+winner:'No sender');
+  write('byte',owners?'0x'+b[6]:'—');
+  write('frame',b[7]==='01'?'Valid frame':'Idle · no frame');
+  write('check',b[10]==='00'?'Monitor clear':'Monitor error');
+  const why=raw!==owners?'Tick 31 inverted every grant. ':fault?'Tick '+(28+fault)+' flipped, leaving tick 31 intact. ':'No fault was injected. ';
+  const outcome=owners?(winner===priority?'S'+winner+' held priority. ':'S'+priority+' was idle. S'+winner+' won the fallback. ')+hex(t)+' XOR '+hex(49*(winner+1))+' = '+b[6]+'.':'No sensor requested a turn. All four senders stayed silent.';
+  write('summary',why+outcome);
+  const expected=active.sort((a,b)=>(a^priority)-(b^priority))[0];
+  const ideal=expected===undefined?0:1<<expected;
+  for(let i=1;i<=3;i++){
+    $('s'+i).className=i===fault?'sample bad':'sample';
+    write('a'+i,bits(ideal^(i===fault?15:0)));
+  }
+  write('time',parseInt(b[9]+b[8],16)+' FPGA clocks · '+ms.toFixed(1)+' ms host round trip');
+  write('magic',b.slice(0,3).join(' '));write('seq',b[3]);write('echo',b[4]);
+  write('hi',b[5][0]);write('lo',b[5][1]);write('data',b[6]);write('flags',b[7]);
+  write('cycles',b.slice(8,10).join(' '));write('error',b[10]);write('xor',b[11]);
+}
+for(let i=0;i<4;i++){
+  $('r'+i).onclick=()=>show(token^(1<<i));
+  $('p'+i).onclick=()=>show((token&207)|(i<<4));
+  $('f'+i).onclick=()=>show((token&63)|(i<<6));
+}
+$('all').onclick=()=>show(255);
+$('idle').onclick=()=>show(240);
+$('fallback').onclick=()=>show(0x37);
+show(255);
+</script>
+</html>

@@ -1,0 +1,2333 @@
+{
+  "image": "EVG",
+  "clockHz": 27000000,
+  "settings": {
+    "baudRate": 115200,
+    "dataBits": 8,
+    "stopBits": 1,
+    "parity": "none",
+    "flowControl": "none"
+  },
+  "started": "2026-12-26T19:25:26.612Z",
+  "records": [
+    {
+      "kind": "ping",
+      "input": 90,
+      "started": "2026-12-26T19:25:46.051Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:46.064Z",
+      "roundTripMs": 13.300000011920929,
+      "raw": "455647005a22380175010061"
+    },
+    {
+      "kind": "grant",
+      "input": 0,
+      "started": "2026-12-26T19:25:49.291Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.294Z",
+      "roundTripMs": 3.300000011920929,
+      "raw": "455647010000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 1,
+      "started": "2026-12-26T19:25:49.295Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.311Z",
+      "roundTripMs": 16.299999982118607,
+      "raw": "455647020111300175010003"
+    },
+    {
+      "kind": "grant",
+      "input": 2,
+      "started": "2026-12-26T19:25:49.311Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.328Z",
+      "roundTripMs": 17,
+      "raw": "455647030222600175010062"
+    },
+    {
+      "kind": "grant",
+      "input": 3,
+      "started": "2026-12-26T19:25:49.328Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.345Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647040311320175010005"
+    },
+    {
+      "kind": "grant",
+      "input": 4,
+      "started": "2026-12-26T19:25:49.345Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.362Z",
+      "roundTripMs": 17,
+      "raw": "4556470504449701750100f3"
+    },
+    {
+      "kind": "grant",
+      "input": 5,
+      "started": "2026-12-26T19:25:49.362Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.379Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647060511340175010007"
+    },
+    {
+      "kind": "grant",
+      "input": 6,
+      "started": "2026-12-26T19:25:49.379Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.396Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647070622640175010066"
+    },
+    {
+      "kind": "grant",
+      "input": 7,
+      "started": "2026-12-26T19:25:49.396Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.413Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647080711360175010009"
+    },
+    {
+      "kind": "grant",
+      "input": 8,
+      "started": "2026-12-26T19:25:49.413Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.430Z",
+      "roundTripMs": 17,
+      "raw": "455647090888cc0175010064"
+    },
+    {
+      "kind": "grant",
+      "input": 9,
+      "started": "2026-12-26T19:25:49.430Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.447Z",
+      "roundTripMs": 17,
+      "raw": "4556470a091138017501000b"
+    },
+    {
+      "kind": "grant",
+      "input": 10,
+      "started": "2026-12-26T19:25:49.447Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.464Z",
+      "roundTripMs": 17,
+      "raw": "4556470b0a2268017501006a"
+    },
+    {
+      "kind": "grant",
+      "input": 11,
+      "started": "2026-12-26T19:25:49.464Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.481Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "4556470c0b113a017501000d"
+    },
+    {
+      "kind": "grant",
+      "input": 12,
+      "started": "2026-12-26T19:25:49.481Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.498Z",
+      "roundTripMs": 17,
+      "raw": "4556470d0c449f01750100fb"
+    },
+    {
+      "kind": "grant",
+      "input": 13,
+      "started": "2026-12-26T19:25:49.498Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.515Z",
+      "roundTripMs": 17,
+      "raw": "4556470e0d113c017501000f"
+    },
+    {
+      "kind": "grant",
+      "input": 14,
+      "started": "2026-12-26T19:25:49.515Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.532Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556470f0e226c017501006e"
+    },
+    {
+      "kind": "grant",
+      "input": 15,
+      "started": "2026-12-26T19:25:49.532Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.549Z",
+      "roundTripMs": 17,
+      "raw": "455647100f113e0175010011"
+    },
+    {
+      "kind": "grant",
+      "input": 16,
+      "started": "2026-12-26T19:25:49.549Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.566Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647111000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 17,
+      "started": "2026-12-26T19:25:49.566Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.583Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647121111200175010013"
+    },
+    {
+      "kind": "grant",
+      "input": 18,
+      "started": "2026-12-26T19:25:49.583Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.600Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "455647131222700175010072"
+    },
+    {
+      "kind": "grant",
+      "input": 19,
+      "started": "2026-12-26T19:25:49.600Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.617Z",
+      "roundTripMs": 17,
+      "raw": "455647141322710175010075"
+    },
+    {
+      "kind": "grant",
+      "input": 20,
+      "started": "2026-12-26T19:25:49.618Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.634Z",
+      "roundTripMs": 16.400000005960464,
+      "raw": "4556471514448701750100e3"
+    },
+    {
+      "kind": "grant",
+      "input": 21,
+      "started": "2026-12-26T19:25:49.634Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.651Z",
+      "roundTripMs": 17,
+      "raw": "455647161511240175010017"
+    },
+    {
+      "kind": "grant",
+      "input": 22,
+      "started": "2026-12-26T19:25:49.651Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.668Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647171622740175010076"
+    },
+    {
+      "kind": "grant",
+      "input": 23,
+      "started": "2026-12-26T19:25:49.668Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.685Z",
+      "roundTripMs": 17,
+      "raw": "455647181722750175010079"
+    },
+    {
+      "kind": "grant",
+      "input": 24,
+      "started": "2026-12-26T19:25:49.685Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.702Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647191888dc0175010074"
+    },
+    {
+      "kind": "grant",
+      "input": 25,
+      "started": "2026-12-26T19:25:49.702Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.719Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556471a191128017501001b"
+    },
+    {
+      "kind": "grant",
+      "input": 26,
+      "started": "2026-12-26T19:25:49.719Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.736Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556471b1a2278017501007a"
+    },
+    {
+      "kind": "grant",
+      "input": 27,
+      "started": "2026-12-26T19:25:49.736Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.753Z",
+      "roundTripMs": 17,
+      "raw": "4556471c1b2279017501007d"
+    },
+    {
+      "kind": "grant",
+      "input": 28,
+      "started": "2026-12-26T19:25:49.753Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.770Z",
+      "roundTripMs": 17,
+      "raw": "4556471d1c88d80175010070"
+    },
+    {
+      "kind": "grant",
+      "input": 29,
+      "started": "2026-12-26T19:25:49.770Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.787Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556471e1d112c017501001f"
+    },
+    {
+      "kind": "grant",
+      "input": 30,
+      "started": "2026-12-26T19:25:49.787Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.804Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556471f1e227c017501007e"
+    },
+    {
+      "kind": "grant",
+      "input": 31,
+      "started": "2026-12-26T19:25:49.804Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.821Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647201f227d0175010041"
+    },
+    {
+      "kind": "grant",
+      "input": 32,
+      "started": "2026-12-26T19:25:49.821Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.838Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647212000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 33,
+      "started": "2026-12-26T19:25:49.838Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.855Z",
+      "roundTripMs": 17,
+      "raw": "455647222111100175010023"
+    },
+    {
+      "kind": "grant",
+      "input": 34,
+      "started": "2026-12-26T19:25:49.855Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.872Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647232222400175010042"
+    },
+    {
+      "kind": "grant",
+      "input": 35,
+      "started": "2026-12-26T19:25:49.872Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.889Z",
+      "roundTripMs": 17,
+      "raw": "455647242311120175010025"
+    },
+    {
+      "kind": "grant",
+      "input": 36,
+      "started": "2026-12-26T19:25:49.889Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.906Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647252444b701750100d3"
+    },
+    {
+      "kind": "grant",
+      "input": 37,
+      "started": "2026-12-26T19:25:49.906Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.923Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647262544b601750100d0"
+    },
+    {
+      "kind": "grant",
+      "input": 38,
+      "started": "2026-12-26T19:25:49.923Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.940Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647272644b501750100d1"
+    },
+    {
+      "kind": "grant",
+      "input": 39,
+      "started": "2026-12-26T19:25:49.940Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.957Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647282744b401750100de"
+    },
+    {
+      "kind": "grant",
+      "input": 40,
+      "started": "2026-12-26T19:25:49.957Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.974Z",
+      "roundTripMs": 17,
+      "raw": "455647292888ec0175010044"
+    },
+    {
+      "kind": "grant",
+      "input": 41,
+      "started": "2026-12-26T19:25:49.974Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:49.991Z",
+      "roundTripMs": 17,
+      "raw": "4556472a2988ed0175010047"
+    },
+    {
+      "kind": "grant",
+      "input": 42,
+      "started": "2026-12-26T19:25:49.991Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.008Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556472b2a88ee0175010046"
+    },
+    {
+      "kind": "grant",
+      "input": 43,
+      "started": "2026-12-26T19:25:50.008Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.025Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556472c2b88ef0175010041"
+    },
+    {
+      "kind": "grant",
+      "input": 44,
+      "started": "2026-12-26T19:25:50.025Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.042Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556472d2c44bf01750100db"
+    },
+    {
+      "kind": "grant",
+      "input": 45,
+      "started": "2026-12-26T19:25:50.042Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.059Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556472e2d44be01750100d8"
+    },
+    {
+      "kind": "grant",
+      "input": 46,
+      "started": "2026-12-26T19:25:50.059Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.076Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556472f2e44bd01750100d9"
+    },
+    {
+      "kind": "grant",
+      "input": 47,
+      "started": "2026-12-26T19:25:50.076Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.093Z",
+      "roundTripMs": 17,
+      "raw": "455647302f44bc01750100c6"
+    },
+    {
+      "kind": "grant",
+      "input": 48,
+      "started": "2026-12-26T19:25:50.093Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.110Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647313000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 49,
+      "started": "2026-12-26T19:25:50.110Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.127Z",
+      "roundTripMs": 17,
+      "raw": "455647323111000175010033"
+    },
+    {
+      "kind": "grant",
+      "input": 50,
+      "started": "2026-12-26T19:25:50.127Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.144Z",
+      "roundTripMs": 17,
+      "raw": "455647333222500175010052"
+    },
+    {
+      "kind": "grant",
+      "input": 51,
+      "started": "2026-12-26T19:25:50.144Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.161Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647343322510175010055"
+    },
+    {
+      "kind": "grant",
+      "input": 52,
+      "started": "2026-12-26T19:25:50.161Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.178Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647353444a701750100c3"
+    },
+    {
+      "kind": "grant",
+      "input": 53,
+      "started": "2026-12-26T19:25:50.178Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.195Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647363544a601750100c0"
+    },
+    {
+      "kind": "grant",
+      "input": 54,
+      "started": "2026-12-26T19:25:50.195Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.212Z",
+      "roundTripMs": 17,
+      "raw": "455647373644a501750100c1"
+    },
+    {
+      "kind": "grant",
+      "input": 55,
+      "started": "2026-12-26T19:25:50.212Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.229Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647383744a401750100ce"
+    },
+    {
+      "kind": "grant",
+      "input": 56,
+      "started": "2026-12-26T19:25:50.229Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.246Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647393888fc0175010054"
+    },
+    {
+      "kind": "grant",
+      "input": 57,
+      "started": "2026-12-26T19:25:50.246Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.263Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556473a3988fd0175010057"
+    },
+    {
+      "kind": "grant",
+      "input": 58,
+      "started": "2026-12-26T19:25:50.263Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.280Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "4556473b3a88fe0175010056"
+    },
+    {
+      "kind": "grant",
+      "input": 59,
+      "started": "2026-12-26T19:25:50.280Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.297Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556473c3b88ff0175010051"
+    },
+    {
+      "kind": "grant",
+      "input": 60,
+      "started": "2026-12-26T19:25:50.297Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.314Z",
+      "roundTripMs": 17,
+      "raw": "4556473d3c88f80175010050"
+    },
+    {
+      "kind": "grant",
+      "input": 61,
+      "started": "2026-12-26T19:25:50.314Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.331Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556473e3d88f90175010053"
+    },
+    {
+      "kind": "grant",
+      "input": 62,
+      "started": "2026-12-26T19:25:50.331Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.348Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556473f3e88fa0175010052"
+    },
+    {
+      "kind": "grant",
+      "input": 63,
+      "started": "2026-12-26T19:25:50.348Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.365Z",
+      "roundTripMs": 17,
+      "raw": "455647403f88fb017501002d"
+    },
+    {
+      "kind": "grant",
+      "input": 64,
+      "started": "2026-12-26T19:25:50.365Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.382Z",
+      "roundTripMs": 17,
+      "raw": "455647414000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 65,
+      "started": "2026-12-26T19:25:50.382Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.399Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647424111700175010043"
+    },
+    {
+      "kind": "grant",
+      "input": 66,
+      "started": "2026-12-26T19:25:50.399Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.416Z",
+      "roundTripMs": 17,
+      "raw": "455647434222200175010022"
+    },
+    {
+      "kind": "grant",
+      "input": 67,
+      "started": "2026-12-26T19:25:50.416Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.433Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647444311720175010045"
+    },
+    {
+      "kind": "grant",
+      "input": 68,
+      "started": "2026-12-26T19:25:50.433Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.450Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "455647454444d701750100b3"
+    },
+    {
+      "kind": "grant",
+      "input": 69,
+      "started": "2026-12-26T19:25:50.450Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.467Z",
+      "roundTripMs": 17,
+      "raw": "455647464511740175010047"
+    },
+    {
+      "kind": "grant",
+      "input": 70,
+      "started": "2026-12-26T19:25:50.467Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.484Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647474622240175010026"
+    },
+    {
+      "kind": "grant",
+      "input": 71,
+      "started": "2026-12-26T19:25:50.484Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.501Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647484711760175010049"
+    },
+    {
+      "kind": "grant",
+      "input": 72,
+      "started": "2026-12-26T19:25:50.501Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.518Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556474948888c0175010024"
+    },
+    {
+      "kind": "grant",
+      "input": 73,
+      "started": "2026-12-26T19:25:50.518Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.535Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556474a491178017501004b"
+    },
+    {
+      "kind": "grant",
+      "input": 74,
+      "started": "2026-12-26T19:25:50.535Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.552Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "4556474b4a2228017501002a"
+    },
+    {
+      "kind": "grant",
+      "input": 75,
+      "started": "2026-12-26T19:25:50.552Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.569Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "4556474c4b117a017501004d"
+    },
+    {
+      "kind": "grant",
+      "input": 76,
+      "started": "2026-12-26T19:25:50.569Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.586Z",
+      "roundTripMs": 17,
+      "raw": "4556474d4c44df01750100bb"
+    },
+    {
+      "kind": "grant",
+      "input": 77,
+      "started": "2026-12-26T19:25:50.586Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.603Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556474e4d117c017501004f"
+    },
+    {
+      "kind": "grant",
+      "input": 78,
+      "started": "2026-12-26T19:25:50.603Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.620Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "4556474f4e222c017501002e"
+    },
+    {
+      "kind": "grant",
+      "input": 79,
+      "started": "2026-12-26T19:25:50.620Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.637Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647504f117e0175010051"
+    },
+    {
+      "kind": "grant",
+      "input": 80,
+      "started": "2026-12-26T19:25:50.637Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.654Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647515000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 81,
+      "started": "2026-12-26T19:25:50.654Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.671Z",
+      "roundTripMs": 17,
+      "raw": "455647525111600175010053"
+    },
+    {
+      "kind": "grant",
+      "input": 82,
+      "started": "2026-12-26T19:25:50.671Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.688Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647535222300175010032"
+    },
+    {
+      "kind": "grant",
+      "input": 83,
+      "started": "2026-12-26T19:25:50.688Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.705Z",
+      "roundTripMs": 17,
+      "raw": "455647545322310175010035"
+    },
+    {
+      "kind": "grant",
+      "input": 84,
+      "started": "2026-12-26T19:25:50.705Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.722Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647555444c701750100a3"
+    },
+    {
+      "kind": "grant",
+      "input": 85,
+      "started": "2026-12-26T19:25:50.722Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.739Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "455647565511640175010057"
+    },
+    {
+      "kind": "grant",
+      "input": 86,
+      "started": "2026-12-26T19:25:50.739Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.756Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647575622340175010036"
+    },
+    {
+      "kind": "grant",
+      "input": 87,
+      "started": "2026-12-26T19:25:50.756Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.773Z",
+      "roundTripMs": 17,
+      "raw": "455647585722350175010039"
+    },
+    {
+      "kind": "grant",
+      "input": 88,
+      "started": "2026-12-26T19:25:50.773Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.790Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "4556475958889c0175010034"
+    },
+    {
+      "kind": "grant",
+      "input": 89,
+      "started": "2026-12-26T19:25:50.790Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.807Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556475a591168017501005b"
+    },
+    {
+      "kind": "grant",
+      "input": 90,
+      "started": "2026-12-26T19:25:50.807Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.824Z",
+      "roundTripMs": 17,
+      "raw": "4556475b5a2238017501003a"
+    },
+    {
+      "kind": "grant",
+      "input": 91,
+      "started": "2026-12-26T19:25:50.824Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.841Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556475c5b2239017501003d"
+    },
+    {
+      "kind": "grant",
+      "input": 92,
+      "started": "2026-12-26T19:25:50.841Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.858Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556475d5c88980175010030"
+    },
+    {
+      "kind": "grant",
+      "input": 93,
+      "started": "2026-12-26T19:25:50.858Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.875Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556475e5d116c017501005f"
+    },
+    {
+      "kind": "grant",
+      "input": 94,
+      "started": "2026-12-26T19:25:50.875Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.892Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556475f5e223c017501003e"
+    },
+    {
+      "kind": "grant",
+      "input": 95,
+      "started": "2026-12-26T19:25:50.892Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.909Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647605f223d0175010001"
+    },
+    {
+      "kind": "grant",
+      "input": 96,
+      "started": "2026-12-26T19:25:50.909Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.926Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647616000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 97,
+      "started": "2026-12-26T19:25:50.926Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.943Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647626111500175010063"
+    },
+    {
+      "kind": "grant",
+      "input": 98,
+      "started": "2026-12-26T19:25:50.943Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.960Z",
+      "roundTripMs": 17,
+      "raw": "455647636222000175010002"
+    },
+    {
+      "kind": "grant",
+      "input": 99,
+      "started": "2026-12-26T19:25:50.960Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.977Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647646311520175010065"
+    },
+    {
+      "kind": "grant",
+      "input": 100,
+      "started": "2026-12-26T19:25:50.977Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:50.994Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647656444f70175010093"
+    },
+    {
+      "kind": "grant",
+      "input": 101,
+      "started": "2026-12-26T19:25:50.994Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.011Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647666544f60175010090"
+    },
+    {
+      "kind": "grant",
+      "input": 102,
+      "started": "2026-12-26T19:25:51.011Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.028Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647676644f50175010091"
+    },
+    {
+      "kind": "grant",
+      "input": 103,
+      "started": "2026-12-26T19:25:51.028Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.045Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647686744f4017501009e"
+    },
+    {
+      "kind": "grant",
+      "input": 104,
+      "started": "2026-12-26T19:25:51.045Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.062Z",
+      "roundTripMs": 17,
+      "raw": "455647696888ac0175010004"
+    },
+    {
+      "kind": "grant",
+      "input": 105,
+      "started": "2026-12-26T19:25:51.062Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.079Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556476a6988ad0175010007"
+    },
+    {
+      "kind": "grant",
+      "input": 106,
+      "started": "2026-12-26T19:25:51.079Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.096Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "4556476b6a88ae0175010006"
+    },
+    {
+      "kind": "grant",
+      "input": 107,
+      "started": "2026-12-26T19:25:51.096Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.113Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556476c6b88af0175010001"
+    },
+    {
+      "kind": "grant",
+      "input": 108,
+      "started": "2026-12-26T19:25:51.113Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.130Z",
+      "roundTripMs": 17,
+      "raw": "4556476d6c44ff017501009b"
+    },
+    {
+      "kind": "grant",
+      "input": 109,
+      "started": "2026-12-26T19:25:51.130Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.147Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556476e6d44fe0175010098"
+    },
+    {
+      "kind": "grant",
+      "input": 110,
+      "started": "2026-12-26T19:25:51.147Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.164Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556476f6e44fd0175010099"
+    },
+    {
+      "kind": "grant",
+      "input": 111,
+      "started": "2026-12-26T19:25:51.164Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.181Z",
+      "roundTripMs": 17,
+      "raw": "455647706f44fc0175010086"
+    },
+    {
+      "kind": "grant",
+      "input": 112,
+      "started": "2026-12-26T19:25:51.181Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.198Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647717000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 113,
+      "started": "2026-12-26T19:25:51.198Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.215Z",
+      "roundTripMs": 17,
+      "raw": "455647727111400175010073"
+    },
+    {
+      "kind": "grant",
+      "input": 114,
+      "started": "2026-12-26T19:25:51.215Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.232Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "455647737222100175010012"
+    },
+    {
+      "kind": "grant",
+      "input": 115,
+      "started": "2026-12-26T19:25:51.232Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.249Z",
+      "roundTripMs": 17,
+      "raw": "455647747322110175010015"
+    },
+    {
+      "kind": "grant",
+      "input": 116,
+      "started": "2026-12-26T19:25:51.249Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.266Z",
+      "roundTripMs": 17,
+      "raw": "455647757444e70175010083"
+    },
+    {
+      "kind": "grant",
+      "input": 117,
+      "started": "2026-12-26T19:25:51.266Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.283Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647767544e60175010080"
+    },
+    {
+      "kind": "grant",
+      "input": 118,
+      "started": "2026-12-26T19:25:51.283Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.300Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647777644e50175010081"
+    },
+    {
+      "kind": "grant",
+      "input": 119,
+      "started": "2026-12-26T19:25:51.300Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.317Z",
+      "roundTripMs": 17,
+      "raw": "455647787744e4017501008e"
+    },
+    {
+      "kind": "grant",
+      "input": 120,
+      "started": "2026-12-26T19:25:51.317Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.334Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647797888bc0175010014"
+    },
+    {
+      "kind": "grant",
+      "input": 121,
+      "started": "2026-12-26T19:25:51.334Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.351Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556477a7988bd0175010017"
+    },
+    {
+      "kind": "grant",
+      "input": 122,
+      "started": "2026-12-26T19:25:51.351Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.368Z",
+      "roundTripMs": 17,
+      "raw": "4556477b7a88be0175010016"
+    },
+    {
+      "kind": "grant",
+      "input": 123,
+      "started": "2026-12-26T19:25:51.368Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.385Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556477c7b88bf0175010011"
+    },
+    {
+      "kind": "grant",
+      "input": 124,
+      "started": "2026-12-26T19:25:51.385Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.402Z",
+      "roundTripMs": 17,
+      "raw": "4556477d7c88b80175010010"
+    },
+    {
+      "kind": "grant",
+      "input": 125,
+      "started": "2026-12-26T19:25:51.402Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.419Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556477e7d88b90175010013"
+    },
+    {
+      "kind": "grant",
+      "input": 126,
+      "started": "2026-12-26T19:25:51.419Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.436Z",
+      "roundTripMs": 17,
+      "raw": "4556477f7e88ba0175010012"
+    },
+    {
+      "kind": "grant",
+      "input": 127,
+      "started": "2026-12-26T19:25:51.436Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.453Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "455647807f88bb01750100ed"
+    },
+    {
+      "kind": "grant",
+      "input": 128,
+      "started": "2026-12-26T19:25:51.453Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.470Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647818000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 129,
+      "started": "2026-12-26T19:25:51.470Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.487Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647828111b00175010083"
+    },
+    {
+      "kind": "grant",
+      "input": 130,
+      "started": "2026-12-26T19:25:51.487Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.504Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647838222e001750100e2"
+    },
+    {
+      "kind": "grant",
+      "input": 131,
+      "started": "2026-12-26T19:25:51.504Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.521Z",
+      "roundTripMs": 17.299999982118607,
+      "raw": "455647848311b20175010085"
+    },
+    {
+      "kind": "grant",
+      "input": 132,
+      "started": "2026-12-26T19:25:51.521Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.538Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647858444170175010073"
+    },
+    {
+      "kind": "grant",
+      "input": 133,
+      "started": "2026-12-26T19:25:51.538Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.555Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647868511b40175010087"
+    },
+    {
+      "kind": "grant",
+      "input": 134,
+      "started": "2026-12-26T19:25:51.555Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.572Z",
+      "roundTripMs": 17,
+      "raw": "455647878622e401750100e6"
+    },
+    {
+      "kind": "grant",
+      "input": 135,
+      "started": "2026-12-26T19:25:51.572Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.589Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647888711b60175010089"
+    },
+    {
+      "kind": "grant",
+      "input": 136,
+      "started": "2026-12-26T19:25:51.589Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.606Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556478988884c01750100e4"
+    },
+    {
+      "kind": "grant",
+      "input": 137,
+      "started": "2026-12-26T19:25:51.606Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.623Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556478a8911b8017501008b"
+    },
+    {
+      "kind": "grant",
+      "input": 138,
+      "started": "2026-12-26T19:25:51.623Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.640Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "4556478b8a22e801750100ea"
+    },
+    {
+      "kind": "grant",
+      "input": 139,
+      "started": "2026-12-26T19:25:51.640Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.657Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556478c8b11ba017501008d"
+    },
+    {
+      "kind": "grant",
+      "input": 140,
+      "started": "2026-12-26T19:25:51.657Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.674Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "4556478d8c441f017501007b"
+    },
+    {
+      "kind": "grant",
+      "input": 141,
+      "started": "2026-12-26T19:25:51.674Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.691Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "4556478e8d11bc017501008f"
+    },
+    {
+      "kind": "grant",
+      "input": 142,
+      "started": "2026-12-26T19:25:51.691Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.708Z",
+      "roundTripMs": 17,
+      "raw": "4556478f8e22ec01750100ee"
+    },
+    {
+      "kind": "grant",
+      "input": 143,
+      "started": "2026-12-26T19:25:51.708Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.725Z",
+      "roundTripMs": 17,
+      "raw": "455647908f11be0175010091"
+    },
+    {
+      "kind": "grant",
+      "input": 144,
+      "started": "2026-12-26T19:25:51.725Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.742Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647919000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 145,
+      "started": "2026-12-26T19:25:51.742Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.759Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647929111a00175010093"
+    },
+    {
+      "kind": "grant",
+      "input": 146,
+      "started": "2026-12-26T19:25:51.759Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.776Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647939222f001750100f2"
+    },
+    {
+      "kind": "grant",
+      "input": 147,
+      "started": "2026-12-26T19:25:51.776Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.793Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "455647949322f101750100f5"
+    },
+    {
+      "kind": "grant",
+      "input": 148,
+      "started": "2026-12-26T19:25:51.793Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.810Z",
+      "roundTripMs": 17.200000017881393,
+      "raw": "455647959444070175010063"
+    },
+    {
+      "kind": "grant",
+      "input": 149,
+      "started": "2026-12-26T19:25:51.810Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.827Z",
+      "roundTripMs": 16.400000005960464,
+      "raw": "455647969511a40175010097"
+    },
+    {
+      "kind": "grant",
+      "input": 150,
+      "started": "2026-12-26T19:25:51.827Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.844Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647979622f401750100f6"
+    },
+    {
+      "kind": "grant",
+      "input": 151,
+      "started": "2026-12-26T19:25:51.844Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.861Z",
+      "roundTripMs": 17,
+      "raw": "455647989722f501750100f9"
+    },
+    {
+      "kind": "grant",
+      "input": 152,
+      "started": "2026-12-26T19:25:51.861Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.878Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556479998885c01750100f4"
+    },
+    {
+      "kind": "grant",
+      "input": 153,
+      "started": "2026-12-26T19:25:51.878Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.895Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556479a9911a8017501009b"
+    },
+    {
+      "kind": "grant",
+      "input": 154,
+      "started": "2026-12-26T19:25:51.895Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.912Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "4556479b9a22f801750100fa"
+    },
+    {
+      "kind": "grant",
+      "input": 155,
+      "started": "2026-12-26T19:25:51.912Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.929Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556479c9b22f901750100fd"
+    },
+    {
+      "kind": "grant",
+      "input": 156,
+      "started": "2026-12-26T19:25:51.929Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.946Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "4556479d9c885801750100f0"
+    },
+    {
+      "kind": "grant",
+      "input": 157,
+      "started": "2026-12-26T19:25:51.946Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.963Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "4556479e9d11ac017501009f"
+    },
+    {
+      "kind": "grant",
+      "input": 158,
+      "started": "2026-12-26T19:25:51.963Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.980Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "4556479f9e22fc01750100fe"
+    },
+    {
+      "kind": "grant",
+      "input": 159,
+      "started": "2026-12-26T19:25:51.980Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:51.997Z",
+      "roundTripMs": 17,
+      "raw": "455647a09f22fd01750100c1"
+    },
+    {
+      "kind": "grant",
+      "input": 160,
+      "started": "2026-12-26T19:25:51.997Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.014Z",
+      "roundTripMs": 17,
+      "raw": "455647a1a000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 161,
+      "started": "2026-12-26T19:25:52.014Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.031Z",
+      "roundTripMs": 16.599999994039536,
+      "raw": "455647a2a1119001750100a3"
+    },
+    {
+      "kind": "grant",
+      "input": 162,
+      "started": "2026-12-26T19:25:52.031Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.048Z",
+      "roundTripMs": 17,
+      "raw": "455647a3a222c001750100c2"
+    },
+    {
+      "kind": "grant",
+      "input": 163,
+      "started": "2026-12-26T19:25:52.048Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.065Z",
+      "roundTripMs": 17,
+      "raw": "455647a4a3119201750100a5"
+    },
+    {
+      "kind": "grant",
+      "input": 164,
+      "started": "2026-12-26T19:25:52.065Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.082Z",
+      "roundTripMs": 17,
+      "raw": "455647a5a444370175010053"
+    },
+    {
+      "kind": "grant",
+      "input": 165,
+      "started": "2026-12-26T19:25:52.082Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.099Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647a6a544360175010050"
+    },
+    {
+      "kind": "grant",
+      "input": 166,
+      "started": "2026-12-26T19:25:52.099Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.116Z",
+      "roundTripMs": 17,
+      "raw": "455647a7a644350175010051"
+    },
+    {
+      "kind": "grant",
+      "input": 167,
+      "started": "2026-12-26T19:25:52.116Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.133Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647a8a74434017501005e"
+    },
+    {
+      "kind": "grant",
+      "input": 168,
+      "started": "2026-12-26T19:25:52.133Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.150Z",
+      "roundTripMs": 17,
+      "raw": "455647a9a8886c01750100c4"
+    },
+    {
+      "kind": "grant",
+      "input": 169,
+      "started": "2026-12-26T19:25:52.150Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.167Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647aaa9886d01750100c7"
+    },
+    {
+      "kind": "grant",
+      "input": 170,
+      "started": "2026-12-26T19:25:52.167Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.184Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647abaa886e01750100c6"
+    },
+    {
+      "kind": "grant",
+      "input": 171,
+      "started": "2026-12-26T19:25:52.184Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.201Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647acab886f01750100c1"
+    },
+    {
+      "kind": "grant",
+      "input": 172,
+      "started": "2026-12-26T19:25:52.201Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.218Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647adac443f017501005b"
+    },
+    {
+      "kind": "grant",
+      "input": 173,
+      "started": "2026-12-26T19:25:52.218Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.235Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647aead443e0175010058"
+    },
+    {
+      "kind": "grant",
+      "input": 174,
+      "started": "2026-12-26T19:25:52.235Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.252Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647afae443d0175010059"
+    },
+    {
+      "kind": "grant",
+      "input": 175,
+      "started": "2026-12-26T19:25:52.252Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.269Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647b0af443c0175010046"
+    },
+    {
+      "kind": "grant",
+      "input": 176,
+      "started": "2026-12-26T19:25:52.269Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.286Z",
+      "roundTripMs": 17,
+      "raw": "455647b1b000ff03750100dd"
+    },
+    {
+      "kind": "grant",
+      "input": 177,
+      "started": "2026-12-26T19:25:52.286Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.303Z",
+      "roundTripMs": 17.299999982118607,
+      "raw": "455647b2b1118001750100b3"
+    },
+    {
+      "kind": "grant",
+      "input": 178,
+      "started": "2026-12-26T19:25:52.303Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.320Z",
+      "roundTripMs": 17.100000023841858,
+      "raw": "455647b3b222d001750100d2"
+    },
+    {
+      "kind": "grant",
+      "input": 179,
+      "started": "2026-12-26T19:25:52.320Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.337Z",
+      "roundTripMs": 16.69999998807907,
+      "raw": "455647b4b322d101750100d5"
+    },
+    {
+      "kind": "grant",
+      "input": 180,
+      "started": "2026-12-26T19:25:52.337Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.354Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647b5b444270175010043"
+    },
+    {
+      "kind": "grant",
+      "input": 181,
+      "started": "2026-12-26T19:25:52.354Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.371Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647b6b544260175010040"
+    },
+    {
+      "kind": "grant",
+      "input": 182,
+      "started": "2026-12-26T19:25:52.371Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.388Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647b7b644250175010041"
+    },
+    {
+      "kind": "grant",
+      "input": 183,
+      "started": "2026-12-26T19:25:52.388Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.405Z",
+      "roundTripMs": 17,
+      "raw": "455647b8b74424017501004e"
+    },
+    {
+      "kind": "grant",
+      "input": 184,
+      "started": "2026-12-26T19:25:52.405Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.422Z",
+      "roundTripMs": 17,
+      "raw": "455647b9b8887c01750100d4"
+    },
+    {
+      "kind": "grant",
+      "input": 185,
+      "started": "2026-12-26T19:25:52.422Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.439Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647bab9887d01750100d7"
+    },
+    {
+      "kind": "grant",
+      "input": 186,
+      "started": "2026-12-26T19:25:52.439Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.456Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647bbba887e01750100d6"
+    },
+    {
+      "kind": "grant",
+      "input": 187,
+      "started": "2026-12-26T19:25:52.456Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.473Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647bcbb887f01750100d1"
+    },
+    {
+      "kind": "grant",
+      "input": 188,
+      "started": "2026-12-26T19:25:52.473Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.490Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647bdbc887801750100d0"
+    },
+    {
+      "kind": "grant",
+      "input": 189,
+      "started": "2026-12-26T19:25:52.490Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.507Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647bebd887901750100d3"
+    },
+    {
+      "kind": "grant",
+      "input": 190,
+      "started": "2026-12-26T19:25:52.507Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.524Z",
+      "roundTripMs": 17,
+      "raw": "455647bfbe887a01750100d2"
+    },
+    {
+      "kind": "grant",
+      "input": 191,
+      "started": "2026-12-26T19:25:52.524Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.541Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647c0bf887b01750100ad"
+    },
+    {
+      "kind": "grant",
+      "input": 192,
+      "started": "2026-12-26T19:25:52.541Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.558Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647c1c0f0ff037501002d"
+    },
+    {
+      "kind": "grant",
+      "input": 193,
+      "started": "2026-12-26T19:25:52.558Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.575Z",
+      "roundTripMs": 17,
+      "raw": "455647c2c1e1f00175010033"
+    },
+    {
+      "kind": "grant",
+      "input": 194,
+      "started": "2026-12-26T19:25:52.575Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.592Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647c3c2d2a00175010052"
+    },
+    {
+      "kind": "grant",
+      "input": 195,
+      "started": "2026-12-26T19:25:52.592Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.609Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647c4c3e1f20175010035"
+    },
+    {
+      "kind": "grant",
+      "input": 196,
+      "started": "2026-12-26T19:25:52.609Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.626Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647c5c4b45701750100c3"
+    },
+    {
+      "kind": "grant",
+      "input": 197,
+      "started": "2026-12-26T19:25:52.626Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.643Z",
+      "roundTripMs": 17,
+      "raw": "455647c6c5e1f40175010037"
+    },
+    {
+      "kind": "grant",
+      "input": 198,
+      "started": "2026-12-26T19:25:52.643Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.660Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647c7c6d2a40175010056"
+    },
+    {
+      "kind": "grant",
+      "input": 199,
+      "started": "2026-12-26T19:25:52.660Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.677Z",
+      "roundTripMs": 17,
+      "raw": "455647c8c7e1f60175010039"
+    },
+    {
+      "kind": "grant",
+      "input": 200,
+      "started": "2026-12-26T19:25:52.677Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.694Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647c9c8780c0175010054"
+    },
+    {
+      "kind": "grant",
+      "input": 201,
+      "started": "2026-12-26T19:25:52.694Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.711Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647cac9e1f8017501003b"
+    },
+    {
+      "kind": "grant",
+      "input": 202,
+      "started": "2026-12-26T19:25:52.711Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.728Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647cbcad2a8017501005a"
+    },
+    {
+      "kind": "grant",
+      "input": 203,
+      "started": "2026-12-26T19:25:52.728Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.745Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647cccbe1fa017501003d"
+    },
+    {
+      "kind": "grant",
+      "input": 204,
+      "started": "2026-12-26T19:25:52.745Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.762Z",
+      "roundTripMs": 17,
+      "raw": "455647cdccb45f01750100cb"
+    },
+    {
+      "kind": "grant",
+      "input": 205,
+      "started": "2026-12-26T19:25:52.762Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.779Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647cecde1fc017501003f"
+    },
+    {
+      "kind": "grant",
+      "input": 206,
+      "started": "2026-12-26T19:25:52.779Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.796Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647cfced2ac017501005e"
+    },
+    {
+      "kind": "grant",
+      "input": 207,
+      "started": "2026-12-26T19:25:52.796Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.813Z",
+      "roundTripMs": 17,
+      "raw": "455647d0cfe1fe0175010021"
+    },
+    {
+      "kind": "grant",
+      "input": 208,
+      "started": "2026-12-26T19:25:52.813Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.830Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647d1d0f0ff037501002d"
+    },
+    {
+      "kind": "grant",
+      "input": 209,
+      "started": "2026-12-26T19:25:52.830Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.847Z",
+      "roundTripMs": 17,
+      "raw": "455647d2d1e1e00175010023"
+    },
+    {
+      "kind": "grant",
+      "input": 210,
+      "started": "2026-12-26T19:25:52.847Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.864Z",
+      "roundTripMs": 17,
+      "raw": "455647d3d2d2b00175010042"
+    },
+    {
+      "kind": "grant",
+      "input": 211,
+      "started": "2026-12-26T19:25:52.864Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.881Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647d4d3d2b10175010045"
+    },
+    {
+      "kind": "grant",
+      "input": 212,
+      "started": "2026-12-26T19:25:52.881Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.898Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647d5d4b44701750100d3"
+    },
+    {
+      "kind": "grant",
+      "input": 213,
+      "started": "2026-12-26T19:25:52.898Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.915Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647d6d5e1e40175010027"
+    },
+    {
+      "kind": "grant",
+      "input": 214,
+      "started": "2026-12-26T19:25:52.915Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.932Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647d7d6d2b40175010046"
+    },
+    {
+      "kind": "grant",
+      "input": 215,
+      "started": "2026-12-26T19:25:52.932Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.949Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647d8d7d2b50175010049"
+    },
+    {
+      "kind": "grant",
+      "input": 216,
+      "started": "2026-12-26T19:25:52.949Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.966Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647d9d8781c0175010044"
+    },
+    {
+      "kind": "grant",
+      "input": 217,
+      "started": "2026-12-26T19:25:52.966Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:52.983Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647dad9e1e8017501002b"
+    },
+    {
+      "kind": "grant",
+      "input": 218,
+      "started": "2026-12-26T19:25:52.983Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.000Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647dbdad2b8017501004a"
+    },
+    {
+      "kind": "grant",
+      "input": 219,
+      "started": "2026-12-26T19:25:53.000Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.017Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "455647dcdbd2b9017501004d"
+    },
+    {
+      "kind": "grant",
+      "input": 220,
+      "started": "2026-12-26T19:25:53.017Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.034Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647dddc78180175010040"
+    },
+    {
+      "kind": "grant",
+      "input": 221,
+      "started": "2026-12-26T19:25:53.034Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.051Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647dedde1ec017501002f"
+    },
+    {
+      "kind": "grant",
+      "input": 222,
+      "started": "2026-12-26T19:25:53.051Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.068Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "455647dfded2bc017501004e"
+    },
+    {
+      "kind": "grant",
+      "input": 223,
+      "started": "2026-12-26T19:25:53.068Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.085Z",
+      "roundTripMs": 17,
+      "raw": "455647e0dfd2bd0175010071"
+    },
+    {
+      "kind": "grant",
+      "input": 224,
+      "started": "2026-12-26T19:25:53.085Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.102Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647e1e0f0ff037501002d"
+    },
+    {
+      "kind": "grant",
+      "input": 225,
+      "started": "2026-12-26T19:25:53.102Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.119Z",
+      "roundTripMs": 17,
+      "raw": "455647e2e1e1d00175010013"
+    },
+    {
+      "kind": "grant",
+      "input": 226,
+      "started": "2026-12-26T19:25:53.119Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.136Z",
+      "roundTripMs": 17,
+      "raw": "455647e3e2d2800175010072"
+    },
+    {
+      "kind": "grant",
+      "input": 227,
+      "started": "2026-12-26T19:25:53.136Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.153Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647e4e3e1d20175010015"
+    },
+    {
+      "kind": "grant",
+      "input": 228,
+      "started": "2026-12-26T19:25:53.153Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.170Z",
+      "roundTripMs": 17,
+      "raw": "455647e5e4b47701750100e3"
+    },
+    {
+      "kind": "grant",
+      "input": 229,
+      "started": "2026-12-26T19:25:53.170Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.187Z",
+      "roundTripMs": 16.700000017881393,
+      "raw": "455647e6e5b47601750100e0"
+    },
+    {
+      "kind": "grant",
+      "input": 230,
+      "started": "2026-12-26T19:25:53.187Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.204Z",
+      "roundTripMs": 17.19999998807907,
+      "raw": "455647e7e6b47501750100e1"
+    },
+    {
+      "kind": "grant",
+      "input": 231,
+      "started": "2026-12-26T19:25:53.204Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.221Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647e8e7b47401750100ee"
+    },
+    {
+      "kind": "grant",
+      "input": 232,
+      "started": "2026-12-26T19:25:53.221Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.238Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647e9e8782c0175010074"
+    },
+    {
+      "kind": "grant",
+      "input": 233,
+      "started": "2026-12-26T19:25:53.238Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.255Z",
+      "roundTripMs": 16.600000023841858,
+      "raw": "455647eae9782d0175010077"
+    },
+    {
+      "kind": "grant",
+      "input": 234,
+      "started": "2026-12-26T19:25:53.255Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.272Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647ebea782e0175010076"
+    },
+    {
+      "kind": "grant",
+      "input": 235,
+      "started": "2026-12-26T19:25:53.272Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.289Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647eceb782f0175010071"
+    },
+    {
+      "kind": "grant",
+      "input": 236,
+      "started": "2026-12-26T19:25:53.289Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.306Z",
+      "roundTripMs": 16.799999982118607,
+      "raw": "455647edecb47f01750100eb"
+    },
+    {
+      "kind": "grant",
+      "input": 237,
+      "started": "2026-12-26T19:25:53.306Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.323Z",
+      "roundTripMs": 17,
+      "raw": "455647eeedb47e01750100e8"
+    },
+    {
+      "kind": "grant",
+      "input": 238,
+      "started": "2026-12-26T19:25:53.323Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.340Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647efeeb47d01750100e9"
+    },
+    {
+      "kind": "grant",
+      "input": 239,
+      "started": "2026-12-26T19:25:53.340Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.357Z",
+      "roundTripMs": 17,
+      "raw": "455647f0efb47c01750100f6"
+    },
+    {
+      "kind": "grant",
+      "input": 240,
+      "started": "2026-12-26T19:25:53.357Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.374Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647f1f0f0ff037501002d"
+    },
+    {
+      "kind": "grant",
+      "input": 241,
+      "started": "2026-12-26T19:25:53.374Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.391Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647f2f1e1c00175010003"
+    },
+    {
+      "kind": "grant",
+      "input": 242,
+      "started": "2026-12-26T19:25:53.391Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.408Z",
+      "roundTripMs": 17,
+      "raw": "455647f3f2d2900175010062"
+    },
+    {
+      "kind": "grant",
+      "input": 243,
+      "started": "2026-12-26T19:25:53.408Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.425Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647f4f3d2910175010065"
+    },
+    {
+      "kind": "grant",
+      "input": 244,
+      "started": "2026-12-26T19:25:53.425Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.442Z",
+      "roundTripMs": 16.899999976158142,
+      "raw": "455647f5f4b46701750100f3"
+    },
+    {
+      "kind": "grant",
+      "input": 245,
+      "started": "2026-12-26T19:25:53.442Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.459Z",
+      "roundTripMs": 17,
+      "raw": "455647f6f5b46601750100f0"
+    },
+    {
+      "kind": "grant",
+      "input": 246,
+      "started": "2026-12-26T19:25:53.459Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.476Z",
+      "roundTripMs": 17,
+      "raw": "455647f7f6b46501750100f1"
+    },
+    {
+      "kind": "grant",
+      "input": 247,
+      "started": "2026-12-26T19:25:53.476Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.493Z",
+      "roundTripMs": 17,
+      "raw": "455647f8f7b46401750100fe"
+    },
+    {
+      "kind": "grant",
+      "input": 248,
+      "started": "2026-12-26T19:25:53.493Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.510Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647f9f8783c0175010064"
+    },
+    {
+      "kind": "grant",
+      "input": 249,
+      "started": "2026-12-26T19:25:53.510Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.527Z",
+      "roundTripMs": 17.099999994039536,
+      "raw": "455647faf9783d0175010067"
+    },
+    {
+      "kind": "grant",
+      "input": 250,
+      "started": "2026-12-26T19:25:53.527Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.544Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647fbfa783e0175010066"
+    },
+    {
+      "kind": "grant",
+      "input": 251,
+      "started": "2026-12-26T19:25:53.544Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.561Z",
+      "roundTripMs": 17,
+      "raw": "455647fcfb783f0175010061"
+    },
+    {
+      "kind": "grant",
+      "input": 252,
+      "started": "2026-12-26T19:25:53.561Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.578Z",
+      "roundTripMs": 17,
+      "raw": "455647fdfc78380175010060"
+    },
+    {
+      "kind": "grant",
+      "input": 253,
+      "started": "2026-12-26T19:25:53.578Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.595Z",
+      "roundTripMs": 16.900000005960464,
+      "raw": "455647fefd78390175010063"
+    },
+    {
+      "kind": "grant",
+      "input": 254,
+      "started": "2026-12-26T19:25:53.595Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.612Z",
+      "roundTripMs": 16.80000001192093,
+      "raw": "455647fffe783a0175010062"
+    },
+    {
+      "kind": "grant",
+      "input": 255,
+      "started": "2026-12-26T19:25:53.612Z",
+      "ok": true,
+      "finished": "2026-12-26T19:25:53.629Z",
+      "roundTripMs": 17,
+      "raw": "45564700ff783b017501009d"
+    }
+  ],
+  "errors": [],
+  "usb": {
+    "usbProductId": 24592,
+    "usbVendorId": 1027
+  },
+  "finished": "2026-12-26T19:25:53.629Z"
+}

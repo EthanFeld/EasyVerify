@@ -1,0 +1,71 @@
+{
+  "board": "Sipeed Tang Nano 20K",
+  "device": "GW2AR-LV18QN88C8/I7 revision C",
+  "tool": "Gowin V1.9.11.03 Education (81398)",
+  "top": "tang_cluster",
+  "build": "evb01",
+  "chipSourceCommit": "b183cba9a883008eb7c19fa533d797d0c19a060e",
+  "bitstream": {
+    "file": "impl/pnr/cluster.fs",
+    "sha256": "ff3e24f68df2f9d67489da3ff6343ca58eee37ee84ca2992c2ba52533878a924",
+    "binaryFile": "impl/pnr/cluster.bin",
+    "binarySha256": "296cf095c4fd354a67de052a9ac147aca90d12f65588d8a1b94c469fe1a8d14e"
+  },
+  "inputsSha256": {
+    "board.cst": "3860d72f3100925b0436c4ffcea56bb1366451c300ab21d15436c062c3f00acb",
+    "board.sv": "7e6823e80ed614b10351e136a55f433042cb9ee6e65e320714bfa1707f456c45",
+    "build.tcl": "0cb248911a48d988477a88fd4098360d64d02fc30b0667ed47be11040ba5a9b0",
+    "clock.sdc": "728c83afb884554416e05fbc075f6f0753f5136b4fa56479b16b2d414f9d6720",
+    "dimensions.vh": "636ae78b96e7ba3a41d5b249155e7537fc20e0c86f3e132a00cbe10f27bf6b80",
+    "elastic.sv": "8a8d909c05a73bca5f5447c4f0779c9ffdd3d29e7897404c6239f8efd20e22bc",
+    "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "forest.sv": "4ece0c7166c9ec0c8934ae20f87f3b3ff3f63f50527548ce47ab2a088b8673c9",
+    "island.sv": "3acd490d622fe85a5b33dbb291ba3ce2c46925044eb17a31b7aa39d510d436fe",
+    "join.sv": "4857f98a81d228205816cc9074e22524ae5c666095610894e90fba1f99264a42",
+    "launch.sv": "1b76e3d9fbf136edcbe1f1249f8a838554522eea4714b930eb2426e6cf123ec8",
+    "path.sv": "54ed54a7018f9f87f7369a21a23885953a93479c3a4774ecf26c467be6aad6fd",
+    "schedule.vh": "a5409523cde702538ad48ae82c2d9e43bdf67ad893d3e81757070f5964437f2a",
+    "serial.vh": "4eb5aa254223743d82a18e0e413ae4de327e0ecb8aadcdc76ba34264702d8696",
+    "skew.sv": "efd588e2a97d232dcca87089b77f91ce003d69097eb8586fda8fe8f7bc0fcfe1",
+    "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
+  },
+  "implementation": {
+    "logic": 8649,
+    "registers": 2817,
+    "bsram": 30,
+    "clockMHz": 27,
+    "estimatedFmaxMHz": 70.33,
+    "setupSlackNs": 22.818,
+    "holdSlackNs": 0.076,
+    "clockWarning": "PR1014 generic routing on the 27 MHz input"
+  },
+  "programming": {
+    "programmer": "Gowin Programmer V1.9.11.03 Education (2536) GUI",
+    "operation": "SRAM Program",
+    "cable": "USB Debugger A",
+    "cableIndex": 4,
+    "channel": 0,
+    "location": 8977,
+    "jtagMHz": 2.5,
+    "device": "GW2AR-18C",
+    "idCode": "0x0000081B",
+    "userCode": "0x0000E74A",
+    "status": "0x00006020",
+    "result": "Finished.",
+    "durationSeconds": 5.42,
+    "exitCode": null,
+    "source": "Transcribed from Gowin Programmer output. The GUI provides no process exit code."
+  },
+  "capture": {
+    "file": "EVB-20261226185656490.json",
+    "sha256": "f51146842f9d154ada45dd144b4eeac3f6688d5678db6bf9a1f4255545e08ab2",
+    "port": "COM6",
+    "interface": "USB Debugger B",
+    "baud": 115200,
+    "transport": "Chrome Web Serial",
+    "ping": 1,
+    "votes": 256,
+    "timeout": 1,
+    "recovery": 1
+  }
+}

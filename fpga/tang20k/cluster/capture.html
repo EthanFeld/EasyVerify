@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · Tang cluster</title>
+<style>
+body{background:#101825;color:#eaf2ff;font:16px/1.5 system-ui;margin:6vh auto;max-width:860px;padding:0 20px}
+h1{font-size:32px;line-height:1.12}small,label{color:#9eb8d2;font:14px monospace}button{background:#63e7bf;color:#082a24;border:0;font-weight:700;font-size:16px;padding:12px 20px;border-radius:7px;margin:4px}
+button:disabled{opacity:.38}button:enabled{cursor:pointer}section{background:#192737;border:1px solid #344960;border-radius:14px;padding:22px;margin:20px 0}
+#board{display:grid;grid-template-columns:repeat(32,1fr);gap:4px}.cell{height:13px;border-radius:2px;background:#344960}.ok{background:#63e7bf}.fail{background:#fa735f}
+#status{font-size:19px;font-weight:600}output{color:#63e7bf}pre{white-space:pre-wrap}
+</style>
+<small>EVB · TANG NANO 20K &nbsp; / &nbsp; 27 MHz &nbsp; / &nbsp; 115200 8N1</small>
+<h1>Can two groups agree before the deadline?</h1>
+<p>Each request runs eight rotations of the input through two seven-node trees. Separate EasyVerify programs receive and send the bytes over the physical UART.</p>
+<button id="open">Connect + ping</button><button disabled id="run">Run 256 + faults</button>
+<button disabled id="save">Save JSON</button><button disabled id="close">Disconnect</button>
+<section><div id="status">Select the USB debugger’s UART interface B.</div>
+<p><label id="count">0 / 256 votes · deadline pending · recovery pending</label></p>
+<div id="board"></div><pre id="packet"></pre><output id="file"></output></section>
+<p>Each cell represents a verified reply. The last two requests hold back a group until timeout, then check that both groups restart at sequence zero. Keep this tab open until saving the capture.</p>
+<script>
+const $=id=>document.getElementById(id),now=()=>new Date().toISOString();
+const settings={baudRate:115200,dataBits:8,stopBits:1,parity:'none',flowControl:'none'};
+const hex=v=>Array.from(v,b=>b.toString(16).padStart(2,'0')).join('');
+const log={image:'EVB',clockHz:27000000,settings,started:now(),records:[],errors:[]};
+let port,writer,reader,seq,progress=0;
+const cells=Array.from({length:256},(_,i)=>{
+  const d=document.createElement('div');d.className='cell';d.title=hex([i]);$('board').append(d);return d;
+});
+function status(s){$('status').textContent=s;}
+function answer(x) {
+  let bits=0;
+  for(let r=0;r<8;r++){
+    if((x&15)&&(x&240))bits|=1<<r;
+    x=(x>>1)|((x&1)<<7);
+  }
+  return bits;
+}
+async function poll(kind,x){
+  let timer;
+  const raw=[],row={kind,input:x,started:now(),ok:false},t=performance.now();
+  log.records.push(row);
+  try{
+    const limit=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('No complete reply in 2 seconds')),2000)});
+    await Promise.race([writer.write(Uint8Array.of(x)),limit]);
+    while(raw.length<10){
+      const {done,value}=await Promise.race([reader.read(),limit]);
+      if(done)throw Error('Port closed');
+      raw.push(...value);
+    }
+    if(raw.length!==10 || raw[0]!==69 || raw[1]!==86 || raw[2]!==66 ||
+        raw[4]!==x || raw.reduce((a,b)=>a^b,0))throw Error('Bad length, signature, echo or checksum');
+    const late=kind==='timeout';
+    if(kind==='ping')seq=raw[3];
+    if(raw[3]!== (late?255:seq))throw Error('Unexpected sequence');
+    if(raw[5]!== (late?0:answer(x)))throw Error('Wrong decisions');
+    if((raw[6]+256*raw[7])!== (late?399:366))throw Error('Cycle count mismatch');
+    if(raw[8]!== (late?225:172))throw Error('Status mismatch');
+    seq=late?0:(seq+1)&255;
+    row.ok=true;
+  }finally{
+    clearTimeout(timer);row.finished=now();row.roundTripMs=performance.now()-t;
+    row.raw=hex(raw);$('packet').textContent=kind+'   TX '+hex([x])+'    RX '+row.raw;
+    if(kind==='vote')cells[x].classList.add(row.ok?'ok':'fail');
+  }
+}
+async function closePort(){
+  try{await reader?.cancel();}catch{}
+  reader?.releaseLock();writer?.releaseLock();await port?.close();
+  reader=writer=port=null;$('close').disabled=true;$('run').disabled=true;
+}
+async function fail(e){
+  log.errors.push(String(e));status('Stopped · '+e.message+' · save partial JSON');
+  $('save').disabled=false;await closePort();
+}
+$('open').onclick=async()=>{
+  $('open').disabled=true;
+  try{port=await navigator.serial.requestPort({filters:[{usbVendorId:0x0403,usbProductId:0x6010}]});}
+  catch(e){status(e.message);$('open').disabled=false;return}
+  try{
+    log.usb=port.getInfo();await port.open(settings);
+    reader=port.readable.getReader();writer=port.writable.getWriter();
+    await poll('ping',90);status('Ping passed · firmware checked · ready');
+    $('run').disabled=$('close').disabled=$('save').disabled=false;
+  }catch(e){await fail(e)}
+};
+$('run').onclick=async()=>{
+  $('run').disabled=$('close').disabled=$('save').disabled=true;
+  try{
+    status('Checking all input bytes…');
+    for(let i=0;i<256;i++){
+      await poll('vote',i);
+      $('count').textContent=(++progress)+' / 256 votes · deadline pending · recovery pending';
+    }
+    await poll('timeout',255);
+    await poll('recovery',3);
+    log.finished=now();$('count').textContent='256 / 256 votes · deadline rejected · recovery passed';
+    status('PASS · 2,048 decisions · no mismatches');
+    $('save').disabled=$('close').disabled=false;
+  }catch(e){await fail(e)}
+};
+$('close').onclick=async()=>{await closePort();status('Port closed · '+progress+' / 256 votes checked');};
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));
+  a.download='EVB-'+now().replace(/\D/g,'')+'.json';a.click();$('file').textContent=a.download;
+  setTimeout(()=>URL.revokeObjectURL(a.href),12000);
+};
+</script>
+</html>

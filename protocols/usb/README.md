@@ -1,5 +1,9 @@
 # A low-speed USB IN transaction in 64 words
 
+For variable packets, see the [streaming firmware](live). It handles NRZI,
+inserts and removes stuff bits at runtime, and leaves CRC to the host.
+This page covers the separate fixed host and device transactions.
+
 Two copies of the Tiny Tapeout design exchange packets over P0 (D+) and P1
 (D−) in simulation. The host requests one interrupt byte. The device returns
 `FF`, which forces bit stuffing on the wire. The host sends ACK only if the
