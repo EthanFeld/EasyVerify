@@ -16,6 +16,11 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 
 ## After the hardware freeze
 
+The [second firmware trial](../challenge/blind) used a separate author
+and pin judge. Recheck the [154-case hardware run](../fpga/tang20k/blind)
+and [USB control transfers](../fpga/tang20k/usb) offline with Node 22.
+Both use internal digital peers on the Tang Nano 20K.
+
 Read the [submission](submission.md). The [preregistered selection](../challenge) changed firmware on a locked design, including the compiler and checker. All twelve selected operations passed their pin tests. The [USB experiment](../protocols/usb) adds two fixed IN transactions on paired chip instances. The [live UART bridge](../protocols/bridge) computes responses to arbitrary incoming bits. A [Tang Nano 20K hardware run](../fpga/tang20k) checks the clean exchange and two injected faults. The [ULX3S build](../fpga) also routes at 60 MHz.
 
 In the [streaming USB experiment](../protocols/usb/live), changing TX

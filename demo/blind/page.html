@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One bit apart · EasyVerify</title>
+<style>
+*{box-sizing:border-box}
+:root{--a:#72efd3;--b:#ffac74;--peer:#a7befa;--line:#284056;--dim:#afc1d1;--mono:ui-monospace,Consolas,monospace;color-scheme:dark}
+body{background:#0b1623;color:#f0f5f9;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1000px,94%);margin:auto;padding:26px 0}
+header,.row,.group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font-weight:650}
+small,output,.label,.readout{font:14px/1.4 var(--mono)}
+small,p,details{color:var(--dim)}
+h1{font-size:clamp(38px,6vw,56px);margin:18px 0 0;letter-spacing:-.06em;line-height:1.12}
+h1 span,.a{color:var(--a)}.b{color:var(--b)}.s{color:var(--peer)}
+p{margin:6px 0 18px}
+button,select{background:#1d3348;border:1px solid #38546c;border-radius:8px;color:inherit;font:bold 14px system-ui;padding:9px 13px;min-height:40px;cursor:pointer}
+button:hover,select:hover{background:#2d465e}
+:focus-visible{outline:3px solid #ffdc75;outline-offset:2px}
+select{font:600 16px var(--mono);min-width:190px}
+section{background:#122234;border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:18px}
+#finding{font-size:18px;font-weight:620;margin-bottom:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cards div{padding:10px 14px;border-radius:9px;background:#0b1927}
+.cards b{display:block;font-size:14px}
+.readout{margin-top:4px;display:block}
+#scope{margin:16px 0 12px}
+#labels{display:flex;flex-direction:column;width:77px}
+.label{height:34px;display:flex;align-items:center;justify-content:space-between;padding-right:10px}
+.chart{display:flex;align-items:stretch}
+#graph{width:100%;display:block;cursor:crosshair;background:#091524}
+.field{flex:1;min-width:0}
+#axis{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--dim);margin-top:5px}
+#axis span:first-child:before{content:'t ';}
+#slide{display:block;accent-color:var(--a);width:100%;margin:13px 0 4px}
+#jump{color:var(--a);border-color:#3b8b82}
+#cursor{font-weight:650}
+.note{font-size:14px;margin:11px 0 0}
+details{font-size:14px;margin-top:12px}
+summary{cursor:pointer;color:white;font-size:16px;font-weight:600}
+#contract{overflow-wrap:anywhere}
+@media(max-width:650px){
+main{padding-top:15px}section{padding:12px}.cards{gap:6px}.cards div{padding:9px}.readout,small{font-size:12px}
+#labels{width:65px}.label{font-size:12px}.group{gap:5px}button{padding:8px 10px}select{min-width:154px}
+#finding{font-size:16px}#axis{font-size:11px}.row{gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>EasyVerify <span class="a">/ EVB</span></span><small>Tang Nano 20K · Hardware capture</small></header>
+<h1>One bit <span>apart.</span></h1>
+<p>Change one firmware bit and compare the board’s replies. Explore 30 protocol examples captured at a common 60 MHz inside the FPGA, with no external peripherals.</p>
+<div class="row">
+<div class="group"><button id="prev" aria-label="Previous task">←</button>
+<select id="task" aria-label="Protocol"></select><button id="next" aria-label="Next task">→</button></div>
+<small id="edit"></small>
+</div>
+<section>
+<div id="finding" role="status"></div>
+<div class="cards">
+<div><b class="a" id="left"></b><span class="readout" id="na"></span></div>
+<div><b class="b" id="right"></b><span class="readout" id="nb"></span></div>
+</div>
+<div id="scope">
+<div class="chart">
+<div id="labels"></div>
+<div class="field">
+<svg id="graph" preserveAspectRatio="none" role="img" aria-label="Tick-aligned pin drives and cursor"></svg>
+<div id="axis"></div>
+<input type="range" min="0" id="slide" aria-label="Inspected clock tick">
+</div>
+</div>
+</div>
+<div class="row">
+<div class="group"><button id="back" aria-label="Previous tick">−1</button><output id="cursor"></output><button id="ahead" aria-label="Next tick">+1</button></div>
+<div class="group"><button id="jump">First change</button><button id="zoom">Zoom in</button><button id="full">Fit all</button></div>
+</div>
+<p class="note">Read pin states at the white cursor. <b>1</b> drives high, <b>0</b> drives low, dashed <b>Z</b> releases the pin and <b>–</b> means the trace ended. Tap the plot or use the arrow keys on the slider.</p>
+<p class="note s" id="peer"></p>
+</section>
+<details open><summary>Protocol contract</summary><p id="contract"></p></details>
+<details><summary>What did the board measure?</summary>
+<p>The FPGA recorded pin output enables and driven values on each change, total clocks including HALT, the final receive register and the engine fault flag. A and B share the same programmed stimulus. A wrong result can finish with the fault flag clear.</p>
+<p>Tick 0 is the first execution cycle. Each horizontal interval lasts one or more ticks at the same 60 MHz internal clock. The protocol contract’s nominal frequency is separate. For receive cases, the peer lines show the programmed inputs before synchronization. The receive byte records samples in arrival order, first bit at bit 7.</p>
+<p>The recording contains 120 nominal cases, 30 altered programs and four missing-peer probes, plus a ping. This view pairs the first nominal example per task with its altered program. Case numbers refer to the original recording.</p>
+<small>EVB-20261226204909898.json</small>
+</details>
+</main>
+<script>
+/* DATA */
+/* APP */
+</script>
+</body>
+</html>

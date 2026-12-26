@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · EVB capture</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eaf2fc;--dim:#a4b8cb;--line:#2b4256;--mint:#6ce7c1;--sky:#89bcff;--bad:#ff957e;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:#0c1521;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(92%,960px);margin:auto;padding:32px 0}
+header,.row,.buttons,.key{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:680;letter-spacing:-.03em}
+.tag,small,code,pre,output{font:14px/1.5 var(--mono)}
+.tag{color:var(--mint);letter-spacing:.05em;font-size:12px;background:#183b39;padding:4px 8px;border-radius:5px}
+small,p,.key{color:var(--dim)}
+h1{font-size:clamp(32px,5vw,47px);margin:26px 0 8px;line-height:1.08;letter-spacing:-.045em}
+p{margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.stats div{background:#162537;padding:14px 18px;border-radius:10px;font-size:14px;color:var(--dim)}
+.stats b{display:block;font:600 28px/1.25 var(--mono);color:var(--ink)}
+button,input::file-selector-button{font:bold 14px system-ui;color:var(--ink);background:#213348;border:1px solid #37516b;border-radius:8px;padding:11px 15px}
+button:enabled,input:enabled::file-selector-button,summary{cursor:pointer}
+button:disabled{opacity:.45}
+button:enabled:hover,input::file-selector-button:hover{filter:brightness(1.16)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+#open:enabled,#run:enabled{background:var(--mint);border-color:var(--mint);color:#0d3030}
+#save:enabled{color:var(--mint);border-color:var(--mint)}
+section{background:#122132;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+h2{font-size:18px;margin:0;letter-spacing:-.02em}
+#status{margin:8px 0 16px;overflow-wrap:anywhere;color:var(--ink)}
+#status.error{color:var(--bad)}
+#count,output{color:var(--mint)}
+#board{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:5px}
+.cell,.key i{background:#344a60;border-radius:3px}
+.cell{height:18px}
+.ok{background:var(--mint)}
+.waiting{background:var(--sky)}
+.fail{background:var(--bad)}
+.key{gap:16px;margin-top:14px;font-size:13px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px}
+#latest{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+#packet{white-space:pre-wrap;overflow-wrap:anywhere;color:#bcd0e4;max-height:155px;overflow:auto;margin:8px 0 0;font-size:12px}
+details{padding:10px 0;color:var(--dim);font-size:14px}
+summary{color:var(--ink);font-weight:600}
+input{max-width:100%}
+input::file-selector-button{margin-right:12px}
+output{display:block;overflow-wrap:anywhere}
+@media(max-width:650px){
+main{padding-top:16px}.stats{grid-template-columns:repeat(2,1fr);gap:6px}.stats div{padding:10px 13px}
+section{padding:14px}#board{grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.cell{height:12px}.buttons{gap:6px}button{padding:10px 11px}small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path fill="none" stroke="#6ce7c1" stroke-linejoin="round" stroke-width="3" d="M0 18h7V5h9v13h8V5h8"/></svg> EasyVerify <span class="tag">EVB</span></div>
+<small>Tang Nano 20K · 60 MHz · 115200 8N1</small>
+</header>
+<h1>Replay 154 protocol cases</h1>
+<p>Compare each board reply with the recorded RTL response, byte for byte. A match can include an expected fault or a silent peer.</p>
+<div class="stats">
+<div><b>30</b>Protocol tasks</div><div><b>120</b>Nominal cases</div>
+<div><b>30</b>Mutations</div><div><b>4</b>Timeout probes</div>
+</div>
+<div class="buttons">
+<button id="open" disabled>Connect + ping</button>
+<button id="run" disabled>Run all</button>
+<button id="pause" disabled>Pause</button>
+<button id="save" disabled>Save JSON</button>
+<button id="close" disabled>Disconnect</button>
+</div>
+<section>
+<div class="row"><h2>Capture progress</h2><code id="count">0 / 154 matched</code></div>
+<p id="status" role="status">Loading the EVB vectors…</p>
+<div id="board" role="img" aria-label="154 pending cases"></div>
+<div class="key"><span><i></i>Pending</span><span><i class="waiting"></i>Reading</span><span><i class="ok"></i>Matched</span><span><i class="fail"></i>Stopped</span></div>
+<div id="latest"><small id="label">Raw frames</small><pre id="packet">The ping repeats case 0 before the scored run.</pre></div>
+</section>
+<output id="file"></output>
+<p>Use desktop Chrome and choose the debugger’s UART interface B. The first error ends the session. Save the raw JSON even if the run stops early.</p>
+<details>
+<summary>Resume a clean checkpoint</summary>
+<p>Pause after the current reply and save JSON. To continue after a reload, load that file before connecting to the same board. The next run keeps the original ping and starts at the first unrecorded case. Failed or complete runs cannot resume.</p>
+<label for="resume">Partial EVB capture</label><br>
+<input id="resume" type="file" accept=".json,application/json" disabled>
+</details>
+</main>
+<script src="vectors-browser.js"></script>
+<script src="capture.js"></script>
+</body>
+</html>

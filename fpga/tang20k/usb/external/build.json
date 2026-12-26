@@ -1,0 +1,35 @@
+{
+  "tag": "ext02",
+  "date": "2026-12-26",
+  "board": "Tang Nano 20K",
+  "part": "GW2AR-LV18QN88C8/I7 revision C",
+  "top": "tang_usb_external",
+  "tool": "Gowin V1.9.11.03 Education",
+  "bitstreamSha256": "b8f5bd8f389b00821a1459d74c8bd630a8390c8c4592bd95f0a230ac91bfb375",
+  "inputsSha256": {
+    "build.tcl": "b082934a1294856fa12613de09adee94819ccce011c658eab36a16f4a569d2b1",
+    "clock.sdc": "5eec2d2fe7e25c0ae078610f1e1cf13bbd3caa69040a169d57e9975e06b8728e",
+    "codecs.vh": "304f0a06f03d3539544c48278436899ab75eeff5f3fc9ceda2237cdcf17b89f1",
+    "control.sv": "7d8aded2e278416734db08856af46e58c93845b471548689e8bd3f11c293bfde",
+    "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "external.cst": "a160abc8bf9af2a5a5e108133ff50ce2a0ff867f571707dec6d7efdd6f3676d2",
+    "external.sv": "b49ab4eb28508155ee796a46f36e646da2eb4114725054723c6cc1eec9913331",
+    "link.sv": "6c40965dd8ca8985e4ac3eb6304bfc828bfb5d6de0621a7188f218712eedcafe",
+    "pll.v": "264bddd7fda7bcafe77d16680984760c811e8ae8c78841183c5fb85a8305dea9",
+    "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
+  },
+  "placement": {
+    "logic": 1334,
+    "registers": 794,
+    "bsram": 2,
+    "clockMHz": 60,
+    "estimatedFmaxMHz": 90.698,
+    "setupSlackNs": 5.641,
+    "holdSlackNs": 0.08
+  },
+  "simulation": {
+    "hostPackets": 113,
+    "replies": 54
+  },
+  "boardRun": false
+}

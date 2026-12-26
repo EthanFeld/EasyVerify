@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>64 clients, one wire · EasyVerify</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f4ec;--ink:#12352f;--muted:#536a64;--teal:#00685b;--mint:#80f6bd;--line:#d2ddd5;--gold:#ffbd61;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:24px 0 40px}
+header,.row,.tools,.key,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid #c0d1c7}
+.brand,label,.badge,.kicker,summary{font-weight:650}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:-.03em;font-size:19px}
+.kicker,.badge{font:700 12px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.badge{color:var(--teal)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,5vw,56px);line-height:1.08;letter-spacing:-.055em;margin:20px 0 8px}
+h2{font-size:20px;letter-spacing:-.035em}
+p{color:var(--muted)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #c4d3ca;border-radius:8px;padding:8px 12px;font-weight:600;min-height:38px}
+button:hover{border-color:var(--teal);filter:brightness(.94)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd7300;outline-offset:2px}
+.tools{margin:20px 0 16px;font-size:14px}
+#accept{background:var(--teal);color:white;border-color:var(--teal)}
+.counter{margin-left:auto;font-family:var(--mono)}
+.counter b{font-size:19px}
+.layout{display:grid;grid-template-columns:355px minmax(0,1fr);gap:16px}
+.panel{background:white;border:1px solid var(--line);padding:20px;border-radius:18px}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:14px 0}
+#grid button{position:relative;min-height:0;aspect-ratio:1;padding:0;font:600 14px var(--mono);background:#f5f7f4;color:#6a7976;border:1px solid #dce4df;border-radius:6px}
+#grid button[aria-pressed=true]{background:#cae8da;color:#124d40;border-color:transparent}
+#grid .winner{background:var(--teal)!important;color:white!important}
+#grid .priority{box-shadow:inset 0 0 0 3px #e49722}
+#grid .watch:after,.dot{display:inline-block;background:#9144c1;border-radius:50%;width:7px;height:7px}
+#grid .watch:after{content:"";position:absolute;top:2px;right:2px;box-shadow:0 0 0 1px white}
+.controls button{font-size:13px;flex:1;padding:6px}
+.key{font-size:12px;color:var(--muted);gap:13px;margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;background:#cae8da}
+.win{background:var(--teal)}
+.ring{background:none;border:2px solid #d88400}
+.scope{background:#10362f;color:#fcfff8;border-color:#10362f;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.scope p,.scope .key,.scope .kicker{color:#c2d8cc}
+.switch{background:#082720;border-radius:8px;padding:3px;display:flex;gap:3px}
+.switch button{border:0;background:transparent;color:#cee6dd;padding:6px 11px;min-height:32px;font-size:13px;border-radius:6px}
+.switch [aria-pressed=true]{color:#11372c;background:var(--mint)}
+.output{display:flex;align-items:center;gap:13px;font:500 clamp(16px,3vw,25px) var(--mono)}
+.output b{color:var(--mint);font-size:1.25em;letter-spacing:-.06em}
+#phase{color:var(--gold)}
+#tree{display:block;width:100%;height:auto;overflow:visible}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.steps div{border-radius:6px;padding:7px 0;text-align:center;background:#1c493f;font:12px var(--mono);color:#c2d8cc}
+.steps strong{display:block;font:600 15px var(--mono);margin-top:5px;color:var(--mint)}
+.steps .fallback strong{color:var(--gold)}
+#why{font-size:14px;min-height:2.9em}
+.compare{margin-top:16px}
+label{font-size:14px}
+select{padding:3px 6px;margin-left:4px}
+input{accent-color:var(--teal);width:120px;vertical-align:middle}
+#origin{display:inline-block;min-width:2ch;font:700 14px var(--mono)}
+.compare .row{margin-bottom:10px}
+.small,details{font-size:14px;color:var(--muted)}
+.series{display:grid;grid-template-columns:102px minmax(0,1fr) 172px;align-items:center;gap:12px;margin:14px 0;font-size:14px}
+.track{display:grid;grid-template-columns:repeat(64,1fr);gap:2px}
+.track i{display:block;height:24px;border-radius:2px;background:#eef1ec}
+.track .miss,.miss{background:#96aaa2}
+.track .grant,.grant{background:#007258}
+.track .away,.away{background:repeating-linear-gradient(135deg,#fafafa 0 2px,#b2bfba 2px 4px)}
+.track .late,.late{background:#cc4b18}
+.stats{font:14px var(--mono);text-align:right}
+#note{padding:11px 14px;border-radius:8px;background:#e3f4eb;color:#094b3a;font-size:15px;margin-top:14px}
+details{padding:16px 4px}
+summary{cursor:pointer;color:var(--ink);font-size:16px}
+details p{margin:10px 0;max-width:84ch}
+@media(max-width:850px){
+.layout{grid-template-columns:310px minmax(0,1fr);gap:10px}
+.panel{padding:14px}.output{font-size:18px}.steps div{font-size:11px}.scope .row{gap:6px}.scope h2{font-size:18px}
+}
+@media(max-width:730px){
+main{padding:14px 0}.layout{display:flex;flex-direction:column}.scope{order:-1}.tools{gap:6px}
+.tools button{font-size:13px;padding:8px}.counter{margin:0;width:100%}
+#grid{max-width:370px;margin:12px auto}.controls{max-width:370px;margin:auto}
+.scope .key{margin-top:3px}.series{grid-template-columns:auto 1fr;gap:6px}
+.track{grid-column:1/-1;grid-row:2;gap:1px}.stats{font-size:13px}.track i{height:21px}
+header .badge{font-size:10px}.brand{font-size:17px}.key{gap:8px}.compare .row{gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 22L15 4L26 22" fill="none" stroke="#00685b" stroke-width="3"/><circle cx="4" cy="22" r="4" fill="#00685b"/><circle cx="15" cy="4" r="4" fill="#00685b"/><circle cx="26" cy="22" r="4" fill="#d88400"/></svg> EasyVerify</div>
+<span class="badge">Routing lab / 127 cores</span>
+</header>
+<h1>64 clients, one wire.</h1>
+<p id="intro">Toggle requests and follow the grant through six forks.</p>
+<div class="tools">
+<button id="accept">Accept 1 slot</button><button id="batch">+64 slots</button>
+<button id="run">Run</button><button id="reset">Restart</button><button id="tight">Last chance</button>
+<span class="counter"><b id="count"></b> accepted slots</span>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="row"><h2>Requests</h2><span class="badge" id="active"></span></div>
+<div id="grid" role="group" aria-label="Toggle requesting clients"></div>
+<div class="controls"><button id="all">All</button><button id="sparse">Sparse</button><button id="none">None</button></div>
+<div class="key"><span><i class="sw"></i>Asking</span><span><i class="sw win"></i>Winner</span><span><i class="sw ring"></i>Priority</span><span><i class="dot"></i>Watch</span></div>
+</section>
+<section class="panel scope">
+<div class="row"><h2>Next grant</h2><div class="switch"><button id="rotate">Rotating</button><button id="freeze">Frozen</button></div></div>
+<div class="output"><span>Priority <b id="phase"></b></span>→<span>Winner <b id="winner"></b></span></div>
+<div><svg id="tree" viewBox="0 0 640 210" role="img" aria-label="Live grant path from the root to the selected client"></svg>
+<div class="key"><span><i class="sw" style="background:#71978d"></i>Request</span><span><i class="sw" style="background:#80f6bd"></i>Preferred branch</span><span><i class="sw" style="background:#ffbd61"></i>Fallback</span></div></div>
+<div class="steps" id="steps"></div>
+<p id="why"></p>
+</section>
+</div>
+<section class="panel compare">
+<div class="row">
+<h2>Same requests, two schedules</h2>
+<label>Watch client <select id="watch"></select></label>
+<label>Start priority <input id="start" type="range" min="0" max="63" value="0"> <span id="origin"></span></label>
+</div>
+<p class="small">Bars show the last 64 slots, oldest first. Wins count all slots. Misses count the current streak. Changing either setting restarts both histories.</p>
+<div class="series"><b>Rotating</b><div id="moving" class="track"></div><span class="stats" id="movingStat"></span></div>
+<div class="series"><b>Frozen</b><div id="stuck" class="track"></div><span class="stats" id="stuckStat"></span></div>
+<div class="key"><span><i class="sw grant"></i>Served</span><span><i class="sw miss"></i>Missed</span><span><i class="sw late"></i>64th miss or later</span><span><i class="sw away"></i>Didn’t ask</span></div>
+<p id="note" role="status"></p>
+</section>
+<details><summary>Why 64 slots? What does the proof cover?</summary>
+<p>Each subtree reports whether anyone wants the wire. On the way back, the root reads priority bit 5. A zero prefers the left half, a one the right. If that half is idle, permission goes to the other half. Each subsequent level repeats this choice with the next lower bit.</p>
+<p>The winner has the smallest unsigned value of <code>client XOR priority</code>. When priority equals a requesting client’s number, that client has rank zero and must win. Rotating through all 64 priorities therefore serves every continuous request within 64 accepted slots, even if all other requests change.</p>
+<p>Freezing priority still allows at most one winner. With all 64 asking and priority fixed at zero, client 0 wins forever. Client 63 never does. Select <b>Last chance</b> to restore the example just before slot 64.</p>
+<p>Every accepted slot advances rotation, including an empty slot. Pauses do not count. Stalls can last indefinitely, so this is a service bound in slots. The 97-tick arbitration schedule assumes a common clock, at most one tick of adjacent launch skew, link delays of 3–5 ticks and priority set five ticks before the root starts. Continued rotation across reloads is required.</p>
+<p>This page simulates the logical tree. The separate EasyVerify proof checks seven firmware roles, the links between them and the service guarantee by induction. Animation speed is illustrative.</p>
+</details>
+</main>
+<script id="model">
+'use strict';
+// Heap numbering matches the service proof. Leaves are positions 64 to 127.
+function route(asks, phase) {
+  const pending = Array(64).fill(false).concat(asks);
+  for (let i=63; i>0; i--) pending[i] = pending[2*i] || pending[2*i+1];
+  const path = [];
+  let node = 1;
+  if (pending[1]) for (let bit=5; bit>=0; bit--) {
+    const preferred = (phase >> bit) & 1;
+    const fallback = !pending[2*node+preferred];
+    const right = preferred ^ Number(fallback);
+    node = 2*node + right;
+    path.push({bit, node, right, fallback});
+  }
+  return {pending, path, winner:pending[1] ? node-64 : null, phase};
+}
+function experiment(start, watch, asks) {
+  const stats = () => ({wins:0, misses:0, history:[]});
+  return {start, watch, asks, accepted:0, rotating:stats(), frozen:stats()};
+}
+function preview(state, frozen) {
+  return route(state.asks, (state.start + (frozen ? 0 : state.accepted)) % 64);
+}
+function accept(state, count) {
+  for (let n=0; n<count; n++) {
+    for (const frozen of [false, true]) {
+      const {winner} = preview(state, frozen);
+      const record = frozen ? state.frozen : state.rotating;
+      const win = winner === state.watch;
+      if (win) record.wins++;
+      record.misses = state.asks[state.watch] && !win ? record.misses+1 : 0;
+      const status = !state.asks[state.watch] ? 'away' : win ? 'grant' :
+        record.misses >= 64 ? 'late' : 'miss';
+      record.history.push({slot:state.accepted+1, winner, status});
+      if (record.history.length>64) record.history.shift();
+    }
+    state.accepted++;
+  }
+}
+</script>
+<script id="app">
+'use strict';
+const el = id => document.getElementById(id);
+const say = (id, value) => { el(id).textContent = value; };
+const clients = Array.from({length:64}, (_,i)=>i);
+const buttons = clients.map(i=>{
+  const b = document.createElement('button');
+  b.textContent = i;
+  b.onclick = () => { state.asks[i] = !state.asks[i]; draw(); };
+  el('grid').appendChild(b);
+  return b;
+});
+el('watch').innerHTML = clients.map(i=>'<option>'+i+'</option>').join('');
+let state, timer=null, frozen=false;
+function diagram(r) {
+  const xy = i => {
+    const depth = Math.floor(Math.log2(i));
+    return [640*((i+0.5)/2**depth-1), 10+depth*29];
+  };
+  const edge = i => 'M'+xy(i>>1)+'L'+xy(i);
+  const lines = (d,color,width) => '<path d="'+d+'" fill="none" stroke="'+color+
+    '" stroke-width="'+width+'" stroke-linecap="round"/>';
+  let dim='', active='';
+  for (let i=2;i<128;i++) {
+    if (r.pending[i]) active+=edge(i);
+    else dim+=edge(i);
+  }
+  let svg = lines(dim,'#31554c',1)+lines(active,'#71978d',1.7);
+  for (const s of r.path) svg+=lines(edge(s.node),s.fallback?'#ffbd61':'#80f6bd',4);
+  for (const i of [1,...r.path.map(s=>s.node)]) {
+    const [x,y]=xy(i);
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+(r.pending[i]?'#80f6bd':'#71978d')+'"/>';
+  }
+  for (const i of [0,15,31,47,63]) {
+    svg+='<text x="'+Math.max(10,Math.min(628,xy(64+i)[0]))+'" y="205" font-size="16" font-family="monospace" fill="#c2d8cc" text-anchor="middle">'+i+'</text>';
+  }
+  el('tree').innerHTML=svg;
+  el('steps').innerHTML=[5,4,3,2,1,0].map(bit=>{
+    const s=r.path[5-bit];
+    return '<div class="'+(s?.fallback?'fallback':'')+'">Bit '+bit+
+      '<strong>'+((r.phase>>bit)&1)+' '+(!s?'–':s.right?'R':'L')+'</strong></div>';
+  }).join('');
+  const skips=r.path.filter(s=>s.fallback).length;
+  say('why',r.winner===null ? 'No requests reach the root. The wire stays idle.' :
+    !skips ? 'Client '+r.phase+' is asking. Every preferred branch has work, so it wins with XOR rank 0.' :
+    'Client '+r.phase+' is idle. The path switches sides at '+skips+
+    (skips===1?' fork':' forks')+'. Client '+r.winner+' has the lowest XOR rank, '+(r.winner^r.phase)+'.');
+}
+function historyRow(id, record) {
+  el(id).innerHTML=record.history.map(h=>'<i class="'+h.status+'" title="Slot '+h.slot+
+    ' · '+(h.winner===null?'idle':'winner '+h.winner)+'"></i>').join('')+
+    '<i></i>'.repeat(64-record.history.length);
+  say(id+'Stat',record.wins+' won · '+record.misses+' missed');
+}
+function draw() {
+  const r=preview(state,frozen), watch=state.watch;
+  say('count',state.accepted);
+  say('phase',r.phase);
+  say('winner',r.winner??'Idle');
+  say('active',state.asks.filter(Boolean).length+' / 64');
+  say('origin',state.start);
+  el('watch').value=String(watch);
+  el('start').value=String(state.start);
+  el('freeze').setAttribute('aria-pressed',String(frozen));
+  el('rotate').setAttribute('aria-pressed',String(!frozen));
+  buttons.forEach((b,i)=>{
+    const flags=[i===watch?'watch':'',i===r.phase?'priority':'',i===r.winner?'winner':''].filter(Boolean);
+    b.className=flags.join(' ');
+    b.setAttribute('aria-label','Client '+i+' '+b.className);
+    b.setAttribute('aria-pressed',String(state.asks[i]));
+  });
+  diagram(r);
+  historyRow('moving',state.rotating);
+  historyRow('stuck',state.frozen);
+  const due=((watch-preview(state,false).phase+64)%64)+1;
+  say('intro',state.asks[watch] && state.rotating.misses===63 ?
+    'Client '+watch+' has waited 63 slots. Accept one more, then compare the two histories below.' :
+    state.frozen.misses>=64 && state.asks[watch] ?
+    'Client '+watch+' has missed '+state.frozen.misses+' slots in a row under frozen priority. Compare the two histories below.' :
+    'Toggle requests and follow the grant through six forks. Both schedules use the same requests.');
+  const msg=!state.asks[watch] ? 'Client '+watch+' is idle. Turn its request on to measure service.' :
+    state.rotating.misses===63 ? 'Client '+watch+' has missed 63 slots in a row. Accept one more to see rotation guarantee its turn.' :
+    state.frozen.misses>=64 ? 'Frozen priority has denied client '+watch+' for '+state.frozen.misses+
+      ' consecutive slots. Rotation has kept every wait within 64 slots.' :
+    'Keep client '+watch+' active. Its next guaranteed turn under rotation is '+
+      (due===1?'the very next slot.':'within '+due+' accepted slots. It may win sooner.');
+  say('note',msg);
+}
+function pause() {
+  clearInterval(timer);
+  timer=null;
+  say('run','Run');
+}
+function restart(start=state.start,watch=state.watch) {
+  pause();
+  state=experiment(start,watch,state.asks);
+  draw();
+}
+function lastChance() {
+  pause();
+  frozen=false;
+  state=experiment(0,63,clients.map(()=>true));
+  accept(state,63);
+  draw();
+}
+function changeMask(test) {
+  state.asks=clients.map(test);
+  draw();
+}
+el('tight').onclick=lastChance;
+el('reset').onclick=()=>restart();
+el('watch').onchange=()=>restart(state.start,+el('watch').value);
+el('start').oninput=()=>restart(+el('start').value);
+el('freeze').onclick=()=>{frozen=true;draw();};
+el('rotate').onclick=()=>{frozen=false;draw();};
+el('all').onclick=()=>changeMask(()=>true);
+el('sparse').onclick=()=>changeMask(i=>[2,5,11,13,22,30,33,39,41,49,56,61].includes(i));
+el('none').onclick=()=>changeMask(()=>false);
+el('accept').onclick=()=>{pause();accept(state,1);draw();};
+el('batch').onclick=()=>{pause();accept(state,64);draw();};
+el('run').onclick=()=>{
+  if(timer!==null) return pause();
+  timer=setInterval(()=>{accept(state,1);draw();},500);
+  say('run','Pause');
+};
+lastChance();
+</script>
+</body>
+</html>

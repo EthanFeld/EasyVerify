@@ -3,6 +3,29 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the RTL simulator
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Check the first hand-in and the independent pin judge
+        run: |
+          node challenge/blind/run.js --replay-first
+          node challenge/blind/run.js
+          node fpga/tang20k/blind/vectors.js
+          node fpga/tang20k/blind/sim.js
+          node fpga/tang20k/blind/check.js
+          node demo/blind/build.js --check
+      - name: Replay USB enumeration on the digital bench and check the optional pad model
+        run: |
+          node fpga/tang20k/usb/sim.js --reference
+          node fpga/tang20k/usb/external/sim.js
+          node demo/fairness/check.js
   arbitration:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

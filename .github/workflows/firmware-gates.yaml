@@ -4,6 +4,7 @@ on:
     paths:
       - 'challenge/*.js'
       - 'challenge/*.v'
+      - 'challenge/blind/*.js'
       - 'protocols/bridge/*.js'
       - 'protocols/bridge/*.v'
       - 'protocols/usb/*.js'
@@ -26,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [draw, usb, bridge]
+        test: [draw, blind, usb, bridge]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -69,6 +70,7 @@ jobs:
           sha256sum "$netlist"
           case "$SUITE" in
             draw) node challenge/run.js --routed "$netlist" "$cells" ;;
+            blind) node challenge/blind/run.js --routed "$netlist" "$cells" ;;
             usb) node protocols/usb/test.js --routed "$netlist" "$cells" ;;
             bridge) node protocols/bridge/test.js "$netlist" "$cells" ;;
           esac

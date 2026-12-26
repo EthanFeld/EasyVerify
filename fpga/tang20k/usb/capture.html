@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · USB bench</title>
+<style>
+body{background:#101825;color:#eaf2ff;font:16px/1.5 system-ui;margin:6vh auto;max-width:860px;padding:0 20px}
+h1{font-size:34px;line-height:1.12}small,label{color:#a4b8d2;font:14px monospace}button{background:#63e7bf;color:#082a24;border:0;font-weight:700;font-size:16px;padding:12px 20px;border-radius:7px;margin:4px}
+button:disabled{opacity:.38}button:enabled{cursor:pointer}section{background:#192737;border:1px solid #344960;border-radius:14px;padding:22px;margin:20px 0}
+#board{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}.cell{height:17px;border-radius:3px;background:#344960}.ok{background:#63e7bf}.quiet{background:#739be9}.fail{background:#fa735f}
+#status{font-size:19px;font-weight:600}output{color:#63e7bf}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<small>EVU · TANG NANO 20K &nbsp; / &nbsp; 60 MHz &nbsp; / &nbsp; 115200 8N1</small>
+<h1>Reading a USB device on the FPGA</h1>
+<p>The board plays a scripted host against two EasyVerify engines and an endpoint controller. The USB pair stays inside the FPGA. UART carries the observed wire samples back here.</p>
+<button id="open">Connect + ping</button><button disabled id="run">Run experiment</button>
+<button disabled id="save">Save JSON</button><button disabled id="close">Disconnect</button>
+<section><div id="status">Choose the debugger's UART interface B.</div>
+<p><label id="count">0 / 113 packets</label></p><div id="board"></div>
+<pre id="packet"></pre><output id="file"></output></section>
+<p>Mint means a device response, blue means silence. This view checks framing, phase and status. Run check.js on the saved observations to compare every response with the host specification.</p>
+<script>
+const $=id=>document.getElementById(id),now=()=>new Date().toISOString();
+const settings={baudRate:115200,dataBits:8,stopBits:1,parity:'none',flowControl:'none'};
+const hex=v=>Array.from(v,b=>b.toString(16).padStart(2,'0')).join('');
+const log={image:'EVU',clockHz:60000000,settings,started:now(),records:[],errors:[]};
+const cells=Array.from({length:113},(_,i)=>{
+  const el=document.createElement('div');el.className='cell';el.title='Packet '+i;$('board').append(el);return el;
+});
+let reader,writer,port;
+function status(s){$('status').textContent=s;}
+async function poll(kind,x){
+  let timer;
+  const raw=[],row={kind,input:x,started:now(),ok:false},t=performance.now();
+  log.records.push(row);
+  try{
+    const limit=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('No complete reply in 2 seconds')),2000)});
+    await Promise.race([writer.write(Uint8Array.of(x)),limit]);
+    while(raw.length<26){
+      const {done,value}=await Promise.race([reader.read(),limit]);
+      if(done)throw Error('Port closed');
+      raw.push(...value);
+    }
+    if(raw.length!==26 || raw[0]!==69 || raw[1]!==86 || raw[2]!==85 ||
+        raw[3]!==x || raw.reduce((a,b)=>a^b,0))throw Error('Bad length, image, echo or checksum');
+    if(raw[4] !== (kind==='start'?3:1))throw Error('Unexpected engine status '+raw[4]);
+    if(kind==='packet'){
+      if(raw[23]&126)throw Error('Line monitor fault at '+x);
+      cells[x].classList.add(raw[21]?'ok':'quiet');
+    }
+    row.ok=true;
+  }finally{
+    clearTimeout(timer);row.finished=now();row.roundTripMs=performance.now()-t;
+    row.raw=hex(raw);$('packet').textContent=kind+'   TX '+hex([x])+'    RX '+row.raw;
+  }
+}
+async function closePort(){
+  try{await reader?.cancel();}catch{}
+  reader?.releaseLock();writer?.releaseLock();await port?.close();
+  reader=writer=port=null;$('close').disabled=$('run').disabled=true;
+}
+async function fail(e){
+  log.errors.push(String(e));status('Stopped · '+e.message+' · save partial JSON');
+  $('save').disabled=false;await closePort();
+}
+$('open').onclick=async()=>{
+  $('open').disabled=true;
+  try{port=await navigator.serial.requestPort({filters:[{usbVendorId:0x0403,usbProductId:0x6010}]});}
+  catch(e){status(e.message);$('open').disabled=false;return}
+  try{
+    log.usb=port.getInfo();await port.open(settings);
+    reader=port.readable.getReader();writer=port.writable.getWriter();
+    await poll('ping',254);status('EVU ping passed · firmware ready');
+    $('run').disabled=$('close').disabled=$('save').disabled=false;
+  }catch(e){await fail(e)}
+};
+$('run').onclick=async()=>{
+  $('run').disabled=$('close').disabled=$('save').disabled=true;
+  try{
+    status('Starting the host and reading back raw samples.');
+    await poll('start',255);
+    await new Promise(resolve=>setTimeout(resolve,100));
+    for(let i=0;i<113;i++){
+      await poll('packet',i);
+      $('count').textContent=(i+1)+' / 113 checked';
+    }
+    log.finished=now();status('113 observations captured · save and run the independent checker');
+    $('save').disabled=$('close').disabled=false;
+  }catch(e){await fail(e)}
+};
+$('close').onclick=async()=>{await closePort();status('Port closed · '+log.records.length+' records');};
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));
+  a.download='EVU-'+now().replace(/\D/g,'')+'.json';a.click();$('file').textContent=a.download;
+  setTimeout(()=>URL.revokeObjectURL(a.href),12000);
+};
+</script></html>

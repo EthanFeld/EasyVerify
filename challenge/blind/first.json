@@ -1,0 +1,1373 @@
+{
+  "freeze": "e6abe648d8edd127b446b3f72a11e88cd9315461",
+  "spec": "9b38aa6dda1368bf34e1ecf51a85fac0f34421da864d6aac2850da5895745aa6",
+  "cases": "f941637bdd65709f356d1d203dbc006e662b78b914f2abbf93ad16b1e0efc3b9",
+  "oracle": "8a23d60b95c47fa1e56f4b3978a75af32eadd113adb4520f260b03c4b26cfc13",
+  "firmware": "1c2979c6495a7eea6338b0d7f109ed9ca70d8813c22ea7eb90305a75e58ac86f",
+  "summary": {
+    "tasks": 30,
+    "passed": 30,
+    "nominal": 120,
+    "heldOut": 90,
+    "rejected": 30,
+    "silentPeers": 4
+  },
+  "results": [
+    {
+      "id": "nec",
+      "hz": 100000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 70,
+          "packed": 30,
+          "rows": 0,
+          "ticks": 6819,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 70,
+          "packed": 14,
+          "rows": 0,
+          "ticks": 6819,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 70,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 6819,
+          "nominal": true
+        },
+        {
+          "x": 40,
+          "expanded": 70,
+          "packed": 26,
+          "rows": 0,
+          "ticks": 6819,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "sirc",
+      "hz": 100000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 27,
+          "packed": 13,
+          "rows": 0,
+          "ticks": 2041,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 27,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 1861,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 27,
+          "packed": 13,
+          "rows": 0,
+          "ticks": 2281,
+          "nominal": true
+        },
+        {
+          "x": 53,
+          "expanded": 27,
+          "packed": 15,
+          "rows": 0,
+          "ticks": 2101,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "jvc",
+      "hz": 100000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 38,
+          "packed": 22,
+          "rows": 0,
+          "ticks": 3975,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 38,
+          "packed": 14,
+          "rows": 0,
+          "ticks": 3555,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 38,
+          "packed": 16,
+          "rows": 0,
+          "ticks": 4395,
+          "nominal": true
+        },
+        {
+          "x": 95,
+          "expanded": 38,
+          "packed": 20,
+          "rows": 0,
+          "ticks": 4185,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "ev1527",
+      "hz": 100000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 76,
+          "packed": 23,
+          "rows": 0,
+          "ticks": 3841,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 76,
+          "packed": 23,
+          "rows": 0,
+          "ticks": 3841,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 76,
+          "packed": 23,
+          "rows": 0,
+          "ticks": 3841,
+          "nominal": true
+        },
+        {
+          "x": 91,
+          "expanded": 76,
+          "packed": 23,
+          "rows": 0,
+          "ticks": 3841,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "ppm",
+      "hz": 100000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 13,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 2001,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 13,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 2001,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 13,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 2001,
+          "nominal": true
+        },
+        {
+          "x": 53,
+          "expanded": 13,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 2001,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "oneshot125",
+      "hz": 8000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 9,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 3651,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 7,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 3001,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 9,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 4001,
+          "nominal": true
+        },
+        {
+          "x": 198,
+          "expanded": 9,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 3777,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "sk6812",
+      "hz": 60000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 107,
+          "packed": 16,
+          "rows": 0,
+          "ticks": 7201,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 107,
+          "packed": 16,
+          "rows": 0,
+          "ticks": 7201,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 107,
+          "packed": 16,
+          "rows": 0,
+          "ticks": 7201,
+          "nominal": true
+        },
+        {
+          "x": 224,
+          "expanded": 107,
+          "packed": 16,
+          "rows": 0,
+          "ticks": 7201,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "tm1637",
+      "hz": 1000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 24,
+          "packed": 14,
+          "rows": 0,
+          "ticks": 116,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 24,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 116,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 24,
+          "packed": 14,
+          "rows": 0,
+          "ticks": 116,
+          "nominal": true
+        },
+        {
+          "x": 11,
+          "expanded": 24,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 116,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "hc595",
+      "hz": 20000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 36,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 176,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 36,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 176,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 36,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 176,
+          "nominal": true
+        },
+        {
+          "x": 35,
+          "expanded": 36,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 176,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "max7219",
+      "hz": 20000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 35,
+          "packed": 9,
+          "rows": 0,
+          "ticks": 273,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 35,
+          "packed": 9,
+          "rows": 0,
+          "ticks": 273,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 35,
+          "packed": 9,
+          "rows": 0,
+          "ticks": 273,
+          "nominal": true
+        },
+        {
+          "x": 194,
+          "expanded": 35,
+          "packed": 9,
+          "rows": 0,
+          "ticks": 273,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "mcp4921",
+      "hz": 40000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 36,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 381,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 36,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 381,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 36,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 381,
+          "nominal": true
+        },
+        {
+          "x": 12,
+          "expanded": 36,
+          "packed": 12,
+          "rows": 0,
+          "ticks": 381,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "ad9833",
+      "hz": 20000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 34,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 331,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 34,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 331,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 34,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 331,
+          "nominal": true
+        },
+        {
+          "x": 133,
+          "expanded": 34,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 331,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "tlc5940",
+      "hz": 1000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 27,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 131,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 27,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 131,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 27,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 131,
+          "nominal": true
+        },
+        {
+          "x": 157,
+          "expanded": 27,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 131,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "p9813",
+      "hz": 12000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 66,
+          "packed": 26,
+          "rows": 0,
+          "ticks": 391,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 66,
+          "packed": 22,
+          "rows": 0,
+          "ticks": 391,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 66,
+          "packed": 26,
+          "rows": 0,
+          "ticks": 391,
+          "nominal": true
+        },
+        {
+          "x": 17,
+          "expanded": 66,
+          "packed": 22,
+          "rows": 0,
+          "ticks": 391,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "dualspi",
+      "hz": 20000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 10,
+          "packed": 8,
+          "rows": 0,
+          "ticks": 91,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 10,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 91,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 10,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 91,
+          "nominal": true
+        },
+        {
+          "x": 232,
+          "expanded": 10,
+          "packed": 8,
+          "rows": 0,
+          "ticks": 91,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "pcf8574",
+      "hz": 1000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 42,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 206,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 42,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 206,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 42,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 206,
+          "nominal": true
+        },
+        {
+          "x": 232,
+          "expanded": 42,
+          "packed": 18,
+          "rows": 0,
+          "ticks": 206,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "dac0832",
+      "hz": 1000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 6,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 11,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 6,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 11,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 6,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 11,
+          "nominal": true
+        },
+        {
+          "x": 74,
+          "expanded": 6,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 11,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "irda",
+      "hz": 18432000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 20,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 1601,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 20,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 1601,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 20,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 1601,
+          "nominal": true
+        },
+        {
+          "x": 75,
+          "expanded": 20,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 1601,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "arinc429",
+      "hz": 1000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 66,
+          "packed": 23,
+          "rows": 0,
+          "ticks": 361,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 66,
+          "packed": 15,
+          "rows": 0,
+          "ticks": 361,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 66,
+          "packed": 17,
+          "rows": 0,
+          "ticks": 361,
+          "nominal": true
+        },
+        {
+          "x": 45,
+          "expanded": 66,
+          "packed": 21,
+          "rows": 0,
+          "ticks": 361,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "hd44780",
+      "hz": 1000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 7,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 7,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 7,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 7,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 7,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 7,
+          "nominal": true
+        },
+        {
+          "x": 14,
+          "expanded": 7,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 7,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "uart9",
+      "hz": 60000000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 661,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 661,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 661,
+          "nominal": true
+        },
+        {
+          "x": 117,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 661,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "sdi12",
+      "hz": 120000,
+      "receive": false,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 1001,
+          "nominal": true,
+          "rejected": {
+            "at": 0,
+            "mask": 1
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 1001,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 1001,
+          "nominal": true
+        },
+        {
+          "x": 72,
+          "expanded": 11,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 1001,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "hc165",
+      "hz": 20000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 381,
+          "rx": 166,
+          "nominal": true,
+          "rejected": {
+            "at": 3,
+            "mask": 65536
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 381,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 381,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 97,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 381,
+          "rx": 97,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "nes",
+      "hz": 1000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 121,
+          "rx": 166,
+          "nominal": true,
+          "rejected": {
+            "at": 3,
+            "mask": 65536
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 121,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 121,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 172,
+          "expanded": 28,
+          "packed": 7,
+          "rows": 0,
+          "ticks": 121,
+          "rx": 172,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "mcp3008",
+      "hz": 10000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 44,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 351,
+          "rx": 166,
+          "nominal": true,
+          "rejected": {
+            "at": 5,
+            "mask": 262144
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 44,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 351,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 44,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 351,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 156,
+          "expanded": 44,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 351,
+          "rx": 156,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "ds1302",
+      "hz": 10000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 42,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 331,
+          "rx": 101,
+          "nominal": true,
+          "rejected": {
+            "at": 7,
+            "mask": 65536
+          }
+        },
+        {
+          "x": 0,
+          "expanded": 42,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 331,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 89,
+          "expanded": 42,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 331,
+          "rx": 154,
+          "nominal": true
+        },
+        {
+          "x": 56,
+          "expanded": 42,
+          "packed": 11,
+          "rows": 0,
+          "ticks": 331,
+          "rx": 28,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "dht11",
+      "hz": 1000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 34,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 828,
+          "rx": 166,
+          "nominal": true,
+          "rejected": {
+            "at": 3,
+            "mask": 65536
+          },
+          "silentPeerTicks": 512
+        },
+        {
+          "x": 0,
+          "expanded": 34,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 932,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 34,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 1174,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 243,
+          "expanded": 34,
+          "packed": 6,
+          "rows": 0,
+          "ticks": 997,
+          "rx": 243,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "psx",
+      "hz": 20000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 25,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 598,
+          "rx": 101,
+          "nominal": true,
+          "rejected": {
+            "at": 2,
+            "mask": 65536
+          },
+          "silentPeerTicks": 512
+        },
+        {
+          "x": 0,
+          "expanded": 25,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 912,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 25,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 784,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 198,
+          "expanded": 25,
+          "packed": 4,
+          "rows": 0,
+          "ticks": 675,
+          "rx": 99,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "ssi",
+      "hz": 20000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 26,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 410,
+          "rx": 166,
+          "nominal": true,
+          "rejected": {
+            "at": 3,
+            "mask": 65536
+          },
+          "silentPeerTicks": 512
+        },
+        {
+          "x": 0,
+          "expanded": 26,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 708,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 26,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 520,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 141,
+          "expanded": 26,
+          "packed": 5,
+          "rows": 0,
+          "ticks": 546,
+          "rx": 141,
+          "nominal": true
+        }
+      ]
+    },
+    {
+      "id": "i2cack",
+      "hz": 20000000,
+      "receive": true,
+      "passed": true,
+      "attempts": [
+        {
+          "x": 166,
+          "expanded": 31,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 530,
+          "rx": 166,
+          "nominal": true,
+          "rejected": {
+            "at": 3,
+            "mask": 65536
+          },
+          "silentPeerTicks": 512
+        },
+        {
+          "x": 0,
+          "expanded": 31,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 848,
+          "rx": 0,
+          "nominal": true
+        },
+        {
+          "x": 255,
+          "expanded": 31,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 758,
+          "rx": 255,
+          "nominal": true
+        },
+        {
+          "x": 56,
+          "expanded": 31,
+          "packed": 10,
+          "rows": 0,
+          "ticks": 688,
+          "rx": 56,
+          "nominal": true
+        }
+      ]
+    }
+  ]
+}

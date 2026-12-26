@@ -1,0 +1,69 @@
+{
+  "board": "Sipeed Tang Nano 20K",
+  "device": "GW2AR-LV18QN88C8/I7 revision C",
+  "tool": "Gowin V1.9.11.03 Education (81398)",
+  "top": "tang_blind",
+  "build": "EVB01",
+  "chipSourceCommit": "ed42b343657e807aee745c7daf85e420a8dc3ba0",
+  "bitstream": {
+    "file": "impl/pnr/easyverify.fs",
+    "sha256": "5dcc40d0982e60726a88c58d9691a3608041f7d2704bd9cfe0326904744b8d27",
+    "binarySha256": "cb30fd7e7c608fc0eb034d56d216acd97a88a94b1f6f52fcdc502cf074278e3c"
+  },
+  "inputsSha256": {
+    "bench.sv": "4f666d190efa42a5d6938b17951cd151e18a943c4b5d577fd9e612617664ea92",
+    "board.cst": "3860d72f3100925b0436c4ffcea56bb1366451c300ab21d15436c062c3f00acb",
+    "board.sv": "83dbd9fa9e7a76abf1dc6b17937ea545d8b92ddc7d75fc49eda141bba01860c9",
+    "build.tcl": "38b9864b061464cb33065ae6b3290c77af9f3aa7eca576ed7365fe2dd044cd37",
+    "clock.sdc": "5eec2d2fe7e25c0ae078610f1e1cf13bbd3caa69040a169d57e9975e06b8728e",
+    "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "pll.v": "264bddd7fda7bcafe77d16680984760c811e8ae8c78841183c5fb85a8305dea9",
+    "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
+  },
+  "implementation": {
+    "logic": 1599,
+    "registers": 510,
+    "bsram": 4,
+    "clockMHz": 60,
+    "estimatedFmaxMHz": 93.072,
+    "setupSlackNs": 5.922,
+    "holdSlackNs": 0.319,
+    "clockWarning": "PR1014 generic routing on clk27_d"
+  },
+  "programming": {
+    "programmer": "Gowin Programmer V1.9.11.03 Education (2536) GUI",
+    "operation": "SRAM Program",
+    "cable": "USB Debugger A",
+    "cableIndex": 4,
+    "channel": 0,
+    "location": 8977,
+    "jtagMHz": 2.5,
+    "device": "GW2AR-18C",
+    "idCode": "0x0000081B",
+    "userCode": "0x000013C1",
+    "status": "0x00006020",
+    "result": "Finished.",
+    "durationSeconds": 5.41,
+    "exitCode": null,
+    "source": "GUI result transcribed from the programmer after one-device scan. No GUI exit code."
+  },
+  "capture": {
+    "vectorsSha256": "3ba4ba42c8fb41f3d1c83db6bcee8d541ee5dfbe2933b89f09216c3578237160",
+    "file": "EVB-20261226204909898.json",
+    "sha256": "bbd37a38f1bb33d98cbf1e79df4138ec84b85a5e0ab772613d823ac28c1eae89",
+    "port": "COM6",
+    "interface": "USB Debugger B",
+    "baud": 115200,
+    "transport": "Chrome Web Serial",
+    "ping": 1,
+    "summary": {
+      "tasks": 30,
+      "nominal": 120,
+      "heldOut": 90,
+      "mutants": 30,
+      "timeouts": 4,
+      "ticks": 198711,
+      "events": 3806
+    }
+  }
+}

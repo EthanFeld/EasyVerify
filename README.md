@@ -21,6 +21,21 @@ physical UART test on the Tang Nano 20K.
 
 ## What can change after layout?
 
+**[One FPGA image, 30 new wire tasks](challenge/blind).** A second AI
+agent programmed the chip from written contracts without seeing the pin
+judge. All 30 passed the first evaluation. Over UART we loaded the same
+programs into [one Tang Nano instance](fpga/tang20k/blind). All 120
+nominal runs matched, and the judge caught every one of 30 deliberately
+damaged images. Four missing peers timed out. This is an internal
+60 MHz replay of digital pin behavior. [Inspect a captured failure](demo/blind).
+
+**[From a USB token to configuration 1](fpga/tang20k/usb).** On the board,
+two copies of the chip did the line coding. The FPGA supplied an endpoint
+controller and a scripted host. All 113 observations matched RTL, including
+an address retry after a lost ACK. The USB lines stayed inside the FPGA.
+The [external pad build](fpga/tang20k/usb/external) is ready for a separate
+bench test.
+
 **[Four senders, one wire](demo/grants).** Try input FF in the offline
 hardware replay. Three senders see a false permission bit at the ordinary
 sample time, yet only the fourth transmits. Six extra firmware words let
@@ -29,6 +44,7 @@ The [Tang Nano 20K](fpga/tang20k/grant) passed all 256 cases.
 
 | Experiment | Result |
 |---|---|
+| [Who wins slot 64?](demo/fairness) | Step through a 64-client arbitration tree, then freeze priority to reproduce starvation. |
 | [Share the link fairly](cluster/route) | A 64-client proof bounds waiting to 64 accepted slots. Weighted reservations let sensors ask for different intervals. A 128-slot RTL test awarded 120 grants. Fixed slots would have served 64 of the same requests. |
 | [Send a byte to the FPGA](fpga/tang20k/cluster) | Two EasyVerify programs handle an external UART. Fourteen more instances process eight rotations of each input. The Tang Nano 20K passed all 2,048 decisions, rejected a late group and recovered. |
 | [Change USB packets without reloading](protocols/usb/live) | A 62-word program encodes data and inserts stuff bits at runtime. A 58-word listener decodes the wire. Across three feeder rates the RTL passed 2,410 transmissions and rejected nine injected errors. The host supplies CRC. |
@@ -45,6 +61,10 @@ Use Node 22 and Icarus Verilog with VVP on PATH. No npm packages are needed.
 
 ```sh
 node demo/proof/build.js --check
+node fpga/tang20k/blind/check.js
+node fpga/tang20k/usb/check.js
+node challenge/blind/run.js
+node demo/fairness/check.js
 node challenge/run.js --emit
 node protocols/bridge/test.js
 node protocols/usb/test.js

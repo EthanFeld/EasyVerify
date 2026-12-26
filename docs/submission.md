@@ -9,6 +9,11 @@ an [SPI target](../protocols/target). After routing, we chose twelve more
 [operations](../challenge) by a published draw. All twelve passed their
 pin tests with the hardware and compiler frozen.
 
+We then gave [30 more wire tasks](../challenge/blind) to an AI agent
+and asked it to work from the contracts without reading the tests.
+A single Tang Nano 20K image ran all 30 by accepting new firmware
+through UART. [Compare its captured pins with a damaged program](../demo/blind).
+
 [Watch the three-minute demonstration](../demo/showcase). At 1:46 a
 program decides when to insert an extra bit in a USB packet. At 2:30
 the player replays 256 requests sent over a physical UART.
@@ -103,6 +108,25 @@ single transactions, a line code and device emulations. The pool was
 chosen by the project and the pass rate applies only to those tests.
 [Draw, source, limits and reproduction](../challenge)
 
+### Can a second author do it?
+
+For the next round one agent wrote the timing contracts and a separate
+pin judge. A second wrote firmware against those contracts. Three input
+cases per task were held back from the author. Both agents used the same
+workspace. The separation was procedural. The tasks cover named
+operations, including some fragments that share a transport.
+
+The first hand-in passed 120 of 120 cases. Twenty expanded images
+exceeded the store. The largest resulting program was 30 words.
+We uploaded each program, input byte and peer schedule to an FPGA.
+The board sent back only observations. Its [3,806 timestamped pin
+records](../fpga/tang20k/blind) cover the normal runs, 30 mutations
+and four timeouts. Both the contract judge and a byte comparison
+against RTL agreed. The FPGA clock stayed at 60 MHz, so the experiment
+checks relative timing in clocks. The simulated peers live on the board.
+
+### How far do the stretch protocols go?
+
 The 10 Mbit/s test generates 256 Manchester bits of a frame prefix from
 host-encoded half bits. The two fixed USB exchanges recognize particular packets
 and compute CRCs and stuffing when building firmware. They do not implement
@@ -134,6 +158,15 @@ for arbitrary synchronized input bits. The host supplies PID and CRC.
 The transmitter and listener share a clock in this digital experiment.
 USB electrical compliance and enumeration remain outside its scope.
 
+In a [separate FPGA experiment](../fpga/tang20k/usb) the same two codec
+programs talk to a scripted host. FPGA logic supplies the endpoint,
+including CRCs, descriptors and address handling. The host first withholds
+its ACK for SET_ADDRESS. The device repeats its response at the old address,
+then changes to address 37 after the second attempt. The host reads the
+product string, selects configuration 1 and exercises four vendor reads.
+All 54 replies and 59 silent intervals matched RTL. This demonstrates
+the digital sequence inside one FPGA. A physical USB host remains untested.
+
 ## An optional experiment with multiple copies of the ASIC
 
 ### When exactly one node should transmit
@@ -159,6 +192,8 @@ For equal rotation, the [64-client proof](../cluster/route/formal)
 shows a persistent requester wins within 64 accepted slots. Freezing
 the priority can preserve exclusivity while starving another sender.
 The deadline counts slots and assumes a working priority source.
+[Advance one slot](../demo/fairness) to see the tight case and the
+counterexample side by side.
 
 ### When every node needs the same answer
 
@@ -226,6 +261,10 @@ Use Node.js 22, Icarus Verilog and VVP on PATH. No npm install is needed.
 
 ```sh
 node demo/proof/build.js --check
+node challenge/blind/run.js
+node fpga/tang20k/blind/check.js
+node fpga/tang20k/usb/check.js
+node demo/fairness/check.js
 node test/release.js
 node protocols/target/test.js
 node protocols/i2c/test.js --rtl

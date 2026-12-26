@@ -17,6 +17,9 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 | Test | Coverage and scope |
 |---|---|
 | [Twelve selected tasks](../challenge) | 216,135 nominal execution clocks, 12 visible mutants, one more masked by the nominal reset and three bad peers |
+| [Second firmware author](../challenge/blind) | 30 scoped tasks, 90 held-out examples and 30 public examples. Two AI agents shared a workspace under instructions to keep the test code separate. |
+| [UART-loaded programs](../fpga/tang20k/blind) | 154 physical runs at 60 MHz, including one damaged image per task and four timeout probes. The pin judge reads the recorded waveform. Peer signals are internal. |
+| [USB control transfers](../fpga/tang20k/usb) | 113 host packets and 54 replies observed inside one FPGA. The FPGA provides the control endpoint. The external pin version has passed simulation and routing only. |
 | [UART bridge](../protocols/bridge) | 262,144 interpreter combinations and a separate dual-lane 1,024-frame RTL test |
 | [USB](../protocols/usb) | Two fixed low-speed transactions, ten good exchanges across five clock ratios, 408 negative trials |
 | [Streaming USB](../protocols/usb/live) | The extended RTL suite checked 2,410 transmissions and nine injected receiver errors. Induction checks the preloaded serializer core with arbitrary synchronized input bits. CRC comes from the host. |
@@ -110,7 +113,8 @@ The [cocotb 2.1 wrapper test](../test/test.py) exercises the loader, WAIT deadli
 For the streaming USB experiment, AI agents implemented the firmware
 generators, wire checkers and serializer proof. They also built the FPGA
 fixture, capture page, independent replay and video. The board results
-are measured. The USB streaming traces are simulated.
+are measured. The original streaming sweep is simulated. The later
+control-transfer capture measures the digital USB pair on the FPGA.
 
 For the optional multi-chip experiments, AI agents implemented the
 program generator, binary checker, external controllers, formal harnesses

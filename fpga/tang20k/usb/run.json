@@ -1,0 +1,71 @@
+{
+  "board": "Sipeed Tang Nano 20K",
+  "device": "GW2AR-LV18QN88C8/I7 revision C",
+  "tool": "Gowin V1.9.11.03 Education (81398)",
+  "top": "tang_usb",
+  "build": "evu01",
+  "chipSourceCommit": "ed42b343657e807aee745c7daf85e420a8dc3ba0",
+  "bitstream": {
+    "file": "impl/pnr/usb.fs",
+    "sha256": "6e1a4d190fc76757ddd65c7568aa6c867ad0ed7a68f45e15fff55cc061d3964d",
+    "binarySha256": "fee8aef67d68633da85280d8cbca3a44fbaba7f8b30ac7b9e35227b368e019da"
+  },
+  "inputsSha256": {
+    "bench.sv": "2188c28bc4c93066820c57f945a5c8e592f08035f2b743ff7324f2376c68144b",
+    "board.cst": "3860d72f3100925b0436c4ffcea56bb1366451c300ab21d15436c062c3f00acb",
+    "board.sv": "93cf6ee3199b112fe7f0049556d18daf2e583e01d1f0d27488dd93a327ed6ecd",
+    "build.tcl": "99212b32c1802d247180dc2996f550498398d98487c1cb5fffd4c568ff77c757",
+    "clock.sdc": "5eec2d2fe7e25c0ae078610f1e1cf13bbd3caa69040a169d57e9975e06b8728e",
+    "codecs.vh": "304f0a06f03d3539544c48278436899ab75eeff5f3fc9ceda2237cdcf17b89f1",
+    "control.sv": "7d8aded2e278416734db08856af46e58c93845b471548689e8bd3f11c293bfde",
+    "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "host.vh": "eb5def6664e1748a89b42e9527c018d4de3f34eb53aaaa646a7b73e373604c90",
+    "link.sv": "6c40965dd8ca8985e4ac3eb6304bfc828bfb5d6de0621a7188f218712eedcafe",
+    "pll.v": "264bddd7fda7bcafe77d16680984760c811e8ae8c78841183c5fb85a8305dea9",
+    "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
+  },
+  "implementation": {
+    "logic": 2051,
+    "registers": 1349,
+    "bsram": 10,
+    "clockMHz": 60,
+    "estimatedFmaxMHz": 85.915,
+    "setupSlackNs": 5.027,
+    "holdSlackNs": 0.213,
+    "clockWarning": "PR1014 generic routing on clk27_d"
+  },
+  "programming": {
+    "programmer": "Gowin Programmer V1.9.11.03 Education (2536) GUI",
+    "operation": "SRAM Program",
+    "cable": "USB Debugger A",
+    "cableIndex": 4,
+    "channel": 0,
+    "location": 8977,
+    "jtagMHz": 2.5,
+    "device": "GW2AR-18C",
+    "idCode": "0x0000081B",
+    "userCode": "0x00007C5B",
+    "status": "0x00006020",
+    "result": "Finished.",
+    "durationSeconds": 5.48,
+    "exitCode": null,
+    "source": "GUI result transcribed from the programmer after one-device scan. No GUI exit code."
+  },
+  "capture": {
+    "file": "EVU-20261226204241851.json",
+    "sha256": "105e16e847b96317caf7c4792d4cb39b3a965493f1f6ccf11526a782bc0732a2",
+    "port": "COM6",
+    "interface": "USB Debugger B",
+    "baud": 115200,
+    "transport": "Chrome Web Serial",
+    "ping": 1,
+    "summary": {
+      "packets": 113,
+      "replies": 54,
+      "silent": 59,
+      "cells": 2121,
+      "minAfterJ": 66,
+      "maxAfterJ": 77
+    }
+  }
+}

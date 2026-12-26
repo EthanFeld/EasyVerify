@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One bit apart · EasyVerify</title>
+<style>
+*{box-sizing:border-box}
+:root{--a:#72efd3;--b:#ffac74;--peer:#a7befa;--line:#284056;--dim:#afc1d1;--mono:ui-monospace,Consolas,monospace;color-scheme:dark}
+body{background:#0b1623;color:#f0f5f9;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1000px,94%);margin:auto;padding:26px 0}
+header,.row,.group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font-weight:650}
+small,output,.label,.readout{font:14px/1.4 var(--mono)}
+small,p,details{color:var(--dim)}
+h1{font-size:clamp(38px,6vw,56px);margin:18px 0 0;letter-spacing:-.06em;line-height:1.12}
+h1 span,.a{color:var(--a)}.b{color:var(--b)}.s{color:var(--peer)}
+p{margin:6px 0 18px}
+button,select{background:#1d3348;border:1px solid #38546c;border-radius:8px;color:inherit;font:bold 14px system-ui;padding:9px 13px;min-height:40px;cursor:pointer}
+button:hover,select:hover{background:#2d465e}
+:focus-visible{outline:3px solid #ffdc75;outline-offset:2px}
+select{font:600 16px var(--mono);min-width:190px}
+section{background:#122234;border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:18px}
+#finding{font-size:18px;font-weight:620;margin-bottom:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cards div{padding:10px 14px;border-radius:9px;background:#0b1927}
+.cards b{display:block;font-size:14px}
+.readout{margin-top:4px;display:block}
+#scope{margin:16px 0 12px}
+#labels{display:flex;flex-direction:column;width:77px}
+.label{height:34px;display:flex;align-items:center;justify-content:space-between;padding-right:10px}
+.chart{display:flex;align-items:stretch}
+#graph{width:100%;display:block;cursor:crosshair;background:#091524}
+.field{flex:1;min-width:0}
+#axis{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--dim);margin-top:5px}
+#axis span:first-child:before{content:'t ';}
+#slide{display:block;accent-color:var(--a);width:100%;margin:13px 0 4px}
+#jump{color:var(--a);border-color:#3b8b82}
+#cursor{font-weight:650}
+.note{font-size:14px;margin:11px 0 0}
+details{font-size:14px;margin-top:12px}
+summary{cursor:pointer;color:white;font-size:16px;font-weight:600}
+#contract{overflow-wrap:anywhere}
+@media(max-width:650px){
+main{padding-top:15px}section{padding:12px}.cards{gap:6px}.cards div{padding:9px}.readout,small{font-size:12px}
+#labels{width:65px}.label{font-size:12px}.group{gap:5px}button{padding:8px 10px}select{min-width:154px}
+#finding{font-size:16px}#axis{font-size:11px}.row{gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>EasyVerify <span class="a">/ EVB</span></span><small>Tang Nano 20K · Hardware capture</small></header>
+<h1>One bit <span>apart.</span></h1>
+<p>Change one firmware bit and compare the board’s replies. Explore 30 protocol examples captured at a common 60 MHz inside the FPGA, with no external peripherals.</p>
+<div class="row">
+<div class="group"><button id="prev" aria-label="Previous task">←</button>
+<select id="task" aria-label="Protocol"></select><button id="next" aria-label="Next task">→</button></div>
+<small id="edit"></small>
+</div>
+<section>
+<div id="finding" role="status"></div>
+<div class="cards">
+<div><b class="a" id="left"></b><span class="readout" id="na"></span></div>
+<div><b class="b" id="right"></b><span class="readout" id="nb"></span></div>
+</div>
+<div id="scope">
+<div class="chart">
+<div id="labels"></div>
+<div class="field">
+<svg id="graph" preserveAspectRatio="none" role="img" aria-label="Tick-aligned pin drives and cursor"></svg>
+<div id="axis"></div>
+<input type="range" min="0" id="slide" aria-label="Inspected clock tick">
+</div>
+</div>
+</div>
+<div class="row">
+<div class="group"><button id="back" aria-label="Previous tick">−1</button><output id="cursor"></output><button id="ahead" aria-label="Next tick">+1</button></div>
+<div class="group"><button id="jump">First change</button><button id="zoom">Zoom in</button><button id="full">Fit all</button></div>
+</div>
+<p class="note">Read pin states at the white cursor. <b>1</b> drives high, <b>0</b> drives low, dashed <b>Z</b> releases the pin and <b>–</b> means the trace ended. Tap the plot or use the arrow keys on the slider.</p>
+<p class="note s" id="peer"></p>
+</section>
+<details open><summary>Protocol contract</summary><p id="contract"></p></details>
+<details><summary>What did the board measure?</summary>
+<p>The FPGA recorded pin output enables and driven values on each change, total clocks including HALT, the final receive register and the engine fault flag. A and B share the same programmed stimulus. A wrong result can finish with the fault flag clear.</p>
+<p>Tick 0 is the first execution cycle. Each horizontal interval lasts one or more ticks at the same 60 MHz internal clock. The protocol contract’s nominal frequency is separate. For receive cases, the peer lines show the programmed inputs before synchronization. The receive byte records samples in arrival order, first bit at bit 7.</p>
+<p>The recording contains 120 nominal cases, 30 altered programs and four missing-peer probes, plus a ping. This view pairs the first nominal example per task with its altered program. Case numbers refer to the original recording.</p>
+<small>EVB-20261226204909898.json</small>
+</details>
+</main>
+<script>
+const pairs=[{"id":"nec","hz":100000,"contract":"NEC envelope. P0 mark high 900 then low 450. 0x00,0xff,x,~x LSB first. Each bit high 56 then low 56 for 0 or 169 for 1. High 56, low 20.","receive":false,"example":166,"a":{"id":0,"rx":0,"fault":0,"ticks":6819,"edges":[[0,17],[900,16],[1350,17],[1406,16],[1462,17],[1518,16],[1574,17],[1630,16],[1686,17],[1742,16],[1798,17],[1854,16],[1910,17],[1966,16],[2022,17],[2078,16],[2134,17],[2190,16],[2246,17],[2302,16],[2471,17],[2527,16],[2696,17],[2752,16],[2921,17],[2977,16],[3146,17],[3202,16],[3371,17],[3427,16],[3596,17],[3652,16],[3821,17],[3877,16],[4046,17],[4102,16],[4158,17],[4214,16],[4383,17],[4439,16],[4608,17],[4664,16],[4720,17],[4776,16],[4832,17],[4888,16],[5057,17],[5113,16],[5169,17],[5225,16],[5394,17],[5450,16],[5619,17],[5675,16],[5731,17],[5787,16],[5843,17],[5899,16],[6068,17],[6124,16],[6293,17],[6349,16],[6405,17],[6461,16],[6630,17],[6686,16],[6742,17],[6798,16]]},"b":{"id":120,"rx":0,"fault":0,"ticks":6818,"edges":[[0,17],[899,16],[1349,17],[1405,16],[1461,17],[1517,16],[1573,17],[1629,16],[1685,17],[1741,16],[1797,17],[1853,16],[1909,17],[1965,16],[2021,17],[2077,16],[2133,17],[2189,16],[2245,17],[2301,16],[2470,17],[2526,16],[2695,17],[2751,16],[2920,17],[2976,16],[3145,17],[3201,16],[3370,17],[3426,16],[3595,17],[3651,16],[3820,17],[3876,16],[4045,17],[4101,16],[4157,17],[4213,16],[4382,17],[4438,16],[4607,17],[4663,16],[4719,17],[4775,16],[4831,17],[4887,16],[5056,17],[5112,16],[5168,17],[5224,16],[5393,17],[5449,16],[5618,17],[5674,16],[5730,17],[5786,16],[5842,17],[5898,16],[6067,17],[6123,16],[6292,17],[6348,16],[6404,17],[6460,16],[6629,17],[6685,16],[6741,17],[6797,16]]},"diff":899,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"sirc","hz":100000,"contract":"Sony SIRC-12 envelope. P0 high 240 low 60. Low 7 bits of x then 5-bit address 0x12, both LSB first. Each bit high 60 for 0 or 120 for 1 then low 60.","receive":false,"example":166,"a":{"id":4,"rx":0,"fault":0,"ticks":2041,"edges":[[0,17],[240,16],[300,17],[360,16],[420,17],[540,16],[600,17],[720,16],[780,17],[840,16],[900,17],[960,16],[1020,17],[1140,16],[1200,17],[1260,16],[1320,17],[1380,16],[1440,17],[1560,16],[1620,17],[1680,16],[1740,17],[1800,16],[1860,17],[1980,16]]},"b":{"id":121,"rx":0,"fault":0,"ticks":2040,"edges":[[0,17],[239,16],[299,17],[359,16],[419,17],[539,16],[599,17],[719,16],[779,17],[839,16],[899,17],[959,16],[1019,17],[1139,16],[1199,17],[1259,16],[1319,17],[1379,16],[1439,17],[1559,16],[1619,17],[1679,16],[1739,17],[1799,16],[1859,17],[1979,16]]},"diff":239,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"jvc","hz":100000,"contract":"JVC infrared envelope. P0 high 840 low 420. Address 0x37 then x LSB first. Each bit high 53 then low 53 for 0 or 158 for 1. High 53 low 20.","receive":false,"example":166,"a":{"id":8,"rx":0,"fault":0,"ticks":3975,"edges":[[0,17],[840,16],[1260,17],[1313,16],[1471,17],[1524,16],[1682,17],[1735,16],[1893,17],[1946,16],[1999,17],[2052,16],[2210,17],[2263,16],[2421,17],[2474,16],[2527,17],[2580,16],[2633,17],[2686,16],[2739,17],[2792,16],[2950,17],[3003,16],[3161,17],[3214,16],[3267,17],[3320,16],[3373,17],[3426,16],[3584,17],[3637,16],[3690,17],[3743,16],[3901,17],[3954,16]]},"b":{"id":122,"rx":0,"fault":0,"ticks":3974,"edges":[[0,17],[839,16],[1259,17],[1312,16],[1470,17],[1523,16],[1681,17],[1734,16],[1892,17],[1945,16],[1998,17],[2051,16],[2209,17],[2262,16],[2420,17],[2473,16],[2526,17],[2579,16],[2632,17],[2685,16],[2738,17],[2791,16],[2949,17],[3002,16],[3160,17],[3213,16],[3266,17],[3319,16],[3372,17],[3425,16],[3583,17],[3636,16],[3689,17],[3742,16],[3900,17],[3953,16]]},"diff":839,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"ev1527","hz":100000,"contract":"EV1527 OOK envelope. P0 high 30 low 930. 24 bits 0x4b31 then x. Zero high 30 low 90, one high 90 low 30.","receive":false,"example":166,"a":{"id":12,"rx":0,"fault":0,"ticks":3841,"edges":[[0,17],[30,16],[960,17],[990,16],[1080,17],[1170,16],[1200,17],[1230,16],[1320,17],[1350,16],[1440,17],[1530,16],[1560,17],[1590,16],[1680,17],[1770,16],[1800,17],[1890,16],[1920,17],[1950,16],[2040,17],[2070,16],[2160,17],[2250,16],[2280,17],[2370,16],[2400,17],[2430,16],[2520,17],[2550,16],[2640,17],[2670,16],[2760,17],[2850,16],[2880,17],[2970,16],[3000,17],[3030,16],[3120,17],[3210,16],[3240,17],[3270,16],[3360,17],[3390,16],[3480,17],[3570,16],[3600,17],[3690,16],[3720,17],[3750,16]]},"b":{"id":123,"rx":0,"fault":0,"ticks":3840,"edges":[[0,17],[29,16],[959,17],[989,16],[1079,17],[1169,16],[1199,17],[1229,16],[1319,17],[1349,16],[1439,17],[1529,16],[1559,17],[1589,16],[1679,17],[1769,16],[1799,17],[1889,16],[1919,17],[1949,16],[2039,17],[2069,16],[2159,17],[2249,16],[2279,17],[2369,16],[2399,17],[2429,16],[2519,17],[2549,16],[2639,17],[2669,16],[2759,17],[2849,16],[2879,17],[2969,16],[2999,17],[3029,16],[3119,17],[3209,16],[3239,17],[3269,16],[3359,17],[3389,16],[3479,17],[3569,16],[3599,17],[3689,16],[3719,17],[3749,16]]},"diff":29,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"ppm","hz":100000,"contract":"RC combined PPM. Four channels with start-to-start spacings 100,150,100+(x%101),200. Each P0 pulse high 30. Fifth pulse starts sync interval, end low at tick 2000.","receive":false,"example":166,"a":{"id":16,"rx":0,"fault":0,"ticks":2001,"edges":[[0,17],[30,16],[100,17],[130,16],[250,17],[280,16],[415,17],[445,16],[615,17],[645,16]]},"b":{"id":124,"rx":0,"fault":0,"ticks":2000,"edges":[[0,17],[29,16],[99,17],[129,16],[249,17],[279,16],[414,17],[444,16],[614,17],[644,16]]},"diff":29,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"oneshot125","hz":8000000,"contract":"OneShot125 motor control pulse. P0 high 1000+floor(1000*x/255) then low 2000.","receive":false,"example":166,"a":{"id":20,"rx":0,"fault":0,"ticks":3651,"edges":[[0,17],[1650,16]]},"b":{"id":125,"rx":0,"fault":0,"ticks":3648,"edges":[[0,17],[1647,16]]},"diff":1647,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"sk6812","hz":60000000,"contract":"SK6812 RGBW pixel. P0 32 bits 0x0011,x,0x00. Each bit 75 ticks high first 18 for 0 or 36 for 1. End 4800 low.","receive":false,"example":166,"a":{"id":24,"rx":0,"fault":0,"ticks":7201,"edges":[[0,17],[18,16],[75,17],[93,16],[150,17],[168,16],[225,17],[243,16],[300,17],[318,16],[375,17],[393,16],[450,17],[468,16],[525,17],[543,16],[600,17],[618,16],[675,17],[693,16],[750,17],[768,16],[825,17],[861,16],[900,17],[918,16],[975,17],[993,16],[1050,17],[1068,16],[1125,17],[1161,16],[1200,17],[1236,16],[1275,17],[1293,16],[1350,17],[1386,16],[1425,17],[1443,16],[1500,17],[1518,16],[1575,17],[1611,16],[1650,17],[1686,16],[1725,17],[1743,16],[1800,17],[1818,16],[1875,17],[1893,16],[1950,17],[1968,16],[2025,17],[2043,16],[2100,17],[2118,16],[2175,17],[2193,16],[2250,17],[2268,16],[2325,17],[2343,16]]},"b":{"id":126,"rx":0,"fault":0,"ticks":7190,"edges":[[0,17],[17,16],[74,17],[91,16],[148,17],[165,16],[222,17],[239,16],[296,17],[313,16],[370,17],[387,16],[444,17],[461,16],[518,17],[535,16],[592,17],[609,16],[666,17],[683,16],[740,17],[757,16],[814,17],[850,16],[889,17],[907,16],[964,17],[982,16],[1039,17],[1057,16],[1114,17],[1150,16],[1189,17],[1225,16],[1264,17],[1282,16],[1339,17],[1375,16],[1414,17],[1432,16],[1489,17],[1507,16],[1564,17],[1600,16],[1639,17],[1675,16],[1714,17],[1732,16],[1789,17],[1807,16],[1864,17],[1882,16],[1939,17],[1957,16],[2014,17],[2032,16],[2089,17],[2107,16],[2164,17],[2182,16],[2239,17],[2257,16],[2314,17],[2332,16]]},"diff":17,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"tm1637","hz":1000000,"contract":"TM1637 one display data command 0x40|(x&4). Open drain P0 data and P1 clock, 1 = release. Start 11,10 (clock,data). Eight LSB-first C(5) cells, ACK slot C(5) data released. Stop 00,10,11. Each start/stop state lasts 5. Peer supplies ACK, no read required.","receive":false,"example":166,"a":{"id":28,"rx":0,"fault":0,"ticks":116,"edges":[[0,0],[5,16],[10,48],[15,16],[20,48],[25,16],[30,32],[35,0],[40,48],[45,16],[50,48],[55,16],[60,48],[65,16],[70,32],[75,0],[80,48],[85,16],[90,32],[95,0],[100,48],[105,16],[110,0]]},"b":{"id":127,"rx":0,"fault":0,"ticks":117,"edges":[[0,0],[6,16],[11,48],[16,16],[21,48],[26,16],[31,32],[36,0],[41,48],[46,16],[51,48],[56,16],[61,48],[66,16],[71,32],[76,0],[81,48],[86,16],[91,32],[96,0],[101,48],[106,16],[111,0]]},"diff":5,"reason":"P0 0 → Z","word":0,"bit":0,"peer":null},{"id":"hc595","hz":20000000,"contract":"74HC595 cascade. 16 bits 0x96,x via C(5), P2 latch low. Then all low 5, latch high 5, all low 5.","receive":false,"example":166,"a":{"id":32,"rx":0,"fault":0,"ticks":176,"edges":[[0,113],[5,115],[10,112],[15,114],[20,112],[25,114],[30,113],[35,115],[40,112],[45,114],[50,113],[55,115],[60,113],[65,115],[70,112],[75,114],[80,113],[85,115],[90,112],[95,114],[100,113],[105,115],[110,112],[115,114],[120,112],[125,114],[130,113],[135,115],[140,113],[145,115],[150,112],[155,114],[160,112],[165,116],[170,112]]},"b":{"id":128,"rx":0,"fault":0,"ticks":177,"edges":[[0,113],[6,115],[11,112],[16,114],[21,112],[26,114],[31,113],[36,115],[41,112],[46,114],[51,113],[56,115],[61,113],[66,115],[71,112],[76,114],[81,113],[86,115],[91,112],[96,114],[101,113],[106,115],[111,112],[116,114],[121,112],[126,114],[131,113],[136,115],[141,113],[146,115],[151,112],[156,114],[161,112],[166,116],[171,112]]},"diff":5,"reason":"P1 1 → 0","word":0,"bit":0,"peer":null},{"id":"max7219","hz":20000000,"contract":"MAX7219 write digit register 3. C(8) bytes 0x03,x. P2 LOAD low during send. Then P0=P1=0, P2 low 8 then high 8.","receive":false,"example":166,"a":{"id":36,"rx":0,"fault":0,"ticks":273,"edges":[[0,112],[8,114],[16,112],[24,114],[32,112],[40,114],[48,112],[56,114],[64,112],[72,114],[80,112],[88,114],[96,113],[104,115],[112,113],[120,115],[128,113],[136,115],[144,112],[152,114],[160,113],[168,115],[176,112],[184,114],[192,112],[200,114],[208,113],[216,115],[224,113],[232,115],[240,112],[248,114],[256,112],[264,116]]},"b":{"id":129,"rx":0,"fault":0,"ticks":267,"edges":[[0,112],[7,114],[15,112],[22,114],[30,112],[37,114],[45,112],[52,114],[60,112],[67,114],[75,112],[82,114],[90,113],[98,115],[106,113],[114,115],[122,113],[130,115],[138,112],[146,114],[154,113],[162,115],[170,112],[178,114],[186,112],[194,114],[202,113],[210,115],[218,113],[226,115],[234,112],[242,114],[250,112],[258,116]]},"diff":7,"reason":"P1 0 → 1","word":0,"bit":0,"peer":null},{"id":"mcp4921","hz":40000000,"contract":"MCP4921 DAC. C(10), command 0x3000|(x<<4), CS low, P3 LDAC high. Then P0=P1=0, CS high. LDAC high 20, low 20, high 20.","receive":false,"example":166,"a":{"id":40,"rx":0,"fault":0,"ticks":381,"edges":[[0,248],[10,250],[20,248],[30,250],[40,249],[50,251],[60,249],[70,251],[80,249],[90,251],[100,248],[110,250],[120,249],[130,251],[140,248],[150,250],[160,248],[170,250],[180,249],[190,251],[200,249],[210,251],[220,248],[230,250],[240,248],[250,250],[260,248],[270,250],[280,248],[290,250],[300,248],[310,250],[320,252],[340,244],[360,252]]},"b":{"id":130,"rx":0,"fault":0,"ticks":379,"edges":[[0,248],[9,250],[19,248],[28,250],[38,249],[48,251],[58,249],[68,251],[78,249],[88,251],[98,248],[108,250],[118,249],[128,251],[138,248],[148,250],[158,248],[168,250],[178,249],[188,251],[198,249],[208,251],[218,248],[228,250],[238,248],[248,250],[258,248],[268,250],[278,248],[288,250],[298,248],[308,250],[318,252],[338,244],[358,252]]},"diff":9,"reason":"P1 0 → 1","word":0,"bit":0,"peer":null},{"id":"ad9833","hz":20000000,"contract":"AD9833 DDS phase zero register write 0xc000|(x<<4). P2 FSYNC low. Data P0, clock P1 HIGH 10 then LOW 10 per bit. End P0 low P1 high P2 high for 10.","receive":false,"example":166,"a":{"id":44,"rx":0,"fault":0,"ticks":331,"edges":[[0,115],[10,113],[20,115],[30,113],[40,114],[50,112],[60,114],[70,112],[80,115],[90,113],[100,114],[110,112],[120,115],[130,113],[140,114],[150,112],[160,114],[170,112],[180,115],[190,113],[200,115],[210,113],[220,114],[230,112],[240,114],[250,112],[260,114],[270,112],[280,114],[290,112],[300,114],[310,112],[320,118]]},"b":{"id":131,"rx":0,"fault":0,"ticks":329,"edges":[[0,115],[9,113],[19,115],[28,113],[38,114],[48,112],[58,114],[68,112],[78,115],[88,113],[98,114],[108,112],[118,115],[128,113],[138,114],[148,112],[158,114],[168,112],[178,115],[188,113],[198,115],[208,113],[218,114],[228,112],[238,114],[248,112],[258,114],[268,112],[278,114],[288,112],[298,114],[308,112],[318,118]]},"diff":9,"reason":"P1 1 → 0","word":0,"bit":0,"peer":null},{"id":"tlc5940","hz":1000000,"contract":"TLC5940 grayscale latch, final 12-bit channel only. C(5) value x<<4, P2 XLAT low P3 BLANK high. P0=P1=0 then XLAT high 5 low 5, BLANK stays high.","receive":false,"example":166,"a":{"id":48,"rx":0,"fault":0,"ticks":131,"edges":[[0,249],[5,251],[10,248],[15,250],[20,249],[25,251],[30,248],[35,250],[40,248],[45,250],[50,249],[55,251],[60,249],[65,251],[70,248],[75,250],[80,248],[85,250],[90,248],[95,250],[100,248],[105,250],[110,248],[115,250],[120,252],[125,248]]},"b":{"id":132,"rx":0,"fault":0,"ticks":139,"edges":[[0,249],[6,251],[11,248],[17,250],[22,249],[28,251],[33,248],[39,250],[44,248],[50,250],[55,249],[61,251],[66,249],[72,251],[77,248],[83,250],[88,248],[93,250],[98,248],[103,250],[108,248],[113,250],[118,248],[123,250],[128,252],[133,248]]},"diff":5,"reason":"P1 1 → 0","word":0,"bit":0,"peer":null},{"id":"p9813","hz":12000000,"contract":"P9813 color frame only. C(6) four bytes flag, blue x, green 0x5a, red 0xc3. Flag = binary 11 followed by complemented top two bits of B,G,R respectively. End both low 6.","receive":false,"example":166,"a":{"id":52,"rx":0,"fault":0,"ticks":391,"edges":[[0,49],[6,51],[12,49],[18,51],[24,48],[30,50],[36,49],[42,51],[48,49],[54,51],[60,48],[66,50],[72,48],[78,50],[84,48],[90,50],[96,49],[102,51],[108,48],[114,50],[120,49],[126,51],[132,48],[138,50],[144,48],[150,50],[156,49],[162,51],[168,49],[174,51],[180,48],[186,50],[192,48],[198,50],[204,49],[210,51],[216,48],[222,50],[228,49],[234,51],[240,49],[246,51],[252,48],[258,50],[264,49],[270,51],[276,48],[282,50],[288,49],[294,51],[300,49],[306,51],[312,48],[318,50],[324,48],[330,50],[336,48],[342,50],[348,48],[354,50],[360,49],[366,51],[372,49],[378,51],[384,48]]},"b":{"id":133,"rx":0,"fault":0,"ticks":389,"edges":[[0,49],[5,51],[11,49],[16,51],[22,48],[28,50],[34,49],[40,51],[46,49],[52,51],[58,48],[64,50],[70,48],[76,50],[82,48],[88,50],[94,49],[100,51],[106,48],[112,50],[118,49],[124,51],[130,48],[136,50],[142,48],[148,50],[154,49],[160,51],[166,49],[172,51],[178,48],[184,50],[190,48],[196,50],[202,49],[208,51],[214,48],[220,50],[226,49],[232,51],[238,49],[244,51],[250,48],[256,50],[262,49],[268,51],[274,48],[280,50],[286,49],[292,51],[298,49],[304,51],[310,48],[316,50],[322,48],[328,50],[334,48],[340,50],[346,48],[352,50],[358,49],[364,51],[370,49],[376,51],[382,48]]},"diff":5,"reason":"P1 0 → 1","word":0,"bit":0,"peer":null},{"id":"dualspi","hz":20000000,"contract":"Dual I/O SPI data phase only. x as four consecutive 2-bit pairs, high pair first. P1:P0 data, P2 clock low then high 10 each, P3 chip select low. End P3 high, P2:P0 low 10.","receive":false,"example":166,"a":{"id":56,"rx":0,"fault":0,"ticks":91,"edges":[[0,242],[10,246],[20,242],[30,246],[40,241],[50,245],[60,242],[70,246],[80,248]]},"b":{"id":134,"rx":0,"fault":0,"ticks":89,"edges":[[0,242],[9,246],[19,242],[28,246],[38,241],[48,245],[58,242],[68,246],[78,248]]},"diff":9,"reason":"P2 0 → 1","word":0,"bit":0,"peer":null},{"id":"pcf8574","hz":1000000,"contract":"PCF8574 port write. Open drain P0 data P1 clock. Start, 0x40 and x with released ACK cells after each byte, stop. Start & stop as tm1637, C(5), MSB first. No ACK read required.","receive":false,"example":166,"a":{"id":60,"rx":0,"fault":0,"ticks":206,"edges":[[0,0],[5,16],[10,48],[15,16],[20,32],[25,0],[30,48],[35,16],[40,48],[45,16],[50,48],[55,16],[60,48],[65,16],[70,48],[75,16],[80,48],[85,16],[90,32],[95,0],[100,32],[105,0],[110,48],[115,16],[120,32],[125,0],[130,48],[135,16],[140,48],[145,16],[150,32],[155,0],[160,32],[165,0],[170,48],[175,16],[180,32],[185,0],[190,48],[195,16],[200,0]]},"b":{"id":135,"rx":0,"fault":0,"ticks":207,"edges":[[0,0],[6,16],[11,48],[16,16],[21,32],[26,0],[31,48],[36,16],[41,48],[46,16],[51,48],[56,16],[61,48],[66,16],[71,48],[76,16],[81,48],[86,16],[91,32],[96,0],[101,32],[106,0],[111,48],[116,16],[121,32],[126,0],[131,48],[136,16],[141,48],[146,16],[151,32],[156,0],[161,32],[166,0],[171,48],[176,16],[181,32],[186,0],[191,48],[196,16],[201,0]]},"diff":5,"reason":"P0 0 → Z","word":0,"bit":0,"peer":null},{"id":"dac0832","hz":1000000,"contract":"DAC0832 write strobe fragment. Low two bits x on P1:P0 (six upper bus bits tied to zero), P2 WR1, P3 XFER with WR2 tied low and CS low, ILE high. P3:P2 sequence 11,10,11,01,11 for 2 ticks each.","receive":false,"example":166,"a":{"id":64,"rx":0,"fault":0,"ticks":11,"edges":[[0,254],[2,250],[4,254],[6,246],[8,254]]},"b":{"id":136,"rx":0,"fault":0,"ticks":10,"edges":[[0,254],[1,250],[3,254],[5,246],[7,254]]},"diff":1,"reason":"P2 1 → 0","word":0,"bit":0,"peer":null},{"id":"irda","hz":18432000,"contract":"IrDA SIR 8N1 at 115200 baud. P0 positive pulse 30 then low 130 for zero and low 160 for one. Start 0, x LSB first, stop 1.","receive":false,"example":166,"a":{"id":68,"rx":0,"fault":0,"ticks":1601,"edges":[[0,17],[30,16],[160,17],[190,16],[640,17],[670,16],[800,17],[830,16],[1120,17],[1150,16]]},"b":{"id":137,"rx":0,"fault":0,"ticks":1600,"edges":[[0,17],[29,16],[159,17],[189,16],[639,17],[669,16],[799,17],[829,16],[1119,17],[1149,16]]},"diff":29,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"arinc429","hz":1000000,"contract":"ARINC 429 bipolar RZ logical TX pair. Data bits low first, 31 bits of 0x60000053|(x<<10), then odd parity. P0 only high for 1, P1 only high for 0, five ticks then both low five. Both low 40 after word.","receive":false,"example":166,"a":{"id":72,"rx":0,"fault":0,"ticks":361,"edges":[[0,49],[5,48],[10,49],[15,48],[20,50],[25,48],[30,50],[35,48],[40,49],[45,48],[50,50],[55,48],[60,49],[65,48],[70,50],[75,48],[80,50],[85,48],[90,50],[95,48],[100,50],[105,48],[110,49],[115,48],[120,49],[125,48],[130,50],[135,48],[140,50],[145,48],[150,49],[155,48],[160,50],[165,48],[170,49],[175,48],[180,50],[185,48],[190,50],[195,48],[200,50],[205,48],[210,50],[215,48],[220,50],[225,48],[230,50],[235,48],[240,50],[245,48],[250,50],[255,48],[260,50],[265,48],[270,50],[275,48],[280,50],[285,48],[290,49],[295,48],[300,49],[305,48],[310,49],[315,48]]},"b":{"id":138,"rx":0,"fault":0,"ticks":363,"edges":[[0,49],[6,48],[11,49],[17,48],[22,50],[27,48],[32,50],[37,48],[42,49],[47,48],[52,50],[57,48],[62,49],[67,48],[72,50],[77,48],[82,50],[87,48],[92,50],[97,48],[102,50],[107,48],[112,49],[117,48],[122,49],[127,48],[132,50],[137,48],[142,50],[147,48],[152,49],[157,48],[162,50],[167,48],[172,49],[177,48],[182,50],[187,48],[192,50],[197,48],[202,50],[207,48],[212,50],[217,48],[222,50],[227,48],[232,50],[237,48],[242,50],[247,48],[252,50],[257,48],[262,50],[267,48],[272,50],[277,48],[282,50],[287,48],[292,49],[297,48],[302,49],[307,48],[312,49],[317,48]]},"diff":5,"reason":"P0 0 → 1","word":0,"bit":0,"peer":null},{"id":"hd44780","hz":1000000,"contract":"HD44780 write-only LCD, D5:D4 on P1:P0, D7:D6 tied low, P2 E and P3 RS=1. Write data x & 0x33, high nibble then low, each E low 1 high 1 low 1.","receive":false,"example":166,"a":{"id":76,"rx":0,"fault":0,"ticks":7,"edges":[[0,250],[1,254],[2,250],[4,254],[5,250]]},"b":{"id":139,"rx":0,"fault":0,"ticks":9,"edges":[[0,250],[2,254],[3,250],[6,254],[7,250]]},"diff":1,"reason":"P2 1 → 0","word":0,"bit":0,"peer":null},{"id":"uart9","hz":60000000,"contract":"MPC multidrop address frame. 1 Mbaud P0 start 0, x LSB first, ninth bit 1, stop 1, each 60.","receive":false,"example":166,"a":{"id":80,"rx":0,"fault":0,"ticks":661,"edges":[[0,16],[120,17],[240,16],[360,17],[420,16],[480,17]]},"b":{"id":140,"rx":0,"fault":0,"ticks":660,"edges":[[0,16],[119,17],[239,16],[359,17],[419,16],[479,17]]},"diff":119,"reason":"P0 0 → 1","word":0,"bit":0,"peer":null},{"id":"sdi12","hz":120000,"contract":"SDI-12 inverted 7E1 character only. P0 start high, low seven bits x LSB first complemented, complemented even parity bit, stop low, each 100.","receive":false,"example":166,"a":{"id":84,"rx":0,"fault":0,"ticks":1001,"edges":[[0,17],[200,16],[400,17],[600,16],[700,17],[800,16]]},"b":{"id":141,"rx":0,"fault":0,"ticks":1000,"edges":[[0,17],[199,16],[399,17],[599,16],[699,17],[799,16]]},"diff":199,"reason":"P0 1 → 0","word":0,"bit":0,"peer":null},{"id":"hc165","hz":20000000,"contract":"74HC165 parallel-load. P2 load low for 20, then high for 20, P1 clock low. Eight P1 cycles low 20 high 20, load high. End P1 low P2 high for 20. Read P0 on low phases, peer presents MSB at tick 25, next bits 5 ticks after each rising edge.","receive":true,"example":166,"a":{"id":88,"rx":166,"fault":0,"ticks":381,"edges":[[0,96],[20,100],[60,102],[80,100],[100,102],[120,100],[140,102],[160,100],[180,102],[200,100],[220,102],[240,100],[260,102],[280,100],[300,102],[320,100],[340,102],[360,100]]},"b":{"id":142,"rx":0,"fault":0,"ticks":381,"edges":[[0,96],[20,100],[60,102],[80,100],[100,102],[120,100],[140,102],[160,100],[180,102],[200,100],[220,102],[240,100],[260,102],[280,100],[300,102],[320,100],[340,102],[360,100]]},"diff":null,"reason":"","word":3,"bit":16,"peer":{"ticks":381,"edges":[[0,16],[25,17],[65,16],[105,17],[145,16],[185,16],[225,17],[265,17],[305,16]]}},{"id":"nes","hz":1000000,"contract":"NES controller. P2 latch high 12 then low 6, P1 low. Eight P1 cycles low 6 high 6, latch low. End both low 6. Read raw P0 near end of each low phase. Peer presents MSB tick 12, next bits on rising edges.","receive":true,"example":166,"a":{"id":92,"rx":166,"fault":0,"ticks":121,"edges":[[0,100],[12,96],[24,98],[30,96],[36,98],[42,96],[48,98],[54,96],[60,98],[66,96],[72,98],[78,96],[84,98],[90,96],[96,98],[102,96],[108,98],[114,96]]},"b":{"id":143,"rx":0,"fault":0,"ticks":121,"edges":[[0,100],[12,96],[24,98],[30,96],[36,98],[42,96],[48,98],[54,96],[60,98],[66,96],[72,98],[78,96],[84,98],[90,96],[96,98],[102,96],[108,98],[114,96]]},"diff":null,"reason":"","word":3,"bit":16,"peer":{"ticks":121,"edges":[[0,16],[12,17],[24,16],[36,17],[48,16],[60,16],[72,17],[84,17],[96,16]]}},{"id":"mcp3008","hz":10000000,"contract":"MCP3008 channel 0, high eight result bits. CS low, C(10) send 6 bits 0b110000, null cell then ten result cells, drive P0 low after command. P3 result bits start at tick 142, then every 20, byte MSB first then two zero bits. End P2 high, P1:P0=0 for 10.","receive":true,"example":166,"a":{"id":96,"rx":166,"fault":0,"ticks":351,"edges":[[0,113],[10,115],[20,113],[30,115],[40,112],[50,114],[60,112],[70,114],[80,112],[90,114],[100,112],[110,114],[120,112],[130,114],[140,112],[150,114],[160,112],[170,114],[180,112],[190,114],[200,112],[210,114],[220,112],[230,114],[240,112],[250,114],[260,112],[270,114],[280,112],[290,114],[300,112],[310,114],[320,112],[330,114],[340,116]]},"b":{"id":144,"rx":0,"fault":0,"ticks":351,"edges":[[0,113],[10,115],[20,113],[30,115],[40,112],[50,114],[60,112],[70,114],[80,112],[90,114],[100,112],[110,114],[120,112],[130,114],[140,112],[150,114],[160,112],[170,114],[180,112],[190,114],[200,112],[210,114],[220,112],[230,114],[240,112],[250,114],[260,112],[270,114],[280,112],[290,114],[300,112],[310,114],[320,112],[330,114],[340,116]]},"diff":null,"reason":"","word":5,"bit":18,"peer":{"ticks":351,"edges":[[0,128],[142,136],[162,128],[182,136],[202,128],[222,128],[242,136],[262,136],[282,128],[302,128]]}},{"id":"ds1302","hz":10000000,"contract":"DS1302 seconds read. P2 CE high, C(10) 0x81 LSB first. Release P0 for eight further clocks, P1 low 10 high 10 each. Peer changes P0 two ticks after falling edges, first tick 162, sends raw LSB first. End P1=P2=0, P0 released for 10.","receive":true,"example":166,"a":{"id":100,"rx":101,"fault":0,"ticks":331,"edges":[[0,117],[10,119],[20,116],[30,118],[40,116],[50,118],[60,116],[70,118],[80,116],[90,118],[100,116],[110,118],[120,116],[130,118],[140,117],[150,119],[160,100],[170,102],[180,100],[190,102],[200,100],[210,102],[220,100],[230,102],[240,100],[250,102],[260,100],[270,102],[280,100],[290,102],[300,100],[310,102],[320,96]]},"b":{"id":145,"rx":0,"fault":0,"ticks":331,"edges":[[0,117],[10,119],[20,116],[30,118],[40,116],[50,118],[60,116],[70,118],[80,116],[90,118],[100,116],[110,118],[120,116],[130,118],[140,117],[150,119],[160,100],[170,102],[180,100],[190,102],[200,100],[210,102],[220,100],[230,102],[240,100],[250,102],[260,100],[270,102],[280,100],[290,102],[300,100],[310,102],[320,96]]},"diff":null,"reason":"","word":7,"bit":16,"peer":{"ticks":331,"edges":[[0,16],[162,16],[182,17],[202,17],[222,16],[242,16],[262,17],[282,16],[302,17]]}},{"id":"dht11","hz":1000000,"contract":"Passive DHT11 first humidity byte following response preamble. P0 idle high, 8 cells low 50 then high 26 for 0 or 70 for 1, MSB first, falling edge after last bit. Sample 40..50 ticks into each high/short-high-plus-low cell. Halt within 100 ticks of last rising edge.","receive":true,"example":166,"a":{"id":104,"rx":166,"fault":0,"ticks":828,"edges":[[0,0]]},"b":{"id":146,"rx":0,"fault":0,"ticks":828,"edges":[[0,0]]},"diff":null,"reason":"","word":3,"bit":16,"peer":{"ticks":828,"edges":[[0,17],[20,16],[70,17],[140,16],[190,17],[216,16],[266,17],[336,16],[386,17],[412,16],[462,17],[488,16],[538,17],[608,16],[658,17],[728,16],[778,17],[804,16]]}},{"id":"psx","hz":20000000,"contract":"Passive PlayStation controller response byte. P1 idle high, falling then rising with half-cycles 30..48 ticks. P0 changes on falling edges, raw LSB first. Sample on rising edges, halt within 24 ticks of last rising.","receive":true,"example":166,"a":{"id":108,"rx":101,"fault":0,"ticks":598,"edges":[[0,0]]},"b":{"id":147,"rx":0,"fault":0,"ticks":598,"edges":[[0,0]]},"diff":null,"reason":"","word":2,"bit":16,"peer":{"ticks":598,"edges":[[0,51],[20,48],[63,50],[94,49],[127,51],[167,49],[201,51],[244,48],[289,50],[329,48],[363,50],[406,49],[436,51],[471,48],[501,50],[545,49],[593,51]]}},{"id":"ssi","hz":20000000,"contract":"Passive SSI encoder word. P1 idle high, falling then rising with half-cycles 18..31 ticks. First falling latches position. P0 presents MSB on first rising edge, then one bit per rising edge. Sample on next falling edge for each of eight bits. Halt within 15 ticks of last falling.","receive":true,"example":166,"a":{"id":112,"rx":166,"fault":0,"ticks":410,"edges":[[0,0]]},"b":{"id":148,"rx":0,"fault":0,"ticks":410,"edges":[[0,0]]},"diff":null,"reason":"","word":3,"bit":16,"peer":{"ticks":410,"edges":[[0,51],[20,49],[46,51],[77,49],[108,50],[127,48],[145,51],[169,49],[191,50],[209,48],[239,50],[258,48],[279,51],[302,49],[332,51],[355,49],[383,50],[405,48]]}},{"id":"i2cack","hz":20000000,"contract":"I2C passive listener with active ACK. P1 clock, P0 data idle high. START P0 falls, 30 later P1 falls. Eight data cells low then high, half periods 20..38. Peer sets P0 on falling edges, MSB first. Sample rising edges. Pull P0 low within 10 ticks of ninth falling edge, through ninth rising edge, release within 10 ticks of tenth falling, halt within 15 ticks. No other drives.","receive":true,"example":166,"a":{"id":116,"rx":166,"fault":0,"ticks":530,"edges":[[0,0],[483,16],[528,0]]},"b":{"id":149,"rx":0,"fault":0,"ticks":530,"edges":[[0,0],[483,16],[528,0]]},"diff":null,"reason":"","word":3,"bit":16,"peer":{"ticks":530,"edges":[[0,51],[20,50],[50,49],[77,51],[97,48],[122,50],[143,49],[164,51],[188,48],[208,50],[233,48],[254,50],[288,49],[318,51],[354,49],[391,51],[414,48],[446,50],[480,49],[502,51],[525,49]]}}];
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,text)=>{el(id).textContent=text;};
+const byte=x=>'0x'+x.toString(16).padStart(2,'0').toUpperCase();
+let item, tick, length, width, origin, lanes;
+el('task').innerHTML=pairs.map((p,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' / '+p.id.toUpperCase()+'</option>').join('');
+
+function pin(d,p) {
+  if (d===undefined) return '–';
+  if (!(d&(16<<p))) return 'Z';
+  return (d>>p)&1;
+}
+function value(lane,t) {
+  if (t>=lane.ticks) return '–';
+  let v;
+  for (const [start,d] of lane.edges) {
+    if (start>t) break;
+    v=d;
+  }
+  return pin(v,lane.p);
+}
+function plot() {
+  const end=origin+width;
+  const x=t=>1000*(t-origin)/width;
+  const height=34*lanes.length;
+  const graph=el('graph');
+  graph.setAttribute('viewBox','0 0 1000 '+height);
+  graph.style.height=height+'px';
+  const path=(line,color,dash='')=>'<path d="'+line+'" stroke="'+color+
+    '" stroke-width="1.7" fill="none" vector-effect="non-scaling-stroke" stroke-dasharray="'+dash+'"/>';
+  const grid=[];
+  const gap=Math.ceil(width/4);
+  for(let t=origin;t<end;t+=gap) grid.push(t);
+  let svg=grid.map(t=>path('M'+x(t)+' 0V'+height,'#1d3549')).join('');
+  const axis=el('axis');
+  axis.style.position='relative';
+  axis.style.height='15px';
+  axis.innerHTML=grid.filter(t=>end-t>width*.12).map(t=>'<span style="position:absolute;left:'+x(t)/10+'%">'+t+'</span>').join('')+
+    '<span style="float:right">'+end+'</span>';
+  el('labels').innerHTML=lanes.map((lane,i)=>{
+    const mid=34*i+17;
+    const y=v=>mid+(v==='Z'?0:v?-9:9);
+    let prev;
+    for (let j=0;j<lane.edges.length;j++) {
+      const [t,d]=lane.edges[j];
+      const stop=Math.min(end,lane.edges[j+1]?.[0]??lane.ticks);
+      if(t>=end) break;
+      if(stop<=origin) continue;
+      const v=pin(d,lane.p), start=x(Math.max(t,origin));
+      if(prev!==undefined && prev!==v)
+        svg+=path('M'+start+' '+y(prev)+'V'+y(v),'var(--'+lane.color+')');
+      svg+=path('M'+start+' '+y(v)+'H'+x(stop),'var(--'+lane.color+')',v==='Z'?'4 4':'none');
+      prev=v;
+    }
+    return '<div class="label '+(lane.color==='peer'?'s':lane.color)+'">'+lane.title+' P'+lane.p+'<b>'+value(lane,tick)+'</b></div>';
+  }).join('');
+  const at=x(tick+.5);
+  svg+='<rect x="'+x(tick)+'" y="0" width="'+1000/width+'" height="'+height+'" fill="#ffffff12"/>';
+  graph.innerHTML=svg+path('M'+at+' 0V'+height,'#fff');
+  put('cursor','Tick '+tick);
+  el('slide').value=String(tick);
+  el('zoom').disabled=width<=8;
+}
+function seek(t,center=false) {
+  tick=Math.max(0,Math.min(length-1,t));
+  if(center || tick<origin || tick>=origin+width)
+    origin=Math.max(0,Math.min(length-width,tick-Math.floor(width/2)));
+  plot();
+}
+function select(i) {
+  i=(i+pairs.length)%pairs.length;
+  el('task').value=String(i);
+  item=pairs[i];
+  const {a,b,diff,peer}=item;
+  length=width=Math.max(a.ticks,b.ticks);
+  el('slide').max=String(length-1);
+  const summary=r=>r.ticks+' ticks · RX '+byte(r.rx)+' · '+(r.fault?'Fault':'No fault');
+  put('left','A · Original #'+a.id);
+  put('right','B · Mutation #'+b.id);
+  put('na',summary(a)); put('nb',summary(b));
+  put('edit','Word '+item.word+' / bit '+item.bit+' flipped');
+  put('finding',diff===null ?
+    'Identical drives. Final RX changes from '+byte(a.rx)+' to '+byte(b.rx)+'.' :
+    'First difference at tick '+diff+' · '+item.reason);
+  put('jump',diff===null?'Final tick':'First change');
+  put('contract',item.contract+' Nominal clock '+item.hz.toLocaleString('en-US')+' Hz. Example byte 0xA6.');
+  put('peer',peer?'S shows the programmed peer stimulus, separate from the captured A and B outputs.':'');
+  lanes=[];
+  for(let p=0;p<4;p++) {
+    lanes.push({...a,p,color:'a',title:'A'},{...b,p,color:'b',title:'B'});
+    if(peer && peer.edges.some(([,v])=>v&(16<<p)))
+      lanes.push({...peer,p,color:'peer',title:'S'});
+  }
+  focusChange();
+}
+function focusChange() {
+  width=item.diff===null?length:Math.min(length,40);
+  seek(item.diff??length-1,true);
+}
+el('task').onchange=()=>select(+el('task').value);
+el('prev').onclick=()=>select(+el('task').value-1);
+el('next').onclick=()=>select(+el('task').value+1);
+el('slide').oninput=()=>seek(+el('slide').value);
+el('graph').onclick=e=>{
+  const rect=el('graph').getBoundingClientRect();
+  seek(origin+Math.min(width-1,Math.floor(width*(e.clientX-rect.left)/rect.width)));
+};
+el('back').onclick=()=>seek(tick-1);
+el('ahead').onclick=()=>seek(tick+1);
+el('jump').onclick=focusChange;
+el('zoom').onclick=()=>{width=Math.min(length,Math.max(8,Math.ceil(width/5)));seek(tick,true);};
+el('full').onclick=()=>{width=length;seek(tick,true);};
+select(0);
+
+</script>
+</body>
+</html>
