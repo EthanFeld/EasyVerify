@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify • EV20 live capture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#0f3034;font:14px system-ui,sans-serif}
+main{max-width:1050px;margin:14px auto;padding:0 16px}
+header,nav,.summary,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}
+h1{margin:0;font-size:24px;letter-spacing:-.8px}
+code,td{font:13px ui-monospace,Consolas,monospace}
+small,p{color:#466064}
+p{margin:5px 0 12px}
+button{border:1px solid #aac4bf;border-radius:7px;padding:9px 16px;cursor:pointer;background:white;font-weight:650;color:inherit}
+button.primary{background:#0c514d;color:white;border-color:#0c514d}
+button:disabled{opacity:.43;cursor:default}
+button:hover:enabled{box-shadow:0 0 0 2px #52cec3}
+#msg{background:#dceceb;border-radius:6px;padding:8px 12px;margin:10px 0;font-weight:600;overflow-wrap:anywhere}
+#msg.fail{color:#922c15;background:#ffe9da}
+.summary{background:#103339;color:#a6d5cf;padding:10px 16px;border-radius:9px;justify-content:space-between;font-size:12px}
+strong{display:block;color:#fcfffe;font-size:20px;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:10px;margin:5px 0;accent-color:#009784}
+table{border-collapse:collapse;width:100%;background:white;white-space:nowrap}
+td,th{text-align:right;padding:5px 9px;border-bottom:1px solid #e6edeb}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;background:#e5efeb;position:sticky;top:0}
+.scroll{overflow:auto;border-radius:6px}
+#records{max-height:clamp(120px,calc(100vh - 425px),390px);margin:8px 0}
+#records td{padding:4px 6px;font-size:12px}
+#records td:last-child{text-align:left;user-select:all}
+.bad{color:#a3290b;background:#fff4f0}
+footer{font-size:12px}
+</style>
+<main>
+<header><h1>EasyVerify · Board capture</h1><code>EV20 / 45a833d</code></header>
+<p>Tang Nano 20K · 115200 8N1 · Select USB Serial Port (COM6), interface B. Connect sends one ping.</p>
+<nav>
+<button id="connect" class="primary">Connect</button>
+<button id="run" class="primary" disabled>Run 32</button>
+<button id="save" disabled>Save JSON</button>
+<button id="close" disabled>Disconnect</button>
+<small id="link">Disconnected</small>
+</nav>
+<div id="msg" role="status">Ready for a new serial capture.</div>
+<div class="summary">
+<div>Validated snapshots<strong id="valid">0 / 32</strong></div>
+<div>Board trial counter<strong id="count">—</strong></div>
+<div>Counter change<strong id="diff">—</strong></div>
+<div>Host elapsed<strong id="elapsed">—</strong></div>
+<div>Last UART round trip<strong id="rtt">—</strong></div>
+</div>
+<progress id="progress" max="32" value="0"></progress>
+<div class="scroll"><table><thead><tr><th>Latest trial</th><th>Host clocks</th><th>Device clocks</th><th>Interval</th><th>Injected</th></tr></thead><tbody id="snapshot"></tbody></table></div>
+<div class="scroll" id="records">
+<table><thead><tr><th>Token</th><th>Result</th><th>Trials</th><th>ms</th><th style="text-align:left">Raw reply · 32 bytes, hex</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<footer><span>100 ms between polls · Ping excluded · FPGA times are 60 MHz clocks</span><span id="saved"></span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const settings={baudRate:115200,dataBits:8,stopBits:1,parity:'none',flowControl:'none'};
+const expected=[['Clean',2160,1800,0],['Bad request',1400,0,40],['Bad reply',1400,1800,40]];
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const iso=()=>new Date().toISOString();
+const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+let port,reader,writer,session,lastCount,started,runMs=0;
+const history=[];
+function status(text,bad=false){$('msg').textContent=text;$('msg').className=bad?'fail':''}
+function buttons(busy=false){
+  $('connect').disabled=busy||!!port||!navigator.serial;
+  $('run').disabled=busy||!port||!session?.ping?.ok||session.runStarted!=null;
+  $('close').disabled=busy||!port;
+  $('save').disabled=!history.some(h=>h.ping||h.records.length||h.anomalies.length);
+  $('link').textContent=port?'FTDI 0403:6010 · port open':'Disconnected';
+}
+function line(target,values,bad=false){
+  const row=$(target).insertRow();
+  if(bad) row.className='bad';
+  for(const v of values) row.insertCell().textContent=v;
+}
+function show(row){
+  const n=session?.records.filter(r=>r.ok).length||0;
+  $('valid').textContent=n+' / 32';$('progress').value=n;
+  $('count').textContent=row?.count??'—';
+  const first=session?.records.find(x=>x.ok);
+  $('diff').textContent=first&&row?.ok?row.count-first.count:'—';
+  $('elapsed').textContent=started==null?'—':runMs.toFixed(1)+' ms';
+  $('rtt').textContent=row?row.roundTripMs.toFixed(2)+' ms':'—';
+  $('snapshot').replaceChildren();
+  expected.forEach(([label],i)=>{
+    const s=row?.trials?.[i];
+    line('snapshot',[label,s?.host??'—',s?.device??'—',s?.interval??'—',s?.injected??'—']);
+  });
+  if(!row){$('rows').replaceChildren();$('saved').textContent='';return}
+  line('rows',[row.kind==='ping'?'Ping':row.token,row.ok?'PASS':'FAIL',row.count??'—',row.roundTripMs.toFixed(2),row.rawHex||'(no bytes)'],!row.ok);
+  $('records').scrollTop=$('records').scrollHeight;
+}
+function parse(row,data){
+  const b=new DataView(data.buffer,data.byteOffset,data.length);
+  row.header=String.fromCharCode(...data.slice(0,4));
+  row.echo=data[4];row.status=data[5];row.count=b.getUint32(6,true);
+  row.checksum=data[31];row.xor=data.reduce((a,b)=>a^b,0);
+  row.trials=expected.map(([name],i)=>{
+    const k=10+7*i;
+    return {name,host:b.getUint16(k,true),device:b.getUint16(k+2,true),interval:b.getUint16(k+4,true),injected:data[k+6]};
+  });
+  if(row.header!=='EV20') throw Error('Wrong image header');
+  if(row.echo!==row.token) throw Error('Echo mismatch');
+  if(row.xor) throw Error('Checksum mismatch');
+  if(row.status!==0xaf) throw Error('Unexpected flags 0x'+row.status.toString(16));
+  if(row.count<3 || (lastCount!=null && row.count<=lastCount)) throw Error('Board counter stalled or reset');
+  row.trials.forEach(({name,host,device,interval,injected},i)=>{
+    const [,h,d,x]=expected[i];
+    if(host!==h||device!==d||injected!==x||interval<host+device||interval>16384)
+      throw Error(name+' measurement out of bounds');
+  });
+  lastCount=row.count;
+}
+async function poll(token,kind){
+  const row={kind,token,requestHex:hex([token]),requestedAt:iso(),ok:false};
+  const t=performance.now(),bytes=[];
+  let timer;
+  try{
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Serial timeout')),2000)});
+    await Promise.race([writer.write(Uint8Array.of(token)),timeout]);
+    while(bytes.length<32){
+      const {value,done}=await Promise.race([reader.read(),timeout]);
+      if(done)throw Error('Serial input closed');
+      bytes.push(...value);
+    }
+    if(bytes.length!==32)throw Error('Unexpected reply length '+bytes.length);
+    parse(row,Uint8Array.from(bytes));row.ok=true;
+  }catch(e){row.error=e.message;throw e}
+  finally{
+    clearTimeout(timer);row.receivedAt=iso();row.roundTripMs=performance.now()-t;
+    row.rawHex=hex(bytes);
+    if(kind==='ping')session.ping=row;else session.records.push(row);
+    if(started!=null)session.elapsedMs=runMs=performance.now()-started;
+    show(row);buttons(true);
+  }
+}
+async function endPort(){
+  try{if(reader)await reader.cancel()}catch{}
+  try{reader?.releaseLock()}catch{}
+  try{writer?.releaseLock()}catch{}
+  try{if(port)await port.close()}catch{}
+  port=null;reader=null;writer=null;
+  if(session)session.disconnectedAt=iso();
+  buttons();
+}
+async function fail(e){
+  if(session)session.anomalies.push({time:iso(),error:e.message});
+  status(e.message+' · Save JSON for partial results, then reconnect.',true);
+  await endPort();
+}
+$('connect').onclick=async()=>{
+  buttons(true);
+  let selected;
+  try{selected=await navigator.serial.requestPort({filters:[{usbVendorId:0x0403,usbProductId:0x6010}]})}
+  catch(e){buttons();status('Port selection cancelled or denied. '+e.message,true);return}
+  port=selected;lastCount=null;started=null;runMs=0;
+  session={id:history.length+1,selectedAt:iso(),info:port.getInfo(),ping:null,records:[],anomalies:[]};
+  history.push(session);show();
+  try{
+    await port.open(settings);reader=port.readable.getReader();writer=port.writable.getWriter();
+    status('Sending ping…');await poll(0xa5,'ping');
+    status('Ping passed · EV20 · 0xAF · All three trials verified. Ready to run.');buttons();
+  }catch(e){await fail(e)}
+};
+$('run').onclick=async()=>{
+  if(!port||!session.ping?.ok||session.runStarted)return;
+  buttons(true);session.runStarted=iso();started=performance.now();
+  try{
+    for(let token=1;token<=32;token++){
+      if(token>1)await wait(100);
+      status('Capturing token '+token+' of 32…');
+      await poll(token,'measurement');
+    }
+    session.completedAt=iso();
+    status('PASS · 32 / 32 validated replies · 96 trial snapshots · 0 errors. Save JSON.');
+    buttons();
+  }catch(e){await fail(e)}
+};
+$('save').onclick=()=>{
+  const stamp=iso(),filename='EV20-'+stamp.replace(/[^0-9]/g,'')+'.json';
+  const report={image:'EV20',designRevision:'45a833d',savedAt:stamp,serial:settings,
+    webSerialFilter:{usbVendorId:0x0403,usbProductId:0x6010},expected,clockHz:60000000,
+    tokens:Array.from({length:32},(_,i)=>i+1),pollGapMs:100,history};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+  $('saved').textContent=filename;
+};
+$('close').onclick=async()=>{buttons(true);await endPort();status('Port closed. Captures remain available to save.')};
+show();buttons();
+if(!navigator.serial)status('Open this local file in desktop Chrome to use Web Serial.',true);
+</script>
+</html>

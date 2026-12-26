@@ -19,7 +19,7 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 | [Twelve selected tasks](../challenge) | 216,135 nominal execution clocks, 12 visible mutants, one more masked by the nominal reset and three bad peers |
 | [UART bridge](../protocols/bridge) | 262,144 interpreter combinations and a separate dual-lane 1,024-frame RTL test |
 | [USB](../protocols/usb) | Two fixed low-speed transactions, ten good exchanges across five clock ratios, 408 negative trials |
-| [Board simulation](../fpga) | A loader, two chip instances and receiver-side fault injection. No board measurements |
+| [Tang Nano 20K hardware](../fpga/tang20k) | 32 serial polls, each with three snapshots of the internal bus experiment. All 96 matched simulated drive, interval and fault durations. No external USB peripheral was attached to the test bus. |
 | [Routed firmware](https://github.com/EthanFeld/EasyVerify/actions/runs/51757736079) | Functional cell models. USB runs three clean ratios per pair here. The larger fault sweep runs on RTL |
 | [Delayed replay](../timing) | An independent test of selected paired and burst traffic with SDF-derived propagation delays |
 

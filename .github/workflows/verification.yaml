@@ -38,7 +38,8 @@ jobs:
           node protocols/bridge/test.js
           node protocols/usb/test.js
           node protocols/usb/survey/run.js --quick
-          node fpga/build.js
+          node fpga/tang20k/check.js
+          node fpga/tang20k/sim.js --reference
       - name: Differential verification and replay
         run: |
           node trial/verify.js

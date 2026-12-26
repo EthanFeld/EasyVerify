@@ -113,7 +113,7 @@ space cost. This is a capacity test, separate from the two wire tests.
 | Do the digital rules match the implementation? | [Formal transition checks](../formal), independent pin monitors and [RTL regressions](verification.md) |
 | Is the physical design feasible? | [GDS, precheck and gate test](https://github.com/EthanFeld/EasyVerify/actions/runs/51735538056) on the frozen revision. 65.787% utilization, worst setup +4.156 ns and hold +0.085 ns. One fanout warning remains. |
 | Do gates behave like RTL? | [Functional comparisons](https://github.com/EthanFeld/EasyVerify/tree/layout-audit) plus [33,399 matching clocks across three corners](../timing). The delay adapter folds conditional paths and omits 24 top-level wire segments. Static timing analysis covers setup and hold. |
-| How close is a hardware demonstration? | [Two-chip ULX3S build](../fpga) routes at the target and includes its own stimulus and fault checks. Physical testing remains open. |
+| Did the fault checks work on a board? | [Tang Nano 20K capture](../fpga/tang20k) at 60 MHz. The sequencer advanced by 62,116 checks between the first and last samples. All 32 polls matched the clean exchange, rejected request and withheld ACK. Both peers share an internal digital bus. |
 
 ## Reproduce the main results
 
@@ -124,7 +124,8 @@ node demo/proof/build.js --check
 node challenge/run.js --emit
 node protocols/usb/test.js
 node protocols/bridge/test.js
-node fpga/build.js
+node fpga/tang20k/check.js
+node fpga/tang20k/sim.js
 ```
 
 [Verification, AI assistance and limitations](verification.md) ·

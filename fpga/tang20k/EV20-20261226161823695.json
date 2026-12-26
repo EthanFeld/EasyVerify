@@ -1,0 +1,1375 @@
+{
+  "image": "EV20",
+  "designRevision": "45a833d",
+  "savedAt": "2026-12-26T16:18:23.695Z",
+  "serial": {
+    "baudRate": 115200,
+    "dataBits": 8,
+    "stopBits": 1,
+    "parity": "none",
+    "flowControl": "none"
+  },
+  "webSerialFilter": {
+    "usbVendorId": 1027,
+    "usbProductId": 24592
+  },
+  "expected": [
+    [
+      "Clean",
+      2160,
+      1800,
+      0
+    ],
+    [
+      "Bad request",
+      1400,
+      0,
+      40
+    ],
+    [
+      "Bad reply",
+      1400,
+      1800,
+      40
+    ]
+  ],
+  "clockHz": 60000000,
+  "tokens": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "pollGapMs": 100,
+  "history": [
+    {
+      "id": 1,
+      "selectedAt": "2026-12-26T16:18:09.915Z",
+      "info": {
+        "usbProductId": 24592,
+        "usbVendorId": 1027
+      },
+      "ping": {
+        "kind": "ping",
+        "token": 165,
+        "requestHex": "a5",
+        "requestedAt": "2026-12-26T16:18:09.928Z",
+        "ok": true,
+        "header": "EV20",
+        "echo": 165,
+        "status": 175,
+        "count": 965081,
+        "checksum": 24,
+        "xor": 0,
+        "trials": [
+          {
+            "name": "Clean",
+            "host": 2160,
+            "device": 1800,
+            "interval": 4225,
+            "injected": 0
+          },
+          {
+            "name": "Bad request",
+            "host": 1400,
+            "device": 0,
+            "interval": 3466,
+            "injected": 40
+          },
+          {
+            "name": "Bad reply",
+            "host": 1400,
+            "device": 1800,
+            "interval": 3342,
+            "injected": 40
+          }
+        ],
+        "receivedAt": "2026-12-26T16:18:09.938Z",
+        "roundTripMs": 9.900000005960464,
+        "rawHex": "45563230a5afd9b90e0070080807811000780500008a0d28780508070e0d2818"
+      },
+      "records": [
+        {
+          "kind": "measurement",
+          "token": 1,
+          "requestHex": "01",
+          "requestedAt": "2026-12-26T16:18:15.246Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 1,
+          "status": 175,
+          "count": 1051820,
+          "checksum": 98,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.258Z",
+          "roundTripMs": 12.5,
+          "rawHex": "4556323001afac0c100070080807811000780500008a0d28780508070e0d2862"
+        },
+        {
+          "kind": "measurement",
+          "token": 2,
+          "requestHex": "02",
+          "requestedAt": "2026-12-26T16:18:15.364Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 2,
+          "status": 175,
+          "count": 1053745,
+          "checksum": 228,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.377Z",
+          "roundTripMs": 13.5,
+          "rawHex": "4556323002af3114100070080807811000780500008a0d28780508070e0d28e4"
+        },
+        {
+          "kind": "measurement",
+          "token": 3,
+          "requestHex": "03",
+          "requestedAt": "2026-12-26T16:18:15.479Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 3,
+          "status": 175,
+          "count": 1055628,
+          "checksum": 87,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.496Z",
+          "roundTripMs": 17.099999994039536,
+          "rawHex": "4556323003af8c1b100070080807811000780500008a0d28780508070e0d2857"
+        },
+        {
+          "kind": "measurement",
+          "token": 4,
+          "requestHex": "04",
+          "requestedAt": "2026-12-26T16:18:15.598Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 4,
+          "status": 175,
+          "count": 1057569,
+          "checksum": 197,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.615Z",
+          "roundTripMs": 17.400000005960464,
+          "rawHex": "4556323004af2123100070080807811000780500008a0d28780508070e0d28c5"
+        },
+        {
+          "kind": "measurement",
+          "token": 5,
+          "requestHex": "05",
+          "requestedAt": "2026-12-26T16:18:15.724Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 5,
+          "status": 175,
+          "count": 1059620,
+          "checksum": 201,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.734Z",
+          "roundTripMs": 10.699999988079071,
+          "rawHex": "4556323005af242b100070080807811000780500008a0d28780508070e0d28c9"
+        },
+        {
+          "kind": "measurement",
+          "token": 6,
+          "requestHex": "06",
+          "requestedAt": "2026-12-26T16:18:15.850Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 6,
+          "status": 175,
+          "count": 1061682,
+          "checksum": 196,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.870Z",
+          "roundTripMs": 20.30000001192093,
+          "rawHex": "4556323006af3233100070080807811000780500008a0d28780508070e0d28c4"
+        },
+        {
+          "kind": "measurement",
+          "token": 7,
+          "requestHex": "07",
+          "requestedAt": "2026-12-26T16:18:15.982Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 7,
+          "status": 175,
+          "count": 1063828,
+          "checksum": 107,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:15.989Z",
+          "roundTripMs": 7.5999999940395355,
+          "rawHex": "4556323007af943b100070080807811000780500008a0d28780508070e0d286b"
+        },
+        {
+          "kind": "measurement",
+          "token": 8,
+          "requestHex": "08",
+          "requestedAt": "2026-12-26T16:18:16.107Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 8,
+          "status": 175,
+          "count": 1065873,
+          "checksum": 25,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.125Z",
+          "roundTripMs": 18.30000001192093,
+          "rawHex": "4556323008af9143100070080807811000780500008a0d28780508070e0d2819"
+        },
+        {
+          "kind": "measurement",
+          "token": 9,
+          "requestHex": "09",
+          "requestedAt": "2026-12-26T16:18:16.240Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 9,
+          "status": 175,
+          "count": 1068046,
+          "checksum": 136,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.244Z",
+          "roundTripMs": 4.0999999940395355,
+          "rawHex": "4556323009af0e4c100070080807811000780500008a0d28780508070e0d2888"
+        },
+        {
+          "kind": "measurement",
+          "token": 10,
+          "requestHex": "0a",
+          "requestedAt": "2026-12-26T16:18:16.345Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 10,
+          "status": 175,
+          "count": 1069763,
+          "checksum": 88,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.363Z",
+          "roundTripMs": 17.80000001192093,
+          "rawHex": "455632300aafc352100070080807811000780500008a0d28780508070e0d2858"
+        },
+        {
+          "kind": "measurement",
+          "token": 11,
+          "requestHex": "0b",
+          "requestedAt": "2026-12-26T16:18:16.476Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 11,
+          "status": 175,
+          "count": 1071898,
+          "checksum": 137,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.482Z",
+          "roundTripMs": 6,
+          "rawHex": "455632300baf1a5b100070080807811000780500008a0d28780508070e0d2889"
+        },
+        {
+          "kind": "measurement",
+          "token": 12,
+          "requestHex": "0c",
+          "requestedAt": "2026-12-26T16:18:16.590Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 12,
+          "status": 175,
+          "count": 1073761,
+          "checksum": 204,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.601Z",
+          "roundTripMs": 10.900000005960464,
+          "rawHex": "455632300caf6162100070080807811000780500008a0d28780508070e0d28cc"
+        },
+        {
+          "kind": "measurement",
+          "token": 13,
+          "requestHex": "0d",
+          "requestedAt": "2026-12-26T16:18:16.703Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 13,
+          "status": 175,
+          "count": 1075596,
+          "checksum": 43,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.720Z",
+          "roundTripMs": 17.100000023841858,
+          "rawHex": "455632300daf8c69100070080807811000780500008a0d28780508070e0d282b"
+        },
+        {
+          "kind": "measurement",
+          "token": 14,
+          "requestHex": "0e",
+          "requestedAt": "2026-12-26T16:18:16.833Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 14,
+          "status": 175,
+          "count": 1077713,
+          "checksum": 109,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.839Z",
+          "roundTripMs": 6.4000000059604645,
+          "rawHex": "455632300eafd171100070080807811000780500008a0d28780508070e0d286d"
+        },
+        {
+          "kind": "measurement",
+          "token": 15,
+          "requestHex": "0f",
+          "requestedAt": "2026-12-26T16:18:16.942Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 15,
+          "status": 175,
+          "count": 1079495,
+          "checksum": 115,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:16.958Z",
+          "roundTripMs": 16.5,
+          "rawHex": "455632300fafc778100070080807811000780500008a0d28780508070e0d2873"
+        },
+        {
+          "kind": "measurement",
+          "token": 16,
+          "requestHex": "10",
+          "requestedAt": "2026-12-26T16:18:17.068Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 16,
+          "status": 175,
+          "count": 1081545,
+          "checksum": 154,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.077Z",
+          "roundTripMs": 9.5,
+          "rawHex": "4556323010afc980100070080807811000780500008a0d28780508070e0d289a"
+        },
+        {
+          "kind": "measurement",
+          "token": 17,
+          "requestHex": "11",
+          "requestedAt": "2026-12-26T16:18:17.198Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 17,
+          "status": 175,
+          "count": 1083664,
+          "checksum": 75,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.213Z",
+          "roundTripMs": 15.5,
+          "rawHex": "4556323011af1089100070080807811000780500008a0d28780508070e0d284b"
+        },
+        {
+          "kind": "measurement",
+          "token": 18,
+          "requestHex": "12",
+          "requestedAt": "2026-12-26T16:18:17.323Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 18,
+          "status": 175,
+          "count": 1085714,
+          "checksum": 82,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.332Z",
+          "roundTripMs": 9,
+          "rawHex": "4556323012af1291100070080807811000780500008a0d28780508070e0d2852"
+        },
+        {
+          "kind": "measurement",
+          "token": 19,
+          "requestHex": "13",
+          "requestedAt": "2026-12-26T16:18:17.436Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 19,
+          "status": 175,
+          "count": 1087553,
+          "checksum": 9,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.451Z",
+          "roundTripMs": 15,
+          "rawHex": "4556323013af4198100070080807811000780500008a0d28780508070e0d2809"
+        },
+        {
+          "kind": "measurement",
+          "token": 20,
+          "requestHex": "14",
+          "requestedAt": "2026-12-26T16:18:17.552Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 20,
+          "status": 175,
+          "count": 1089451,
+          "checksum": 227,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.570Z",
+          "roundTripMs": 17.900000005960464,
+          "rawHex": "4556323014afab9f100070080807811000780500008a0d28780508070e0d28e3"
+        },
+        {
+          "kind": "measurement",
+          "token": 21,
+          "requestHex": "15",
+          "requestedAt": "2026-12-26T16:18:17.687Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 21,
+          "status": 175,
+          "count": 1091644,
+          "checksum": 66,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.706Z",
+          "roundTripMs": 19.5,
+          "rawHex": "4556323015af3ca8100070080807811000780500008a0d28780508070e0d2842"
+        },
+        {
+          "kind": "measurement",
+          "token": 22,
+          "requestHex": "16",
+          "requestedAt": "2026-12-26T16:18:17.823Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 22,
+          "status": 175,
+          "count": 1093862,
+          "checksum": 131,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.842Z",
+          "roundTripMs": 19.5,
+          "rawHex": "4556323016afe6b0100070080807811000780500008a0d28780508070e0d2883"
+        },
+        {
+          "kind": "measurement",
+          "token": 23,
+          "requestHex": "17",
+          "requestedAt": "2026-12-26T16:18:17.944Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 23,
+          "status": 175,
+          "count": 1095841,
+          "checksum": 205,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:17.961Z",
+          "roundTripMs": 17.100000023841858,
+          "rawHex": "4556323017afa1b8100070080807811000780500008a0d28780508070e0d28cd"
+        },
+        {
+          "kind": "measurement",
+          "token": 24,
+          "requestHex": "18",
+          "requestedAt": "2026-12-26T16:18:18.065Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 24,
+          "status": 175,
+          "count": 1097809,
+          "checksum": 74,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.081Z",
+          "roundTripMs": 16.900000005960464,
+          "rawHex": "4556323018af51c0100070080807811000780500008a0d28780508070e0d284a"
+        },
+        {
+          "kind": "measurement",
+          "token": 25,
+          "requestHex": "19",
+          "requestedAt": "2026-12-26T16:18:18.207Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 25,
+          "status": 175,
+          "count": 1100138,
+          "checksum": 121,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.216Z",
+          "roundTripMs": 8.900000005960464,
+          "rawHex": "4556323019af6ac9100070080807811000780500008a0d28780508070e0d2879"
+        },
+        {
+          "kind": "measurement",
+          "token": 26,
+          "requestHex": "1a",
+          "requestedAt": "2026-12-26T16:18:18.318Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 26,
+          "status": 175,
+          "count": 1101943,
+          "checksum": 126,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.335Z",
+          "roundTripMs": 17.200000017881393,
+          "rawHex": "455632301aaf77d0100070080807811000780500008a0d28780508070e0d287e"
+        },
+        {
+          "kind": "measurement",
+          "token": 27,
+          "requestHex": "1b",
+          "requestedAt": "2026-12-26T16:18:18.438Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 27,
+          "status": 175,
+          "count": 1103903,
+          "checksum": 31,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.454Z",
+          "roundTripMs": 16,
+          "rawHex": "455632301baf1fd8100070080807811000780500008a0d28780508070e0d281f"
+        },
+        {
+          "kind": "measurement",
+          "token": 28,
+          "requestHex": "1c",
+          "requestedAt": "2026-12-26T16:18:18.557Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 28,
+          "status": 175,
+          "count": 1105846,
+          "checksum": 182,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.573Z",
+          "roundTripMs": 15.900000005960464,
+          "rawHex": "455632301cafb6df100070080807811000780500008a0d28780508070e0d28b6"
+        },
+        {
+          "kind": "measurement",
+          "token": 29,
+          "requestHex": "1d",
+          "requestedAt": "2026-12-26T16:18:18.676Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 29,
+          "status": 175,
+          "count": 1107777,
+          "checksum": 120,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.692Z",
+          "roundTripMs": 16.5,
+          "rawHex": "455632301daf41e7100070080807811000780500008a0d28780508070e0d2878"
+        },
+        {
+          "kind": "measurement",
+          "token": 30,
+          "requestHex": "1e",
+          "requestedAt": "2026-12-26T16:18:18.808Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 30,
+          "status": 175,
+          "count": 1109934,
+          "checksum": 156,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.828Z",
+          "roundTripMs": 20.099999994039536,
+          "rawHex": "455632301eafaeef100070080807811000780500008a0d28780508070e0d289c"
+        },
+        {
+          "kind": "measurement",
+          "token": 31,
+          "requestHex": "1f",
+          "requestedAt": "2026-12-26T16:18:18.937Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 31,
+          "status": 175,
+          "count": 1112044,
+          "checksum": 199,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:18.947Z",
+          "roundTripMs": 10,
+          "rawHex": "455632301fafecf7100070080807811000780500008a0d28780508070e0d28c7"
+        },
+        {
+          "kind": "measurement",
+          "token": 32,
+          "requestHex": "20",
+          "requestedAt": "2026-12-26T16:18:19.053Z",
+          "ok": true,
+          "header": "EV20",
+          "echo": 32,
+          "status": 175,
+          "count": 1113936,
+          "checksum": 76,
+          "xor": 0,
+          "trials": [
+            {
+              "name": "Clean",
+              "host": 2160,
+              "device": 1800,
+              "interval": 4225,
+              "injected": 0
+            },
+            {
+              "name": "Bad request",
+              "host": 1400,
+              "device": 0,
+              "interval": 3466,
+              "injected": 40
+            },
+            {
+              "name": "Bad reply",
+              "host": 1400,
+              "device": 1800,
+              "interval": 3342,
+              "injected": 40
+            }
+          ],
+          "receivedAt": "2026-12-26T16:18:19.066Z",
+          "roundTripMs": 13.200000017881393,
+          "rawHex": "4556323020af50ff100070080807811000780500008a0d28780508070e0d284c"
+        }
+      ],
+      "anomalies": [],
+      "runStarted": "2026-12-26T16:18:15.246Z",
+      "elapsedMs": 3820.5999999940395,
+      "completedAt": "2026-12-26T16:18:19.068Z"
+    }
+  ]
+}

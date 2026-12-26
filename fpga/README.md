@@ -1,4 +1,4 @@
-# Two copies of EasyVerify on one ECP5
+# Two copies of EasyVerify on one FPGA
 
 The board experiment loads one USB host and one USB device, exchanges a
 known byte, then checks two deliberate faults. It loops automatically.
@@ -6,7 +6,11 @@ Both copies use the unmodified [tapeout sources](../src). A sequencer
 uses only the public loader pins. There is no firmware preload into the
 cores or special debug connection. All traffic stays on the FPGA.
 
-## Build and test
+The [Tang Nano 20K hardware run](tang20k) includes the serial capture,
+independent packet checker and Gowin build. The same [sequencer](probe.v)
+drives both board targets.
+
+## Build and test on ECP5
 
 ```sh
 node fpga/build.js
@@ -56,5 +60,5 @@ target with seed 42, using 2,027 TRELLIS_COMB, 486 TRELLIS_FF and 5 DP16KD
 blocks. This run used Yosys 0.66+228 (95b5e4360) and nextpnr-ecp5
 0.10-82-g2b560ad0. The build checks the clock constraint and refuses to
 package a failing route. This is a board-specific timing estimate and RTL
-simulation of the experiment. No physical FPGA or USB peripheral has
-been tested. The PLL and board signal integrity are outside the simulation.
+simulation of the experiment. The ULX3S has not been tested physically.
+The PLL and board signal integrity are outside the simulation.

@@ -17,12 +17,12 @@ Download the [standalone experiment](https://raw.githubusercontent.com/EthanFeld
 
 ## What can change after layout?
 
-| Load new firmware to… | What happened in simulation |
+| Experiment | Result |
 |---|---|
 | [Answer a low-speed USB request](protocols/usb) | Two chips exchange IN → DATA0 FF → ACK or IN → NAK. Ten clean exchanges at five clock ratios. All 408 corrupted or misaddressed trials rejected. Fixed packets, no enumeration. |
 | [Forward data the host has never seen](protocols/bridge) | Two 1 Mbaud UART streams react to each incoming bit in 33 clocks. Echo, XOR, AND and OR run on the same engines. Four images, 262,144 interpreter cases and 1,024 good RTL frames. |
 | [Take a post-layout challenge](challenge) | Twelve selected operations from PS/2 to I²S passed at the pins. Five sources exceeded the store. Every packed image fit in 36 words or fewer. The 10 Mbit/s Manchester example is a frame prefix. |
-| [Run both chips on one FPGA](fpga) | The ULX3S experiment fits a 25F and routes at 60 MHz. The simulated sequencer checks good traffic, corrupts one request and one response, then checks recovery. Physical testing remains open. |
+| [Run both chips on a Tang Nano 20K](fpga/tang20k) | On the board, a damaged request silenced the device and a damaged reply suppressed the host ACK. All 32 serial samples matched simulation across three repeating cases. The USB signals stayed inside the FPGA. |
 
 ### Run the new experiments
 
@@ -33,7 +33,8 @@ node demo/proof/build.js --check
 node challenge/run.js --emit
 node protocols/bridge/test.js
 node protocols/usb/test.js
-node fpga/build.js
+node fpga/tang20k/check.js
+node fpga/tang20k/sim.js
 ```
 
 ## What if one device fails mid-transfer?

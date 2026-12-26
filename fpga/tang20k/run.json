@@ -1,0 +1,66 @@
+{
+  "board": "Sipeed Tang Nano 20K",
+  "sourceCommit": "45a833d2543821e6a8c903595a172805d20c7291",
+  "device": "GW2AR-LV18QN88C8/I7 revision C",
+  "top": "tang20",
+  "build": "uart1",
+  "tool": "Gowin V1.9.11.03 Education (81398)",
+  "bitstream": {
+    "file": "impl/pnr/easyverify.fs",
+    "sha256": "7c1016bce801388b9700349c630954af00bb8e141eeca4719128b353f7f937b0",
+    "binaryFile": "impl/pnr/easyverify.bin",
+    "binarySha256": "b7b06d72cef5c554bf5dde7c6fb0af44e1bb557f256362dbce50cf28055a9f5d",
+    "rebuild": "A separate build from all ten logged inputs produced an identical .bin. The .fs creation time comment changed.",
+    "userCode": "0x0000433C"
+  },
+  "inputsSha256": {
+    "board.cst": "3860d72f3100925b0436c4ffcea56bb1366451c300ab21d15436c062c3f00acb",
+    "board.v": "2d8d46f61f5c99567b21958a4329c9704f229e59bf9ff32972da3ff352aa3f59",
+    "build.tcl": "b7ff6389aba3f8daee3e03073adc443f5490794dc4b90895b1c35747a5329e2b",
+    "clock.sdc": "5eec2d2fe7e25c0ae078610f1e1cf13bbd3caa69040a169d57e9975e06b8728e",
+    "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "monitor.v": "a900944769bbc130faf914351aac85ba8de24efd3e93697a75b8e0f90874526c",
+    "pll.v": "264bddd7fda7bcafe77d16680984760c811e8ae8c78841183c5fb85a8305dea9",
+    "probe.v": "2cb8069219720a5603051bb7c502e07fbb27a1e8d4c9d76223878e27a0793866",
+    "setup.hex": "cc92969faee315d1bf77d39dabb359220425eadc7771fd75754a11feccba34c8",
+    "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
+  },
+  "implementation": {
+    "logic": 1980,
+    "registers": 994,
+    "bsram": 5,
+    "clockMHz": 60,
+    "estimatedFmaxMHz": 83.245,
+    "setupSlackNs": 4.654,
+    "holdSlackNs": 0.229,
+    "clockWarning": "PR1014, generic routing for the 27 MHz PLL input"
+  },
+  "programming": {
+    "preflight": "The command-line scan could not open the cable. The desktop programmer found one device and performed the only write.",
+    "source": "Transcription of the Gowin Programmer desktop Output pane",
+    "tool": "Gowin Programmer V1.9.11.03 Education (2536)",
+    "cable": "USB Debugger A",
+    "channel": 0,
+    "jtagMHz": 2.5,
+    "devicesFound": 1,
+    "device": "GW2AR-18C",
+    "idCode": "0x0000081B",
+    "operation": "SRAM Program",
+    "attempts": 1,
+    "reportedUserCode": "0x0000433C",
+    "statusCode": "0x00006020",
+    "result": "Finished",
+    "seconds": 7.52,
+    "processExitCode": null
+  },
+  "capture": {
+    "source": "Chrome Web Serial",
+    "selection": "USB Debugger (COM6)",
+    "channel": "B",
+    "command": "Connect, automatic ping 0xA5, Run 32, Save JSON, Disconnect",
+    "file": "EV20-20261226161823695.json",
+    "sha256": "fa9fba6254e818ec43907f8d89dc15a36c130a94e5c9ec9ccde4d952f9ae1cba",
+    "page": "archive/capture.html",
+    "pageSha256": "2d1f21a8c776849f64b59223ed155e586e9e1687e343ea6383aafef9040f7b33"
+  }
+}

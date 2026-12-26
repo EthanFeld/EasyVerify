@@ -16,7 +16,7 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 
 ## After the hardware freeze
 
-Read the [submission](submission.md). The [preregistered selection](../challenge) changed firmware on a locked design, including the compiler and checker. All twelve selected operations passed their pin tests. The [USB experiment](../protocols/usb) adds two fixed IN transactions on paired chip instances. The [live UART bridge](../protocols/bridge) computes responses to arbitrary incoming bits. The [FPGA build](../fpga) packages a two-chip fault experiment for ULX3S.
+Read the [submission](submission.md). The [preregistered selection](../challenge) changed firmware on a locked design, including the compiler and checker. All twelve selected operations passed their pin tests. The [USB experiment](../protocols/usb) adds two fixed IN transactions on paired chip instances. The [live UART bridge](../protocols/bridge) computes responses to arbitrary incoming bits. A [Tang Nano 20K hardware run](../fpga/tang20k) checks the clean exchange and two injected faults. The [ULX3S build](../fpga) also routes at 60 MHz.
 
 ## Where the programmability shows
 
