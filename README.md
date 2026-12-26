@@ -50,6 +50,7 @@ The [Tang Nano 20K](fpga/tang20k/grant) passed all 256 cases.
 
 | Experiment | Result |
 |---|---|
+| [Can one vote stop a trillion shards?](cluster/quorum) | A conditional proof covers 5.50 trillion logical nodes with 42 firmware images and 336 local cases. A separate software run checked 3.22 billion replica results. [Try a one-bit firmware error offline](demo/quorum/index.html). |
 | [Who wins slot 64?](demo/fairness) | Step through a 64-client arbitration tree, then freeze priority to reproduce starvation. [Standalone viewer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/fairness/index.html) |
 | [Share the link fairly](cluster/route) | A 64-client proof bounds waiting to 64 accepted slots. Weighted reservations let sensors ask for different intervals. A 128-slot RTL test awarded 120 grants. Fixed slots would have served 64 of the same requests. |
 | [Send a byte to the FPGA](fpga/tang20k/cluster) | Two EasyVerify programs handle an external UART. Fourteen more instances process eight rotations of each input. The Tang Nano 20K passed all 2,048 decisions, rejected a late group and recovered. |
@@ -60,6 +61,25 @@ The [Tang Nano 20K](fpga/tang20k/grant) passed all 256 cases.
 | [Run both chips on a Tang Nano 20K](fpga/tang20k) | On the board, a damaged request silenced the device and a damaged reply suppressed the host ACK. All 32 serial samples matched simulation across three repeating cases. The USB signals stayed inside the FPGA. |
 | [Can every replica start the job?](cluster) | A distributed program combines readiness votes and returns the decision to every leaf. The checker reuses proofs by tree level. A 15-chip RTL test exercises the public ports, and a three-core SAT check finds and repairs a timing failure. |
 | [What if groups run at different speeds?](cluster/fabric) | A [112-chip simulation](cluster/fabric/large.md) checked 768 group results and 48 final decisions. A [six-chip proof](cluster/fabric/endtoend) covers every digital clock interleaving, including stalls and tag wrap. External logic checks timing and combines matching batches. |
+
+### Build and debug your own firmware
+
+With Node.js 22, start a [project](sdk) that sends 12 bytes over UART and
+checks what happens when the receiver is disconnected. No packages or board
+are required.
+
+```sh
+node ev.js init out/uart --template uart
+node ev.js run out/uart
+node ev.js verify out/uart
+```
+
+Open `out/uart/out/easyverify/index.html`. Select **Disconnected receiver**
+and **Jump to timeout** to see the instruction and the pin levels. Lane A
+still completes all twelve rows. The build also writes VCD waveforms and a
+single [Python host packet](host/README.md#deploy-a-project-with-one-device-file).
+For one engine use `--template spi`. For a distributed program use
+`--template quorum`, `grant`, `prefix` or `ready`.
 
 ### Run the new experiments
 

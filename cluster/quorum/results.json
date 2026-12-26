@@ -1,0 +1,286 @@
+{
+  "node": "v22.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "rows": 64,
+  "batches": 5,
+  "minimumBatchMs": 40,
+  "data": [
+    {
+      "depth": 3,
+      "shards": 8,
+      "nodes": 39,
+      "rolesChecked": 5,
+      "localCases": 40,
+      "linksChecked": 9,
+      "flatCases": 276,
+      "flatLinks": 38,
+      "sharedMs": [
+        0.0357,
+        0.051,
+        0.0577,
+        0.0761,
+        0.1452
+      ],
+      "expandedMs": [
+        0.2132,
+        0.2136,
+        0.2145,
+        0.2414,
+        0.2506
+      ]
+    },
+    {
+      "depth": 6,
+      "shards": 64,
+      "nodes": 319,
+      "rolesChecked": 8,
+      "localCases": 64,
+      "linksChecked": 15,
+      "flatCases": 2292,
+      "flatLinks": 318,
+      "sharedMs": [
+        0.0567,
+        0.0568,
+        0.059,
+        0.0662,
+        0.0702
+      ],
+      "expandedMs": [
+        1.7649,
+        1.7667,
+        1.7764,
+        1.8503,
+        1.9991
+      ]
+    },
+    {
+      "depth": 9,
+      "shards": 512,
+      "nodes": 2559,
+      "rolesChecked": 11,
+      "localCases": 88,
+      "linksChecked": 21,
+      "flatCases": 18420,
+      "flatLinks": 2558,
+      "sharedMs": [
+        0.0784,
+        0.0828,
+        0.0865,
+        0.088,
+        0.1141
+      ],
+      "expandedMs": [
+        13.8957,
+        14.3139,
+        14.4883,
+        15.9065,
+        16.2295
+      ]
+    },
+    {
+      "depth": 12,
+      "shards": 4096,
+      "nodes": 20479,
+      "rolesChecked": 14,
+      "localCases": 112,
+      "linksChecked": 27,
+      "flatCases": 147444,
+      "flatLinks": 20478,
+      "sharedMs": [
+        0.096,
+        0.0977,
+        0.0994,
+        0.0997,
+        0.1071
+      ],
+      "expandedMs": [
+        112.6734,
+        118.7816,
+        118.9664,
+        120.9444,
+        132.9115
+      ]
+    },
+    {
+      "depth": 13,
+      "shards": 8192,
+      "nodes": 40959,
+      "rolesChecked": 15,
+      "localCases": 120,
+      "linksChecked": 29,
+      "flatCases": 294900,
+      "flatLinks": 40958,
+      "sharedMs": [
+        0.1035,
+        0.108,
+        0.1101,
+        0.1105,
+        0.1116
+      ],
+      "expandedMs": [
+        236.7992,
+        252.1432,
+        255.8712,
+        258.6574,
+        375.028
+      ]
+    },
+    {
+      "depth": 16,
+      "shards": 65536,
+      "nodes": 327679,
+      "rolesChecked": 18,
+      "localCases": 144,
+      "linksChecked": 35,
+      "flatCases": 2359284,
+      "flatLinks": 327678,
+      "sharedMs": [
+        0.1316,
+        0.1345,
+        0.1377,
+        0.1421,
+        0.147
+      ]
+    },
+    {
+      "depth": 20,
+      "shards": 1048576,
+      "nodes": 5242879,
+      "rolesChecked": 22,
+      "localCases": 176,
+      "linksChecked": 43,
+      "flatCases": 37748724,
+      "flatLinks": 5242878,
+      "sharedMs": [
+        0.1567,
+        0.1628,
+        0.1649,
+        0.1718,
+        0.173
+      ]
+    },
+    {
+      "depth": 30,
+      "shards": 1073741824,
+      "nodes": 5368709119,
+      "rolesChecked": 32,
+      "localCases": 256,
+      "linksChecked": 63,
+      "flatCases": 38654705652,
+      "flatLinks": 5368709118,
+      "sharedMs": [
+        0.2187,
+        0.2241,
+        0.2371,
+        0.2798,
+        0.2833
+      ]
+    },
+    {
+      "depth": 40,
+      "shards": 1099511627776,
+      "nodes": 5497558138879,
+      "rolesChecked": 42,
+      "localCases": 336,
+      "linksChecked": 83,
+      "flatCases": 39582418599924,
+      "flatLinks": 5497558138878,
+      "sharedMs": [
+        0.2893,
+        0.2976,
+        0.3056,
+        0.3467,
+        0.6007
+      ]
+    }
+  ],
+  "compact": {
+    "depth": 40,
+    "singleVoteAborts": 32,
+    "distinctTargets": 32,
+    "maxSubtrees": 197,
+    "firstPair": {
+      "before": {
+        "grants": 2199023255552,
+        "underQuorum": 0,
+        "covered": 1099511627776,
+        "ready": 2473901162496,
+        "subtrees": 197,
+        "changed": {
+          "shard": 1099511627775,
+          "votes": 3,
+          "grantMask": 3
+        },
+        "distant": {
+          "shard": 0,
+          "votes": 3,
+          "grantMask": 3
+        }
+      },
+      "after": {
+        "grants": 0,
+        "underQuorum": 1,
+        "covered": 1099511627776,
+        "ready": 2473901162495,
+        "subtrees": 197,
+        "changed": {
+          "shard": 1099511627775,
+          "votes": 2,
+          "grantMask": 0
+        },
+        "distant": {
+          "shard": 0,
+          "votes": 3,
+          "grantMask": 0
+        }
+      }
+    },
+    "ms": [
+      3.1562,
+      3.3681,
+      3.4482,
+      3.4965,
+      4.9072
+    ]
+  },
+  "materialized": {
+    "depth": 20,
+    "shards": 1048576,
+    "replicas": 3145728,
+    "nodes": 5242879,
+    "rows": 64,
+    "period": 424,
+    "committed": 32,
+    "aborted": 32,
+    "singleVoteAborts": 16,
+    "grants": 67108864,
+    "historyChecks": 32505856,
+    "replicaRxChecks": 201326592,
+    "nodeRows": 335544256,
+    "messageBits": 671088384,
+    "votesByMask": [
+      1048584,
+      16,
+      524292,
+      15990787,
+      524292,
+      15990767,
+      15990767,
+      17039359
+    ],
+    "grantsByMask": [
+      33554432,
+      0,
+      0,
+      17301520,
+      0,
+      8126456,
+      8126456,
+      0
+    ],
+    "localTraces": 176,
+    "stateBytes": 20971517,
+    "elapsedMs": 3430.789
+  }
+}

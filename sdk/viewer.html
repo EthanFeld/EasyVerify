@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify | Run report</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#132f39;background:#f3f5f4;margin:0}
+main{max-width:1130px;padding:22px;margin:auto}
+header,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:0 0 14px;border-bottom:1px solid #ccd9d7}
+header b,small,.tag{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+header b{color:#006956}.tag{padding:4px 10px;border-radius:5px;color:#065643;background:#dbefe6}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;margin:14px 0}h2,h3,p{margin:0}h2{font-size:19px}h3{font-size:15px}
+p,small,.muted{color:#50676e}a{color:#006956}strong{font-weight:650}
+section,.card{background:white;border:1px solid #d8e3df;padding:18px 20px;border-radius:13px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
+.card{margin:0;min-width:0}.card p{font-size:14px;margin:6px 0}
+.card,.error{overflow-wrap:anywhere}
+.error,.bad{color:#a12a15;background:#ffede5;padding:8px 12px;margin:8px 0;border-radius:6px}
+button,select{font:inherit;font-size:14px;font-weight:600;border:1px solid #c5d6d2;background:#fff;color:#123d3a;border-radius:7px;padding:7px 12px;max-width:100%;cursor:pointer}
+button:hover,select:hover{background:#e5f4ef}button:disabled{opacity:.5;cursor:default}
+input{cursor:pointer;accent-color:#00735d;min-width:0;width:100%;margin:0}
+.mono,code,pre{font:14px/1.6 ui-monospace,Consolas,monospace}
+code{overflow-wrap:anywhere;color:#006351}pre{margin:6px 0;overflow:auto}
+.scope{background:#102e37;color:#edfffa;padding:16px 18px;border-radius:12px;margin:14px 0}
+.scope small,.scope p{color:#b6d2d4}.scope p{font-size:13px}
+.scope svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+.actions{justify-content:flex-start;margin:9px 0}.actions span{margin-left:auto}
+#clock{color:#8af0ca;font-size:18px}summary{cursor:pointer;font-weight:600}
+details{margin-top:8px}footer{color:#516d72;font-size:13px;margin:16px 3px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;padding:14px 0}
+.metrics b{display:block;font-size:21px;letter-spacing:-.03em}
+td,th{padding:6px 8px;border-bottom:1px solid #dde5e3;text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+tr.active{background:#ddf3e9}table{width:100%;border-collapse:collapse;font-size:14px}
+.wrap{overflow:auto}.warn{color:#a24b17}#scenarios{max-width:100%}
+[hidden]{display:none!important}
+@media(max-width:650px){main{padding:12px}section,.card{padding:13px}.scope{padding:10px}.scope svg{min-width:650px}.scope .wrap{margin-bottom:5px}.actions span{margin:0}.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics b{font-size:16px}.mono,code,pre{font-size:12px}select{max-width:100%}}
+</style>
+<main>
+<header><b>EasyVerify / Run report</b><div class="actions"><span id="freq"></span><span id="status" class="tag"></span></div></header>
+<h1 id="title"></h1>
+<div id="errors"></div>
+<div id="device" hidden>
+<section>
+<div class="line"><h2>Signal trace</h2><select id="scenarios" aria-label="Scenario"></select></div>
+<div class="actions">
+<button id="prev">Previous change</button><button id="next">Next change</button>
+<button id="fault" hidden>Jump to timeout</button><button id="wrong" hidden>Find wrong byte</button>
+<select id="window" aria-label="Visible clocks"></select>
+<span id="duration" class="muted"></span>
+</div>
+<div class="scope">
+<div class="line"><small>Physical pins &nbsp; · &nbsp; synchronized inputs</small><b id="clock" class="mono"></b></div>
+<div class="wrap"><svg id="wave" viewBox="0 0 960 210" role="img" aria-label="Driven outputs and synchronized input pins"></svg></div>
+<input type="range" id="cursor" min="0" max="1" value="0" aria-label="Trace clock">
+<p id="caption"></p>
+</div>
+<div id="states" class="grid"></div>
+<div class="line" style="margin-top:12px"><p id="traceInfo"></p><a id="vcd">Open VCD</a></div>
+</section>
+<h2 style="margin:18px 0 10px">Firmware</h2>
+<div id="programs" class="grid"></div>
+<footer>Times start at the first execution clock. Row numbers and program counters start at zero. The checks compare each compiled lane with its source. A scenario exercises only its specified inputs.</footer>
+</div>
+<div id="cluster" hidden>
+<section>
+<div id="metrics" class="metrics"></div>
+<div id="trial"></div>
+</section>
+<section>
+<div class="line"><h2>One clock schedule per height</h2><select id="height" aria-label="Firmware height"></select></div>
+<div class="scope"><div class="wrap"><svg id="schedule" viewBox="0 0 960 148" role="img" aria-label="Transfer windows and sampling clocks"></svg></div><p id="timings"></p></div>
+<p id="model"></p>
+<div class="wrap"><table><thead><tr><th>Height</th><th>Role</th><th>Copies</th><th>Words</th><th>Cases</th><th>Links</th><th>Listing</th></tr></thead><tbody id="levels"></tbody></table></div>
+</section>
+<footer>These are logical nodes. The proof assumes identical programs per height, disjoint subtrees and correct loading, timing and delivery. The batch bound excludes host setup and readback.</footer>
+</div>
+</main>
+<script type="application/json" id="data">/* DATA */</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const {report:r,traces}=JSON.parse(by('data').textContent);
+const text=(id,value)=>by(id).textContent=value;
+const fmt=n=>n.toLocaleString('en-US');
+const hex=n=>n.toString(16).padStart(2,'0');
+const pins=values=>values.map(n=>'P'+n).join(', ')||'none';
+const lane=i=>'Lane '+(i?'B':'A');
+function add(parent,tag,content,cls) {
+  const e=document.createElement(tag);
+  if (content!==undefined) e.textContent=content;
+  if (cls) e.className=cls;
+  parent.append(e);
+  return e;
+}
+function option(parent,label,value) {
+  const e=add(by(parent),'option',label);e.value=String(value);
+}
+const line=(y,label)=>'<text x="2" y="'+(y+4)+'" fill="#cce2e3" font-size="13">'+label+'</text><path d="M82 '+y+'H945" stroke="#2f5059"/>';
+text('freq',fmt(r.clockHz)+' Hz');
+text('status',r.ok?'Checks passed':'Failed');
+if (!r.ok) by('status').className='tag bad';
+by(r.kind).hidden=false;
+for (const e of r.errors) add(by('errors'),'p',e,'error');
+
+function device() {
+  text('title',(r.programs.length===2?'Paired':'Single')+' burst · '+r.rows+(r.rows===1?' row':' rows'));
+  r.programs.forEach((p,i)=>{
+    const card=add(by('programs'),'div',undefined,'card'), a=p.analysis;
+    add(card,'h3',lane(i)+' · '+p.source);
+    add(card,'p',p.expanded+' → '+a.words+' words · '+a.freeWords+' free · '+p.proof.blocks+' verified block'+(p.proof.blocks===1?'':'s'));
+    add(card,'p','Reads '+pins(a.pins.read)+' · drives '+pins(a.pins.drive));
+    const t=a.timing.halt;
+    add(card,'p','Successful HALT in '+fmt(t.minCycles)+(t.minCycles===t.maxCycles?'':'–'+(t.maxCycles===null?'unbounded':fmt(t.maxCycles)))+' clocks per row');
+    for (const w of a.warnings) add(card,'p',w.message,'warn');
+    const details=add(card,'details');
+    add(details,'summary','Machine listing');add(details,'pre',p.listing.join('\n'));
+  });
+  r.scenarios.forEach((s,i)=>option('scenarios',s.name+(s.errors.length?' · failed':''),i));
+  const cur=by('cursor');
+  let events,scenario,from,to,fault,wrong,active=-1;
+  function at(t) {
+    let a=0,b=events.length;
+    while (b-a>1) { const m=(a+b)>>1; if (events[m].tick<=t) a=m; else b=m; }
+    return a;
+  }
+  function move(t) {
+    const tick=Math.max(from,Math.min(to,Math.round(t)));
+    cur.value=tick;
+    const k=at(tick), e=events[k];
+    by('marker').setAttribute('x1',x(tick));by('marker').setAttribute('x2',x(tick));
+    const plot=by('wave'), pane=plot.parentElement;
+    if (pane && pane.scrollWidth>pane.clientWidth) {
+      const cursor=plot.getBoundingClientRect().width*x(tick)/960;
+      if (cursor<pane.scrollLeft || cursor>pane.scrollLeft+pane.clientWidth)
+        pane.scrollLeft=cursor-pane.clientWidth/2;
+    }
+    text('clock','Clock '+fmt(tick)+' · '+(tick*1e6/r.clockHz).toFixed(3)+' µs');
+    by('prev').disabled=tick===from;
+    by('next').disabled=tick===to;
+    if (k===active) return;
+    active=k;
+    by('states').replaceChildren();
+    e.lanes.forEach((s,i)=>{
+      const card=add(by('states'),'div',undefined,'card'),l=scenario.lanes[i];
+      add(card,'h3',lane(i)+' · row '+s.row+' · '+(s.fault?'timed out':s.done?'done':'PC '+s.pc));
+      add(card,'code',r.programs[i].listing[s.pc]);
+      add(card,'p','TX register '+hex(s.tx)+' · RX register '+hex(s.rx),'mono');
+      add(card,'p','Burst result · '+(l.fault?'WAIT timeout at row '+l.row:'complete')+' · '+fmt(l.cycles)+' clocks',l.fault?'warn':'');
+      add(card,'code',l.decoded.match(/../g)?.join(' ')||'No committed bytes');
+      const chars=(l.decoded.match(/../g)||[]).map(v=>parseInt(v,16));
+      if (chars.some(v=>v>=32 && v<127))
+        add(card,'p',chars.map(v=>v>=32 && v<127?String.fromCharCode(v):'·').join(''),'mono');
+      if (scenario.expected && scenario.expected[i].rx.toLowerCase()!==l.decoded)
+        add(card,'p','Expected '+(scenario.expected[i].rx||'no bytes'),'error');
+      if (r.programs[i].rx==='reverse8') add(card,'p','Decoded by reversing each byte. Raw RX is '+(l.raw||'empty')+'.');
+    });
+  }
+  const x=t=>82+863*(t-from)/(to-from+1);
+  function view() {
+    const row=Number(by('window').value),end=scenario.traceTruncated?events.at(-1).tick:scenario.cycles-1;
+    from=row<0?0:events.find(e=>e.lanes[0].row===row).tick;
+    to=row<0?end:(events.find(e=>e.lanes[0].row===row+1)?.tick??scenario.lanes[0].cycles)-1;
+    to=Math.min(to,end);
+    cur.min=from;cur.max=to;
+    let svg='';
+    for (let i=0;i<8;i++) {
+      const p=i%4, y=15+i*23;
+      svg+=line(y,'P'+p+(i<4?' out':' in'));
+      let d='',prev=null;
+      for (let k=at(from);k<events.length && events[k].tick<=to;k++) {
+        const e=events[k],v=i<4?(e.oe>>p&1?e.value>>p&1:null):e.pins>>p&1;
+        const yy=v===null?y:v?y-7:y+7;
+        if (yy!==prev) d+=prev===null?'M82 '+yy:'H'+x(e.tick)+'V'+yy;
+        prev=yy;
+      }
+      svg+='<path fill="none" stroke="'+(i<4?'#89ebc9':'#9fcdff')+'" stroke-width="1.7" d="'+d+'H945"/>';
+    }
+    by('wave').innerHTML=svg+'<line id="marker" stroke="#ffd18a" y1="2" y2="187"/>'+
+      '<text x="82" y="204" font-size="13" fill="#d6efef">'+fmt(from)+'</text>'+
+      '<text x="945" y="204" text-anchor="end" font-size="13" fill="#d6efef">'+fmt(to)+'</text>';
+    text('caption','Click the waveform or drag the cursor. A centered output is high impedance.');
+    active=-1;move(from);
+  }
+  function choose() {
+    const i=Number(by('scenarios').value);
+    events=traces[i];scenario=r.scenarios[i];
+    text('duration',fmt(scenario.cycles)+' clocks · '+(scenario.cycles*1e6/r.clockHz).toFixed(2)+' µs');
+    by('window').replaceChildren();option('window','Whole burst',-1);
+    for (const n of new Set(events.map(e=>e.lanes[0].row))) option('window','Lane A · row '+n,n);
+    fault=events.find(e=>e.lanes.some(l=>l.fault));
+    by('fault').hidden=!fault;
+    wrong=events.find(e=>e.lanes.some((l,j)=>{
+      if (!scenario.expected) return false;
+      const a=scenario.lanes[j].decoded, b=scenario.expected[j].rx.toLowerCase();
+      const offset=2*l.row;
+      return (l.fault || r.programs[j].listing[l.pc].endsWith('halt')) &&
+        a.slice(offset,offset+2)!==b.slice(offset,offset+2);
+    }));
+    by('wrong').hidden=!wrong;
+    by('vcd').hidden=!scenario.vcd;
+    if (scenario.vcd) by('vcd').href=scenario.vcd;
+    text('traceInfo',fmt(events.length)+' changes · '+(scenario.traceTruncated?'trace truncated · ':'')+
+      (scenario.errors.length?'assertion failed':scenario.expected?'expected results matched':'RX unchecked'));
+    view();
+  }
+  cur.oninput=()=>move(Number(cur.value));
+  by('wave').onclick=e=>{
+    const box=e.currentTarget.getBoundingClientRect();
+    move(from+((e.clientX-box.left)*960/box.width-82)/863*(to-from+1));
+  };
+  by('prev').onclick=()=>move(events[at(Number(cur.value)-1)].tick);
+  by('next').onclick=()=>move(events[at(Number(cur.value))+1]?.tick??to);
+  by('fault').onclick=()=>{by('window').value='-1';view();move(fault.tick);};
+  by('wrong').onclick=()=>{by('window').value='-1';view();move(wrong.tick);};
+  by('scenarios').onchange=choose;by('window').onchange=view;
+  const failed=r.scenarios.findIndex(s=>s.errors.length);
+  if (failed>=0) by('scenarios').value=failed;
+  choose();
+}
+
+function cluster() {
+  const p=r.proof;
+  text('title',r.protocol+' · depth '+p.depth);
+  for (const [label,value] of [['Logical nodes',p.nodes],['Binary images',p.rolesChecked],['Local cases',p.localCases],['Link contracts',p.linksChecked],['Batch clocks ≤',p.clusterTicksUpperBound]]) {
+    const cell=add(by('metrics'),'div');add(cell,'small',label);add(cell,'b',fmt(value));
+  }
+  if (r.trial) {
+    const t=r.trial, pair=t.firstPair;
+    add(by('trial'),'h3',t.singleVoteVetoes+' single-vote vetoes passed in compressed replay');
+    add(by('trial'),'p','First trial · one lost vote at shard '+fmt(pair.before.changed.shard)+' reduced total grants from '+fmt(pair.before.grants)+' to '+fmt(pair.after.grants)+'.');
+  }
+  const m=p.model;
+  text('model','Delay '+m.minDelay+'–'+m.maxDelay+' clocks · adjacent launch skew ≤ '+m.skew+
+    ' · minimum sample slack '+p.sampleSlack+' · '+p.releasedTicks+' released clocks between drivers');
+  const sel=by('height');
+  p.levels.forEach((l,i)=>{
+    option('height','Height '+i+' · '+l.role,i);
+    const tr=add(by('levels'),'tr');
+    const btn=add(add(tr,'td'),'button','h'+i);
+    btn.onclick=()=>{sel.value=i;draw();sel.focus();};
+    for (const value of [l.role,fmt(l.copies),l.words,l.cases,l.links.length]) add(tr,'td',value);
+    add(add(tr,'td'),'a','h'+i+'.lst').href='h'+i+'.lst';
+  });
+  function draw() {
+    const l=p.levels[Number(sel.value)],x=t=>82+863*t/l.period;
+    const range=span=>span?'['+span.join(', ')+')':'none';
+    let svg=line(22,'Up')+line(60,'Down')+line(98,'Read');
+    for (const [span,y,color] of [[l.up,22,'#89ebc9'],[l.down,60,'#9fcdff']]) {
+      if (span) svg+='<rect y="'+(y-10)+'" height="20" fill="'+color+'" x="'+x(span[0])+'" width="'+(x(span[1])-x(span[0]))+'"/>';
+    }
+    const reads=l.phaseRead===undefined?l.reads:[l.phaseRead,...l.reads];
+    for (const tick of reads) svg+='<rect x="'+x(tick)+'" width="2" height="22" y="87" fill="#ffd18a"/>';
+    by('schedule').innerHTML=svg+'<text x="82" y="135" fill="#d6efef">0</text><text x="945" text-anchor="end" y="135" fill="#d6efef">'+l.period+'</text>';
+    text('timings','Up '+range(l.up)+' · down '+range(l.down)+' · reads on clocks '+reads.join(', '));
+    Array.from(by('levels').children).forEach((tr,i)=>tr.classList.toggle('active',i===l.height));
+  }
+  sel.value=1;sel.onchange=draw;draw();
+}
+if (r.kind==='device') device();else cluster();
+</script>
+</html>

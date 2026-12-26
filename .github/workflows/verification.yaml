@@ -3,6 +3,57 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Check the project workflow and interactive reports
+        run: |
+          node sdk/test-project.js
+          node sdk/test-viewer.js
+          node sdk/test-analyze.js --host
+          node sdk/test-simulate.js --rtl
+      - name: Send the generated packets through the Python driver and RTL
+        run: |
+          node ev.js init out/uart --template uart
+          node ev.js run out/uart
+          node ev.js verify out/uart
+          node ev.js init out/spi --template spi
+          node ev.js run out/spi
+          node ev.js verify out/spi
+          python3 -B host/test_bundle.py --rtl out/uart/out/easyverify/device.json --spi out/spi/out/easyverify/device.json
+  quorum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the RTL simulator and SAT tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys z3
+      - name: Check the quorum firmware, compact replay and damaged programs
+        run: |
+          node cluster/quorum/test.js
+          node cluster/quorum/run.js build 40
+          node cluster/quorum/run.js check 40
+          node demo/quorum/build.js --check
+      - name: Check every replica result with individual node state
+        run: node cluster/quorum/replay.js 24 --check
+      - name: Prove release safety and compare small flat instances
+        run: |
+          node cluster/quorum/formal/prove.js
+          node cluster/quorum/formal/flat.js 3 6
+      - name: Check all 42 images and two connected RTL trees
+        run: |
+          node cluster/quorum/rtl-roles.js
+          node cluster/quorum/rtl.js --full
   replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

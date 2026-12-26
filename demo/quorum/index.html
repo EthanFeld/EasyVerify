@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · The last vote</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f2;color:#162c32;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:26px 24px 40px}h1,h2,p{margin:0}h1{letter-spacing:-.045em;font-size:clamp(35px,5.4vw,62px);line-height:1.08;margin:14px 0}
+h2{font-size:21px;letter-spacing:-.025em}header p{max-width:835px}.eyebrow,small{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{color:#086e60}.controls,.stats,.chart,.branches{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.controls,.chart{margin-top:20px;background:white;border:1px solid #d5dfda;padding:20px 24px;border-radius:16px}
+.controls{align-items:center;grid-template-columns: .95fr 1.05fr}label{display:flex;gap:10px;justify-content:space-between;font-weight:600;font-size:15px}
+input{width:100%;accent-color:#087a63;cursor:pointer;margin:12px 0 0}nav{display:flex;background:#eaf0ed;gap:3px;border-radius:10px;padding:4px}
+button{flex:1;border:0;background:transparent;color:inherit;border-radius:7px;font:600 14px/1.35 system-ui;cursor:pointer;padding:11px 4px}button:hover{background:#dbe7e4}button[aria-pressed=true]{background:#153439;color:white}
+section.live{background:#102e35;--accent:#8ae7c2;color:#f6f9f5;border-radius:16px;padding:24px;margin-top:12px}
+.live[data-mode=loss]{--accent:#ffda80}.live[data-mode=bug]{--accent:#ff9e88}.live small,.live h2,.live strong{color:var(--accent)}
+.stats{align-items:center}.big{display:block;font-size:clamp(26px,4vw,46px);font-weight:650;line-height:1.2;letter-spacing:-.035em}
+.live p{font-size:15px;color:#d5e2e0}.branches{margin-top:20px;border-top:1px solid #426167;padding-top:16px;gap:16px}
+.branch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bits{font:600 20px/1.3 ui-monospace,monospace;white-space:nowrap}.chart{margin-top:12px}
+.chart p,footer{color:#476063;font-size:14px}.chart svg{width:100%;display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px}td,th{padding:7px 0;border-bottom:1px solid #dce7e2;font-size:14px;text-align:left}td{text-align:right}
+#recheck{padding:8px 12px;border:1px solid #aec5bd;margin-right:8px}footer{padding:16px 4px}#count,#depthlabel{color:#086e60}
+@media(max-width:810px){main{padding:16px 12px}.controls,.stats,.chart,.branches{grid-template-columns:1fr;gap:16px}.controls,.chart,section.live{padding:16px}button{font-size:13px}.stats{gap:12px}.big{font-size:clamp(28px,7.7vw,42px)}}
+</style>
+<main>
+<header>
+<div class="eyebrow">EasyVerify &nbsp; / &nbsp; Distributed protocols</div>
+<h1>The last vote</h1>
+<p>Each shard needs two ready replicas out of three. Every shard must qualify before any replica can proceed. Try removing one vote at the far end of the tree, then break the root's reply.</p>
+</header>
+<div class="controls">
+<div><label for="depth">Binary levels <span id="depthlabel"></span></label><input id="depth" type="range" min="1" max="40" value="40"></div>
+<nav aria-label="Scenario">
+<button id="healthy" aria-pressed="true">All qualify</button><button id="loss" aria-pressed="false">Lose one vote</button><button id="bug" aria-pressed="false">Flip a code bit</button>
+</nav>
+</div>
+<section class="live" id="panel" aria-live="polite">
+<div class="stats">
+<div><small>Replicas granted permission</small><span class="big" id="grants"></span><p id="population"></p></div>
+<div><h2 id="verdict"></h2><p id="story"></p></div>
+</div>
+<div class="branches">
+<div class="branch"><div><b>Shard 0</b><p>Votes → grants</p></div><strong class="bits" id="first"></strong></div>
+<div class="branch"><div><b id="lastname"></b><p>Votes → grants</p></div><strong class="bits" id="last"></strong></div>
+</div>
+</section>
+<section class="chart">
+<div>
+<h2>How much has to be checked?</h2>
+<p>Local input cases on a logarithmic scale. Each step to the right doubles the number of shards.</p>
+<svg viewBox="0 0 442 215" role="img" aria-label="Local cases per node versus one proof per height">
+<g font-size="11" fill="#597175" text-anchor="end">
+<path d="M44 18H426 M44 51H426 M44 84H426 M44 117H426 M44 150H426 M44 183H426" stroke="#e0e7e4"/>
+<text x="37" y="22">10¹⁵</text><text x="37" y="55">10¹²</text><text x="37" y="88">10⁹</text><text x="37" y="121">10⁶</text><text x="37" y="154">10³</text><text x="37" y="187">1</text>
+<text x="53" y="201">1</text><text x="139" y="201">10</text><text x="239" y="201">20</text><text x="335" y="201">30</text><text x="428" y="201">40</text>
+</g>
+<path id="flatline" stroke="#bb541f" fill="none" stroke-width="2.5"/>
+<path id="sharedline" stroke="#087a63" fill="none" stroke-width="3"/>
+<path id="cursor" stroke="#607b80" stroke-dasharray="4 3"/>
+<circle id="flatdot" r="5" fill="#bb541f"/><circle id="shareddot" r="5" fill="#087a63"/>
+<g font-weight="600" font-size="12"><text x="248" y="45" fill="#a1461b">Per node</text><text x="265" y="144" fill="#087a63">Per height</text></g>
+</svg>
+<p id="comparison"></p>
+</div>
+<div>
+<h2>Check the firmware here</h2>
+<table><tbody>
+<tr><th>Logical nodes</th><td id="nodes"></td></tr>
+<tr><th>Binary images</th><td id="images"></td></tr>
+<tr><th>Link contracts</th><td id="links"></td></tr>
+<tr><th>Clocks per round</th><td id="ticks"></td></tr>
+<tr><th>Independent vote bits in 64 rounds</th><td id="bits"></td></tr>
+</tbody></table>
+<button id="recheck">Run again</button><b id="count"></b>
+<p style="margin-top:10px">Your browser compiles and checks the original program. The timer covers its binary check alone. The example reuses identical subtrees. Flipping a code bit runs a separate check on the damaged image.</p>
+</div>
+</section>
+<footer><b>Limits of the result.</b> Each node at the same height runs identical firmware with independent inputs. The proof assumes reliable point-to-point delivery in 3–5 clocks, at most one clock of adjacent launch skew and a shared clock. A missing vote means a reported zero. A dropped wire or a crashed chip falls outside the proof.</footer>
+</main>
+<script>
+'use strict';
+const modules={'node:assert/strict':{
+  equal(a,b,why){if (a!==b) throw Error(why||'comparison failed');},
+  ok(cond){if (!cond) throw Error('trial assertion failed');}
+}};
+const require=name=>modules[name];
+modules["../../lib/isa"]=(function(module){
+'use strict';
+// Numeric words are unsigned. All clocks refer to the synchronized core boundary.
+function integer(v, max, name, min = 0) {
+  if (!Number.isInteger(v) || v < min || v > max) throw Error(name+' must be '+min+'..'+max+' (got '+v+')');
+  return v;
+}
+function step(t, v, e, m = 0, r = 0, s = 0) {
+  return (integer(v,15,'value')<<26 | integer(e,15,'oe')<<22 |
+    integer(m,3,'mode')<<20 | integer(r,1,'rotate')<<19 | integer(s,4,'sample')<<16 |
+    (integer(t,512,'duration',1)-1)) >>> 0;
+}
+function wait(pin, level, limit) {
+  return (0x40000000 | integer(pin,3,'pin')<<28 | integer(level,1,'level')<<27 |
+    (integer(limit,65536,'timeout',1)-1)) >>> 0;
+}
+function branch(pin, level, addr) {
+  return (0x80000000 | integer(pin,3,'pin')<<28 | integer(level,1,'level')<<27 | integer(addr,63,'address')) >>> 0;
+}
+function loop(w, width, trips) {
+  if ((w>>>30)!==0 || (w&0xfe00)!==0) throw Error('Repeat must end on a plain STEP');
+  return w | ((integer(width,8,'span',1)-1)<<13) | ((integer(trips,16,'trips',2)-1)<<9);
+}
+const halt = 0xc0000000;
+function describe(w) {
+  const pin=w>>>28&3, level=w>>>27&1;
+  switch(w>>>30){
+    case 0: {
+      const extra=w>>>9&15;
+      return ['step',(w&511)+1,w>>>26&15,w>>>22&15,['lit','lsb','msb','od'][w>>>20&3],
+        w>>>19&1,(w>>>16&7)?'p'+((w>>>16&7)-1):'-'].join(' ') +
+        (extra?'   ; repeat last '+((w>>>13&7)+1)+' words '+extra+' more times':'');
+    }
+    case 1: return ['wait',pin,level,(w&65535)+1].join(' ');
+    case 2: return ['branch',pin,level,'@'+(w&63)].join(' ');
+    case 3: return 'halt';
+  }
+}
+function listing(words) {
+  return words.map((w,i)=>String(i).padStart(3)+'   '+hex(w)+'   '+describe(w)).join('\n')+'\n';
+}
+function hex(w) {return (w>>>0).toString(16).padStart(8,'0');}
+
+// .times is intentionally just source expansion. Hardware repeat fields belong to the optimizer.
+function assemble(src) {
+  const statements=[], labels=new Map();
+  let group=null;
+  for(const [k,raw] of src.split(/\r?\n/).entries()){
+    let line=raw.split(';')[0].trim();
+    if(!line) continue;
+    const lineno=k+1;
+    const fail=msg=>{throw Error('line '+lineno+': '+msg);};
+    if(/^[A-Za-z_]\w*:$/.test(line)){
+      const label=line.slice(0,-1);
+      if(group||labels.has(label))fail('invalid or duplicate label '+label);
+      labels.set(label,statements.length);
+      continue;
+    }
+    const tokens=line.split(/\s+/);
+    if(tokens[0]==='.times'){
+      if(group||tokens.length!==2) fail('use .times count, no nesting');
+      group={count:integer(Number(tokens[1]),64,'repeat count',1),body:[]};
+    } else if(tokens[0]==='.end'){
+      if(!group||tokens.length!==1||!group.body.length)fail('unmatched or empty .end');
+      if(group.count*group.body.length>512)fail('expansion exceeds 512 words');
+      for(let i=0;i<group.count;i++) statements.push(...group.body);
+      group=null;
+    } else (group?group.body:statements).push({tokens,lineno});
+    if(statements.length>512)fail('source exceeds 512 expanded words');
+  }
+  if(group)throw Error('missing .end');
+  const words=statements.map(({tokens,lineno})=>{
+    const [op,...a]=tokens;
+    try {
+      if(op==='halt'&&a.length===0)return halt;
+      if(op==='wait'&&a.length===3)return wait(...a.map(Number));
+      if(op==='branch'&&a.length===3&&labels.has(a[2]))return branch(+a[0],+a[1],labels.get(a[2]));
+      if(op==='step'&&a.length>=3&&a.length<=6){
+        const m=['lit','lsb','msb','od'].indexOf(a[3]??'lit');
+        const s=['-','p0','p1','p2','p3'].indexOf(a[5]??'-');
+        return step(+a[0],+a[1],+a[2],m,+(a[4]??0),s);
+      }
+      throw Error('unknown instruction, wrong operands or undefined label');
+    }catch(e){throw Error('line '+lineno+': '+e.message);}
+  });
+  if(words.at(-1)!==halt)throw Error('program must end with halt');
+  if(words.length>64&&words.some(w=>w>>>30===2))throw Error('branching source must fit 64 words');
+  split(words);
+  return words;
+}
+
+// Build ordered basic blocks. No jump into an active repeat or overlapping repeats.
+function split(words) {
+  if(!Array.isArray(words)||!words.length||words.length>512||words.at(-1)!==halt)throw Error('invalid program length or missing halt');
+  const cuts=new Set([0,words.length]);
+  words.forEach((w,i)=>{
+    integer(w,0xffffffff,'word');
+    const op=w>>>30;
+    if(op===2){
+      if((w&63)>=words.length||(w&0x07ffffc0))throw Error('invalid branch at '+i);
+      cuts.add(w&63);
+    }
+    if(op>=2)cuts.add(i+1);
+    if(op===3&&w!==halt || op===1&&(w&0x07ff0000) || op===0&&((w>>>16&7)>4||(!(w&0x1e00)&&(w&0xe000))))
+      throw Error('reserved bits at '+i);
+  });
+  const order=[...cuts].sort((a,b)=>a-b);
+  return order.slice(0,-1).map((start,i)=>{
+    const seq=words.slice(start,order[i+1]);
+    const term=(seq.at(-1)>>>30)>=2?seq.pop():null;
+    let used=-1;
+    seq.forEach((w,k)=>{
+      if(w>>>30===0&&(w&0x1e00)){
+        if(k-(w>>>13&7)<=used)throw Error('repeat overlaps another repeat or basic block boundary');
+        used=k;
+      }
+    });
+    return {seq,term,target:term!==null&&term>>>30===2?order.indexOf(term&63):null};
+  });
+}
+module.exports={step,wait,branch,loop,halt,hex,listing,assemble,split};
+
+return module.exports;
+})({exports:{}});
+modules["../proof"]=(function(module){
+'use strict';
+// Independent of the compiler, simulator and schedule generator. Check the
+// actual 32-bit images. A STEP is one interval even if it lasts 512 clocks.
+const truth = new Map([['and', 0b1000], ['or', 0b1110], ['xor', 0b0110]]);
+function requireThat(ok, reason) { if (!ok) throw Error(reason); }
+const uint = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+
+function validate(words, role) {
+  requireThat(Array.isArray(words) && words.length > 0 && words.length <= 64 &&
+    words.at(-1) === 0xc0000000, 'invalid image length or last HALT');
+  for (let pc = 0; pc < words.length; pc++) {
+    const w = words[pc];
+    requireThat(uint(w, 0xffffffff), 'invalid instruction at ' + pc);
+    const op = w >>> 30;
+    if (op === 0) {
+      const mode = w >>> 20 & 3, sample = w >>> 16 & 7;
+      requireThat(!(w & 0x8fe00) && (mode === 0 || (role === 'leaf' && mode === 1)) &&
+        (sample === 0 || (role === 'leaf' && sample === 1)), 'unsupported STEP at ' + pc);
+    } else if (op === 2) {
+      requireThat(!(w & 0x07ffffc0) && (w & 63) > pc && (w & 63) < words.length,
+        'invalid or non-forward branch at ' + pc);
+    } else requireThat(w === 0xc0000000, 'WAIT or malformed HALT at ' + pc);
+  }
+}
+
+// A path must consume exactly the prescribed inputs once and in order.
+// The arbitrary return bit is independent even if a specific reduction
+// could never give that combination. No sample of an idle bus is assumed.
+function trace(words, role, bits, priority=false) {
+  const leaf = role === 'leaf', root = role === 'root';
+  const coordinator = role === 'coordinator';
+  const order = leaf ? [0] : root ? [1, 2] : coordinator ? [1, 2, 3, 0] : [1, 2, 0];
+  if (priority) order.unshift(3);
+  const reads = [], pulses = [];
+  const returning = bits & 1;
+  let pc = 0, tick = 0, active = null, rx = 0;
+  function read(pin, sample) {
+    requireThat(sample === leaf && pin === order[reads.length], 'missing, extra or reordered pin read');
+    reads.push(tick);
+    return bits >> [0,2,1,3][pin] & 1;
+  }
+  for (;;) {
+    const w = words[pc++];
+    if (w >>> 30 === 3) {
+      requireThat(!active, 'HALT leaves pads driven across rows');
+      break;
+    }
+    if (w >>> 30 === 2) {
+      if (read(w >>> 28 & 3, false) === (w >>> 27 & 1)) pc = w & 63;
+      tick++;
+      continue;
+    }
+    if (w >>> 16 & 7) rx = read(0, true);
+    const oe = w >>> 22 & 15;
+    let value = w >>> 26 & 15;
+    if (w >>> 20 & 1) value = (value & 14) | (bits >> 1 & 1);
+    if (active) active.end = tick;
+    if (oe) {
+      active = {oe, value:value & oe, start:tick};
+      pulses.push(active);
+    } else active = null;
+    tick += (w & 511) + 1;
+  }
+  requireThat(reads.length === order.length, 'missing read');
+  // Keep the two child reads at indices zero and one for the link checks.
+  const control = priority ? {phaseRead:reads.shift()} : {};
+  requireThat(pulses.length === (root || leaf ? 1 : 2), 'unexpected drive count');
+  const up = root ? null : pulses[0], down = leaf ? null : pulses.at(-1);
+  if (up) {
+    requireThat(up.oe === 1 && (!leaf || up.value === bits >> 1), 'wrong upward vote or pin');
+    if (!leaf) requireThat(up.start > reads.at(-2) && up.end <= reads.at(-1), 'noncausal upward phase');
+  }
+  if (down) {
+    requireThat(down.oe === (coordinator ? 14 : 6), 'wrong broadcast or pin');
+    requireThat(down.start > reads.at(-1), 'broadcast before input');
+  } else requireThat(rx === returning && reads[0] >= up.end, 'wrong leaf readback phase');
+  const span = p => p && [p.start, p.end];
+  return {upValue:up?.value, downValue:down?.value,
+    timing:{period:tick+1, reads, ...control, up:span(up), down:span(down)}};
+}
+
+function path(words, role, table, bits) {
+  const {upValue,downValue,timing}=trace(words,role,bits);
+  const result = table >>> (bits >> 1) & 1;
+  if (role==='relay') requireThat(upValue===result, 'wrong upward vote or pin');
+  if (role!=='leaf') requireThat(downValue===(role==='root' ? result : bits&1)*6, 'wrong broadcast or pin');
+  return timing;
+}
+
+function summarize(words, role, table) {
+  const cases = role === 'relay' ? 8 : 4;
+  let summary;
+  for (let i = 0; i < cases; i++) {
+    const bits = role === 'root' ? i * 2 : i;
+    let current;
+    try { current = path(words, role, table, bits); }
+    catch (e) { throw Error(role + ' input ' + bits.toString(2).padStart(3,'0') + ' — ' + e.message); }
+    if (i) requireThat(JSON.stringify(current) === JSON.stringify(summary), 'input-dependent timing');
+    else summary = current;
+  }
+  return {...summary, cases};
+}
+
+// A read at receiver-local r looks back to some time in this interval
+// in the sender's timeline. All times are integer edge indices.
+function link(child, parent, side, {minDelay, maxDelay, skew, margin}) {
+  requireThat(child.period === parent.period, 'different row periods');
+  function window([a,b], r, direction) {
+    const earliest = r - skew - maxDelay, latest = r + skew - minDelay;
+    const slack = Math.min(earliest - a, b - 1 - latest);
+    requireThat(slack >= margin, direction + ' read at ' + r + ' can see [' +
+      earliest + ',' + latest + '] outside guarded drive [' + a + ',' + b + ')');
+    return slack;
+  }
+  const upGap = parent.down[0] - child.up[1] - skew;
+  const wrapGap = child.period + child.up[0] - parent.down[1] - skew;
+  requireThat(Math.min(upGap, wrapGap) >= 1 + margin, 'direction change lacks a released tick');
+  return {upSlack:window(child.up, parent.reads[side], 'up'),
+    downSlack:window(parent.down, child.reads.at(-1), 'down'), upGap, wrapGap};
+}
+
+function budget(input = {}) {
+  const b = {minDelay:3, maxDelay:5, skew:1, margin:0, ...input};
+  requireThat(Object.keys(b).length === 4 && Object.values(b).every(n => uint(n,64)) &&
+    b.minDelay >= 3 && b.maxDelay >= b.minDelay, 'invalid link budget');
+  return b;
+}
+
+// Each parent instantiates two distinct copies of the preceding level.
+// They share the same role proof, never state, wires or leaf inputs.
+// The flat mode deliberately repeats the identical local/link obligations.
+function verify(cache, {depth,op,images}, assumptions = {}, rows = 64, {flat=false,deadline} = {}) {
+  requireThat(uint(depth,32) && depth >= 1 && Array.isArray(images) && images.length === depth+1,
+    'expected one image per height, depth 1..32');
+  const custom = typeof op === 'string' && op.startsWith('lut-') ? op.slice(4) : '';
+  requireThat(truth.has(op) || (op === 'ready' && depth >= 3) ||
+    (custom.length === depth && !/[^a-f0-9]/.test(custom)), 'unknown requested operation or depth');
+  requireThat(uint(rows,64) && rows > 0, 'invalid burst length');
+  const model = budget(assumptions);
+  const levels = [];
+  let localCases = 0, rolesChecked = 0, linksChecked = 0, reusedCases = 0;
+  let sampleSlack = Infinity, releasedTicks = Infinity;
+  if (flat) requireThat(depth <= 16, 'flat baseline capped at depth 16');
+  for (let h = 0; h <= depth; h++) {
+    const role = h === 0 ? 'leaf' : h === depth ? 'root' : 'relay';
+    const gate = !h ? null : custom ? '0x'+custom[h-1] :
+      op === 'ready' ? (h < 3 ? 'or' : 'and') : op;
+    const table = !h ? 0 : custom ? Number(gate) : truth.get(gate);
+    const copies = 2 ** (depth-h);
+    let level;
+    try {
+      for (let n = 0; n < (flat ? copies : 1); n++) {
+        const words = images[h];
+        validate(words,role);
+        // At most one entry per height, keyed by the full word sequence.
+        // Link assumptions, row counts and deadlines are always checked anew.
+        const key = cache && !flat ? [role,table,...words].join(',') : null;
+        let summary;
+        if (key && cache[h]?.key === key) {
+          summary = cache[h].summary;
+          reusedCases += summary.cases;
+        } else {
+          summary = summarize(words,role,table);
+          if (key) {
+            for (const field of ['up','down','reads']) if (summary[field]) Object.freeze(summary[field]);
+            cache[h] = {key,summary};
+          }
+        }
+        rolesChecked++;
+        localCases += summary.cases;
+        const links = [];
+        if (h) for (const side of [0,1]) {
+          const edge = link(levels[h-1],summary,side,model);
+          sampleSlack = Math.min(sampleSlack,edge.upSlack,edge.downSlack);
+          releasedTicks = Math.min(releasedTicks,edge.upGap,edge.wrapGap);
+          links.push(edge);
+          linksChecked++;
+        }
+        level = {height:h,role,gate,copies,words:images[h].length,...summary,links};
+      }
+    } catch (e) { throw Error('height ' + h + ' — ' + e.message); }
+    levels.push(level);
+  }
+  const period = levels[0].period;
+  // The most distant pair of clocks is separated by at most 2*depth edges.
+  const clusterTicksUpperBound = period * rows + 2 * depth * model.skew;
+  if (deadline !== undefined) requireThat(Number.isSafeInteger(deadline) &&
+    clusterTicksUpperBound <= deadline, 'cluster deadline cannot be certified');
+  return {depth,op,rows,model,leaves:2**depth,nodes:2**(depth+1)-1,
+    period,executionTicks:period*rows,clusterTicksUpperBound,rolesChecked,linksChecked,localCases,
+    evaluatedCases:localCases-reusedCases,reusedCases,sampleSlack,releasedTicks,levels};
+}
+
+function prove(...args) { return verify(null,...args); }
+function session() {
+  const cache=[];
+  return (...args) => verify(cache,...args);
+}
+// Both tree protocols use the same restricted decoder and physical link rules.
+module.exports = {prove,session,validate,trace,link,budget};
+
+return module.exports;
+})({exports:{}});
+modules["program"]=(function(module){
+'use strict';
+const {assemble} = require('../../lib/isa');
+
+// Leaves vote on P0. Three leaves per shard, one coordinator per shard.
+// Above them a binary AND tree returns the global permission on the same wires.
+function compile(depth=40) {
+  if (!Number.isInteger(depth) || depth<1 || depth>40) throw Error('depth must be 1..40');
+  const top=depth+1, slot=10, width=9, turn=2, tail=1;
+  const end=2*slot*top+turn+tail;
+  function program(height) {
+    const lines=[], add=s=>lines.push(s);
+    const up=slot*height, down=end-tail-up, root=height===top;
+    function idle(ticks) {
+      if (ticks<0) throw Error('schedule overlap');
+      while (ticks>0) {
+        const n=Math.min(ticks,512);
+        add('step '+n+' 0 0');
+        ticks-=n;
+      }
+    }
+    const oe=height===1 ? 14 : 6;
+    function send(mask) {
+      add('step '+width+' '+(mask<<1)+' '+oe);
+      idle(end-down-width);
+      add('halt');
+    }
+    function report(accept,mask) {
+      if (root) {
+        idle(turn);
+        send(accept ? mask : 0);
+      } else {
+        add('step '+width+' '+accept+' 1');
+        idle(down-up-width-1);
+        add('branch 0 0 denied');
+        send(mask);
+      }
+    }
+    if (!height) {
+      add('step '+width+' 0 1 lsb');
+      idle(down-width-1);
+      add('step '+(tail+1)+' 0 0 lit 0 p0');
+      add('halt');
+    } else {
+      idle(up-(height===1 ? 3 : 2));
+      add('branch 1 1 first');
+      for (const a of [0,1]) {
+        if (a) add('first:');
+        add('branch 2 1 second_'+a);
+        for (const b of [0,1]) {
+          if (b) add('second_'+a+':');
+          if (height!==1) report(a&b,3);
+          else {
+            // Two equal votes settle the result. Still read P3 to balance
+            // every path. When all are ready, P1 and P2 win the tie.
+            const label='third_'+a+b;
+            add('branch 3 1 '+label);
+            if (a!==b) report(0,0);
+            add(label+':');
+            report(a|b, a+2*b+(a!==b ? 4 : 0));
+          }
+        }
+      }
+      if (!root) {
+        add('denied:');
+        send(0);
+      }
+    }
+    return lines.join('\n')+'\n';
+  }
+  const sources=Array.from({length:top+1},(_,h)=>program(h));
+  const images=sources.map(assemble);
+  return {depth,images,sources,period:end+1};
+}
+module.exports={compile};
+
+return module.exports;
+})({exports:{}});
+modules["proof"]=(function(module){
+'use strict';
+// Reads machine words, never compiler paths or its asserted period. This is a
+// checker for one fixed topology: independent copies, one program per height.
+const {validate,trace,link,budget}=require('../proof');
+function check(ok,error) { if (!ok) throw Error(error); }
+
+function summarize(words,role) {
+  validate(words,role);
+  const leaf=role==='leaf', root=role==='root', shard=role==='coordinator';
+  const cases=shard ? 16 : leaf || root ? 4 : 8;
+  const table=[];
+  let timing;
+  for (let i=0;i<cases;i++) {
+    // Index by [child mask, permission]. Root has no input permission.
+    // trace expects [P3 P1 P2 P0]. At leaves these are just TX0 and P0.
+    const votes=root ? i : i>>1, permission=root ? 1 : i&1;
+    const pins=leaf ? i : (votes&4)<<1 | (votes&1)<<2 | votes&2 | (root ? 0 : permission);
+    const t=trace(words,role,pins);
+    if (!i) timing=t.timing;
+    else check(JSON.stringify(timing)===JSON.stringify(t.timing),'input-dependent timing');
+    // The reference policy is a list of ready replica indices, independent of
+    // the branching network. Both binary children must be ready to recommend.
+    const ready=[0,1,2].filter(k=>votes>>k&1);
+    const quorum=Number(ready.length>=2);
+    const pair=quorum ? (1<<ready[0]) | (1<<ready[1]) : 0;
+    const expected=shard ? pair*permission : root ? 3*quorum : 3*permission;
+    if (!leaf && !root) check(t.upValue===quorum,'wrong quorum vote for mask '+votes);
+    if (!leaf) check(t.downValue===2*expected,'wrong grant for mask '+votes+' permission '+permission);
+    // trace also checks the leaf's actual TX drive, single RX sample and release.
+    table.push({up:root ? null : t.upValue, down:leaf ? permission : t.downValue>>1});
+  }
+  if (shard) {
+    const winners=table.map(t=>t.down).filter(Boolean);
+    for (const a of winners) for (const b of winners)
+      check(a&b,'disjoint authorized pairs');
+  }
+  return {...timing,cases,table};
+}
+
+function prove({depth,images},assumptions={},options={}) {
+  check(Number.isInteger(depth) && depth>=1 && depth<=40 && Array.isArray(images) &&
+    images.length===depth+2,'expected one image per height, depth 1..40');
+  const model=budget({margin:1,...assumptions});
+  const {flat=false,deadline}=options;
+  check(typeof flat==='boolean' && Object.keys(options).every(k=>['flat','deadline'].includes(k)),
+    'invalid proof options');
+  check(!flat || depth<=16,'flat check limited to depth 16');
+  const shards=2**depth, replicas=3*shards, nodes=5*shards-1;
+  const levels=[];
+  let localCases=0, rolesChecked=0, linksChecked=0, sampleSlack=Infinity, releasedTicks=Infinity;
+  for (let h=0;h<=depth+1;h++) {
+    const role=h===0 ? 'leaf' : h===1 ? 'coordinator' : h===depth+1 ? 'root' : 'relay';
+    const copies=h ? 2**(depth+1-h) : replicas;
+    const children=h===0 ? 0 : h===1 ? 3 : 2;
+    // Each coordinator covers three distinct voters. Inductively, each
+    // parent covers two disjoint child intervals, each with half its shards.
+    if (h) check(children*copies===levels[h-1].copies,'tree coverage');
+    try {
+      for (let n=0;n<(flat ? copies : 1);n++) {
+        const summary=summarize(images[h],role), links=[];
+        rolesChecked++;
+        localCases+=summary.cases;
+        for (let i=0;i<children;i++) {
+          const l=link(levels[h-1],summary,i,model);
+          sampleSlack=Math.min(sampleSlack,l.upSlack,l.downSlack);
+          releasedTicks=Math.min(releasedTicks,l.upGap,l.wrapGap);
+          links.push(l);
+          linksChecked++;
+        }
+        if (!n) levels.push({height:h,role,copies,words:images[h].length,...summary,links});
+      }
+    } catch(e) { throw Error(role+' height '+h+' - '+e.message); }
+  }
+  const period=levels[0].period, rows=64, clusterTicksUpperBound=period*rows+2*(depth+1)*model.skew;
+  if (deadline!==undefined) check(Number.isSafeInteger(deadline) && clusterTicksUpperBound<=deadline,
+    'cannot certify deadline');
+  return {depth,shards,replicas,nodes,rows,voteBits:replicas*rows,grantsPerSuccess:2*shards,
+    period,clusterTicksUpperBound,model,rolesChecked,localCases,linksChecked,
+    flatCases:36*shards-12,flatLinks:nodes-1,sampleSlack,releasedTicks,levels};
+}
+module.exports={prove};
+
+return module.exports;
+})({exports:{}});
+modules["trial"]=(function(module){
+'use strict';
+const assert=require('node:assert/strict');
+
+// Each address bit XORs a two-bit value into the stripe. The low two
+// bits use 1 and 2, so every four consecutive aligned addresses get
+// all four masks. Bits 2..6 distinguish the 32 healthy input vectors.
+function coefficient(d,pair) {
+  return d>=3 && d<=7 && (pair>>(d-3)&1) ? 3 : d%2 ? 1 : 2;
+}
+function stripe(index,pair) {
+  let s=0, d=1;
+  while (index) {
+    if (index%2) s^=coefficient(d,pair);
+    index=Math.floor(index/2);
+    d++;
+  }
+  return s;
+}
+
+// Compute the same two passes as the materialized replay on a DAG of
+// identical input subtrees. The one distinguished path is never merged
+// with its peers. Every edge uses a table recovered from a binary trace.
+function evaluate(proof,pair,fail) {
+  const {depth,levels,shards}=proof, masks=[3,5,6,7];
+  const target=Math.floor((31-pair)*(shards-1)/31);
+  const phase=stripe(target,pair)^(pair%3);
+  const leaf=levels[0].table, memo=new Map();
+  function up(d,base,s) {
+    const size=2**d, special=base<=target && target<base+size;
+    const key=d*8+2*s+Number(special);
+    if (memo.has(key)) return memo.get(key);
+    const node={table:levels[d+1].table,root:d===depth,answers:[]};
+    if (!d) {
+      let votes=masks[s^phase];
+      if (special && fail) votes&=votes-1; // clear exactly one ready bit
+      node.votes=votes;
+      node.input=0;
+      for (let i=0;i<3;i++) node.input|=leaf[2*(votes>>i&1)].up<<i;
+    } else {
+      node.left=up(d-1,base,s);
+      node.right=up(d-1,base+size/2,s^coefficient(d,pair));
+      node.input=node.left.up | (node.right.up<<1);
+    }
+    if (!node.root) node.up=node.table[2*node.input].up;
+    memo.set(key,node);
+    return node;
+  }
+  function down(node,permit) {
+    if (node.answers[permit]) return node.answers[permit];
+    const {table,input,root,left,right,votes}=node;
+    const out=table[root ? input : 2*input+permit].down;
+    let result;
+    if (left) {
+      const a=down(left,out&1), b=down(right,out>>1);
+      result={grants:a.grants+b.grants,underQuorum:a.underQuorum+b.underQuorum,
+        covered:a.covered+b.covered,ready:a.ready+b.ready};
+    } else {
+      let rx=0, ready=0;
+      for (let i=0;i<3;i++) {
+        const tx=votes>>i&1;
+        ready+=tx;
+        rx|=leaf[2*tx+(out>>i&1)].down<<i;
+      }
+      assert.equal(rx,fail ? 0 : votes===7 ? 3 : votes,'wrong replica permission');
+      result={grants:(rx&1)+(rx>>1&1)+(rx>>2),underQuorum:+(ready<2),covered:1,ready};
+    }
+    node.answers[permit]=result;
+    return result;
+  }
+  const root=up(depth,0,0), result=down(root,0);
+  // Read a specific endpoint through the actual returned messages.
+  function endpoint(id) {
+    let n=root, permit=0;
+    for (let d=depth;d>0;d--) {
+      const side=Math.floor(id/2**(d-1))%2;
+      const out=n.table[n.root ? n.input : 2*n.input+permit].down;
+      permit=out>>side&1;
+      n=side ? n.right : n.left;
+    }
+    const grantMask=n.table[2*n.input+permit].down;
+    assert.equal(grantMask,permit ? n.votes===7 ? 3 : n.votes : 0);
+    return {shard:id,votes:n.votes,grantMask};
+  }
+  assert.equal(result.covered,shards);
+  assert.equal(result.underQuorum,+fail);
+  assert.equal(result.grants,fail ? 0 : 2*shards);
+  if (depth>=2) assert.equal(result.ready,shards*9/4-Number(fail));
+  return {...result,subtrees:memo.size,changed:endpoint(target),distant:endpoint(shards-1-target)};
+}
+
+function trial(proof) {
+  const pairs=[];
+  for (let i=0;i<32;i++) {
+    const before=evaluate(proof,i,false), after=evaluate(proof,i,true);
+    const delta=before.changed.votes^after.changed.votes;
+    assert.ok(delta && !(delta&(delta-1)));
+    assert.equal(before.ready-after.ready,1);
+    assert.equal(before.distant.votes,after.distant.votes);
+    assert.ok(before.distant.grantMask && !after.distant.grantMask);
+    pairs.push({before,after});
+  }
+  return {pairs,distinctTargets:new Set(pairs.map(x=>x.before.changed.shard)).size,
+    maxSubtrees:Math.max(...pairs.flatMap(x=>[x.before.subtrees,x.after.subtrees]))};
+}
+module.exports={trial};
+
+return module.exports;
+})({exports:{}});
+'use strict';
+const {compile}=modules.program, {prove}=modules.proof, {trial}=modules.trial;
+const el=id=>document.getElementById(id);
+const show=(id,s)=>el(id).textContent=s;
+const fmt=n=>n.toLocaleString('en-US');
+const bits=n=>n.toString(2).padStart(3,'0');
+const x=d=>44+382*(d-1)/39, y=n=>183-11*Math.log10(n);
+const point=(d,n)=>x(d)+','+y(n);
+const curve=f=>'M'+Array.from({length:40},(_,i)=>point(i+1,f(i+1))).join(' L');
+el('flatline').setAttribute('d',curve(d=>36*2**d-12));
+el('sharedline').setAttribute('d',curve(d=>8*d+16));
+let mode='healthy';
+const modes=['healthy','loss','bug'];
+function render() {
+  const d=Number(el('depth').value), tree=compile(d);
+  const start=performance.now(), p=prove(tree), elapsed=performance.now()-start;
+  const {before,after}=trial(p).pairs[0];
+  const row=mode==='loss' ? after : before;
+  let left=row.distant.grantMask, right=row.changed.grantMask, grants=row.grants;
+  let verdict='Proved · all shards qualify';
+  let story='Every shard grants two ready replicas permission. If all three are ready, the two lowest indices win. The rightmost bit is replica zero.';
+  if (mode==='loss') {
+    verdict='Proved · global veto';
+    story='The last shard lost one of its two ready votes. Shard zero still has the same voters, yet the root now withholds all '+fmt(before.grants)+' grants.';
+  }
+  if (mode==='bug') {
+    const root=tree.images.at(-1);
+    const pc=root.findIndex(w=>w>>>30===0 && (w>>>22&15)===6 && (w>>>26&15)===6);
+    root[pc]^=1<<28;
+    let rejected=false;
+    try { prove(tree); } catch(e) {
+      if (!/wrong grant/.test(e.message)) throw e;
+      rejected=true;
+    }
+    if (!rejected) throw Error('damaged root accepted');
+    // Both subtrees reported success. Execute the changed root on that input.
+    const drives=modules['../proof'].trace(root,'root',6).downValue;
+    if (!(drives&2)) left=0;
+    if (!(drives&4)) right=0;
+    grants=p.shards*(Number(!!left)+Number(!!right));
+    verdict='Rejected · split decision';
+    story='Bit 28 of root instruction '+pc+' changed. The left half proceeds while the right half loses '+fmt(p.shards)+' grants. The program still finishes on time.';
+  }
+  for (const name of modes) el(name).setAttribute('aria-pressed',String(mode===name));
+  el('panel').dataset.mode=mode;
+  show('depthlabel',d+'  ·  '+fmt(p.shards)+' shards');
+  show('grants',fmt(grants));
+  show('population','out of '+fmt(p.replicas)+' replicas');
+  show('verdict',verdict);
+  show('story',story);
+  show('first',bits(row.distant.votes)+' → '+bits(left));
+  show('last',bits(row.changed.votes)+' → '+bits(right));
+  show('lastname','Shard '+fmt(row.changed.shard));
+  show('bits',fmt(p.voteBits));
+  show('nodes',fmt(p.nodes));
+  show('images',p.rolesChecked);
+  show('links',p.linksChecked);
+  show('ticks',p.period);
+  show('count','Original passed · '+(elapsed<0.01 ? '<0.01' : elapsed.toFixed(2))+' ms');
+  show('comparison',fmt(p.flatCases)+' checks if repeated for every node. Reusing each height’s proof takes '+p.localCases+' checks.');
+  el('cursor').setAttribute('d','M'+x(d)+' 18V183');
+  for (const [id,n] of [['flatdot',p.flatCases],['shareddot',p.localCases]]) {
+    el(id).setAttribute('cx',x(d));
+    el(id).setAttribute('cy',y(n));
+  }
+}
+el('depth').oninput=render;
+el('recheck').onclick=render;
+for (const name of modes) el(name).onclick=()=>{mode=name; render();};
+render();
+
+</script>
+</html>

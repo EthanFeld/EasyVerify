@@ -17,6 +17,63 @@ two clock edges and then release it. The default 1 µs settling interval
 assumes a 60 MHz engine. Increase it if needed to cover a full clock and
 the actual interface delays.
 
+### Deploy a project with one device file
+
+Build the paired UART starter with Node.js 22 from the repository root.
+The project runner compiles and checks the firmware without accessing a device.
+
+```sh
+node ev.js init out/uart --template uart
+node ev.js run out/uart
+```
+
+Copy `out/uart/out/easyverify/device.json`, [evbundle.py](evbundle.py)
+and [easyverify.py](easyverify.py) to the host. The JSON carries both
+programs, their staged bytes and each lane's RX bit order. For the UART
+loopback, use P0 to P3 with idle-high bias and no other driver.
+
+```python
+from easyverify import EasyVerify, BurstFault, pin_bus
+from evbundle import load_bundle
+
+# Validate the packet before opening the device. Supply the actual clock.
+bundle = load_bundle("device.json", expected_clock_hz=60000000)
+dev = EasyVerify(*pin_bus(ui, uo, control), timeout_ms=100)
+bundle.stage(dev)                    # Replace firmware and upload TX, no launch
+try:
+    sent, received = bundle.run(dev)
+    assert sent == bytes(12)         # UART TX lane does not sample
+    assert received == b"EasyVerify\x00\xff"
+except BurstFault as exc:
+    print("Fault flags", exc.fault_a, exc.fault_b)
+    print("Completed data", bundle.decode(exc.rx_a, exc.rx_b))
+    raise
+```
+
+Each call to `run` starts the same burst. A single lane returns bytes,
+a pair returns two byte strings. The bundle applies `reverse8` only on
+lanes that request it. A firmware WAIT fault retains the original raw
+prefixes in the exception. `decode` handles unequal prefix lengths.
+Directly loading firmware, changing the burst or staging another bundle
+disarms the previous bundle on that driver. Use one driver per device.
+After an external reset, stage the bundle again.
+
+`parse_bundle(text, expected_clock_hz=...)` accepts JSON text or bytes
+already in memory. Both entry points check the v1 fields, clock, lane
+compatibility, 1–64 rows and CRC before any upload. The clock argument
+checks metadata against a value supplied by the caller. The host does
+not measure the device clock. The parser limits a file to 4,096 bytes.
+Only deploy trusted, verified builds. CRC detects accidental corruption
+and provides no evidence of origin.
+
+The [encoder](../sdk/codec.js) writes lowercase hex for the packed
+little-endian image and TX bytes. CRC-32/ISO-HDLC covers the ASCII
+format string `easyverify-device-v1`, decimal clock rate and each lane's
+image, TX and RX convention in A then B order. Each field ends in a
+single LF, including the last. JSON spacing and field order are immaterial.
+
+### Load individual binaries
+
 From the project root, build the binaries and transfer them with
 `easyverify.py` to the host.
 
@@ -207,3 +264,17 @@ returns all 64 bytes. Finally it loads the packaged UART TX and RX images,
 connects P0 to P3, and recovers `EasyVerify` followed by 0x00 and 0xFF on
 the receive lane. These are digital checks. Board timing and MicroPython
 GPIO behavior still need physical validation.
+
+To test the generated UART and SPI projects through the simulated pins,
+use the UART build above and a second project for SPI.
+
+```sh
+node ev.js init out/spi --template spi
+node ev.js run out/spi
+python -B host/test_bundle.py --rtl out/uart/out/easyverify/device.json --spi out/spi/out/easyverify/device.json
+```
+
+Run `python -B host/test_bundle.py` for parsing and staging checks alone.
+Adding `--rtl` without paths uses the packaged images. The RTL test also
+checks a driver refill, single-lane loopback and a WAIT timeout with two
+committed bytes on one lane and all 64 on its peer.

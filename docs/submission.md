@@ -18,6 +18,23 @@ through UART. [Compare its captured pins with a damaged program](../demo/blind).
 program decides when to insert an extra bit in a USB packet. At 2:30
 the player replays 256 requests sent over a physical UART.
 
+## Try a fault on one lane
+
+From the repository root with Node.js 22, run the [project tools](../sdk).
+This example runs locally without a board or any package installation.
+
+```sh
+node ev.js init out/uart --template uart
+node ev.js run out/uart
+node ev.js verify out/uart
+```
+
+Open `out/uart/out/easyverify/index.html`. Select **Disconnected receiver**
+and **Jump to timeout**. At clock 65,536 the receiver gives up waiting
+for a start bit. The transmitter finishes all twelve bytes. The simulator
+and the [chip RTL](../sdk/simulation.md) agreed on every output and enable
+over 137,568 clocks across the connected and disconnected tests.
+
 ## Can we trust a smaller protocol program?
 
 Our program for one low-speed USB host exchange starts at 194 instructions.
@@ -217,7 +234,7 @@ guarantee for that delay. The largest [single-tree readiness test](../cluster/rt
 uses 15 chips. A separate [arbitration and scan test](../cluster/route/rtl.md)
 uses 31. The million-client figures describe a conditional proof.
 
-The [largest simulation](../cluster/fabric/large.md) runs 16 independently
+The [largest connected RTL simulation](../cluster/fabric/large.md) runs 16 independently
 clocked groups of seven chips. Each group checks its launch and wire timing.
 All 768 group answers and 48 final decisions matched a separate reference.
 The consumer combines only matching batches. In the two-group experiment,
@@ -236,6 +253,20 @@ offered decision combines the oldest accepted votes from both groups,
 even after stalls and tag wrap. Once both mailboxes accept a result, it
 becomes visible within three subsequent consumer clock edges. A stopped
 clock can still prevent progress.
+
+### Can one missing vote stop a trillion shards?
+
+The [quorum program](../cluster/quorum) grants two ready replicas in each
+shard permission to proceed only when every shard qualifies. At 2⁴⁰ shards,
+the checker covers all possible votes with 42 firmware images, 336 local
+input cases and 83 link contracts. The result assumes identical firmware
+per height, a shared clock and reliable links with bounded delay.
+
+In a separate software run, 83,886,079 nodes held individual state.
+All 3,221,225,472 replica results matched the reference policy. Connected
+RTL tests covered up to 19 chips for this protocol. [Try the offline
+experiment](../demo/quorum/index.html) to see why a one-bit error can
+leave the timing intact and split the decision in half.
 
 ## A request on a real wire
 

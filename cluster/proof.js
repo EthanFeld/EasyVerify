@@ -28,7 +28,8 @@ function validate(words, role) {
 // could never give that combination. No sample of an idle bus is assumed.
 function trace(words, role, bits, priority=false) {
   const leaf = role === 'leaf', root = role === 'root';
-  const order = leaf ? [0] : root ? [1, 2] : [1, 2, 0];
+  const coordinator = role === 'coordinator';
+  const order = leaf ? [0] : root ? [1, 2] : coordinator ? [1, 2, 3, 0] : [1, 2, 0];
   if (priority) order.unshift(3);
   const reads = [], pulses = [];
   const returning = bits & 1;
@@ -67,10 +68,10 @@ function trace(words, role, bits, priority=false) {
   const up = root ? null : pulses[0], down = leaf ? null : pulses.at(-1);
   if (up) {
     requireThat(up.oe === 1 && (!leaf || up.value === bits >> 1), 'wrong upward vote or pin');
-    if (!leaf) requireThat(up.start > reads[1] && up.end <= reads[2], 'noncausal upward phase');
+    if (!leaf) requireThat(up.start > reads.at(-2) && up.end <= reads.at(-1), 'noncausal upward phase');
   }
   if (down) {
-    requireThat(down.oe === 6, 'wrong broadcast or pin');
+    requireThat(down.oe === (coordinator ? 14 : 6), 'wrong broadcast or pin');
     requireThat(down.start > reads.at(-1), 'broadcast before input');
   } else requireThat(rx === returning && reads[0] >= up.end, 'wrong leaf readback phase');
   const span = p => p && [p.start, p.end];

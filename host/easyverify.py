@@ -132,6 +132,10 @@ class EasyVerify:
                 raise HostTimeout(label)
 
     def _command(self, cmd, payload=0):
+        # A CLEAR can replace firmware or staged TX. Disarm any evbundle
+        # before touching the bus, even if the upload subsequently fails.
+        if cmd == CLEAR:
+            self._evbundle_ticket = None
         base = 1 | (cmd << 1)
         self.write(_byte(payload))
         self.control(base)

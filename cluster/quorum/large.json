@@ -1,0 +1,42 @@
+{
+  "node": "v22.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "depth": 24,
+  "shards": 16777216,
+  "replicas": 50331648,
+  "nodes": 83886079,
+  "rows": 64,
+  "period": 504,
+  "committed": 32,
+  "aborted": 32,
+  "singleVoteAborts": 16,
+  "grants": 1073741824,
+  "historyChecks": 520093696,
+  "replicaRxChecks": 3221225472,
+  "nodeRows": 5368709056,
+  "messageBits": 10737417984,
+  "votesByMask": [
+    16777224,
+    16,
+    8388612,
+    255852547,
+    8388612,
+    255852527,
+    255852527,
+    272629759
+  ],
+  "grantsByMask": [
+    536870912,
+    0,
+    0,
+    276824080,
+    0,
+    130023416,
+    130023416,
+    0
+  ],
+  "localTraces": 208,
+  "stateBytes": 335544317,
+  "elapsedMs": 39893.594
+}

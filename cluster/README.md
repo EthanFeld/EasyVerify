@@ -1,5 +1,10 @@
 # Can every node agree before a deadline?
 
+**[Can one vote stop a trillion shards?](quorum)** The quorum experiment
+requires two ready replicas per shard and returns individual permissions.
+The full-scale proof, software replay and connected RTL tests have
+separate size limits. The original readiness experiment follows below.
+
 **[When only one node may transmit](route)** the return path can carry
 different permissions to each child. This second compiler supports
 fair and weighted arbitration, exclusive prefix scans and a

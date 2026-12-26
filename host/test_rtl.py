@@ -120,25 +120,31 @@ def test(proc):
     print("PASS driver and RTL loopback, refill, reuse, abort, partial fault and paired UART")
 
 
-with tempfile.TemporaryDirectory(dir=ROOT / "host") as tmp:
-    path = Path(tmp)
-    (path / "bus.v").write_text(TB)
-    env = dict(os.environ, TEMP=tmp, TMP=tmp, TMPDIR=tmp)
-    command = [shutil.which("iverilog"), "-g2012", "-s", "bus", "-o", "bus.vvp",
-               "../../src/ev_core.v", "../../src/tt_um_easyverify.v", "bus.v"]
-    # Windows Icarus needs valid inherited pipes in a headless process.
-    build = subprocess.run(command, cwd=path, env=env, input="", capture_output=True,
-                           text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    if build.returncode:
-        print(build.stdout, build.stderr)
-        build.check_returncode()
-    with subprocess.Popen([shutil.which("vvp"), "-n", "bus.vvp"], cwd=path, text=True,
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-        try:
-            test(proc)
-        finally:
-            proc.stdin.write("0 1 0 0\n")
-            proc.stdin.close()
-            proc.wait(timeout=5)
-        if proc.returncode:
-            raise subprocess.CalledProcessError(proc.returncode, proc.args)
+def run(test_case):
+    """Exercise a driver callback on the public pins of a fresh RTL instance."""
+    with tempfile.TemporaryDirectory(dir=ROOT / "host") as tmp:
+        path = Path(tmp)
+        (path / "bus.v").write_text(TB)
+        env = dict(os.environ, TEMP=tmp, TMP=tmp, TMPDIR=tmp)
+        command = [shutil.which("iverilog"), "-g2012", "-s", "bus", "-o", "bus.vvp",
+                   "../../src/ev_core.v", "../../src/tt_um_easyverify.v", "bus.v"]
+        # Windows Icarus needs valid inherited pipes in a headless process.
+        build = subprocess.run(command, cwd=path, env=env, input="", capture_output=True,
+                               text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if build.returncode:
+            print(build.stdout, build.stderr)
+            build.check_returncode()
+        with subprocess.Popen([shutil.which("vvp"), "-n", "bus.vvp"], cwd=path, text=True,
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
+            try:
+                test_case(proc)
+            finally:
+                proc.stdin.write("0 1 0 0\n")
+                proc.stdin.close()
+                proc.wait(timeout=5)
+            if proc.returncode:
+                raise subprocess.CalledProcessError(proc.returncode, proc.args)
+
+
+if __name__ == "__main__":
+    run(test)

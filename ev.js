@@ -64,7 +64,10 @@ function cli([op,file,out]){
     }
   }
 }
-if(require.main===module){
-  try{cli(process.argv.slice(2));}catch(e){console.error(e.message);process.exitCode=1;}
-}
 module.exports={build,compact,emit};
+if(require.main===module){
+  const args=process.argv.slice(2);
+  if(['build','compact','tune','check','quick'].includes(args[0])){
+    try{cli(args);}catch(e){console.error(e.message);process.exitCode=1;}
+  }else require('./sdk/cli').main(args);
+}
