@@ -27,7 +27,13 @@ judge. All 30 passed the first evaluation. Over UART we loaded the same
 programs into [one Tang Nano instance](fpga/tang20k/blind). All 120
 nominal runs matched, and the judge caught every one of 30 deliberately
 damaged images. Four missing peers timed out. This is an internal
-60 MHz replay of digital pin behavior. [Inspect a captured failure](demo/blind).
+60 MHz replay of digital pin behavior.
+
+Download the [standalone trace viewer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/blind/index.html)
+and open the saved file. The first example shows a one-clock error
+at tick 899. Press the left arrow button to wrap to I2CACK. Both
+programs drive the same pins for 530 clocks, yet the second loses
+the incoming byte. [Recording and test method](demo/blind)
 
 **[From a USB token to configuration 1](fpga/tang20k/usb).** On the board,
 two copies of the chip did the line coding. The FPGA supplied an endpoint
@@ -44,7 +50,7 @@ The [Tang Nano 20K](fpga/tang20k/grant) passed all 256 cases.
 
 | Experiment | Result |
 |---|---|
-| [Who wins slot 64?](demo/fairness) | Step through a 64-client arbitration tree, then freeze priority to reproduce starvation. |
+| [Who wins slot 64?](demo/fairness) | Step through a 64-client arbitration tree, then freeze priority to reproduce starvation. [Standalone viewer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/fairness/index.html) |
 | [Share the link fairly](cluster/route) | A 64-client proof bounds waiting to 64 accepted slots. Weighted reservations let sensors ask for different intervals. A 128-slot RTL test awarded 120 grants. Fixed slots would have served 64 of the same requests. |
 | [Send a byte to the FPGA](fpga/tang20k/cluster) | Two EasyVerify programs handle an external UART. Fourteen more instances process eight rotations of each input. The Tang Nano 20K passed all 2,048 decisions, rejected a late group and recovered. |
 | [Change USB packets without reloading](protocols/usb/live) | A 62-word program encodes data and inserts stuff bits at runtime. A 58-word listener decodes the wire. Across three feeder rates the RTL passed 2,410 transmissions and rejected nine injected errors. The host supplies CRC. |

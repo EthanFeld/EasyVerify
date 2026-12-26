@@ -130,7 +130,7 @@ function plot() {
   axis.style.position='relative';
   axis.style.height='15px';
   axis.innerHTML=grid.filter(t=>end-t>width*.12).map(t=>'<span style="position:absolute;left:'+x(t)/10+'%">'+t+'</span>').join('')+
-    '<span style="float:right">'+end+'</span>';
+    '<span style="position:absolute;right:0">'+end+'</span>';
   el('labels').innerHTML=lanes.map((lane,i)=>{
     const mid=34*i+17;
     const y=v=>mid+(v==='Z'?0:v?-9:9);
