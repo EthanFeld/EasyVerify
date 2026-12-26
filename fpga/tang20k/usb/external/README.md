@@ -1,11 +1,32 @@
 # External USB low-speed lab fixture
 
-**Status at build ext02** — digital pin simulation and Gowin place and route
+**Status at build ext03** - digital pin simulation and Gowin place and route
 passed. No physical enumeration was measured in this build. This is a separate
 top from the [internal host bench](..). It removes the scripted host and
 connects the same [link](../link.sv) to a second USB data cable. Two copies of
 the tapeout wrapper execute the receive and transmit programs. The FPGA
 [companion](../control.md) supplies the endpoint logic.
+
+## A lost ACK fixed in one firmware word
+
+The original receiver waits for the first K while already running.
+This adapter observes K and then launches the receiver. Those extra
+clocks put the sample later in each cell. In the digital pin model,
+shorten the host bit period by 0.4% and the original program misses
+the second packet. The expected ACK never arrives.
+
+[The fixture](sim.js) shortens the initial STEP from 18 clocks to 15.
+It checks that only word 1 changes in the 58-word image and reruns
+the original timing failure as a negative control. The serializer,
+endpoint controller and frozen ASIC sources are unchanged. The
+[internal FPGA capture](..) used the original sampling delay.
+
+The revised receiver passed the same 113 packets at each of five
+host bit periods (663.640, 663.973, 666.700, 669.307 and 669.640 ns).
+These are discrete tests from approximately -0.45% to +0.45% around
+40 simulated device cycles. They cover host-to-device period offsets.
+The test checks replies against the device clock. It does not establish
+a continuous tolerance range, clock recovery or electrical compliance.
 
 ## Wiring a bench sample
 
@@ -62,7 +83,7 @@ a short press, detects drive overlap, and checks address and configuration.
 On Windows with Gowin Education installed, run
 
 ```powershell
-& .\fpga\tang20k\usb\external\build.ps1 -Tag ext03
+& .\fpga\tang20k\usb\external\build.ps1 -Tag myexternal
 ```
 
 Use a fresh tag for each build. The script runs simulation first and checks
@@ -71,9 +92,9 @@ part, critical pin assignments and timing. Outputs appear under
 `console.txt` and `impl/pnr/external.fs`.
 
 [Recorded build](build.json) — 113 host packets, 54 device replies and
-59 silent slots in simulation. The routed FPGA image occupied 1,334 logic
-units, 794 registers and two BSRAMs. Gowin reported 90.698 MHz estimated
-maximum for the 60 MHz clock, +5.641 ns setup and +0.080 ns hold. It
+59 silent slots per period in simulation. The routed FPGA image occupied 1,339 logic
+units, 794 registers and two BSRAMs. Gowin reported 97.146 MHz estimated
+maximum for the 60 MHz clock, +6.373 ns setup and +0.077 ns hold. It
 reported generic routing for the 27 MHz PLL input (PR1014). The compiler
 removed each unused second lane and warned about truncation in the
 six-bit modulo-40 counter, whose increment only executes below 39.

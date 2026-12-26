@@ -167,6 +167,12 @@ product string, selects configuration 1 and exercises four vendor reads.
 All 54 replies and 59 silent intervals matched RTL. This demonstrates
 the digital sequence inside one FPGA. A physical USB host remains untested.
 
+The [external pin model](../fpga/tang20k/usb/external) exposed a timing
+problem. With the host bit period 0.4% shorter, the receiver lost a
+SETUP data packet. Moving the first sample three clocks earlier changed
+one firmware word. The same exchange then passed at five host periods.
+The regression retains the missing ACK from the original program.
+
 ## An optional experiment with multiple copies of the ASIC
 
 ### When exactly one node should transmit

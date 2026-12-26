@@ -18,7 +18,7 @@ module tb_external;
     assign (weak0,weak1) dm=cable ? 1'b0 : 1'bz;
     assign (pull0,pull1) dm=dm_pull;
     always @(negedge clk) if (host_oe && dut.oe) $fatal(1,"bus collision");
-    integer count=0, replies=0;
+    integer count=0, replies=0, host_ps;
     task automatic exchange(input integer n,input [255:0] source,
                             input integer m,input [255:0] answer,
                             input [7:0] expected_state);
@@ -29,8 +29,8 @@ module tb_external;
             host_oe=1;
             for(i=0;i<n;i=i+1) begin
                 host=source[i*2+:2];
-                // Independent host time base, slightly longer than 40 ticks.
-                #666.7;
+                // Independent host time base in integer picoseconds.
+                #(host_ps * 0.001);
             end
             host_oe=0;
             latency=0;
@@ -59,6 +59,7 @@ module tb_external;
         if ({dm_pull,dm,dp}!==3'bzzz) $fatal(1,"detached pads driven");
     endtask
     initial begin
+        if (!$value$plusargs("HOST_PS=%d",host_ps)) host_ps=666700;
         // Holding S1 at startup must never attach. A tap is also insufficient.
         repeat(3100) begin @(negedge clk); detached(); end
         key1=0; repeat(90) @(negedge clk);
