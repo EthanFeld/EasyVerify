@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One tick • The EasyVerify exchange</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="frame">
+<a class="logo" href="#top"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M0 4h19M0 15h12M0 26h19M17 14l8 10L36 3" fill="none" stroke="currentColor" stroke-width="5"/></svg>EasyVerify</a>
+<nav><a href="#traders">Bot inspector</a><a href="#scale">Scaling</a><a href="#proof">Proofs</a></nav>
+</div></header>
+<main class="frame" id="top">
+<div class="intro">
+<div class="eyebrow"><i></i> The exchange &nbsp; / &nbsp; Connected RTL simulation</div>
+<h1>One tick changes <em>12 later trades.</em></h1>
+<p>Lower the reference from 102 to 101 in auction 34. The trade still clears at 101, with a new buyer and seller.
+Follow the effect through the next 30 auctions on the original feed.</p>
+</div>
+<div class="strip">
+<div><strong>64</strong> trading bots</div><div><strong>8</strong> strategies</div><div><strong>192</strong> chip instances</div><div><strong>384</strong> clocks per auction</div>
+</div>
+<section class="tape">
+<div class="bar">
+<h2>Auction <span id="num"></span> <small>/ 64</small></h2>
+<div class="actions">
+<button id="prev" aria-label="Previous auction">←</button>
+<button id="play">▶ Play</button>
+<button id="next" aria-label="Next auction">→</button>
+<button id="reset">Go to edit</button>
+<button id="jump" class="accent">Next change ↗</button>
+</div>
+</div>
+<div id="plot" role="img" aria-label="Execution prices over 64 auctions with marks for changed participants"></div>
+<input id="scrub" type="range" min="1" max="64" value="34" aria-label="Choose auction">
+<div class="key"><span>Original price</span><span>Edited price</span><span>Different pair</span><b id="status" aria-live="polite"></b></div>
+<div id="compare"></div>
+<p id="cause"></p>
+</section>
+<section id="traders">
+<div class="bar">
+<h2>Inside one chip</h2>
+<div class="switch" aria-label="Choose a replay">
+<button id="base">Original</button><button id="shock">One tick lower</button><button id="stress">Stress test</button>
+</div>
+</div>
+<p id="caption"></p>
+<div class="split">
+<div class="box">
+<div class="bar"><h3 id="book"></h3><small id="activity"></small></div>
+<div id="grid"></div>
+<div class="legend"><span>Bid</span><span>Ask</span><span>Idle</span>Solid = filled · Ring = selected</div>
+<p id="why"></p>
+</div>
+<div class="box">
+<div id="inspect"></div>
+<details id="code"><summary>Trace the packed instructions</summary><p>The interpreter reconstructs this path from the checked program, inputs and grant. The RTL captures only public pins and receipts.</p><pre id="listing"></pre></details>
+</div>
+</div>
+</section>
+<section id="scale">
+<div class="bar"><h2>How far can it scale?</h2><small>Checked schedules · 14 sizes</small></div>
+<p>Double the book. Each additional level costs 32 clocks to send a quote up and 16 to return the grant. Every chip still has 64 words per engine.</p>
+<div class="box">
+<div class="scalehead"><h3 id="population"></h3><input id="depth" aria-label="Tree depth" type="range" min="3" max="16" value="16"><strong id="time"></strong></div>
+<div id="timing"></div><p id="schedule"></p>
+</div>
+<p><strong>65,536-bot software replay.</strong> The standard feed generates 2,585,836 orders over 64 auctions. Only one pair can trade per auction. The replay evaluates each logical node using tables from the packed programs and checks every account against a separate sorted book. It advances priority by 1,025 per auction to sample distant desks.</p>
+<div id="wide"></div>
+</section>
+<section id="proof">
+<h2>What can we guarantee?</h2>
+<div class="questions">
+<article><div class="eyebrow">SAT + induction</div><h3>Can a share appear?</h3><p>For every legal book at each supported size, both sides settle once or neither settles. Price wins first, then the lowest bot ID XOR phase. A damaged seller grant breaks conservation even when the printed price stays right.</p></article>
+<article><div class="eyebrow">Conditional deadline</div><h3>Can a bot starve?</h3><p>With priority advancing by one, a continuously best or tied-best order with a crossing counterparty fills within one rotation. At 64 bots that is 24,576 execution clocks. Larger sizes require state and phase continuity across bursts.</p></article>
+<article><div class="eyebrow">Exact enumeration</div><h3>Was this a lucky edit?</h3><p id="neighborhood"></p></article>
+</div>
+</section>
+<footer>EasyVerify · Ethan Feldman &nbsp; / &nbsp; Synthetic market · No live orders<br>
+RTL runs use a shared clock. All times assume 60 MHz and exclude loading and readout. The host preloads observation and priority bits, then decodes relative prices and accounts from receipts. The chips issue orders, arbitrate, return grants and store positions.</footer>
+</main>
+<script>const D=/*DATA*/;
+/*JS*/</script>
+</body>
+</html>

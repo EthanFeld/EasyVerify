@@ -7,11 +7,34 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 [![RTL tests](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/test.yaml)
 [![Firmware and hardware regressions](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml/badge.svg?branch=main)](https://github.com/EthanFeld/EasyVerify/actions/workflows/verification.yaml)
 
-**What if the firmware is three times bigger than the chip's memory?** A low-speed USB host exchange takes 194 instructions. EasyVerify packs it into exactly 64 and checks the timing of every drive, sample and wait against the source. A second copy of the chip runs the device in 59 words. A one-bit error that escapes four examples is the fastest way to see why that check matters.
+## One tick changes 12 later trades
+
+**[Open the exchange](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/exchange/index.html)** by saving the HTML and opening it offline.
+Lower the reference price from 102 to 101 in auction 34. The trade still
+prints at 101. Click the new buyer, **Value #33**, to see the 61-word
+program that won the order. Jump to the next change. Even with the
+original feed restored, 12 later trades change hands and six change price.
+
+[![Two runs of the same 64-bot exchange, with the one-tick edit selected](demo/exchange/preview.svg)](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/exchange/index.html)
+
+One frozen chip can be a trader, router or exchange just by loading
+different firmware. The [connected simulation](cluster/market/scale)
+uses 192 copies of the submitted RTL. **Stress test** shows why the
+exchange sometimes refuses to trade. The [proofs](cluster/market/scale/formal)
+check price priority, paired settlement and conditional service at 14
+sizes. A separate 65,536-bot **software replay** processes 2,585,836 orders.
+
+**What fits on one chip?** Start with the [12 post-layout challenges](challenge),
+[101 decoded transactions](challenge/sigrok) or the [routed SPI proof](formal/chain/gates).
+One low-speed USB host exchange takes 194 instructions. EasyVerify packs
+it into exactly 64 and checks every drive, sample and wait against the
+source. A second copy runs the device in 59 words.
 
 [Read the submission](docs/submission.md) · [Open the experiment guide](demo/proof) · [Reproduce the draw](challenge) · [Architecture](DESIGN.md) · [Datasheet](docs/info.md) · [Verification](docs/verification.md) · [Apache 2.0](LICENSE)
 
-**[Run the 240-clock exchange](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/market/index.html)** by saving the HTML and opening it offline.
+## Break the program and find the failure
+
+**[Run the smaller 240-clock exchange](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/market/index.html)** by saving the HTML and opening it offline.
 Eight trading bots place orders, a pair of trees ranks them and a clearing
 program returns fills. All 24 chips run the frozen RTL. Replay the market
 maker’s worst session, or flip one firmware bit and watch a share appear

@@ -1,5 +1,18 @@
 # What the hardware and firmware tests establish
 
+## One edit, twelve later trades
+
+The [exchange](../cluster/market/scale) connects 192 unmodified top-level
+RTL instances. Three sessions cover all three trade prices, a book that
+does not cross and recovery. Reproduce the public-pin checks and five
+corrupted captures with `node cluster/market/scale/rtl.js`. The offline
+[inspector](../demo/exchange/index.html) shows measured orders and grants
+alongside reconstructed instruction paths. The 65,536-bot run uses
+software tables. The [proof](../cluster/market/scale/formal) separately
+covers arbitrary legal books and conditional service at every supported
+size. The 77,170-feed enumeration concerns 64 traders and one neighborhood
+of the reference feed.
+
 ## One program from specification to gates
 
 Run `node ev.js demo --routed` with the [SPI walkthrough prerequisites](../formal/chain).

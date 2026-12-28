@@ -1,5 +1,10 @@
 # The 240-clock exchange
 
+**[Start with the flagship exchange](scale)** to compare two 64-bot
+RTL runs, step through an uncrossed book or inspect the 65,536-bot
+software replay. This smaller experiment adds exhaustive 64-round
+outcome bounds and deliberate hardware-interface failures.
+
 **Eight bots trade one asset on 24 EasyVerify chips.** A reference feed
 moves, the bots place limit orders, two trees select the best prices,
 and an exchange sends private fills back through the trees. A bot changes

@@ -9,6 +9,21 @@ an [SPI target](../protocols/target). After routing, we chose twelve more
 [operations](../challenge) by a published draw. All twelve passed their
 pin tests with the hardware and compiler frozen.
 
+**[Start with the exchange](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/exchange/index.html).**
+Save the HTML and open it offline. In auction 34, click **Value #33**.
+One engine reads a position, a market observation and a signal from
+another chip. Its 61-word program posts a bid and waits for a grant on
+the same wire. Open the instructions to see how it decides. Reload that
+chip with a 53-word router or a 30-word exchange and it speaks the other
+side of the protocol. All three roles use the same four-pin interface.
+
+Now select **Next change**. A one-tick edit changed the trading pair but
+left the execution price alone. The altered positions and signals affect
+12 later trades. The [experiment](../cluster/market/scale) connects
+192 copies of the frozen RTL to see how decisions on individual chips
+compose. For the equivalent single-chip question, the SPI example below
+follows a firmware decision all the way to the routed gates.
+
 **[Download the SPI walkthrough](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/chain/index.html).**
 Open the HTML offline and choose **Damaged firmware**. One missing
 sample changes a gate-level read from `0x96` to `0x16`. Then try **Wrong pin**.
@@ -276,7 +291,23 @@ SETUP data packet. Moving the first sample three clocks earlier changed
 one firmware word. The same exchange then passed at five host periods.
 The regression retains the missing ACK from the original program.
 
-## An optional experiment with multiple copies of the ASIC
+## How a protocol scales across copies of the ASIC
+
+The [64-bot exchange](../cluster/market/scale) uses eight strategies,
+two trees of 63 routers, one direction register and one exchange. One
+launch runs 64 auctions. In each 384-clock auction the price appears at
+clock 256 and the new positions at 364. A third input deliberately
+leaves the book uncrossed in 14 auctions. The host preloads observation
+and priority bits and reconstructs absolute prices and cash afterward.
+
+The [formal checks](../cluster/market/scale/formal) cover legal books
+with 8 to 65,536 traders in powers of two. A continuously eligible
+order fills within one rotation when priority advances by one each
+round. This requires state continuity across bursts for larger books.
+The separate 65,536-bot software run evaluates 196,608 logical nodes
+for 64 auctions using checked program tables. It samples distant desks
+and does not complete a full rotation. The physical submission is one
+8x4 chip.
 
 ### Can an exchange publish the right price and still lose a trade?
 

@@ -1,5 +1,9 @@
 # Can every node agree before a deadline?
 
+**[How far does one tick travel?](market/scale)** One edit changes a
+dozen later trades in a 192-chip RTL simulation. Trace a single bot's
+firmware, then check the same auction protocol up to 65,536 traders.
+
 **[What can go wrong at a 24-chip exchange?](market)** Eight trading
 bots communicate over a pair of price-priority trees. Follow a fill
 back to the winner, test the timing margin and replay the worst

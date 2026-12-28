@@ -3,6 +3,40 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  market-scale:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install simulator and solvers
+        run: sudo apt-get update -qq && sudo apt-get install -y iverilog yosys z3
+      - name: Check firmware and prove settlement and conditional service at 14 sizes
+        run: |
+          node cluster/market/scale/proof.js
+          node cluster/market/scale/formal/prove.js
+          node cluster/market/scale/formal/shocks.js --check
+      - name: Run the three 192-chip sessions and reject corrupted traces
+        run: node cluster/market/scale/rtl.js
+      - name: Verify the large software replay and offline inspector
+        run: |
+          node cluster/market/scale/large.js --check
+          node demo/exchange/build.js --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: exchange-evidence
+          path: |
+            out/market64/run-*/**/*.ev
+            out/market64/run-*/**/*.hex
+            out/market64/run-*/**/*.bin
+            out/market64/run-*/**/*.txt
+            out/market-scale-proof/run-*/
+            demo/exchange/index.html
   market:
     runs-on: ubuntu-26.04
     timeout-minutes: 15

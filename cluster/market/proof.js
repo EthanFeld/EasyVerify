@@ -17,7 +17,8 @@ const bits=[0,1];
 const observations=[0,1,128,129];
 const majority=s=>Number((s&1)+((s>>1)&1)+(s>>2)>=2);
 
-function botPath(words,i,tx,old,peer,samples){
+function botPath(words,i,tx,old,peer,samples,depth=3,steps){
+  const period=96+48*depth,store=period-20;
   const x=high.has(i)?tx>>7:tx&1;
   const level=Number(policy[i][4*old+2*peer+x]);
   assert.equal(strength(i,old,x,peer),level,'policy differs from truth table for bot '+i);
@@ -32,21 +33,21 @@ function botPath(words,i,tx,old,peer,samples){
     if(p===0){
       if(stable(t,-20,2,true))return old;
       if(stable(t,2,8,true))return x;
-      if(stable(t,8,220,true))return old;
-      if(stable(t,220,240,true))return next;
+      if(stable(t,8,store,true))return old;
+      if(stable(t,store,period,true))return next;
     }
     if(p===3&&stable(t,-20,0))return peer;
     if(p===1&&stable(t,-16,32))return 0; // idle pull-down
-    if(p===side&&stable(t,208,224)&&t>=217&&t<=219)
-      return (samples>>(t-217))&1;
+    if(p===side&&stable(t,period-32,period-16)&&t>=store-3&&t<store)
+      return (samples>>(t-store+3))&1;
     return undefined;
   }
   // The normal interpreter models a launch. On chained rows the first
   // two branches retain the old P0 latch. They cannot write or sample RX.
   const inputs=t=>[0,1,2,3].reduce((n,p)=>n|((read(t,p)??0)<<p),0);
-  const trace=simulate(words,tx,inputs,240);
-  assert(!trace.fault && trace.cycles===240);
-  assert.equal(trace.rx[239],old*2+next,'wrong position receipt');
+  const trace=simulate(words,tx,inputs,period);
+  assert(!trace.fault && trace.cycles===period);
+  assert.equal(trace.rx[period-1],old*2+next,'wrong position receipt');
   // Walk every branch independently. A single ambiguous read is an error
   // even if setting that input to zero happened to give the right result.
   function sample(t,p){
@@ -55,7 +56,8 @@ function botPath(words,i,tx,old,peer,samples){
     return b;
   }
   let pc=0,t=0;
-  while(t<240){
+  while(t<period){
+    if(steps)steps.push([t,pc]);
     const w=words[pc++];
     assert.notEqual(w,undefined);
     const op=w>>>30;
@@ -71,18 +73,20 @@ function botPath(words,i,tx,old,peer,samples){
       t++;
     }else{
       assert.equal(w,0xc0000000);
-      assert.equal(t,239);
+      assert.equal(t,period-1);
       break;
     }
   }
-  assert.equal(t,239);
-  for(let k=0;k<240;k++){
+  assert.equal(t,period-1);
+  for(let k=0;k<period;k++){
     const on=k>=32&&k<52;
     const quote=on && level>=(k<42?2:1);
-    const latch=k<2?0:k<8?x:k<220?old:next;
+    const latch=k<2?0:k<8?x:k<store?old:next;
     assert.equal(trace.oe[k],k<2?0:on?7:1,'bot OE at '+k);
     assert.equal(trace.value[k],latch|(Number(quote)<<side),'bot drive at '+k);
   }
+  const rank=(trace.value[32]>>side&1)+(trace.value[42]>>side&1);
+  return 4*rank+trace.rx[period-1];
 }
 
 function links(){

@@ -2,12 +2,14 @@
 const fs=require('node:fs'),path=require('node:path');
 const {compact,emit}=require('../../ev');
 const {merge,exchange}=require('./book');
+const {schedule,hold}=require('./schedule');
 const {bots,strength,encode,scenario,tape,clock,period,initialCash,initialMid}=require('./policy');
 
 // P0 doubles as a one-bit position latch and a local TX scratchpad.
 // The synchronized previous values survive t=0,1 even if a source chip
 // starts one clock earlier. No current order depends on a future print.
-function bot(i){
+function bot(i,depth=3){
+  const {period}=schedule(depth);
   const src=['; t0 read held position, t1 peer or last market observation',
     'branch 0 1 long'];
   for(const held of [0,1]){
@@ -35,9 +37,9 @@ function bot(i){
   }
   for(const held of [0,1]){
     const pin=1+held;
-    // Save old position. Decide the last-hop fill by majority of t217,
-    // t218 and (only on disagreement) t219. All paths reach t220.
-    src.push('settle'+held+':','step 165 '+held+' 1 lit 0 p0',
+    // Save the old position. Majority vote in the three clocks before
+    // the new position is written, 20 clocks before the row ends.
+    src.push('settle'+held+':',...hold(period-75,held,1,' lit 0 p0'),
       'branch '+pin+' 1 first'+held,
       'branch '+pin+' 1 mixed'+held,
       'branch 0 '+held+' store'+held,
