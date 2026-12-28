@@ -51,7 +51,10 @@ decode a signal perfectly even when its CRC is wrong.
 For an existing structural netlist run
 `node protocols/autonomous/test.js --routed NETLIST LIBS`, where LIBS is
 the corresponding IHP `libs.ref` directory. This runs the paired bench
-with a smaller set of ten one-bit corruptions. It skips the codec replay.
+with a smaller set of ten one-bit corruptions. Each nonempty field has a
+fault in the first data bit and another in the first CRC bit. The empty
+DATA packet instead flips the first and last CRC bits in separate runs.
+The routed test skips the codec replay.
 The caller must check the layout and PDK provenance.
 
 ## How the chip does the arithmetic

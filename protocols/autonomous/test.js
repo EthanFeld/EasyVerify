@@ -81,13 +81,20 @@ for (const [width,body] of [[5,reference.token(112,4)],...[[],[255],[1,2],[0xde,
     .map(p=>[16,reference.data(p)])]) {
   const field=body.slice(8,-width), crc=body.slice(-width);
   add(width,field,crc);
+  // A zero-length DATA packet has no payload bit to flip. Exercise both
+  // ends of its CRC. Check this selection even on the full RTL sweep.
+  const selected=new Set([0,field.length||width-1]);
+  assert.equal(selected.size,2,'duplicate routed fault positions');
+  for(const i of selected)assert(i>=0&&i<field.length+width);
   for(let i=0;i<field.length+width;i++) {
-    if (routed && i!==0 && i!==field.length) continue;
+    if (routed && !selected.has(i)) continue;
     const altered=field.concat(crc);
     altered[i]^=1;
+    assert(!valid(width,altered),'fault must change the expected USB residue');
     add(width,altered.slice(0,-width),altered.slice(-width));
   }
 }
+assert.equal(cases.length-generated,5+(routed?10:128),'incomplete CRC fault suite');
 assert.throws(()=>profile(16,32),/zero to three/);
 assert.throws(()=>rows(profile(5,11),[0]),/field/);
 assert.throws(()=>read(profile(5,11),[1]),/incomplete/);
