@@ -33,6 +33,13 @@ establish physical timing between chips.
 
 ## A concrete failure that four tests missed
 
+For a distributed failure, see the [market proofs](../cluster/market/formal).
+An exchange image missing a single output bit still publishes the right
+price. The SAT counterexample and the [24-chip RTL bench](../cluster/market/tb.sv)
+agree on the participant who misses the transfer. The
+[timing checks](../cluster/market/formal/timing.js) separately show when
+the order and fill samples are guaranteed to be valid.
+
 The Vela program, T06, waits for an acknowledgment on P2. Flip bit 29 in word 5 and the engine waits on P0 instead. All four public examples still passed. On the first hidden pseudorandom pin stream with TX zero, the output at tick 29 was 8 instead of 10. The symbolic check rejected the pin change without having to find that stream.
 
 That distinction matters in an optimizer. For Reed, T10, equivalent phases were split across different instruction boundaries. The earlier search needed 97 words, too many for this chip. The new pass merges constant symbolic drives and tracks all eight possible transmit orientations when placing rotations. A repeating eight-word body and one HALT now reproduce the 151-word expanded stream. A pass is allowed to change those boundaries only if it preserves every sample, wait and visible drive interval.

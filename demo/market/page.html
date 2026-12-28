@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 240-clock exchange · EasyVerify</title>
+<style>
+:root{--ink:#152c37;--shade:#526675;--edge:#dae2e5;--white:#fff;--bg:#f2f5f6;--buy:#066c63;--sell:#a84924;--up:#c2fa93;--accent:#c5fb91;--nav:#102633;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(31px,4.6vw,53px);font-weight:685;letter-spacing:-.055em;line-height:1.08}
+h2{font-size:18px;letter-spacing:-.025em;line-height:1.3}
+h3{font-size:15px;letter-spacing:-.02em}
+small,.eyebrow,.tag,.axis,th{font:600 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+small,.muted,.eyebrow,th{color:var(--shade)}
+b,button{font-weight:650}
+.num,.pair,.tag,.price,.tape,td:not(:first-child){font-family:var(--mono)}
+header{background:var(--nav);color:white}
+.wrap{max-width:1320px;margin:auto;padding:0 clamp(14px,4.5vw,62px)}
+.top,.brand,.row,.controls,.transport,.leg,.tags,.tape,.spread,.plotnote{display:flex;align-items:center;gap:10px}
+.top,.row,.spread,.plotnote{justify-content:space-between}
+.top{height:59px}.brand{font-size:17px;font-weight:650;letter-spacing:-.04em}
+.brand svg{color:var(--accent)}nav{display:flex;gap:22px;color:#dce8ee;font-size:13px}nav a{padding:8px 0}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:29px 0 22px}
+.title p{color:var(--shade);margin-top:9px}
+.tags{gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.tag{border-radius:5px;font-size:11px;padding:5px 8px;letter-spacing:.035em;background:#e2e9ef;color:#324c65;white-space:nowrap}
+.tag.ok{color:#115c4b;background:#d9eee5}.tag.ok:before{content:"✓ ";font-family:system-ui}
+button,select{color:inherit;cursor:pointer;line-height:1.32;font-family:inherit;font-size:13px;font-weight:600;background:white;border:1px solid #ced8dc;border-radius:7px;padding:9px 11px;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+button:hover:enabled,select:hover{background:#edf4f4;border-color:#7d9f9f}
+:focus-visible{outline:3px solid #167bb9;outline-offset:3px}
+button.primary{background:var(--nav);color:white;border-color:var(--nav);min-width:83px}button.primary:hover:enabled{background:#1e4355}
+.card{min-width:0;background:var(--white);border:1px solid var(--edge);border-radius:12px;box-shadow:0 2px 3px #142b3b04}
+.controls{gap:18px;padding:13px 17px;flex-wrap:wrap}
+.transport{gap:5px}.transport button:not(.primary){font-size:20px;line-height:16px;width:37px}
+.reading{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.reading b{font:700 20px var(--mono)}
+.reading span{font:13px var(--mono);color:var(--shade)}
+#round{flex:1;min-width:130px;cursor:pointer;accent-color:#096c64;height:22px}
+.source{display:flex;gap:10px;align-items:center;margin-bottom:11px;flex-wrap:wrap}
+.source select{max-width:100%;min-width:205px}
+.source p{font-size:14px;color:#455b68;flex:1 1 300px}
+#sourceTag.model{background:#f6e4c3;color:#7d4d07}
+#limits{margin-top:16px}
+.bounds{min-width:650px}
+.bounds button,#liquidity button{font:600 13px var(--mono);padding:4px 7px}
+.bounds .side{width:19%;min-width:105px}
+.bounds td{padding:6px}
+.bounds .current{background:#eef6f5}
+#liquidity{font-size:14px;margin-top:10px;color:var(--shade)}
+#liquidity button{color:var(--buy)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:11px}
+.mini p{padding:12px 15px;background:#f3f6f6;border-radius:7px;font-size:14px}
+.mini button{background:none;color:#0d605c;padding:0;border:0;font-size:14px;text-decoration:underline}
+.extent{display:block;position:relative;height:7px;border-radius:4px;background:#eef1f3}
+.extent i{position:absolute;top:0;bottom:0;border-radius:4px;background:#92b5b3}
+.extent b,.extent u{position:absolute;width:2px;background:#203a45;top:-3px;bottom:-3px}
+.extent u{width:1px;background:#738c99}
+.evidenceNote{overflow-wrap:anywhere;color:#526675;font-size:13px}
+.split{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(337px,1fr);gap:16px;margin-top:16px}
+.panel{padding:20px 21px}
+.chart{color:#fff;background:var(--nav);border-color:var(--nav);padding-bottom:16px;display:flex;flex-direction:column}
+.chart small,.chart .muted{color:#acc4ce}
+.chart .row{align-items:flex-start}.chart .row>div{min-width:0}
+.leg{gap:18px;color:#c7dae1;font-size:12px}
+.leg div{display:flex;align-items:center;gap:7px}
+.leg i{display:block;width:15px;height:2px;background:#79acc7}
+.leg .dot{height:8px;width:8px;border-radius:50%;background:var(--accent)}
+.price{font-size:33px;line-height:1.2;font-weight:bold;letter-spacing:-.05em;color:var(--accent);margin:4px 0}
+.price span{font:14px var(--mono);letter-spacing:0;color:#c3d3d9}
+#plot{position:relative;margin:13px 3px 16px 34px;min-height:149px;flex:1;cursor:crosshair}
+#plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#plot line,#plot path{vector-effect:non-scaling-stroke}
+#plot .print{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1px solid #163742;transform:translate(-50%,-50%);pointer-events:none}
+#plot .print.active{outline:2px solid var(--accent);outline-offset:3px;width:9px;height:9px}
+.axis{color:#afc6d0;font-weight:400;position:absolute;transform:translateY(-50%);right:calc(100% + 8px);letter-spacing:0;pointer-events:none}
+.axis.x{top:calc(100% + 8px);right:auto;transform:translateX(-50%)}
+.plotnote{font:12px var(--mono);margin-top:15px;color:#bfd3dd;gap:5px;flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
+.rule{border-top:1px solid var(--edge);padding-top:13px;margin-top:14px}
+.ladder{margin-top:11px;table-layout:fixed;white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right}
+th{padding:8px 6px;letter-spacing:.025em;font-weight:500}
+td{font-size:13px;padding:9px 6px;border-top:1px solid #e9eeef;position:relative}
+th:first-child,td:first-child{text-align:left}
+.ladder th,.ladder td{text-align:center;border:none;padding:7px 5px}
+.ladder th:nth-child(2){width:61px}
+.ladder td:nth-child(2){font-weight:bold;color:var(--shade);font-family:var(--mono)}
+.ladder td:first-child,.bid,.gain{color:var(--buy)}
+.ladder td:last-child,.ask,.loss{color:var(--sell)}
+.ladder td div{border-radius:3px;padding:2px 6px;font:600 14px var(--mono)}
+.ladder tr.mark td:nth-child(2){background:#172f3d;color:white;border-radius:4px}
+#cross{font-size:14px;font-weight:630;line-height:1.35}
+#reason{font-size:13px;line-height:1.45;margin-top:5px;color:var(--shade)}
+.taperow{margin-top:16px;display:flex;align-items:stretch}
+.taperow h2{font-size:14px;letter-spacing:-.01em;padding:14px 16px;white-space:nowrap;display:flex;align-items:center}
+.tape{overflow-x:auto;gap:0;padding:9px 3px 9px 0;scrollbar-width:thin;flex:1}
+.tape button{font:12px var(--mono);border:0;border-left:1px solid var(--edge);border-radius:0;padding:5px 13px}
+.tape button[aria-current=true]{background:#e9f5ed;border-left-color:transparent;border-radius:5px}
+.tape b{font-size:14px;margin-left:6px}
+.tape .empty{font-size:12px;padding-left:10px}
+#botPanel{display:flex;flex-direction:column}
+.tableWrap{overflow-x:auto;padding:0 12px 4px}
+.tableHead{padding:17px 18px 7px;flex-wrap:wrap}
+.accounts{white-space:nowrap}
+.accounts td{height:39px;padding:7px}
+.accounts th:nth-child(2),.accounts td:nth-child(2){text-align:left}
+.accounts tr[aria-selected=true]{background:#ecf6f4;box-shadow:inset 3px 0 var(--buy)}
+.accounts button{font-size:13px;padding:4px;border:none;background:transparent;display:flex;align-items:center;gap:8px}
+.accounts tbody tr{cursor:pointer}.accounts tbody tr:hover{background:#f3f6f7}
+.id{font:11px var(--mono);color:var(--shade);display:inline-block;width:15px}
+.outcome{display:inline-block;padding:2px 6px;border-radius:4px;font:600 12px var(--mono);white-space:nowrap}
+.outcome.bid{background:#d4efe7}.outcome.ask{background:#fbe5da}
+.note{font-size:12px;color:var(--shade);line-height:1.45}
+.balances{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;background:#f7f9f9;border-top:1px solid var(--edge);padding:11px 18px;border-radius:0 0 12px 12px;font-size:12px}
+#strategy{font-size:14px;margin:9px 0 12px}
+#observer{font-size:13px;background:#f2f6f7;padding:9px 11px;border-radius:6px;line-height:1.5}
+dt,dd{font-size:13px}dt{color:var(--shade)}dd{font:600 13px var(--mono);text-align:right}
+dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin-top:6px}
+#botDecision{font-size:14px;line-height:1.42}
+#pnlNote{margin-top:11px}
+#timing{margin-top:16px}
+.timingHead{flex-wrap:wrap}
+#timing .tag{text-transform:none}
+#timeline{display:flex;border-radius:5px;margin:18px 0 11px;overflow:hidden;gap:2px}
+#timeline span{display:block;padding:11px 0;color:white;font:12px var(--mono);text-align:center}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.times b{font-size:14px}.times p{font-size:13px;color:var(--shade);margin-top:3px}
+.times .num{display:block;font-size:13px;color:var(--buy)}
+details{background:#fff;border:1px solid var(--edge);border-radius:12px;margin-top:16px}
+summary{padding:16px 20px;font-weight:620;cursor:pointer;font-size:15px}
+.scope{padding:0 20px 17px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.scope p{margin:5px 0 0;font-size:13px;color:var(--shade)}
+footer{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:19px 0 32px;color:var(--shade);font-size:12px;flex-wrap:wrap}
+@media(max-width:1020px){
+  .wrap{padding:0 20px}.split{gap:12px;grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr)}.panel{padding:17px}
+  .title{align-items:flex-start;flex-direction:column;gap:10px}.controls{gap:10px}
+  .accounts td{padding:6px}.accounts{min-width:530px}
+}
+@media(max-width:880px){
+  .split{grid-template-columns:minmax(0,1fr)}.chart{min-height:310px}
+  .times{grid-template-columns:1fr 1fr 1fr}.scope,.mini{grid-template-columns:1fr}
+  .controls{justify-content:space-between}.controls #round{order:3;flex-basis:100%}
+}
+@media(max-width:580px){
+  .wrap{padding:0 11px}.title{margin:20px 3px 15px}.title p{font-size:14px}
+  nav{gap:13px;font-size:12px}nav a:first-child{display:none}.top{height:51px}
+  .controls{padding:11px;gap:9px}.controls #round{order:2}.controls #jump{order:3;width:100%}
+  .reading{gap:5px}.reading b{font-size:17px}.reading span{font-size:12px}
+  .split,.taperow,#timing,details{margin-top:11px}.panel{padding:15px}.leg{gap:8px;flex-direction:column;align-items:flex-start}
+  .price{font-size:26px}.price span{font-size:12px}.chart{min-height:290px}
+  .taperow h2{font-size:12px;padding:10px}
+  .times{grid-template-columns:1fr 1fr}.times .num{font-size:12px}
+  .accounts th:nth-child(5),.accounts td:nth-child(5),.accounts th:nth-child(3),.accounts td:nth-child(3){display:none}
+  .accounts{min-width:0}.accounts button{gap:3px;font-size:12px;padding:3px 0}.accounts td{padding:5px 4px;font-size:12px}
+  .bounds{min-width:475px}.bounds .side,.bounds td:nth-child(3){display:none}
+  .bounds th,.bounds td{padding:6px 4px}.bounds th:first-child,.bounds td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+  .bounds th{font-size:10px}
+  .tableWrap{padding:0 7px}.tableHead{padding:14px 12px 6px}.accounts .id{display:none}.balances{padding:12px}
+  #timeline span{font-size:10px}#timeline{gap:1px}
+}
+#faults{margin-top:16px}
+#faults .choices{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+#faults [aria-pressed=true]{color:white;background:var(--nav);border-color:var(--nav)}
+#faultFacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:var(--bg);border-radius:9px;padding:15px}
+#faultFacts small{display:block;color:var(--shade);margin-bottom:6px}
+#faultFacts b{font:600 17px var(--mono)}
+#faultResult{margin:12px 0 0;max-width:85ch;line-height:1.55}
+@media(max-width:680px){#faultFacts{grid-template-columns:1fr 1fr}#faults .choices button{flex:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="28" height="23" viewBox="0 0 28 23" aria-hidden="true"><path d="M1 5h7v13h5V5h6v13h8" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>EasyVerify</div>
+  <nav aria-label="Page sections"><a href="#auction">Auction</a><a href="#accounts">Bots</a><a href="#timing">Timing</a><a href="#limits">Bounds</a><a href="#evidence" id="proofLink">Proofs</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="title" id="auction">
+    <div><h1>The 240-clock exchange</h1><p>Eight trading bots. One synthetic asset. Follow every order through 24 EasyVerify chips.</p></div>
+    <div class="tags"><span class="tag" id="sourceTag">RTL replay</span><span class="tag ok">Contract checks</span></div>
+  </div>
+  <div class="source">
+    <label for="source" class="eyebrow">Tape</label><select id="source"></select>
+    <p id="intro"></p>
+  </div>
+  <section aria-label="Auction replay" class="card controls">
+    <div class="transport">
+      <button id="prev" type="button" aria-label="Previous auction">‹</button>
+      <button class="primary" id="play" type="button">▶ Play</button>
+      <button id="next" type="button" aria-label="Next auction">›</button>
+    </div>
+    <div class="reading"><small>Round</small><b id="number">00</b><span>/ 63</span></div>
+    <input id="round" type="range" min="0" max="63" value="0" aria-label="Select round, zero through 63">
+    <select id="jump" aria-label="Jump to a recorded auction"></select>
+  </section>
+  <div class="split">
+    <section class="card panel chart" aria-label="Session prices">
+      <div class="row">
+        <div><small>Execution price · ticks</small><div id="price" class="price"></div></div>
+        <div class="leg"><div><i></i>Reference</div><div><i class="dot"></i>Execution</div></div>
+      </div>
+      <figure id="plot" role="img" aria-label="Price chart"></figure>
+      <div class="plotnote"><span id="count"></span><span id="elapsed"></span></div>
+    </section>
+    <section class="card panel" aria-label="Orders and matching">
+      <div class="row"><h2>Limit orders</h2><span id="phase" class="tag"></span></div>
+      <table class="ladder" aria-label="Unit orders per price level">
+        <thead><tr><th class="bid">Bids · qty</th><th>Price</th><th class="ask">Asks · qty</th></tr></thead>
+        <tbody id="ladder"></tbody>
+      </table>
+      <div class="rule" aria-live="polite" aria-atomic="true"><p id="cross"></p><p id="reason"></p></div>
+    </section>
+  </div>
+  <section class="card taperow"><h2>Trade tape</h2><div id="tape" class="tape" aria-label="Recent executions, most recent first"></div></section>
+  <div class="split" id="accounts">
+    <section class="card">
+      <div class="row tableHead"><h2>Strategies</h2><span class="note">Select a bot to inspect its trade</span></div>
+      <div class="tableWrap">
+        <table class="accounts" aria-label="Bot orders and post-auction balances">
+          <thead><tr><th>Bot</th><th>Order</th><th>Shares</th><th>Fill</th><th>Cash</th><th>P&amp;L</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="balances"><span id="assets"></span><span id="total"></span><span id="value"></span></div>
+    </section>
+    <section class="card panel" id="botPanel" aria-label="Selected bot details">
+      <div class="row"><h2 id="name"></h2><span class="tag" id="words"></span></div>
+      <p id="strategy"></p>
+      <p id="observer"></p>
+      <div class="rule"><p id="botDecision"></p><dl id="settlement"></dl></div>
+      <p class="note" id="pnlNote"></p>
+    </section>
+  </div>
+  <section class="card panel" id="timing">
+    <div class="row timingHead"><h2>From order to settlement</h2><span class="tag">60 MHz · 4 µs per auction</span></div>
+    <div id="timeline" aria-label="One 240-clock auction" role="img">
+      <span style="flex:32;background:#38546a">0</span>
+      <span style="flex:32;background:#24736d">32</span>
+      <span style="flex:32;background:#16665f">64</span>
+      <span style="flex:32;background:#0f5754">96</span>
+      <span style="flex:32;background:#0d4d4b">128</span>
+      <span style="flex:48;background:#2f4864">160</span>
+      <span style="flex:32;background:#6f547c">208</span>
+    </div>
+    <div class="times">
+      <div><span class="num">t = 0</span><b>Read signals</b><p id="signal"></p></div>
+      <div><span class="num">t = 32</span><b>Send orders</b><p id="volume"></p></div>
+      <div><span class="num">t = 64, 96, 128</span><b>Merge each side</b><p id="trees"></p></div>
+      <div><span class="num">t = 160</span><b>Publish result</b><p id="decision"></p></div>
+      <div><span class="num">t = 208, 220</span><b>Return fills</b><p id="effect"></p></div>
+    </div>
+  </section>
+  <section class="card panel" id="limits">
+    <div class="row timingHead"><h2>How bad can 64 rounds get?</h2><span class="tag">Exact bounds · 8<sup>64</sup> tapes</span></div>
+    <p id="liquidity"></p>
+    <div class="mini rule" id="spotlights"></div>
+    <div class="tableWrap" tabindex="0" role="region" aria-label="Scroll to inspect cash and fill limits">
+      <table class="bounds" aria-label="Terminal profit and loss, minimum cash and fill bounds for 64 rounds. Select any bound to load a tape that attains it.">
+        <thead><tr><th>Bot</th><th>Worst P&amp;L</th><th class="side">P&amp;L range</th><th>Best P&amp;L</th><th>Tape end</th><th>Cash floor</th><th>Min fills</th><th>Max fills</th></tr></thead>
+        <tbody id="ranges"></tbody>
+      </table>
+    </div>
+    <p class="evidenceNote rule" id="boundNote"></p>
+  </section>
+  <section class="card panel" id="faults">
+    <div class="row timingHead"><h2>Same price, different settlement</h2><span class="tag">Opening auction · RTL</span></div>
+    <p class="evidenceNote">Pivot buys one share from Value at 101. Compare four runs of that auction with the same orders. Check both receipts against the opening four shares and 8,000 cash.</p>
+    <div class="choices" role="group" aria-label="Choose a fault to replay">
+      <button id="f0">Clean link</button><button id="f1">Drop one sample</button>
+      <button id="f2">Drop two samples</button><button id="f3">Flip exchange bit 27</button>
+    </div>
+    <div id="faultFacts" aria-live="polite"></div>
+    <p id="faultResult"></p>
+  </section>
+  <details id="evidence">
+    <summary>What the proofs and pin captures establish</summary>
+    <div class="scope">
+      <div><h3>One autonomous burst</h3><p>Eight bots, two seven-node order trees, the exchange and a direction history node run 64 rounds in simulation. The host loads the programs and tape, then issues one launch. Each round expires all unmatched orders.</p></div>
+      <div><h3>What the chips decide</h3><p>Flat bots may buy one share. Holders may sell one. Aggressive bids and asks are one tick above and below the reference, respectively. Passive quotes reverse those offsets. The best crossing pair trades at the midpoint. Equal prices favor the smallest result of bot ID XOR phase. Phase cycles from 0 to 7.</p></div>
+      <div><h3>Where the guarantees end</h3><p>Program and market checks assume working links and the specified timing. The 60 MHz clock is nominal. RTL means digital simulation. Cash and marked P&amp;L are computed from fills. Returns depend on the synthetic tape, with zero fees. A profitable strategy is never guaranteed.</p></div>
+    </div>
+  </details>
+  <footer><span>EasyVerify · Simulated auction replay</span><code>node demo/market/build.js --check</code></footer>
+</main>
+<script type="application/json" id="capture">@@CAPTURE@@</script>
+<script>
+/* MARKET */
+</script>
+</body>
+</html>

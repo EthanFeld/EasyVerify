@@ -278,6 +278,30 @@ The regression retains the missing ACK from the original program.
 
 ## An optional experiment with multiple copies of the ASIC
 
+### Can an exchange publish the right price and still lose a trade?
+
+[Open the saved trading demo](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/market/index.html).
+On the first auction Pivot buys a share from Value at 101. Flip one
+instruction bit in the exchange. Pivot still buys at 101, but Value
+keeps the share. The solver finds the extra share and the public RTL
+pins reproduce it. Checking only the traded price would miss the error.
+
+The [market](../cluster/market) uses eight stateful bots, fourteen
+routers, a direction register and one exchange. Every role runs on
+copies of the same chip. The protocol carries ranked orders up the trees
+and private fills back down the same wires. With one launch the chips
+run 64 rounds of 240 clocks, with no host activity between rounds.
+Each bot can own one share. Cash and profit are reconstructed from the
+public receipts. The synthetic market has one asset and two price
+levels per side.
+
+The [proofs](../cluster/market/formal) check which orders win, when
+they must win, and whether every trade preserves shares and cash.
+The outcome checker also finds the worst legal input for each bot.
+Maker earns one tick versus the reference on every fill. In its worst
+session 26 such fills fail to offset 95 ticks of losses on inventory.
+The public-pin simulation reproduces the resulting 69-tick loss.
+
 ### When exactly one node should transmit
 
 Four sensors have a byte ready for the same UART. Each reports its

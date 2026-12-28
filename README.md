@@ -11,6 +11,14 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 
 [Read the submission](docs/submission.md) · [Open the experiment guide](demo/proof) · [Reproduce the draw](challenge) · [Architecture](DESIGN.md) · [Datasheet](docs/info.md) · [Verification](docs/verification.md) · [Apache 2.0](LICENSE)
 
+**[Run the 240-clock exchange](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/market/index.html)** by saving the HTML and opening it offline.
+Eight trading bots place orders, a pair of trees ranks them and a clearing
+program returns fills. All 24 chips run the frozen RTL. Replay the market
+maker’s worst session, or flip one firmware bit and watch a share appear
+without a change in the printed price. The [market experiment](cluster/market)
+checks latency and settlement, then finds exact outcomes across all
+**2¹⁹²** possible 64-round price paths in the synthetic market.
+
 **[Download the SPI walkthrough](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/chain/index.html)** and open the saved HTML in a browser.
 The controller sends `0x96` and receives `0x53`. Clear one bit in the
 firmware and the chip reads `0x16` instead. Click any bit to find its

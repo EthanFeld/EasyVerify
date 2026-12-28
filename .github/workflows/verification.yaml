@@ -3,6 +3,43 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  market:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install simulator and solvers
+        run: sudo apt-get update -qq && sudo apt-get install -y iverilog yosys z3
+      - name: Check the trading firmware and all link deadlines
+        run: |
+          node cluster/market/book-test.js
+          node cluster/market/proof.js
+          node cluster/market/formal/timing.js
+      - name: Prove allocation, conservation, service and exact outcome ranges
+        run: |
+          node cluster/market/formal/prove.js
+          node cluster/market/formal/outcomes.js --check
+      - name: Reproduce 24-chip sessions and failure controls on public RTL pins
+        run: |
+          node cluster/market/rtl.js --prove
+          node demo/market/build.js --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: market-evidence
+          path: |
+            out/market/run-*/*.ev
+            out/market/run-*/*.bin
+            out/market/run-*/*/*.txt
+            out/market/run-*/*/images.hex
+            out/market/run-*/*/rows.hex
+            out/market-timing/run-*
+            out/market-proof/run-*
   usb-stream:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
