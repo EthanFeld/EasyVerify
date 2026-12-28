@@ -1,0 +1,30 @@
+name: Export frozen proof input
+on:
+  push:
+    branches: [routed-proof-input]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  netlist:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 51735538056
+          name: tt_submission
+          github-token: ${{ github.token }}
+          path: routed
+      - name: Verify layout sources and export the public structural Verilog
+        shell: bash
+        run: |
+          for f in ev_core.v tt_um_easyverify.v config.json; do cmp "src/$f" "routed/src/$f"; done
+          cd routed/tt_submission
+          file=tt_um_easyverify.v
+          echo "d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05  $file" | sha256sum --check
+          wc -c "$file"
+          gzip -n -9 -c "$file" | base64 -w 3072 | sed 's/^/EV_ROUTE /'
