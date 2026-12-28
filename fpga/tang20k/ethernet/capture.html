@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · 10BASE-T loopback</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:850px;margin:5vh auto;padding:0 24px;font:16px/1.5 system-ui;color:#183036;background:#f5f7f5}
+h1{line-height:1.1;letter-spacing:-.04em;font-size:clamp(30px,5vw,46px);margin:18px 0}
+header{font:600 13px monospace;letter-spacing:.08em;color:#236967;border-top:4px solid;padding-top:18px}
+button{font:600 16px system-ui;background:#124c50;border:none;color:white;padding:12px 18px;border-radius:6px;margin:0 6px 8px 0;cursor:pointer}
+button:disabled{opacity:.34;cursor:default}button:enabled:hover{background:#176562}
+section{background:white;border:1px solid #d3dedb;padding:22px;border-radius:10px;margin:18px 0}
+#map{display:grid;grid-template-columns:repeat(32,1fr);gap:3px}
+i{display:block;height:15px;border-radius:2px;background:#e6edec}
+.pass{background:#0c9277}.fail{background:#c64019}
+strong{font-size:18px}pre{overflow-wrap:anywhere;white-space:pre-wrap}
+small,footer{color:#456063}output{color:#125f58}
+</style>
+<header>EASYVERIFY &nbsp; / &nbsp; TANG NANO 20K &nbsp; / &nbsp; 60 MHz</header>
+<h1>Ethernet loopback</h1>
+<p>Each byte asks the board to send three frames. The receiver should deliver the first frame, reject a damaged FCS and deliver the maximum-size frame. The digital link stays inside the FPGA.</p>
+<button id="open">Connect and ping</button>
+<button id="run" disabled>Run 256 cases</button>
+<button id="save" disabled>Save JSON</button>
+<button id="close" disabled>Disconnect</button>
+<section>
+<strong id="status" aria-live="polite">Choose the debugger’s UART interface B.</strong>
+<p><small id="count">0 of 256 cases checked</small></p>
+<div id="map"></div>
+<pre id="detail">Waiting for an EVE reply</pre>
+<output id="file"></output>
+</section>
+<footer>115200 baud · 8N1 · One square per challenge, from 00 to FF. Green marks a reply with the expected status, counts, lengths and checksum. Use check.js to verify the returned data CRC against the software model.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const now=()=>new Date().toISOString();
+const hex=data=>Array.from(data,b=>b.toString(16).padStart(2,'0')).join('');
+const settings={baudRate:115200,dataBits:8,stopBits:1,parity:'none',flowControl:'none'};
+const log={image:'EVE',clockHz:60000000,settings,started:now(),records:[],errors:[]};
+const cells=Array.from({length:256},(_,i)=>{
+  const cell=document.createElement('i');
+  cell.title='0x'+hex([i]);
+  $('map').append(cell);
+  return cell;
+});
+let port,reader,writer,cursor=0;
+function status(text){$('status').textContent=text;}
+async function request(input,kind){
+  const raw=[],row={kind,input,started:now(),ok:false};
+  const start=performance.now();
+  log.records.push(row);
+  let timer;
+  try{
+    const timeout=new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error('No complete reply in two seconds')),2000);
+    });
+    await Promise.race([writer.write(Uint8Array.of(input)),timeout]);
+    while(raw.length<16){
+      const {value,done}=await Promise.race([reader.read(),timeout]);
+      if(done) throw Error('UART closed');
+      raw.push(...value);
+    }
+    if(raw.length!==16 || hex(raw.slice(0,3))!=='455645' || raw[3]!==input ||
+       raw.reduce((a,b)=>a^b,0)!==0) throw Error('Unexpected length, signature, echo or checksum');
+    if(hex(raw.slice(4,10))!=='9f063c00ea05' || raw[14]!==6)
+      throw Error('Unexpected status, rejection code, lengths or inversion count');
+    row.ok=true;
+  }finally{
+    clearTimeout(timer);
+    row.raw=hex(raw);
+    row.finished=now();
+    row.roundTripMs=performance.now()-start;
+    $('detail').textContent=kind+'  TX '+hex([input])+'   RX '+row.raw;
+    if(kind==='case') cells[input].className=row.ok?'pass':'fail';
+  }
+}
+async function closePort(){
+  try{await reader?.cancel();}catch{}
+  reader?.releaseLock();
+  writer?.releaseLock();
+  try{await port?.close();}catch{}
+  port=reader=writer=null;
+  $('close').disabled=$('run').disabled=true;
+  $('open').disabled=cursor===256;
+  $('save').disabled=!log.records.length;
+}
+async function fail(error){
+  log.errors.push({at:now(),error:String(error),next:cursor});
+  status(String(error));
+  await closePort();
+}
+$('open').onclick=async()=>{
+  $('open').disabled=true;
+  try{
+    port=await navigator.serial.requestPort();
+    await port.open(settings);
+    reader=port.readable.getReader();
+    writer=port.writable.getWriter();
+    await request(0xa5,'ping');
+    status('Board replied. Ready to run.');
+    $('run').disabled=$('close').disabled=$('save').disabled=false;
+  }catch(error){await fail(error);}
+};
+$('run').onclick=async()=>{
+  $('run').disabled=$('close').disabled=$('save').disabled=true;
+  status('Reading the digital link on the board…');
+  try{
+    while(cursor<256){
+      await request(cursor,'case');
+      cursor++;
+      $('count').textContent=cursor+' of 256 cases checked';
+    }
+    status('All 256 replies passed the transport and status checks.');
+    $('close').disabled=$('save').disabled=false;
+  }catch(error){await fail(error);}
+};
+$('close').onclick=async()=>{await closePort();status('Disconnected.');};
+$('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.download='EVE-'+now().replace(/\D/g,'')+'.json';
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)+'\n'],{type:'application/json'}));
+  link.click();
+  $('file').textContent='Saved '+link.download;
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+</script>
+</html>

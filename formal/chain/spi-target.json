@@ -1,0 +1,14 @@
+{
+  "mode": 0,
+  "bits": 8,
+  "msbFirst": true,
+  "pins": { "miso": 0, "sclk": 1, "cs": 2, "mosi": 3 },
+  "clockHz": 60000000,
+  "idleMin": 8,
+  "idleMax": 65536,
+  "halfMin": 12,
+  "halfMax": 32,
+  "tailMin": 6,
+  "tailMax": 32,
+  "stallLimit": 256
+}

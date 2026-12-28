@@ -11,6 +11,14 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 
 [Read the submission](docs/submission.md) · [Open the experiment guide](demo/proof) · [Reproduce the draw](challenge) · [Architecture](DESIGN.md) · [Datasheet](docs/info.md) · [Verification](docs/verification.md) · [Apache 2.0](LICENSE)
 
+**[Follow one SPI exchange from specification to gates](demo/chain/index.html).**
+The controller sends `0x96` and receives `0x53`. Clear one bit in the
+firmware and the chip reads `0x16` instead. Click any bit to find its
+instruction or interrupt the clock to see recovery. The [walkthrough](formal/chain)
+includes a proof of the mapped chip's next state and all 24 output bits.
+Use `node ev.js demo --replay` to recheck the saved experiment with Z3 and
+Yosys with ABC. Use `node ev.js demo --check` for a fresh build with IHP cells.
+
 [![EasyVerify interactive experiment showing a one-bit mistake that passes four examples](demo/proof/preview.png)](demo/proof/index.html)
 
 Download the [standalone experiment](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/proof/index.html) and open the saved file in a browser. Compare the Vela traces on the four visible examples, try the hidden input, then inspect Reed's nine-word loop. No server or installation is required.
@@ -20,6 +28,20 @@ player](demo/showcase). Jump to 1:46 for USB line coding or 2:30 for a replay of
 physical UART test on the Tang Nano 20K.
 
 ## What can change after layout?
+
+**[101 sigrok decoders, one chip per capture](challenge/sigrok).** A USB
+address change, a 1-Wire memory write and a CAN frame all run on the same
+unchanged RTL. [Download the offline explorer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/sigrok/index.html)
+to follow a decoded value back to its pin transitions, source and binary.
+The 101 examples use 45 underlying logic decoders. Each replays a selected
+digital transaction, including the peer's signals where needed.
+
+**[Prove a program from source to core](formal/translation).** Run
+`node ev.js prove examples/spi.ev` with Yosys, Z3 and Icarus installed.
+An independent reader checks the emitted bytes against source behavior
+for every TX byte and synchronized pin history. A separate proof checks
+the chip's loader and all 2,101 state bits of one engine. The original
+compiler and chip RTL are unchanged.
 
 **[One FPGA image, 30 new wire tasks](challenge/blind).** A second AI
 agent programmed the chip from written contracts without seeing the pin
@@ -55,6 +77,7 @@ The [Tang Nano 20K](fpga/tang20k/grant) passed all 256 cases.
 | [Share the link fairly](cluster/route) | A 64-client proof bounds waiting to 64 accepted slots. Weighted reservations let sensors ask for different intervals. A 128-slot RTL test awarded 120 grants. Fixed slots would have served 64 of the same requests. |
 | [Send a byte to the FPGA](fpga/tang20k/cluster) | Two EasyVerify programs handle an external UART. Fourteen more instances process eight rotations of each input. The Tang Nano 20K passed all 2,048 decisions, rejected a late group and recovered. |
 | [Change USB packets without reloading](protocols/usb/live) | A 62-word program encodes data and inserts stuff bits at runtime. A 58-word listener decodes the wire. Across three feeder rates the RTL passed 2,410 transmissions and rejected nine injected errors. The host supplies CRC. |
+| [Recover the clock from 10BASE-T](protocols/ethernet) | Two programs of 18 and 28 words encode and recover Manchester data. In simulation a 1,500-byte payload arrived intact after 733 clocks of accumulated drift. Companion RTL handles framing, FCS and buffering. |
 | [Answer a low-speed USB request](protocols/usb) | Two chips exchange IN → DATA0 FF → ACK or IN → NAK. Ten clean exchanges at five clock ratios. All 408 corrupted or misaddressed trials rejected. Fixed packets, no enumeration. |
 | [Forward data the host has never seen](protocols/bridge) | Two 1 Mbaud UART streams react to each incoming bit in 33 clocks. Echo, XOR, AND and OR run on the same engines. Four images, 262,144 interpreter cases and 1,024 good RTL frames. |
 | [Take a post-layout challenge](challenge) | Twelve selected operations from PS/2 to I²S passed at the pins. Five sources exceeded the store. Every packed image fit in 36 words or fewer. The 10 Mbit/s Manchester example is a frame prefix. |
@@ -95,6 +118,7 @@ node challenge/run.js --emit
 node protocols/bridge/test.js
 node protocols/usb/test.js
 node protocols/usb/live/test.js
+node protocols/ethernet/test.js --check
 node fpga/tang20k/check.js
 node fpga/tang20k/sim.js
 node fpga/tang20k/cluster/check.js

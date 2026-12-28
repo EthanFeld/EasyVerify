@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · From SPI to gates</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102543;--muted:#54667c;--line:#d6dfe8;--teal:#006e64;--navy:#0e223b;--mint:#54ebc1;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:#f3f6f9;color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif}
+main,header>div{max-width:1312px;margin:auto;padding:0 36px}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.between,.brand,.controls,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.between{justify-content:space-between}
+header>div{height:62px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:760}
+.brand svg{border-radius:8px}
+small,.kicker,.badge,summary{font-size:12px;font-weight:700;letter-spacing:.07em}
+small,.kicker,.badge{text-transform:uppercase}
+small{color:var(--muted)}
+.kicker{color:var(--teal)}
+.badge{color:#006657;border-radius:4px;padding:5px 9px;background:#ddf7eb;letter-spacing:.035em}
+h1{font-size:clamp(32px,3vw,44px);letter-spacing:-.045em;line-height:1.12;margin:24px 0 6px}
+h2{font-size:25px;line-height:1.18;letter-spacing:-.035em;margin:7px 0 12px}
+p{margin:0 0 12px}
+.intro{color:var(--muted);margin-bottom:19px;font-size:16px}
+button,select{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);padding:8px 13px;color:inherit;border-radius:7px;background:#fff;cursor:pointer}
+button:hover,select:hover{border-color:#168d83}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3099ea;outline-offset:3px}
+button:disabled{opacity:.44;cursor:default}
+.primary{background:var(--teal);color:white;border-color:transparent}
+#steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+#steps button{text-align:left;padding:12px 14px;position:relative;border-radius:10px}
+#steps span{display:block;font:600 12px var(--mono);color:var(--teal);margin-bottom:5px}
+#steps b{font-size:17px;display:block;letter-spacing:-.02em;margin-bottom:2px}
+#steps em{font-size:13px;font-weight:450;font-style:normal;color:var(--muted)}
+#steps button[aria-pressed=true]{background:#e0f5ee;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(320px, .87fr) minmax(0,1.85fr);gap:16px}
+article,section,details{border-radius:13px;border:1px solid var(--line);background:white}
+article{padding:20px;display:flex;flex-direction:column;min-width:0}
+#story{flex:1}
+article p,.explain{color:#374e68;font-size:14px}
+article .controls{justify-content:space-between;padding-top:17px}
+code,pre,.number{font-family:var(--mono)}
+pre{font-size:13px;line-height:1.45;color:var(--ink);white-space:pre;overflow:auto;background:#f0f4f8;padding:11px;border-radius:7px;max-height:200px;margin:10px 0}
+dl{font-size:14px;margin:10px 0 0}
+dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e5eaf0;padding:7px 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:650}
+.scope{background:var(--navy);color:#eef5ff;padding:19px 21px;border:none;min-width:0}
+.scope small{color:#91adca}
+.scope h2{font-size:20px;margin:5px 0 1px}
+.scope select,.scope button{color:#fff;background:#193451;border-color:#3d5571;font-size:13px}
+.scope button:hover,.scope select:hover{border-color:var(--mint)}
+.scope .controls{gap:6px}
+#summary{color:#9cb8d1;font:14px/1.4 var(--mono);margin:15px 0 3px}
+#summary strong{color:var(--mint)}
+#wave{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#wave .compact{display:none}
+input[type=range]{width:100%;accent-color:var(--mint);cursor:ew-resize;margin:6px 0 10px}
+#inspect{color:#caddf2;font:13px/1.6 var(--mono);min-height:21px}
+#result{border-top:1px solid #2a4562;padding-top:10px;margin-top:9px;color:#c1d3e7;font-size:13px}
+#result b{color:var(--mint)}
+section.fault{margin:16px 0 14px;padding:16px 20px}
+.fault h2{font-size:20px;margin:0}
+.switch{gap:8px}
+.switch button[aria-pressed=true]{background:#fff0df;color:#8e3c02;border-color:#eaa25d}
+#diagnosis{margin:13px 0 0;max-width:110ch}
+#diagnosis b{color:#8e3c02}
+details{margin-bottom:20px;padding:13px 20px;overflow-wrap:anywhere;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--ink);letter-spacing:.01em;font-size:14px}
+details p,details .controls{margin-top:12px}
+details code{font-size:13px}
+footer{color:var(--muted);margin:10px 0 25px;font-size:13px}
+#hint{font-size:12px;color:#91adca}
+#sample{font-size:13px;background:#f1f6f9;color:#435b72;border-radius:8px;padding:12px 14px;margin-top:12px}
+#sample strong{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+#sample b,mark{color:#006156}
+mark{background:#c8f4e4}
+#sample code{display:block;margin-top:5px;overflow-wrap:anywhere}
+.bitRow{display:grid;grid-template-columns:14% 1fr;align-items:center;margin:12px 0 5px}
+#bits{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#bits button{padding:2px 0;font:13px/1.2 var(--mono);color:#bad0e7}
+#bits button[aria-pressed=true]{border-color:var(--mint);background:#1f4b55;box-shadow:inset 0 0 0 1px var(--mint)}
+#bits b,.bitRow span{display:block;font:600 14px/1.1 var(--mono)}
+#bits b:first-of-type,.bitRow span:first-of-type{color:#ffc367}
+#bits b:last-of-type,.bitRow span:last-of-type{color:var(--mint)}
+.bitRow small{font:12px/1.3 var(--mono);text-transform:none}
+[hidden]{display:none!important}
+.scope #recover{margin-top:8px;padding:5px 10px;color:var(--mint)}
+.coverage{display:grid;grid-template-columns:minmax(190px,1fr) auto minmax(0,1.9fr);align-items:center;gap:15px;margin:16px 0;padding:16px 20px}
+.coverage h2{font-size:20px;margin:0 0 5px}
+.coverage p{font-size:14px;margin:0;color:var(--muted)}
+.faultLabels,#faultMap{display:grid;gap:4px}
+.faultLabels{color:#39526a;font-size:13px;text-align:right}
+.faultLabels span{line-height:26px}
+#faultMap{grid-template-columns:repeat(8,1fr)}
+#faultMap button{padding:0;min-height:26px;font-size:13px;border-radius:5px;color:var(--teal);background:#f0faf6;border-color:#ccebe1}
+#faultMap button:last-child{grid-column:1/-1}
+#faultMap button:hover{border-color:var(--teal)}
+#faultMap [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+@media(max-width:1030px){.grid{grid-template-columns:1fr}#steps b{font-size:15px}#steps button{padding:9px}main,header>div{padding:0 20px}.scope{order:0}}
+@media(max-width:760px){main,header>div{padding:0 13px}header small{display:none}#steps{grid-template-columns:repeat(3,1fr);gap:5px}#steps em{display:none}#steps b{font-size:14px}#steps span{font-size:10px}#steps button{padding:8px 6px}.scope,article,section.fault{padding:15px}.scope .controls{gap:4px}.scope select{max-width:65%}.scope button{padding:8px}#summary{font-size:12px}.switch button{padding:6px 8px;font-size:13px}#scroll{overflow-x:auto}
+  .coverage{grid-template-columns:auto minmax(0,1fr);padding:13px;gap:9px}
+  .coverage>div:first-child{grid-column:1/-1}
+  .faultLabels,#faultMap{font-size:12px;gap:3px}
+  #faultMap button{font-size:12px;min-height:30px}
+  .faultLabels span{line-height:30px}
+  #bits{gap:2px}
+  #bits button,.bitRow small,.bitRow span{font-size:12px}
+}
+@media(max-width:590px){
+  #wave text{font-size:22px}
+  #wave .compact{display:block}
+  #wave .wide{display:none}
+}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="#0e223b" d="M0 0H36V36H0Z"/><path fill="none" stroke="#54ebc1" stroke-width="3" d="M5 23H11V12H19V23H26V12H31"/></svg>EasyVerify</div><small>SPI target &nbsp; / &nbsp; IHP SG13CMOS5L</small><span class="badge">✓ Replay passed</span></div></header>
+<main>
+<h1>From SPI to gates</h1>
+<p class="intro">Trace a bit from the wire to a firmware instruction. Choose a recorded fault to see how the chip recovers.</p>
+<nav id="steps" aria-label="Verification stages"></nav>
+<div class="grid">
+<article><div id="story" aria-live="polite"></div>
+<div id="sample" aria-live="polite"></div>
+<div class="controls"><button id="prev">← Back</button><button id="next" class="primary">Next →</button></div></article>
+<section class="scope" aria-label="Recorded public signals">
+<div class="between"><div><small>Pin recording</small><h2 id="scopeTitle">RTL and gates</h2></div>
+<div class="controls"><button id="earlier" aria-label="Previous case">←</button><select id="frame" aria-label="Choose transaction"></select><button id="later" aria-label="Next case">→</button></div></div>
+<div id="summary"></div>
+<div class="bitRow" id="bitRow">
+<div><small>Bit</small><span>MOSI</span><span>MISO</span></div>
+<div id="bits" role="group" aria-label="Jump to a rising edge"></div>
+</div>
+<div id="scroll"><svg id="wave" role="img" aria-label="Clock, select, controller data, RTL reply and gate reply"></svg></div>
+<input type="range" id="cursor" aria-label="Inspect clock" step="1">
+<div class="between"><div id="inspect"></div><span id="hint">Drag to inspect each clock</span></div>
+<div id="result"></div>
+<button id="recover" hidden>Show the next transfer →</button>
+</section>
+</div>
+<section class="coverage">
+<div><h2 id="faultTitle">Fault coverage</h2><p id="faultNote"></p></div>
+<div class="faultLabels"><span>Missing rise</span><span>Missing fall</span><span>Early deselect</span><span>Missing end</span></div>
+<div id="faultMap" role="group" aria-label="Choose an interruption by bit"></div>
+</section>
+<section class="fault">
+<div class="between"><h2>What happens when it breaks?</h2><div class="switch" id="faults"></div></div>
+<p class="explain" id="diagnosis" aria-live="polite"></p>
+</section>
+<details><summary>Inspect the evidence and download the inputs</summary>
+<div class="controls" id="downloads"></div><div id="hashes"></div>
+<p>Run the default example with <code>node ev.js demo</code>. To check the downloaded files, use <code>node ev.js demo --contract contract.json --source program.ev --image program.bin</code>. For a supplied netlist add <code>--netlist FILE --netlist-sha256 HASH --cells DIR</code> with the matching inputs above. This page reads the two embedded traces. The solvers run in the CLI.</p></details>
+<footer>Scope &nbsp;·&nbsp; One synchronous, single-lane SPI profile. The source and RTL proofs use digital clock edges. Gate simulation covers the displayed cases without annotated delays.</footer>
+</main>
+<script type="application/json" id="evidence"><!--EVIDENCE--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('evidence').textContent);
+const {contract:c,protocol:p,proof,replay:r,netlist:n,controls:k}=data, image=proof.images[0];
+const eq=n.equivalence;
+const hex=(v,width=2)=>'0x'+v.toString(16).padStart(width,'0').toUpperCase();
+const fmt=v=>v.toLocaleString('en-US');
+const range=(a,b)=>fmt(a)+'–'+fmt(b);
+const kind={mapped:'Mapped',routed:'Routed',external:'External'}[n.kind];
+const list=rows=>'<dl>'+rows.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>';
+const steps=[
+ ['Specification','SPI mode 0','What must the target do?',
+  'Receive one byte on MOSI and send one on MISO, most significant bit first. The controller samples on rising clock edges. The target must release MISO on completion or timeout.',
+  list([['P0 / P1 / P2 / P3','MISO / SCLK / CS̅ / MOSI'],['Target clock',c.clockHz/1e6+' MHz'],['Idle before select',range(c.idleMin,c.idleMax)+' clocks'],['Each low or high',range(c.halfMin,c.halfMax)+' clocks'],['After final fall',range(c.tailMin,c.tailMax)+' clocks'],['WAIT deadline',fmt(c.stallLimit)+' clocks']])],
+ ['Source proof',fmt(p.bytePairs)+' byte pairs','Does the source obey SPI?',
+  'Z3 varies both bytes and each clock width. It checks sampling, reply timing, RX and termination across '+p.stalls+' missing transitions and '+p.earlyDeselect+' early deselections, plus a complete exchange.',
+  '<pre id="src"></pre><p>'+p.witnesses+' timing witnesses. '+p.queries+' searches found no violation.</p>'],
+ ['Firmware',image.expanded+' → '+image.words+' words','Did optimization preserve it?',
+  'An independent reader decodes these exact '+proof.loader.bytes+' bytes. The equivalence proof compares each overlapping interval of source and firmware execution, even when a loop changes instruction boundaries.',
+  '<pre id="lst"></pre><p>'+proof.intervals+' intervals checked with '+proof.queries+' distinct pairs of solver queries.</p>'],
+ ['RTL proof',fmt(proof.coreStateBits)+' state bits','Will the chip execute it?',
+  'The core proof covers 53 register bits and 2,048 program memory bits. The port proof checks the normal single-lane loader. The bench sends CLEAR, PUSH and RUN over the public pins.',
+  list([['Bytes loaded once',proof.loader.bytes],['Transfer checks',r.exchanges],['Faults and restarts',r.faults],['Corrupted PUSH','Detected'],['Reversed byte order','Detected']])],
+ [eq?'Gate proof':'Gate replay',fmt(r.cycles)+' clocks','Do the gates agree?',
+  eq?'For arbitrary digital inputs and corresponding states, the solver found no difference in the next state or any public output. Separately, both simulations matched on every recorded clock.':
+    'The same loader and controller drive a second simulation with the supplied netlist. All public signals match on every recorded clock. Equivalence for arbitrary inputs was not checked on this netlist.',
+  list([['Netlist',kind+' CMOS5L'],['Cell instances',fmt(n.cellCount)],
+    ...(eq?[['Next-state bits',fmt(eq.mappedBits)],['Output bits',eq.outputs],['Stuck register','Detected']]:[]),
+    ['Clocks matched',fmt(r.cycles)]])]];
+let stage=0;
+function step(i){
+  stage=i;
+  [...$('steps').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+  const [name,,title,body,more]=steps[i];
+  $('story').innerHTML='<div class="kicker">0'+(i+1)+' &nbsp; / &nbsp; '+name+'</div><h2>'+title+'</h2><p>'+body+'</p>'+more;
+  highlight();
+  $('prev').disabled=!i;
+  $('next').textContent=i===4?'Restart ↺':steps[i+1][0]+' →';
+}
+steps.forEach(([title,note],i)=>{
+  const btn=document.createElement('button');
+  btn.innerHTML='<span>0'+(i+1)+' &nbsp; ✓</span><b>'+title+'</b><em>'+note+'</em>';
+  btn.onclick=()=>step(i);
+  $('steps').append(btn);
+});
+$('prev').onclick=()=>step(Math.max(0,stage-1));
+$('next').onclick=()=>step((stage+1)%5);
+// Each retained row contains cycle, test, host input, pad input, host
+// output, pad output and pad enables. Expand only runs of identical values.
+function expand(rows){
+  let j=0;
+  return Array.from({length:r.cycles},(_,i)=>{
+    if(rows[j+1]?.[0]===i)j++;
+    return [i,...rows[j].slice(1)];
+  });
+}
+const rtl=expand(data.rtl),gates=expand(data.gates);
+const names={'exchange':'Exchange','stall-low':'Missing rise','stall-high':'Missing fall',
+  'deselect':'Early deselect','no-deselect':'Missing deselect'};
+const frames=[{firstCycle:0,lastCycle:r.cases[0].firstCycle-1,kind:'load',test:0},...r.cases];
+const bitLabel=i=>'b'+(7-i);
+const label=f=>f.kind==='exchange'?(f.recoveryOf?'Recovery':'Exchange')+' '+hex(f.mosi):
+  names[f.kind]+(f.bit==null?'':' · '+bitLabel(f.bit));
+frames.forEach(f=>$('frame').add(new Option(f.test?String(f.test).padStart(2,'0')+' · '+label(f):
+  '00 · Load firmware',f.test)));
+let frame,index=1,markerX,edges=[],issuesByBit=[],activeSample;
+const width=790,start=130,end=752;
+const bit=(v,i)=>(v>>i)&1;
+const drive=row=>(row[6]&1)?row[5]&1:'Z';
+const srcLines=data.source.trimEnd().split('\n');
+const listing=data.listing.trimEnd().split('\n');
+const imageWords=listing.map(s=>parseInt(s.trim().split(/\s+/)[1],16));
+const sourceSites=srcLines.map((s,i)=>({i,code:s.split(';')[0].trim()}))
+  .filter(s=>/^step\s.*\sp3$/.test(s.code));
+// Reconstruct sample locations from the certified words using controller
+// timing. Public traces contain pins, not internal program counters.
+// RUN is accepted at +3 and the two input synchronizers precede execution.
+function sampleSites(f){
+  const out=[];
+  let pc=0,repeat=0,waiting=0;
+  for(let t=f.firstCycle+4;t<=f.lastCycle;){
+    const w=imageWords[pc],op=w>>>30;
+    if(w===undefined||op===3)break;
+    if(op===0){
+      if(((w>>>16)&7)===4)out.push({pc,t});
+      t+=(w&511)+1;
+      const extra=(w>>>9)&15;
+      if(extra){
+        if(!repeat)repeat=extra+1;
+        if(--repeat){pc-=(w>>>13)&7;continue;}
+      }
+      pc++;
+    }else{
+      const hit=bit(rtl[t-2][3],(w>>>28)&3)===bit(w,27);
+      t++;
+      if(op===2)pc=hit?w&63:pc+1;
+      else if(hit){waiting=0;pc++;}
+      else if(++waiting>(w&65535))break;
+    }
+  }
+  // Decline to identify a sample if a custom program has a different
+  // alignment. Source links require an unambiguous P3 instruction.
+  return out.length===edges.length&&out.every(({t},j)=>t>=edges[j]+2&&t<(edges[j+1]??Infinity))
+    ?out:[];
+}
+function highlight(){
+  if(stage!==1&&stage!==2)return;
+  const src=stage===1,view=$(src?'src':'lst');
+  const target=src?activeSample?.line:activeSample?.pc;
+  const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  view.innerHTML=(src?srcLines:listing).map((s,i)=>{
+    const code=(src?String(i+1).padStart(2)+'  ':'')+escape(s);
+    return i===target?'<mark>'+code+'</mark>':code;
+  }).join('\n');
+  if(target!==undefined)view.scrollTop=Math.max(0,target*19-70);
+}
+const interruptions=['stall-low','stall-high','deselect','no-deselect']
+  .flatMap(kind=>r.cases.filter(f=>f.kind===kind));
+const restarts=r.cases.filter(f=>f.recoveryOf&&f.recoveryOf===f.test-1);
+$('faultTitle').textContent=interruptions.length+' faults · '+restarts.length+' recoveries';
+$('faultNote').textContent='Pick a missing edge or early release. The next RUN reuses the loaded firmware.';
+interruptions.forEach(f=>{
+  const btn=document.createElement('button');
+  btn.textContent=f.bit==null?'CS stays low after bit 0':bitLabel(f.bit);
+  btn.setAttribute('aria-label',label(f));
+  btn.title=label(f)+' · fault at clock '+fmt(f.faultCycle);
+  btn.onclick=()=>choose(f.test);
+  $('faultMap').append(btn);
+});
+for(let j=0;j<8;j++){
+  const btn=document.createElement('button');
+  btn.onclick=()=>{if(edges[j]!==undefined)inspect(edges[j]);};
+  $('bits').append(btn);
+}
+function drawBits(){
+  $('bitRow').hidden=!index;
+  [...$('bits').children].forEach((btn,j)=>{
+    const t=edges[j],broken=frame.kind==='deselect'&&t===frame.faultStart;
+    const incoming=t===undefined?'–':bit(rtl[t][3],3);
+    const outgoing=t===undefined||broken?'–':drive(gates[t]);
+    btn.disabled=t===undefined;
+    btn.innerHTML=bitLabel(j)+'<b>'+incoming+'</b><b>'+outgoing+'</b>';
+    btn.title=t===undefined?'No rising edge':(broken?'Early deselect':'Rising edge')+' at clock '+fmt(t);
+    btn.setAttribute('aria-label','Bit '+(7-j)+', MOSI '+incoming+', MISO '+outgoing+', '+btn.title);
+  });
+}
+function detail(j){
+  const f=frame,edge=edges[j],site=issuesByBit[j];
+  activeSample=site?{...site,line:sourceSites.length===1?sourceSites[0].i:undefined}:undefined;
+  [...$('bits').children].forEach((btn,k)=>btn.setAttribute('aria-pressed',k===j));
+  highlight();
+  if(!index)return '<strong>Load once, run many times</strong>The host sends each word low byte first. The ready flag rises after the last PUSH.';
+  if(j<0&&f.kind!=='exchange')return '<strong>'+label(f)+' · '+f.captured+' of 8 bits captured</strong>'+
+    'Interrupted at clock '+fmt(f.faultStart)+'. Fault at '+fmt(f.faultCycle)+'. The host reads RX '+hex(f.rx)+' at '+fmt(f.readCycle)+'.';
+  if(j<0)return '<strong>Host readback · '+hex(f.rx)+'</strong>Read at clock '+fmt(f.readCycle)+'. Select a bit to see the matching instruction.';
+  const broken=f.kind==='deselect'&&edge===f.faultStart;
+  let message='<strong>Bit '+(7-j)+' · rising edge '+fmt(edge)+'</strong>'+
+    (broken?'CS rises with SCLK. RX captures the bit, but the controller discards the reply.':
+      'MOSI '+bit(rtl[edge][3],3)+' · RTL MISO '+drive(rtl[edge])+' · Gate MISO '+drive(gates[edge]));
+  if(site)message+='<br>Inferred sample at '+fmt(site.t)+' · '+(activeSample.line===undefined?'':'Line '+(activeSample.line+1)+' → ')+
+    '<b>Word '+site.pc+'</b><code>'+hex(imageWords[site.pc],8)+' &nbsp; STEP · P3</code>';
+  return message;
+}
+function inspect(t){
+  t=Math.min(frame.lastCycle,Math.max(frame.firstCycle,t));
+  $('cursor').value=t;
+  const a=rtl[t],b=gates[t],x=markerX(t);
+  $('line').setAttribute('x1',x);
+  $('line').setAttribute('x2',x);
+  const j=edges.findLastIndex(edge=>edge<=t);
+  const inBit=j>=0&&t<(frame.faultCycle??frame.releaseCycle)&&bit(a[3],1);
+  $('sample').innerHTML=detail(inBit?j:-1);
+  $('inspect').textContent='CLK '+fmt(t)+'   ·   '+(!index?'IN '+hex(a[2])+'   OUT '+hex(a[4])+'   GATES '+hex(b[4]):
+     'MOSI '+bit(a[3],3)+'   RTL '+drive(a)+'   GATES '+drive(b)+'   HOST '+hex(b[4]));
+}
+function choose(i){
+  index=i;
+  frame=frames[i];
+  const f=frame,load=!i,good=f.kind==='exchange';
+  edges=load?[]:f.sampleCycles.concat(f.kind==='deselect'?[f.faultStart]:[]);
+  issuesByBit=load?[]:sampleSites(f);
+  drawBits();
+  $('frame').value=i;
+  $('earlier').disabled=!i;
+  $('later').disabled=i===frames.length-1;
+  $('recover').hidden=load||good&&!f.recoveryOf;
+  $('recover').textContent=good?'← See preceding fault':'See recovery →';
+  $('recover').onclick=()=>choose(good?f.recoveryOf:i+1);
+  [...$('faultMap').children].forEach((btn,j)=>btn.setAttribute('aria-pressed',interruptions[j].test===(f.recoveryOf||i)));
+  $('scopeTitle').textContent=load?'Public loader':good?(f.recoveryOf?'Recovery after case '+f.recoveryOf:'Full-duplex exchange'):label(f);
+  $('summary').innerHTML=load?'CLEAR &nbsp;·&nbsp; '+proof.loader.bytes+' PUSH commands &nbsp;·&nbsp; <strong>READY</strong>':
+    good?'MOSI <strong>'+hex(f.mosi)+'</strong> → RX <strong>'+hex(f.rx)+'</strong> &nbsp; / &nbsp; TX <strong>'+hex(f.reply)+'</strong> → MISO <strong>'+hex(f.miso)+'</strong>':
+    'Fault <strong>'+fmt(f.faultCycle)+'</strong> &nbsp; / &nbsp; deadline '+fmt(f.deadline)+' &nbsp; / &nbsp; MISO <strong>released</strong>';
+  const lo=f.firstCycle,hi=f.lastCycle;
+  const x=t=>start+(end-start)*(t-lo)/(hi-lo+1);
+  markerX=x;
+  const blue='#87baff',gold='#ffc367',mint='#54ebc1',white='#ccdaea';
+  const lanes=load?[
+    ['Strobe',blue,t=>bit(rtl[t][3],7)],['PUSH',gold,t=>bit(rtl[t][3],5)],['RTL echo',mint,t=>bit(rtl[t][4],2)],
+    ['Gate echo',mint,t=>bit(gates[t][4],2)],['Ready',white,t=>bit(gates[t][4],4)]
+  ]:[
+    ['CS_n',white,t=>bit(rtl[t][3],2)],['SCLK',blue,t=>bit(rtl[t][3],1)],['MOSI',gold,t=>bit(rtl[t][3],3)],
+    ['MISO · RTL',mint,t=>drive(rtl[t])],['MISO · gates',mint,t=>drive(gates[t])]
+  ];
+  const text=(a,b,v,color,anchor='start',style='')=>'<text class="'+style+'" font-size="14" x="'+a+'" y="'+b+'" fill="'+color+'" text-anchor="'+anchor+'">'+v+'</text>';
+  const line=(a,b,d,h,color,dash='')=>'<path d="M'+a+' '+b+'L'+d+' '+h+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+  let svg='<g font-family="Consolas,monospace">';
+  for(let j=0;j<=4;j++){
+    const t=Math.round(lo+(hi-lo)*j/4);
+    svg+=line(x(t),21,x(t),241,'#25445f')+text(x(t),261,t,'#abc0d8','middle');
+  }
+  svg+=text(0,261,'Clock','#abc0d8');
+  edges.forEach((t,j)=>{
+    svg+=line(x(t),21,x(t),241,'#486788','4 4');
+    if((!j||x(t)-x(edges[j-1])>30)&&(good||x(f.faultCycle)-x(t)>80))
+      svg+=text(x(t),15,bitLabel(j),'#aacbed','middle');
+  });
+  if(!load&&!good){
+    const a=x(f.faultStart),b=x(f.faultCycle);
+    svg+='<rect x="'+a+'" y="21" width="'+(b-a)+'" height="220" fill="'+gold+'" opacity=".08"/>'+
+      line(b,21,b,241,gold,'4 3')+text(b,15,'fault',gold,'end');
+  }
+  lanes.forEach(([name,color,get],j)=>{
+    const y=42+j*44;
+    const short=name.replace('MISO · gates','Gate MISO').replace(' · RTL',' RTL');
+    svg+=text(0,y+5,name,color,'start','wide')+text(0,y+5,short,color,'start','compact');
+    let a=lo;
+    for(let t=lo+1;t<=hi+1;t++){
+      const v=get(a);
+      if(t<=hi&&get(t)===v)continue;
+      const offset=v==='Z'?0:v?-11:11;
+      svg+='<path fill="none" stroke-width="2.3" stroke="'+color+'" '+(v==='Z'?'stroke-dasharray="4 4" opacity=".58" ':'')+
+        'd="M'+x(a)+' '+(y+offset)+'H'+x(t)+'"/>';
+      if(t<=hi)svg+=line(x(t),y+offset,x(t),y+(get(t)==='Z'?0:get(t)?-11:11),color);
+      a=t;
+    }
+    if(!load&&j>=2)f.sampleCycles.forEach(t=>{
+      const v=get(t);
+      svg+='<circle cx="'+x(t)+'" cy="'+(y+(v?-11:11))+'" r="3.5" fill="'+color+'"/>';
+    });
+  });
+  $('wave').setAttribute('viewBox','0 -6 '+width+' 278');
+  $('wave').innerHTML=svg+'<line id="line" y1="22" y2="241" stroke="white" opacity=".9" stroke-width="1.5"/></g>';
+  $('cursor').min=lo;
+  $('cursor').max=hi;
+  $('result').innerHTML='<b>✓ '+fmt(hi-lo+1)+' clocks match</b> &nbsp; · &nbsp; '+
+     (load?'One image loaded through the host port.':f.recoveryOf?'Transfer succeeded without a reset or reload.':
+       good?'Dots mark rising edges. Dashed MISO means high impedance.':
+       'Shading spans the interruption to the fault. RX '+hex(f.rx)+' after '+f.captured+' bits.');
+  inspect(load?hi:good?f.sampleCycles[0]:f.faultCycle);
+}
+$('wave').onclick=e=>{
+  const box=$('wave').getBoundingClientRect();
+  const x=(e.clientX-box.left)/box.width*width;
+  const nearest=edges.reduce((a,t)=>a===undefined||Math.abs(markerX(t)-x)<Math.abs(markerX(a)-x)?t:a,undefined);
+  if(nearest!==undefined&&Math.abs(markerX(nearest)-x)<=7)inspect(nearest);
+  else inspect(frame.firstCycle+Math.floor((x-start)/(end-start)*(frame.lastCycle-frame.firstCycle+1)));
+};
+$('cursor').oninput=e=>inspect(+e.target.value);
+$('frame').onchange=e=>choose(+e.target.value);
+$('earlier').onclick=()=>choose(index-1);
+$('later').onclick=()=>choose(index+1);
+step(0);
+choose(1);
+const {wrongPin:w,missingSample:m,changedTrace:a}=k;
+const issues=[
+  ['Wrong pin',1,'<b>The source reads CS instead of MOSI.</b> The device still compiles and passes translation. The SPI proof found MOSI '+hex(w.witness.mosi)+' with RX '+hex(w.witness.actualRx)+'. In a separate RTL run, sending '+hex(r.cases[0].mosi)+' returned 0x00.'],
+  ['Damaged firmware',2,'<b>Word '+m.pc+' loses its P3 sample.</b> Clearing bit '+m.bit+' changes <code>'+hex(m.from,8)+'</code> to <code>'+hex(m.to,8)+'</code>. The translation proof rejects the image. Loading it into the gates gives RX <b>'+hex(m.readback)+'</b> instead of '+hex(r.cases[0].rx)+' at clock '+r.cases[0].readCycle+'.'],
+  ['Altered recording',4,'<b>The comparator catches one changed bit at clock '+a.cycle+'.</b> A copy of the gate recording has MISO '+a.actual+' instead of '+a.expected+'. This tests the comparator. The original traces above remain unchanged.']
+];
+if(eq)issues.push(['Stuck register',4,'<b>A fault outside the SPI transfer.</b> Lane B is idle with RX equal to 1. Forcing its low receive bit to zero breaks the next-state check. The proof includes both engines even when the SPI example uses only lane A. This test uses a constructed internal state.']);
+function diagnose(i,jump){
+  [...$('faults').children].forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+  $('diagnosis').innerHTML=issues[i][2];
+  if(jump){
+    step(issues[i][1]);
+    choose(1);
+    const affected=issuesByBit.findIndex(site=>site.pc===m.pc);
+    inspect([edges[0],edges[affected]??r.cases[0].readCycle,a.cycle,r.cases[0].readCycle][i]);
+  }
+}
+issues.forEach(([name],i)=>{
+  const btn=document.createElement('button');
+  btn.textContent=name;
+  btn.onclick=()=>diagnose(i,true);
+  $('faults').append(btn);
+});
+diagnose(1,false);
+function download(name,content){
+  const btn=document.createElement('button');
+  btn.textContent=name;
+  btn.onclick=()=>{
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));
+    link.download=name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  $('downloads').append(btn);
+}
+const csv=rows=>'cycle,test,ui_in,uio_in,uo_out,uio_out,uio_oe\n'+rows.map(x=>x.join(',')).join('\n')+'\n';
+const binary=new Uint8Array(proof.loader.bytes);
+const words=new DataView(binary.buffer);
+imageWords.forEach((word,i)=>words.setUint32(4*i,word,true));
+download('contract.json',JSON.stringify(c,null,2)+'\n');
+download('program.ev',data.source);
+download('program.bin',binary);
+download('rtl.csv',csv(rtl));
+download('gates.csv',csv(gates));
+const {rtl:discardRTL,gates:discardGates,...report}=data;
+download('report.json',JSON.stringify(report,null,2)+'\n');
+for(const [name,hash] of Object.entries({'Source':image.sourceHash,'Firmware':image.binaryHash,'Netlist':n.netlistSha256,'RTL trace':r.rtlHash,'Gate trace':r.gateHash})){
+  const line=document.createElement('p');
+  line.append(name+' SHA-256  ',Object.assign(document.createElement('code'),{textContent:hash}));
+  $('hashes').append(line);
+}
+</script>
+</body>
+</html>

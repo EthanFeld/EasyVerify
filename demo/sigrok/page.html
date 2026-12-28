@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EasyVerify · Protocol explorer</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f2f5f5;--ink:#102c37;--dim:#506874;--line:#d7e1e4;--accent:#006956;--pale:#def4ec;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bccdd2;border-radius:7px;padding:7px 10px}
+button,select{cursor:pointer}
+button:hover{background:#edf4f4}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e99620;outline-offset:-2px}
+[hidden]{display:none!important}
+h1,h2,p,pre{margin:0}
+h1{font:700 clamp(25px,2vw,32px)/1.2 var(--mono);letter-spacing:-1.1px;overflow-wrap:anywhere}
+h2{font-size:15px;letter-spacing:-.2px}
+small,.hint,footer{font-size:12px;color:var(--dim)}
+code,.mono{font-family:var(--mono)}
+.row,.brand,.stats,.actions,.tabs{display:flex;gap:10px;align-items:center}
+.row{justify-content:space-between;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{max-width:1550px;margin:auto;padding-inline:clamp(12px,3vw,48px)}
+header .wrap{padding-block:15px}
+.brand{font-size:20px;font-weight:740;letter-spacing:-.6px}
+.brand span{border-left:1px solid var(--line);padding-left:13px;margin-left:3px;color:var(--dim);font-size:15px;letter-spacing:-.2px;font-weight:500}
+.stats{font-size:13px;color:var(--dim);gap:20px}
+.stats b{font:700 18px var(--mono);color:var(--accent)}
+.layout{display:grid;grid-template-columns:clamp(264px,22vw,318px) minmax(0,1fr);gap:24px;align-items:start;padding-block:22px}
+.panel,aside{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+aside{position:sticky;top:12px;display:flex;flex-direction:column;height:calc(100vh - 108px);min-height:470px}
+.filters{display:grid;gap:10px;padding:16px}
+.filters input,.filters select{width:100%;min-width:0}
+.filters .row{gap:6px}
+.filters .row select{flex:1;font-size:12px;padding-inline:5px}
+.legend{padding:7px 15px;background:#f6f9f9;border-block:1px solid var(--line);color:var(--dim);font-weight:600;font-size:11px}
+#list{overflow:auto;scrollbar-width:thin;padding:4px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;text-align:left;padding:9px 10px;border:0;font:13px var(--mono);gap:3px}
+.item span{overflow-wrap:anywhere}
+.item small{font:12px var(--mono);white-space:pre}
+.item[aria-current=true]{background:var(--pale);color:var(--accent);font-weight:700;box-shadow:inset 3px 0 #00866a}
+#empty{padding:20px 14px}
+main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.summary{padding:2px 0}
+.crumb{font:12px var(--mono);color:var(--dim);margin-bottom:9px}
+#label{margin-top:7px;color:var(--dim);font-size:15px}
+#result{font:600 15px/1.45 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+.verdict{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:15px;background:var(--pale);color:#075647;padding:13px 16px;border:1px solid #bde5d8;border-radius:10px}
+.verdict strong{font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.scope{background:#0c232d;color:#e9f6f6;border-radius:12px;overflow:hidden}
+.scope .row{padding:13px 16px;gap:10px}
+.actions{gap:6px;flex-wrap:wrap}
+.actions button{background:#183742;border-color:#32525d;color:#eefafa;font-size:12px;padding:5px 10px;min-height:30px}
+.actions button:hover{background:#30535e}
+.actions #focus{color:#ffdb8b}
+.scope h2{font-size:15px}
+#timing{color:#b6d0d8;font:12px var(--mono);margin-top:4px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.scope .axis{padding-top:10px;background:#102b36;color:#b9d1d7;font:12px var(--mono);min-height:39px}
+#readout{color:#fcdfa0}
+#eventText{font-size:13px;color:#f9dfa6;overflow-wrap:anywhere}
+.inspect{display:grid;grid-template-columns:minmax(245px, .85fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.head{padding:13px 15px;border-bottom:1px solid var(--line)}
+.head select{font-size:12px;padding:4px}
+#events{overflow:auto;max-height:280px;scrollbar-width:thin}
+.event{display:block;width:100%;border-radius:0;border:0;border-bottom:1px solid #e8edef;text-align:left;padding:8px 13px;overflow-wrap:anywhere}
+.event span{display:block;font:13px/1.45 var(--mono)}
+.event small{display:block;margin-bottom:4px;font-size:11px}
+.event[aria-current=true]{background:#fff4da;box-shadow:inset 3px 0 #c5830f}
+details{border-top:1px solid var(--line);color:var(--dim);font-size:12px;padding:11px 15px}
+summary{cursor:pointer;font-weight:600}
+#rule{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 var(--mono);margin-top:9px}
+.tabs{gap:2px;flex-wrap:wrap;padding:6px 9px;border-bottom:1px solid var(--line)}
+.tabs button{font-size:12px;padding:5px 9px;border-color:transparent;color:var(--dim)}
+.tabs [aria-pressed=true]{background:#e6f0f2;color:#153743;font-weight:650}
+#filename{font:11px var(--mono);color:var(--dim);margin-left:auto;overflow-wrap:anywhere}
+#code{background:#f9fbfc;padding:10px 14px;max-height:264px;overflow:auto;white-space:pre;font:12px/1.6 var(--mono);tab-size:4}
+footer{line-height:1.6;padding-bottom:14px}
+footer b{color:var(--ink)}
+@media(max-width:1060px){.layout{gap:16px}.inspect{grid-template-columns:1fr}#events{max-height:196px}}
+@media(max-width:740px){.layout{grid-template-columns:1fr;padding-block:14px}.stats{gap:12px;font-size:12px}.brand span{font-size:14px}aside{height:auto;min-height:0;position:static}.filters{padding:12px;grid-template-columns:1fr 1fr}.filters .row:first-child{grid-column:1/-1}.filters .row select{padding:8px 2px}#list{max-height:140px}.item{padding-block:8px}.verdict{grid-template-columns:1fr;gap:5px}#filename{display:none}.scope .row{padding-inline:11px}}
+@media(max-width:470px){.filters{grid-template-columns:1fr}.filters .row select{padding-inline:6px}.brand{font-size:17px}.brand span{font-size:13px}.actions button{padding-inline:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand">
+    <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#006956"/><path d="M5 22h6V11h11v11h7" fill="none" stroke="#b4ffe0" stroke-width="3" stroke-linejoin="round"/></svg>
+    EasyVerify <span>Protocol explorer</span>
+  </div>
+  <div class="stats"><span><b id="total"></b> decoder matches</span><span><b id="single"></b> single-chip runs</span></div>
+</div></header>
+<div class="layout wrap">
+  <aside aria-label="Decoder library">
+    <div class="filters">
+      <div class="row"><h2>Decoders</h2><small id="count" aria-live="polite"></small></div>
+      <input id="search" type="search" aria-label="Search decoders" placeholder="Find an ID, bus or result">
+      <div class="row">
+        <select id="bus" aria-label="Transport">
+          <option value="">All buses</option><option value="spi">SPI</option><option value="i2c">I²C</option>
+          <option value="uart">UART</option><option value="onewire_link">1-Wire</option>
+          <option value="usb_signalling">USB</option><option value="other">Other</option>
+        </select>
+        <select id="storage" aria-label="Hardware">
+          <option value="">All programs</option><option value="literal">No rows</option><option value="buffer">Uses rows</option>
+          <option value="paired">Two lanes</option>
+        </select>
+      </div>
+    </div>
+    <div class="row legend"><span>Decoder ID</span><span>Words / rows</span></div>
+    <nav id="list" aria-label="Decoder results"></nav>
+    <p id="empty" hidden>No matching decoders. <button id="clear">Reset filters</button></p>
+  </aside>
+  <main id="workspace">
+    <section class="summary" aria-live="polite">
+      <div class="crumb" id="stack"></div>
+      <div class="row"><h1 id="title"></h1><span class="hint" id="usage"></span>
+        <button id="change" hidden>Change one byte</button></div>
+      <p id="label"></p>
+    </section>
+    <section class="verdict" aria-label="Matched annotation"><strong>✓ Matched</strong><div id="result"></div></section>
+    <section class="scope" aria-label="Trace viewer">
+      <div class="row">
+        <div><h2>RTL pad waveform</h2><div id="timing"></div></div>
+        <div class="actions">
+          <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+          <button id="left" aria-label="Pan earlier">←</button><button id="right" aria-label="Pan later">→</button>
+          <button id="focus">Fit selection</button><button id="reset">Full trace</button>
+        </div>
+      </div>
+      <canvas id="wave" tabindex="0" aria-label="Logic levels. Use plus and minus to zoom, arrows to pan and Home to reset."></canvas>
+      <div class="row axis"><span id="window"></span><span id="readout">Drag to pan · Scroll to zoom</span></div>
+      <div class="row" id="eventText"></div>
+    </section>
+    <div class="inspect">
+      <section class="panel">
+        <div class="head row"><h2 id="eventTitle">Annotations</h2><button id="hit">Show match</button></div>
+        <div id="events"></div>
+        <details><summary>Match rules and decoder options</summary><pre id="rule"></pre></details>
+      </section>
+      <section class="panel">
+        <div class="head row"><h2>Firmware</h2><select id="chip" aria-label="Image"></select><small id="resources"></small></div>
+        <div class="tabs" role="group" aria-label="Firmware view">
+          <button id="listing">Listing</button><button id="source">Source</button><button id="rows">Row bytes</button><span id="filename"></span>
+        </div>
+        <pre id="code" tabindex="0"></pre>
+      </section>
+    </div>
+    <footer><b>What this shows</b> &nbsp; Each example replays a program on EasyVerify RTL. An adapter feeds its digital pad transitions to upstream sigrok Python decoders. The highlight marks the selected annotation. These examples cover the recorded transactions only. Electrical compliance, physical device operation and exhaustive protocol coverage remain untested.</footer>
+  </main>
+</div>
+<script type="application/json" id="cases"><!--CASES--></script>
+<script>/*APPLICATION*/</script>
+</body>
+</html>

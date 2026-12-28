@@ -9,6 +9,13 @@ on:
       - 'protocols/bridge/*.v'
       - 'protocols/usb/*.js'
       - 'protocols/usb/*.v'
+      - 'formal/chain/**'
+      - 'formal/translation/**'
+      - 'demo/chain/**'
+      - 'sdk/cli.js'
+      - 'lib/**'
+      - 'ev.js'
+      - 'src/**'
       - '.github/workflows/firmware-gates.yaml'
   workflow_dispatch:
     inputs:
@@ -27,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [draw, blind, usb, bridge]
+        test: [draw, blind, usb, bridge, chain]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -60,6 +67,9 @@ jobs:
           wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
           sudo apt-get update -qq
           sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Install the SPI proof tools
+        if: matrix.test == 'chain'
+        run: sudo apt-get install -y yosys z3
       - name: Check firmware on routed gates
         env:
           SUITE: ${{ matrix.test }}
@@ -73,4 +83,18 @@ jobs:
             blind) node challenge/blind/run.js --routed "$netlist" "$cells" ;;
             usb) node protocols/usb/test.js --routed "$netlist" "$cells" ;;
             bridge) node protocols/bridge/test.js "$netlist" "$cells" ;;
+            chain)
+              test "$PDK_VERSION" = e73adb4045731ddec21634146d536380057f6a26
+              node ev.js demo --check --cells "$cells" --netlist "$netlist" \
+                --netlist-sha256 d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05
+              ;;
           esac
+      - name: Save the routed walkthrough, traces and proof logs
+        if: matrix.test == 'chain' && always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: spi-routed-evidence
+          path: |
+            out/chain/run-*/**/*
+            !out/chain/**/*.vvp
+          if-no-files-found: warn

@@ -16,6 +16,13 @@ The [organizer's rules and FAQ](https://blog.janestreet.com/protocol-emulator-as
 
 ## After the hardware freeze
 
+Two new checks use the original compiler and chip RTL. The
+[translation proof](../formal/translation) checks source against emitted
+bytes and connects the instruction semantics to the loader and core.
+The [101-case decoder trial](../challenge/sigrok) uses 45 different
+first-stage decoders. A [standalone viewer](../demo/sigrok) includes
+the pin traces, decoded annotations and firmware for every example.
+
 The [second firmware trial](../challenge/blind) used a separate author
 and pin judge. Recheck the [154-case hardware run](../fpga/tang20k/blind)
 and [USB control transfers](../fpga/tang20k/usb) offline with Node 22.
@@ -44,7 +51,12 @@ external scheduling on the same frozen chip interface.
 2. **Run unrelated protocols together.** The [mixed test](../rtl/tb_mixed.v) uses all 64 words of one lane to read an I2C register. A ten-word program receives UART on the other. Neither the I2C clock stretch nor a fault changes the other lane's schedule. Run `node test/release.js` to check this with the lane assignments swapped as well.
 3. **Fit a program that initially exceeds the memory budget.** The [verification report](verification.md) follows a 151-word trace down to nine words and shows a different case where a one-bit change survived the public examples. Matching the visible examples alone would have missed it.
 
-The remaining examples cover JTAG and pulse-width color encoding. The Manchester demonstration transmits a 256-bit frame prefix. Full Ethernet and USB enumeration are outside the demonstrated scope.
+The original Manchester challenge transmits a 256-bit prefix. A separate
+[digital 10BASE-T link](../protocols/ethernet) uses the unchanged public
+interface for runtime encoding and clock recovery. Companion RTL supplies
+the MAC and buffering. The [USB control bench](../fpga/tang20k/usb)
+reaches configuration 1. Both demonstrations keep the physical network
+and peripheral cables outside the test.
 
 ## Area and sign-off
 

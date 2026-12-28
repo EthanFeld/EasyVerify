@@ -1,5 +1,21 @@
 # What the hardware and firmware tests establish
 
+## One program from specification to gates
+
+Run `node ev.js demo` with the [SPI walkthrough prerequisites](../formal/chain).
+Follow the [recorded run](../demo/chain/index.html) or examine its
+[machine-readable results](../formal/chain/results.json).
+
+The SPI proof covers all 65,536 byte pairs across the allowed synchronized
+timings, 17 missing transitions and eight premature deselections coincident
+with a rising clock. Translation validation checks the specific 72 bytes.
+The loader and core proofs connect those words to the RTL. A separate
+controller replays all 26 scenarios and 25 immediate recoveries on RTL and
+gates. The [mapped equivalence proof](../formal/chain/gates) checks 6,269
+next-state bits and 24 outputs, with arbitrary inputs and corresponding
+state. Routed netlists receive functional simulation only. Neither test
+establishes physical timing.
+
 ## A concrete failure that four tests missed
 
 The Vela program, T06, waits for an acknowledgment on P2. Flip bit 29 in word 5 and the engine waits on P0 instead. All four public examples still passed. On the first hidden pseudorandom pin stream with TX zero, the output at tick 29 was 8 instead of 10. The symbolic check rejected the pin change without having to find that stream.
@@ -14,6 +30,20 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 
 ## Tests after the hardware freeze
 
+The [translation proof](../formal/translation) uses the exact source and
+little-endian binary, a fresh source parser and a product graph that
+allows different instruction boundaries. It shares its machine
+equations with the independent SAT check of the RTL. All 45 baseline
+images passed, including the I²C linker, looping 10BASE-T firmware
+and the 194-to-64-word USB host. The compiler remains outside the
+trusted proof code. The parser, graph construction and solvers are trusted.
+
+The [sigrok experiment](../challenge/sigrok) applies the same translation
+check to 101 further images. Unmodified upstream Python decoders run
+through a local event adapter. They decoded RTL outputs for 101 cases
+and 40 changed transactions. The [viewer](../demo/sigrok) connects
+annotations to the actual transitions and the executed firmware.
+
 | Test | Coverage and scope |
 |---|---|
 | [Twelve selected tasks](../challenge) | 216,135 nominal execution clocks, 12 visible mutants, one more masked by the nominal reset and three bad peers |
@@ -23,6 +53,7 @@ That distinction matters in an optimizer. For Reed, T10, equivalent phases were 
 | [UART bridge](../protocols/bridge) | 262,144 interpreter combinations and a separate dual-lane 1,024-frame RTL test |
 | [USB](../protocols/usb) | Two fixed low-speed transactions, ten good exchanges across five clock ratios, 408 negative trials |
 | [Streaming USB](../protocols/usb/live) | The extended RTL suite checked 2,410 transmissions and nine injected receiver errors. Induction checks the preloaded serializer core with arbitrary synchronized input bits. CRC comes from the host. |
+| [10BASE-T](../protocols/ethernet) | Two unchanged wrappers and an external MAC. Eight loopbacks and nine independently timed good frames passed. Twelve negative cases covered all seven rejection codes. Separate induction checks sampled line timing and CRC behavior. |
 | [UART and voting on the Tang Nano 20K](../fpga/tang20k/cluster) | All 256 bytes crossed the physical UART. The recorded replies matched 2,048 decisions, a deliberate deadline miss and recovery. The two trees share one board clock. |
 | [Tang Nano 20K hardware](../fpga/tang20k) | 32 serial polls, each with three snapshots of the internal bus experiment. All 96 matched simulated drive, interval and fault durations. No external USB peripheral was attached to the test bus. |
 | [Distributed readiness](../cluster) | Composition over a regular tree, 60 RTL launch scenarios on up to 15 chips and bounded SAT on three preloaded cores. The proof needs bounded launch skew, link delay and a fixed clock frequency. |

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ad5626",
+    "match": [
+      8,
+      144,
+      "voltage",
+      "1.251V"
+    ],
+    "traceHash": "2d7654ddc9760e52c11db2e4968aaf0139441b34e443f726e1238a19c1dba6ac"
+  },
+  {
+    "id": "ade77xx",
+    "match": [
+      16,
+      208,
+      "read",
+      "AWATTHR: 0x1235"
+    ],
+    "traceHash": "f1b577f3b3fe6a87709bc6227afbcaa576fd95afeb1fcfe9600c425fe408c5f7"
+  },
+  {
+    "id": "adf435x",
+    "match": [
+      24,
+      152,
+      "write",
+      "INT: 102"
+    ],
+    "traceHash": "2373eb635b61d11a63e081723ac73ed48e55817521dc4b030cfd7d011ccdbab7"
+  },
+  {
+    "id": "adxl345",
+    "match": [
+      128,
+      144,
+      "reg-data",
+      "+/-8 g"
+    ],
+    "traceHash": "810fad4b1b30a55f38898435d5e334f7b37452fe1dd8eb8c53e832a8723b71f3"
+  },
+  {
+    "id": "rgb_led_spi",
+    "match": [
+      16,
+      208,
+      "rgb",
+      "#128ad5"
+    ],
+    "traceHash": "e78ef7443ff9d85e8142884f8ba083ff1734064310a3e4ed0991ef82933c5cc4"
+  },
+  {
+    "id": "max72xx",
+    "match": [
+      16,
+      144,
+      "register",
+      "Scan limit: 7"
+    ],
+    "traceHash": "7a3473ac664aedfdfc6a8332e10ef4825f288da870f2eb2428dbb1591e663eae"
+  },
+  {
+    "id": "spiflash",
+    "match": [
+      16,
+      400,
+      "read",
+      "Read data (addr 0x012345, 2 bytes): ab cc"
+    ],
+    "traceHash": "6db43799dd1b8a8767a60f5ae33da1dfd71b617a07c544d90b37c9b37eb3f145"
+  },
+  {
+    "id": "x2444m",
+    "match": [
+      16,
+      208,
+      "read",
+      "READ: 0x3 => 0xcaff"
+    ],
+    "traceHash": "9efdf306b91c897d178543a09c798cd62bad063d31184a43e98619f29cf0b6dd"
+  },
+  {
+    "id": "sdcard_spi",
+    "match": [
+      392,
+      400,
+      "bit-warning",
+      "End bit: 0 (Warning: Must be 1!)"
+    ],
+    "traceHash": "e9ac9eb0003bbd56549fb831d913b8d0462a70b4d97022a0a6773bc35e6ec73e"
+  },
+  {
+    "id": "enc28j60",
+    "match": [
+      272,
+      336,
+      "data",
+      "Data 0x07"
+    ],
+    "traceHash": "0a03c0205bc72220116417e4fa0ced8e7fd4d77ba90fb2222a7956d1c7e9cc09"
+  },
+  {
+    "id": "cc1101",
+    "match": [
+      16,
+      144,
+      "single_write",
+      "Write: PKTLEN (06) = 21"
+    ],
+    "traceHash": "cc6b0713ab62597db23fe193be7dca19aba2a1009401c3a764c659d03cf01292"
+  },
+  {
+    "id": "nrf24l01",
+    "match": [
+      80,
+      144,
+      "register",
+      "Payload width = 22"
+    ],
+    "traceHash": "39d692c1b185aea7078987fa684123ea8be5e24d2bda10cd0c7f95ddb5775a3f"
+  },
+  {
+    "id": "nrf905",
+    "match": [
+      80,
+      336,
+      "reg-write",
+      "Write TX addr: 12 34 56 79 "
+    ],
+    "traceHash": "a437fd65af1a4b951622c790d074d41b99d4e76156b5eeb0801a7b6e436711f5"
+  },
+  {
+    "id": "lm75",
+    "match": [
+      88,
+      224,
+      "celsius",
+      "Temperature: 24.5 °C"
+    ],
+    "traceHash": "893ace868f0f914dc0644080eed7d464020293fb08ba0aa14b69912dce54ed12"
+  },
+  {
+    "id": "pca9571",
+    "match": [
+      88,
+      152,
+      "value",
+      "Outputs set: A4"
+    ],
+    "traceHash": "d276ed4dbf0d95bd29df0bbb14198f6bab8606f8266e2b695960030abad3123d"
+  },
+  {
+    "id": "tca6408a",
+    "match": [
+      160,
+      224,
+      "value",
+      "Polarity inverted: 3D"
+    ],
+    "traceHash": "47c8b0d887e592419df7d2b5c0b909a1fe2c97903ce34235d0e29cf3c0be5cb3"
+  },
+  {
+    "id": "mcp230xx",
+    "match": [
+      160,
+      224,
+      "register_write",
+      "Write GPPUA: 54"
+    ],
+    "traceHash": "8e3ad89335159196c6807e6e1ffedf7c1483fb9ad3cb559829fd3f407a34a061"
+  },
+  {
+    "id": "mxc6225xu",
+    "match": [
+      324,
+      388,
+      "text",
+      "YOUT: 26"
+    ],
+    "traceHash": "a15074ecd68d0a00907f510f2739a7dd70484984b230d36377004b70df70060d"
+  },
+  {
+    "id": "ds1307",
+    "match": [
+      8,
+      668,
+      "write_date_time",
+      "Written date/time: Saturday, 26.12.2026 16:23:44"
+    ],
+    "traceHash": "e47ce3dd7237bc8ea07c2c37fcbfe7d7e9f78dc34bcbdc3f3565db9f4ee295e3"
+  },
+  {
+    "id": "rtc8564",
+    "match": [
+      8,
+      760,
+      "write",
+      "Read date/time: 04.01.27 12:34:57"
+    ],
+    "traceHash": "d3b6717b637702b49a8e985eb4d69ca58ae8675dc08ae64977131463b21b4f26"
+  },
+  {
+    "id": "nunchuk",
+    "match": [
+      88,
+      524,
+      "summary",
+      "Analog stick: 122/138, accelerometer: 513/450/643, Z: pressed, C: not pressed"
+    ],
+    "traceHash": "f0636695888526cd84ac4c767ae06b854dea16526f06ca622a582ac458149fca"
+  },
+  {
+    "id": "eeprom24xx",
+    "match": [
+      8,
+      452,
+      "page-write",
+      "Page write (addr=28, 4 bytes): 45 56 32 31"
+    ],
+    "traceHash": "6e596cbf2b6aee682d58e9e0838b8f0c65b5fcc0ee4c197940c6a1f90d2a6816"
+  },
+  {
+    "id": "atsha204a",
+    "match": [
+      520,
+      656,
+      "crc",
+      "CRC: 03 5C"
+    ],
+    "traceHash": "d736a07447dd34a6904e893bd4832051d465030bd0d3e67529afad57520a2a53"
+  },
+  {
+    "id": "hdcp",
+    "match": [
+      8,
+      396,
+      "summary",
+      "1.4 Bstatus, 2 devices, depth 2, hdmi mode True"
+    ],
+    "traceHash": "f3b9ba94634ad6a43384e63f4aa02e7edd6dec5d29a2b977cdbf7629d5d34ac2"
+  },
+  {
+    "id": "edid",
+    "match": [
+      808,
+      944,
+      "field",
+      "Product 0x1235"
+    ],
+    "traceHash": "12563ab47761fbceb6e11bed80dff6bdae9f9621a0c69b19f291bcb9b5b4da81"
+  },
+  {
+    "id": "amulet_ascii",
+    "match": [
+      528,
+      1136,
+      "field",
+      "Value: 0x1235"
+    ],
+    "traceHash": "aa9aa9462d0decbeec5e8aeb7751ac3c7f6595d8456b60be8476b8b27303b04e"
+  },
+  {
+    "id": "modbus",
+    "match": [
+      1104,
+      1408,
+      "sc-error",
+      "CRC should be 212 184"
+    ],
+    "traceHash": "d30b581f840c43887de50daa94ae2195a051afb4a03d24f7bf927a1fcb9089ab"
+  },
+  {
+    "id": "midi",
+    "match": [
+      48,
+      496,
+      "text-verbose",
+      "Channel 3: control change 'channel volume MSB (formerly main volume)' (param = 0x54)"
+    ],
+    "traceHash": "f37d714d157495e937d313df4f04db73b0cc6a72d27f02998dc4ae25e74c4ac6"
+  },
+  {
+    "id": "arm_itm",
+    "match": [
+      48,
+      816,
+      "software",
+      "3: 0x56789abd"
+    ],
+    "traceHash": "9e5e1c434ba80f2e2ea259c8fa8d96ddb59ed53fd3c8b28a0a0116fc0b5bbe78"
+  },
+  {
+    "id": "arm_etmv3",
+    "match": [
+      48,
+      976,
+      "trace",
+      "I-Sync: Tracing enabled, PC 0x08001236, thumb state"
+    ],
+    "traceHash": "8c65873ebc844757051898eac060661af5f8bbcd38be60e3703065026f8cfb2b"
+  },
+  {
+    "id": "arm_tpiu",
+    "match": [
+      368,
+      496,
+      "data",
+      "0xde"
+    ],
+    "traceHash": "8ca6087757907a6b4fba9a5342f2cb964dbd46672d79f58587e2960b0207682f"
+  },
+  {
+    "id": "sbus_futaba",
+    "match": [
+      4656,
+      4784,
+      "warning",
+      "Unexpected footer"
+    ],
+    "traceHash": "536369ac72c65c5045054ec44711b4dcaf39f12e1d6bd55e1c12a4bb9225677d"
+  },
+  {
+    "id": "lin",
+    "match": [
+      944,
+      1072,
+      "error",
+      "Checksum invalid"
+    ],
+    "traceHash": "d0ae4424dd03867d16622bde80ee73d3ceb74e253ade0b833e07ee039eef9bc7"
+  },
+  {
+    "id": "dmx512",
+    "match": [
+      1008,
+      1184,
+      "chan_data",
+      "CHANNEL 3: 201"
+    ],
+    "traceHash": "7ad8827d60b0f0ec5d53e11900d9a8fbe18a6cc4e89cb2c7d7d12a09b2eee66c"
+  },
+  {
+    "id": "ds2408",
+    "match": [
+      6630,
+      7740,
+      "text",
+      "Data error: second byte (0x5b) is not bit-inverse of first (0xa5)"
+    ],
+    "traceHash": "3befd6145733321bf61408e97b674f2987f3f238e3e17f9688d2fc497cce791f"
+  },
+  {
+    "id": "ds243x",
+    "match": [
+      12230,
+      13340,
+      "text",
+      "CRC: error"
+    ],
+    "traceHash": "18bf40fdc4dd71999bae35e4ff9c6d9b036b4025710c898f37d08afe15103998"
+  },
+  {
+    "id": "ds28ea00",
+    "match": [
+      11110,
+      11660,
+      "text",
+      "Scratchpad data: 0x71"
+    ],
+    "traceHash": "884e06b731355d877f3c0f3e29b62e556bff12c539e0a556f1b331fa58178098"
+  },
+  {
+    "id": "spi",
+    "match": [
+      8,
+      272,
+      "mosi-transfer",
+      "9E 00 00 00"
+    ],
+    "traceHash": "c1c9276f4fe5842db270d87e87f0493baf4231656a1d207623989e7b3e897750"
+  },
+  {
+    "id": "i2c",
+    "match": [
+      252,
+      316,
+      "data-read",
+      "Data read: CB"
+    ],
+    "traceHash": "caf3d5f6fd7e7d03e11dbd833e55facc2c39bbb0fcd24cac4ab11c4edf342f9b"
+  },
+  {
+    "id": "uart",
+    "match": [
+      48,
+      688,
+      "rx-packet",
+      "EV21"
+    ],
+    "traceHash": "43e0c3438ec7963f5241e8fda76462a5c26a77e9c627975db326aa40fc7f0f14"
+  }
+]

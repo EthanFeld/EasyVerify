@@ -1,0 +1,78 @@
+{
+  "txWords": 18,
+  "rxWords": 28,
+  "loopback": {
+    "tx": {
+      "frames": 8,
+      "activeTicks": 177429,
+      "minimumGap": 576,
+      "linkPulses": 10
+    },
+    "rx": {
+      "accepted": 8,
+      "bytes": 3598,
+      "rejected": 0,
+      "errors": {},
+      "intervals": [
+        0,
+        29544,
+        0
+      ],
+      "stress": []
+    }
+  },
+  "independent": {
+    "tx": {
+      "frames": 8,
+      "activeTicks": 177429,
+      "minimumGap": 576,
+      "linkPulses": 124
+    },
+    "rx": {
+      "accepted": 9,
+      "bytes": 3658,
+      "rejected": 12,
+      "errors": {
+        "queue-full": 7,
+        "corrupt-data": 6,
+        "corrupt-fcs": 6,
+        "bad-sfd": 1,
+        "non-octet": 3,
+        "runt": 4,
+        "oversize": 5,
+        "missing-edges": 2,
+        "invalid-pair": 2,
+        "truncated": 2,
+        "no-idle-tail": 2,
+        "overlong-tail": 2
+      },
+      "intervals": [
+        1183,
+        27748,
+        1169
+      ],
+      "stress": [
+        {
+          "peer": "fast-peer",
+          "bits": 12200,
+          "periodOffsetPPM": -10000,
+          "jitterPS": 2000,
+          "short": 934,
+          "nominal": 11063,
+          "long": 202,
+          "netClockSlip": -732
+        },
+        {
+          "peer": "slow-peer",
+          "bits": 12208,
+          "periodOffsetPPM": 10000,
+          "jitterPS": 2000,
+          "short": 179,
+          "nominal": 11116,
+          "long": 912,
+          "netClockSlip": 733
+        }
+      ]
+    }
+  }
+}

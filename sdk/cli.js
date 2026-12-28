@@ -9,6 +9,11 @@ const help=`EasyVerify  •  compiler, simulator and binary verification
   node ev.js init DIR [--template uart|spi|quorum|grant|prefix|ready]
   node ev.js run [DIR]                 Build and test a project
   node ev.js verify [DIR]              Recheck the saved files without writing
+  node ev.js prove SOURCE.ev [IMAGE.bin]  Prove translation and core refinement
+  node ev.js demo [--contract FILE]    Follow one SPI specification through CMOS5L gates
+                  [--source FILE] [--image FILE] [--cells DIR] [--check]
+                  [--netlist FILE] [--netlist-sha256 SHA256]
+  node ev.js demo --replay             Check the saved SPI proofs and traces without a PDK
   node ev.js inspect FILE [--lane A|B] [--clock-hz HZ]
   node ev.js doctor                    Check local tools
 
@@ -90,6 +95,7 @@ function main([command,...args]) {
   try {
     if (!command || ['-h','--help','help'].includes(command) || args.includes('--help'))
       return console.log(help);
+    if (command==='demo') return require('../formal/chain').cli(args);
     const options={json:{type:'boolean'}};
     if (command==='init') options.template={type:'string'};
     if (command==='inspect') {
@@ -98,7 +104,7 @@ function main([command,...args]) {
     }
     const {values,positionals}=parseArgs({args,options,allowPositionals:true,strict:true});
     const [file]=positionals;
-    if (positionals.length>1 || (['init','inspect'].includes(command) && !file) ||
+    if (positionals.length>(command==='prove'?2:1) || (['init','inspect','prove'].includes(command) && !file) ||
         (command==='doctor' && file)) throw Error('Check command arguments with node ev.js --help');
     let result,message;
     if (command==='init') {
@@ -106,6 +112,11 @@ function main([command,...args]) {
       const directory=sdk.initProject(file,template);
       result={ok:true,template,directory};
       message='Created '+template+' project in '+directory+'\nNext  node ev.js run "'+file+'"';
+    } else if (command==='prove') {
+      result=require('../formal/translation/prove').certify(positionals);
+      const {expanded,words,obligations}=result.images[0];
+      message='PASS  '+expanded+' source instructions to '+words+' words, '+obligations+
+        ' graph intervals\nPASS  '+result.coreStateBits+' core state bits and public loader replay\nProof files  '+result.dir;
     } else if (command==='doctor') {
       result=doctor();
       message=[(result.ok?'PASS':'FAIL')+'  Node '+result.node+' · '+result.check,'Optional tools',

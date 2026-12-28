@@ -1,0 +1,2689 @@
+[
+  {
+    "id": "ad5626",
+    "label": "DAC code 1250",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "ad5626"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c70909e340f1625a9b4f115bd703e7b945c071895fddfad0889cabb0d9b169d8"
+      }
+    ],
+    "traceHash": "547639dafe54c4f1a5dd8c2616e4ad67770addb4fa8ec1831378f361505c27f2",
+    "match": [
+      8,
+      144,
+      "voltage",
+      "1.250V"
+    ]
+  },
+  {
+    "id": "ad79x0",
+    "label": "ADC code 1365 at one-third scale",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "ad79x0"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 12,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "451c737affbde8fbb5082f588c191da074caf69aa7dfc9971616f997b58c706f"
+      }
+    ],
+    "traceHash": "f18209792aaf27a46f7fc7d5c272298cbe46e718abb374a894bffb3ec5e121fd",
+    "match": [
+      8,
+      144,
+      "voltage",
+      "0.500000V"
+    ]
+  },
+  {
+    "id": "ltc242x",
+    "label": "Channel 1 conversion at one-third scale",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "ltc242x"
+    ],
+    "rate": 8000000,
+    "cycles": 217,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "b4947783e749b59eb8747ff275adc09e70d7cc85e3daa8728daf21e837fa03cb"
+      }
+    ],
+    "traceHash": "4b5d44b9805abbd0480f6c00eda60d2266ffad7f924216f33d614e6da214b715",
+    "match": [
+      8,
+      208,
+      "ch1_voltage",
+      "0.500000V"
+    ]
+  },
+  {
+    "id": "ade77xx",
+    "label": "Phase A watt-hour accumulator",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "ade77xx"
+    ],
+    "rate": 8000000,
+    "cycles": 217,
+    "hardware": [
+      {
+        "words": 28,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "a5eb34993f0c410e137c2cdf6f2f0f285743f671dd61015eb1a3b75efd3889cd"
+      }
+    ],
+    "traceHash": "7b231abc4e342d42299e0f4e593a3542d77d6c411548c191ec398f7b387b4c88",
+    "match": [
+      16,
+      208,
+      "read",
+      "AWATTHR: 0x1234"
+    ]
+  },
+  {
+    "id": "adf435x",
+    "label": "PLL register 0 integer divider",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "adf435x"
+    ],
+    "rate": 8000000,
+    "cycles": 281,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "127a7ed55b64b1473053205cf33c79bb41b7e6106a3b17e5bad95a76e72c7ceb"
+      }
+    ],
+    "traceHash": "238eb5e790a9e18fe0f03e2ecb48111a04701c80dd5566d2b06c43302684337a",
+    "match": [
+      24,
+      152,
+      "write",
+      "INT: 100"
+    ]
+  },
+  {
+    "id": "adxl345",
+    "label": "Accelerometer full-resolution 16 g range",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "adxl345"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "99fea8f39f8f45853262585ef8ea27d8dc9bc549b94f5da4e5cfa59f7f13f4c2"
+      }
+    ],
+    "traceHash": "0c6336df05eb2546b6b888b39f87a7a4119eb252c5a59fd0eeefb90f2e683aea",
+    "match": [
+      128,
+      144,
+      "reg-data",
+      "+/-16 g"
+    ]
+  },
+  {
+    "id": "adns5020",
+    "label": "Optical mouse reset key",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "adns5020"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 23,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c8a1815801c9089f7ec2627f0290ac3be36bd5abe62c75e404e622c2c6402eda"
+      }
+    ],
+    "traceHash": "d35b42ec6e3ab0939fa5f687c850d6ada6b88b44522c6e82d7a3fac9ac7940c1",
+    "match": [
+      16,
+      144,
+      "write",
+      "Chip_Reset: 0x5a"
+    ]
+  },
+  {
+    "id": "rgb_led_spi",
+    "label": "RGB color 12 8A D4",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "rgb_led_spi"
+    ],
+    "rate": 8000000,
+    "cycles": 217,
+    "hardware": [
+      {
+        "words": 28,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "cab7cf68047b460bc430bbee7b779b1bb4d046ccf1f4aea3c47a1e2423c85c63"
+      }
+    ],
+    "traceHash": "9d8f962f7f3b9d093e0b8858f5173516f428e4f72af8175890059e3c70135e9f",
+    "match": [
+      16,
+      208,
+      "rgb",
+      "#128ad4"
+    ]
+  },
+  {
+    "id": "max72xx",
+    "label": "Scan all eight display digits",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "max72xx"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "7e239fd3cfaefd934993b2cc21169f29d733330bb88bed9fba34537d69239d0e"
+      }
+    ],
+    "traceHash": "9bfef949331ecc8b37db840afdfc926b37848cd883a3b8dfc9aea8c88d9d3a47",
+    "match": [
+      16,
+      144,
+      "register",
+      "Scan limit: 8"
+    ]
+  },
+  {
+    "id": "nes_gamepad",
+    "label": "A and Start pressed together",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "nes_gamepad"
+    ],
+    "rate": 8000000,
+    "cycles": 89,
+    "hardware": [
+      {
+        "words": 12,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "f70f5ee81d18f678e29058b0d4cf1608e34d64b11753b174842d4810ec4b4d59"
+      }
+    ],
+    "traceHash": "0945b06b67620e5ef2ad4bbe0f056c521fb7d38bb01f71fc01509a91dc3043b0",
+    "match": [
+      16,
+      80,
+      "button",
+      "A + Start"
+    ]
+  },
+  {
+    "id": "spiflash",
+    "label": "Flash read at byte address 012345",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "spiflash"
+    ],
+    "rate": 8000000,
+    "cycles": 409,
+    "hardware": [
+      {
+        "words": 46,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "78f52b3b98504272f0831e82d40a03710904f17f95f8bcdaaf3ddb2447dc7421"
+      }
+    ],
+    "traceHash": "24aea110b6ec85c28e4c472aea92d30bc147e4a37254a52be53ba45f369fb32f",
+    "match": [
+      80,
+      272,
+      "field",
+      "Address: 0x012345"
+    ]
+  },
+  {
+    "id": "x2444m",
+    "label": "Nonvolatile RAM word 3",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "x2444m"
+    ],
+    "rate": 8000000,
+    "cycles": 217,
+    "hardware": [
+      {
+        "words": 25,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "3fb9ce1e00513343654edfd0ebdfa7e624c97e939487ceb6a8096336f5bd49ac"
+      }
+    ],
+    "traceHash": "44ef23eb2c3fb694038e417cea9f4f81d071a32a342fdfd6605e2358d59b8453",
+    "match": [
+      16,
+      208,
+      "read",
+      "READ: 0x3 => 0xcafe"
+    ]
+  },
+  {
+    "id": "sdcard_spi",
+    "label": "CMD0 with CRC7 and R1 idle response",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "sdcard_spi"
+    ],
+    "rate": 8000000,
+    "cycles": 537,
+    "hardware": [
+      {
+        "words": 29,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "184616f14ed87822db3b00097ba308b3a0e590696ddf07a923acbb4d22b3ad02"
+      }
+    ],
+    "traceHash": "e049e2ae411cbe550d1836a3eef2aefbbc8e83ecaf66a3cc8214be5e94b558ee",
+    "match": [
+      520,
+      528,
+      "bit",
+      "Card is in idle state"
+    ]
+  },
+  {
+    "id": "avr_isp",
+    "label": "Three signature reads identify the MCU",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "avr_isp"
+    ],
+    "rate": 8000000,
+    "cycles": 793,
+    "hardware": [
+      {
+        "words": 54,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c4f906671771ae42b01c449befa4d01726bbf97fd27455f821c49a0ab5c6abf6"
+      }
+    ],
+    "traceHash": "e8aad10d3748f84df1ea93d97870b475c2b66b7d90005bd7865928093bf200f5",
+    "match": [
+      272,
+      784,
+      "dev",
+      "Device: Atmel ATmega328P"
+    ]
+  },
+  {
+    "id": "enc28j60",
+    "label": "Four-byte Ethernet controller buffer write",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "enc28j60"
+    ],
+    "rate": 8000000,
+    "cycles": 345,
+    "hardware": [
+      {
+        "words": 24,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "b168db8e8b00cb5e4b336466cac19b0621dd18bdac84f83923602c6ef680ea20"
+      }
+    ],
+    "traceHash": "8d34c4c40089c6b38ddf944c91ef1cf1c6b23d49286079042894cd8070c8610a",
+    "match": [
+      8,
+      336,
+      "wbm",
+      "Write Buffer Memory: Length 4"
+    ]
+  },
+  {
+    "id": "cc1101",
+    "label": "Set radio packet length to 32 bytes",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "cc1101"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 16,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "24568bb5f17c87c37e06ee90320b521d7d118d043130f706d0272141ce7d7028"
+      }
+    ],
+    "traceHash": "d0a30965066ac6659ebbb4d345708c839bc0975e395397770a979d9398d255fb",
+    "match": [
+      16,
+      144,
+      "single_write",
+      "Write: PKTLEN (06) = 20"
+    ]
+  },
+  {
+    "id": "mrf24j40",
+    "label": "Set the low byte of the PAN identifier",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "mrf24j40"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "7f79f5935c12a0cdcb1dcd4159349c4bf1b140841bb39ce4f9d868856c3ff8ff"
+      }
+    ],
+    "traceHash": "5992afac29f79f620c257b354ec654e737d6402f13e95be9ba007a16c85b60c5",
+    "match": [
+      16,
+      144,
+      "swrite",
+      "PANIDL: 0x34"
+    ]
+  },
+  {
+    "id": "nrf24l01",
+    "label": "Read dynamic RX payload length",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "nrf24l01"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "4f60a4d0738bfd9ecf710e1223f7f94799e67fb787a7b9e820d03f47cd4829aa"
+      }
+    ],
+    "traceHash": "4de2821271e2124a0ca74092b43830fc26842a2f33a29a7c223d1ba8c639dfe7",
+    "match": [
+      80,
+      144,
+      "register",
+      "Payload width = 23"
+    ]
+  },
+  {
+    "id": "nrf905",
+    "label": "Set four-byte radio TX address",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "nrf905"
+    ],
+    "rate": 8000000,
+    "cycles": 345,
+    "hardware": [
+      {
+        "words": 42,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "0b8b8ccd1c809e0cfbb4ccaf6a913a1950a2366c01504d4890a7313f59234207"
+      }
+    ],
+    "traceHash": "56ce3f7eb570215d07f2da18ecdc2c1b62b1b32787ab83392cacbc8af226cf37",
+    "match": [
+      80,
+      336,
+      "reg-write",
+      "Write TX addr: 12 34 56 78 "
+    ]
+  },
+  {
+    "id": "rfm12",
+    "label": "Select 868 MHz band",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "rfm12"
+    ],
+    "rate": 8000000,
+    "cycles": 153,
+    "hardware": [
+      {
+        "words": 15,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c0a9325adf4c031d14dfb34836ac733b0d73c34f87c38092a9860318dbb12ff3"
+      }
+    ],
+    "traceHash": "af1e2378d4921c82a1a99155c00acf74dc819686f5cc33add8a71c924d75231f",
+    "match": [
+      96,
+      112,
+      "param",
+      "Frequency: 868MHz"
+    ]
+  },
+  {
+    "id": "st25r39xx_spi",
+    "label": "NFC reader short-frame request",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "st25r39xx_spi"
+    ],
+    "rate": 8000000,
+    "cycles": 89,
+    "hardware": [
+      {
+        "words": 13,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "f29a7cab6f85ceeef98470bb0951f729da4f5bd8f0e324ff3050b01a108c8266"
+      }
+    ],
+    "traceHash": "92cd78da963839f9f8188c93671711d23812ba939f7e9f563c9dddc4591627fa",
+    "match": [
+      16,
+      80,
+      "Cmd",
+      "Cmd TXREQA"
+    ]
+  },
+  {
+    "id": "ssi32",
+    "label": "Host acknowledgement 81",
+    "bus": "spi",
+    "stack": [
+      "spi",
+      "ssi32"
+    ],
+    "rate": 8000000,
+    "cycles": 281,
+    "hardware": [
+      {
+        "words": 17,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "d9c88b5fca368a06a60906b155511e9e35bf037ff5fb0635f65b85957a863aaf"
+      }
+    ],
+    "traceHash": "90a396bdbf6708f338b2fe8216d0f05dda66b7f08a55398a8d77dc2eb98bac81",
+    "match": [
+      16,
+      80,
+      "ack-tx",
+      "> ACK:0x81"
+    ]
+  },
+  {
+    "id": "lm75",
+    "label": "LM75 reads 25.5 degrees Celsius",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "lm75"
+    ],
+    "rate": 800000,
+    "cycles": 245,
+    "hardware": [
+      {
+        "words": 30,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6442834ef7ed647e3e6f77609d8d3b67db1111989169d13341d062a0920bb7f5"
+      }
+    ],
+    "traceHash": "bc3e349ac6f0580a427302a795d50db6e4a13e07d0b1484e83e527f61fe50a43",
+    "match": [
+      88,
+      224,
+      "celsius",
+      "Temperature: 25.5 °C"
+    ]
+  },
+  {
+    "id": "pca9571",
+    "label": "PCA9571 drives output mask A5",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "pca9571"
+    ],
+    "rate": 800000,
+    "cycles": 173,
+    "hardware": [
+      {
+        "words": 24,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "9925566d8deaef29638fa6f3df837a2bdacbc35de14b2346d050cd40efc83a53"
+      }
+    ],
+    "traceHash": "697970dcafd4c305166f42fa52ae09d03a8106fba843701b8eb71bb8fa7969bc",
+    "match": [
+      88,
+      152,
+      "value",
+      "Outputs set: A5"
+    ]
+  },
+  {
+    "id": "tca6408a",
+    "label": "TCA6408A inverts input bits 2 to 5",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "tca6408a"
+    ],
+    "rate": 800000,
+    "cycles": 245,
+    "hardware": [
+      {
+        "words": 22,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "488672264a4be9d39690bf903a344b4f2e64d88b432718e25948adefb3a61ed9"
+      }
+    ],
+    "traceHash": "23a45afafa4f4b973a9a5ca12e9eddcdd00a581d53fe7f08ace870d1443a093f",
+    "match": [
+      160,
+      224,
+      "value",
+      "Polarity inverted: 3C"
+    ]
+  },
+  {
+    "id": "mcp230xx",
+    "label": "MCP23017 auto-increments from pull-ups A to B",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "mcp230xx"
+    ],
+    "rate": 800000,
+    "cycles": 317,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "df08ecd09050080818bacfa01e0740cabd5705a91b87db28edabecb599e633bd"
+      }
+    ],
+    "traceHash": "266dfb3d35b3c94c2e131347b719efed80f3bc4b1e58a3e8ef3b8d0124399f59",
+    "match": [
+      232,
+      296,
+      "register_write",
+      "Write GPPUB: AA"
+    ]
+  },
+  {
+    "id": "ltc26x7",
+    "label": "LTC2607 sets DAC B to two thirds of the 1.5 V reference",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "ltc26x7"
+    ],
+    "rate": 800000,
+    "cycles": 317,
+    "hardware": [
+      {
+        "words": 26,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "b7c15e39a309b02ee7277c9e183c117641c6ce4dcd5b51839182d944f7a43338"
+      }
+    ],
+    "traceHash": "90bc88e9dc46d10cce65cf6f0d129da471a02951b97afa06fff3e591694f15d8",
+    "match": [
+      160,
+      296,
+      "dac_b_voltage",
+      "1.000000V"
+    ]
+  },
+  {
+    "id": "mxc6225xu",
+    "label": "MXC6225XU reads X and Y acceleration counts",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "mxc6225xu"
+    ],
+    "rate": 800000,
+    "cycles": 409,
+    "hardware": [
+      {
+        "words": 40,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6b4b92fd0bfefc308c6e81e020b12994c100fa241f32e8eb2adab4c0065c645e"
+      }
+    ],
+    "traceHash": "43f43b90fbec5952d93ba1cb2860156df740a1a57ca17e0dd4850d45fcdd7f4c",
+    "match": [
+      324,
+      388,
+      "text",
+      "YOUT: 27"
+    ]
+  },
+  {
+    "id": "ds1307",
+    "label": "DS1307 sets a full BCD date and time",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "ds1307"
+    ],
+    "rate": 800000,
+    "cycles": 704,
+    "hardware": [
+      {
+        "words": 3,
+        "rows": 22,
+        "lanes": 2,
+        "tail": 28,
+        "digest": "6c18d8cdb39b88aebcc94c0a6da8047ae2974e91cfe068f7dc2b8bb46a1a7ea2"
+      }
+    ],
+    "traceHash": "47b41322d544da85649147e28b824e5f8a1801f3fb94553434b8fd4aee0072a5",
+    "match": [
+      8,
+      668,
+      "write_date_time",
+      "Written date/time: Saturday, 26.12.2026 16:23:45"
+    ]
+  },
+  {
+    "id": "rtc8564",
+    "label": "RTC8564 reads seven calendar registers",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "rtc8564"
+    ],
+    "rate": 800000,
+    "cycles": 768,
+    "hardware": [
+      {
+        "words": 3,
+        "rows": 24,
+        "lanes": 2,
+        "tail": 0,
+        "digest": "0b43221ae4d2a58caf691e6ebf420e13fd96d68dc5c081aabb99ae78caa84cfb"
+      }
+    ],
+    "traceHash": "cf4cc3683a2517b8349990740498bd2aae32df5698c3a149df9a2843091abb32",
+    "match": [
+      8,
+      760,
+      "write",
+      "Read date/time: 04.01.27 12:34:56"
+    ]
+  },
+  {
+    "id": "nunchuk",
+    "label": "Nunchuk unpacks three 10-bit axes and both buttons",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "nunchuk"
+    ],
+    "rate": 800000,
+    "cycles": 533,
+    "hardware": [
+      {
+        "words": 54,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "7eeeba9181df427a8d57c88bec2f4aa7959823ab9a1480e6a3c08865975c8979"
+      }
+    ],
+    "traceHash": "0a5fe62e1421c678ffc8543df5eb8235de2c1777bacfe7cb253a904af454b151",
+    "match": [
+      88,
+      524,
+      "summary",
+      "Analog stick: 123/138, accelerometer: 513/450/643, Z: pressed, C: not pressed"
+    ]
+  },
+  {
+    "id": "eeprom24xx",
+    "label": "24xx EEPROM writes EV20 at offset 28 hex",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "eeprom24xx"
+    ],
+    "rate": 800000,
+    "cycles": 461,
+    "hardware": [
+      {
+        "words": 44,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "b37ab30570763572b672b8f8976c85182b3be2e47ecf454f1bd930cf182dee07"
+      }
+    ],
+    "traceHash": "d93292a8357f1f8d9abaa7a2f16daf9bb7201ce4539e20da640e00a7c9a51855",
+    "match": [
+      8,
+      452,
+      "page-write",
+      "Page write (addr=28, 4 bytes): 45 56 32 30"
+    ]
+  },
+  {
+    "id": "atsha204a",
+    "label": "ATSHA204A requests the device revision",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "atsha204a"
+    ],
+    "rate": 800000,
+    "cycles": 677,
+    "hardware": [
+      {
+        "words": 44,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "0f5c9dff491713a26caa66b083941867ce5b775f5835f0ccf6746c37333cf115"
+      }
+    ],
+    "traceHash": "126e169117e62ed27094319e94c4fc87f7362a155475283bbccf98d78c004d99",
+    "match": [
+      232,
+      296,
+      "opcode",
+      "Opcode: DevRev"
+    ]
+  },
+  {
+    "id": "hdcp",
+    "label": "Display topology status reports three devices",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "hdcp"
+    ],
+    "rate": 800000,
+    "cycles": 409,
+    "hardware": [
+      {
+        "words": 48,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "42e776fc4bbebc0b89c88cce255baad3e43cec0d5f17597ab0cd27df74352734"
+      }
+    ],
+    "traceHash": "a48b2799ea11f2ae18326e42a05192001ffbecad6a9bf678df0d4617bb6fcfd6",
+    "match": [
+      8,
+      396,
+      "summary",
+      "1.4 Bstatus, 3 devices, depth 2, hdmi mode True"
+    ]
+  },
+  {
+    "id": "xfp",
+    "label": "Optical module reports the XFP identifier",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "xfp"
+    ],
+    "rate": 800000,
+    "cycles": 337,
+    "hardware": [
+      {
+        "words": 30,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "0a52cf5dde1790e26d018dc8a31499a387b9329d255240a6cd6034be1ee76149"
+      }
+    ],
+    "traceHash": "0aae53d429fece3d4d8abf97fa86969d13ec946e759fdff4382923774dd77f7a",
+    "match": [
+      252,
+      316,
+      "field-name-and-val",
+      "Module identifier: XFP"
+    ]
+  },
+  {
+    "id": "edid",
+    "label": "EDID identifies little-endian display product 1234 hex",
+    "bus": "i2c",
+    "stack": [
+      "i2c",
+      "edid"
+    ],
+    "rate": 800000,
+    "cycles": 1408,
+    "hardware": [
+      {
+        "words": 3,
+        "rows": 44,
+        "lanes": 2,
+        "tail": 12,
+        "digest": "8855b545f7dc23f3ac3a074f31a7dec52b972a9341f6ce78a36e5c7f3a836559"
+      }
+    ],
+    "traceHash": "dc1b295aa6c5cd83cec897ed012fdd58c6cef953983c0d5f9c7cdeca50bf8902",
+    "match": [
+      808,
+      944,
+      "field",
+      "Product 0x1234"
+    ]
+  },
+  {
+    "id": "pan1321",
+    "label": "PAN1321 reports a successful initialization",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "pan1321"
+    ],
+    "rate": 1843200,
+    "cycles": 1601,
+    "hardware": [
+      {
+        "words": 27,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "105720ceb911682d8074ee4f24411af830f1a3edd56353350d9ab88af09d38da"
+      }
+    ],
+    "traceHash": "fa45dee14ec7575b84975dd4699a7793e92a67dad453e620ced78b0122b338b0",
+    "match": [
+      48,
+      816,
+      "text-verbose",
+      "Device initialized correctly"
+    ]
+  },
+  {
+    "id": "amulet_ascii",
+    "label": "Amulet sets word variable 2A to 1234 hex",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "amulet_ascii"
+    ],
+    "rate": 1843200,
+    "cycles": 1921,
+    "hardware": [
+      {
+        "words": 39,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "5d06a8956570750142873f323b7513bb295597f86beaa09d65b290e86fa7ec67"
+      }
+    ],
+    "traceHash": "af6f949482c001ccf018aa7ee1217e563285318e7197092381d1d1a6c08ce1bf",
+    "match": [
+      528,
+      1136,
+      "field",
+      "Value: 0x1234"
+    ]
+  },
+  {
+    "id": "modbus",
+    "label": "Modbus RTU function 06 echoes a single register write",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "modbus"
+    ],
+    "rate": 307200,
+    "cycles": 2209,
+    "hardware": [
+      {
+        "words": 41,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "bdc4c4bd7995aa443e9c0b008cda07dc612883292546a0cb4a91f6a2aec4c04f"
+      }
+    ],
+    "traceHash": "5b6309564f961a86175f993143578915604f945eb46762eb4c8e9229c9543b59",
+    "match": [
+      752,
+      1056,
+      "sc-data",
+      "Register Value 0x1234 / 4660"
+    ]
+  },
+  {
+    "id": "midi",
+    "label": "MIDI controller 7 sets channel 3 volume to 85",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "midi"
+    ],
+    "rate": 500000,
+    "cycles": 1281,
+    "hardware": [
+      {
+        "words": 13,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "855da985c1e3378e220198a1a7b691f6d99f3b6a1cc0c240f37bd943caa158b3"
+      }
+    ],
+    "traceHash": "026dbfc7f75da2a70b330811cd23dca0c35b360f67508c046a7d88411b52c801",
+    "match": [
+      48,
+      496,
+      "text-verbose",
+      "Channel 3: control change 'channel volume MSB (formerly main volume)' (param = 0x55)"
+    ]
+  },
+  {
+    "id": "arm_itm",
+    "label": "ARM ITM sends a 32-bit word on stimulus port 3",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "arm_itm"
+    ],
+    "rate": 1843200,
+    "cycles": 1601,
+    "hardware": [
+      {
+        "words": 27,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "17ff8ca850af22985f2fb60e0dd2323ecf9a5d7ce6db6e979f6e1f6dbb93b7e5"
+      }
+    ],
+    "traceHash": "70bdefdb7698024eaabf91ff41245f5fa68c5f631623c28d1c2d41c6a3853e77",
+    "match": [
+      48,
+      816,
+      "software",
+      "3: 0x56789abc"
+    ]
+  },
+  {
+    "id": "arm_etmv3",
+    "label": "ARM ETMv3 I-Sync recovers a Thumb PC",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "arm_etmv3"
+    ],
+    "rate": 1843200,
+    "cycles": 1761,
+    "hardware": [
+      {
+        "words": 19,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "82472edf06d1821ebdb3626f407ee3e6da25c8e98ae609659c74c8a53d33d84e"
+      }
+    ],
+    "traceHash": "7951ae9c24aa7937a35cc72a7a44ad66642e3a668f0326e7b444e198ed2c442f",
+    "match": [
+      48,
+      976,
+      "trace",
+      "I-Sync: Tracing enabled, PC 0x08001234, thumb state"
+    ]
+  },
+  {
+    "id": "arm_tpiu",
+    "label": "ARM TPIU reconstructs byte DF in trace stream 1",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "arm_tpiu"
+    ],
+    "rate": 1843200,
+    "cycles": 3361,
+    "hardware": [
+      {
+        "words": 35,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "55f9fcb96f725941fcf222d84f9e66eb8868be311c37a48916aab02f69310863"
+      }
+    ],
+    "traceHash": "acd92f05fb40fef35afcb9ef142d1d435974ec17d0da4fcb31b23f898b7c2393",
+    "match": [
+      368,
+      496,
+      "data",
+      "0xdf"
+    ]
+  },
+  {
+    "id": "sbus_futaba",
+    "label": "Futaba SBUS channel 16 is 1573",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "sbus_futaba"
+    ],
+    "rate": 1600000,
+    "cycles": 5632,
+    "hardware": [
+      {
+        "words": 3,
+        "rows": 44,
+        "lanes": 1,
+        "tail": 32,
+        "digest": "9bdd518f0c3b2155f99e93392932e7efaac47e989feacbeecff8526a9a8174a5"
+      }
+    ],
+    "traceHash": "8bfa79742cdc8ac2ed17a6a6efa8586330e621498ed0650278e2ba67c730146f",
+    "match": [
+      4160,
+      4400,
+      "proportional",
+      "1573"
+    ]
+  },
+  {
+    "id": "lin",
+    "label": "LIN checks both parity bits of identifier 12 hex",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "lin"
+    ],
+    "rate": 307200,
+    "cycles": 1857,
+    "hardware": [
+      {
+        "words": 25,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "3b3d7f74e653c4ec97332040623df4d78bb4bd6b3a09e8396d6ea75ec2fad29e"
+      }
+    ],
+    "traceHash": "67fe07d9c2d28eeeb5537e61f3f3a2ed72e036536b0b42c6253294c6d64c0db8",
+    "match": [
+      464,
+      592,
+      "data",
+      "ID: 12 Parity: 2 (ok)"
+    ]
+  },
+  {
+    "id": "dmx512",
+    "label": "DMX512 slot 3 is 200 after a 100 microsecond break",
+    "bus": "uart",
+    "stack": [
+      "uart",
+      "dmx512"
+    ],
+    "rate": 4000000,
+    "cycles": 1953,
+    "hardware": [
+      {
+        "words": 19,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "32691bd7fbd6b4cb95e12852a19894f369ecddc6beb6cc178c9d7226653bf4a8"
+      }
+    ],
+    "traceHash": "656b1990eeb473074a5976f36b40ab2442a82111b2ffc276014a3022453f50f9",
+    "match": [
+      1008,
+      1184,
+      "chan_data",
+      "CHANNEL 3: 200"
+    ]
+  },
+  {
+    "id": "ds2408",
+    "label": "DS2408 validates the PIO mask and its complement",
+    "bus": "onewire",
+    "stack": [
+      "onewire_link",
+      "onewire_network",
+      "ds2408"
+    ],
+    "rate": 1000000,
+    "cycles": 8870,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 29,
+        "lanes": 1,
+        "tail": 0,
+        "digest": "aff5fb96002db7655384814ba97a6eb79f3aee923d443c3ec0f0e492940e31fb"
+      }
+    ],
+    "traceHash": "0479510d7c5d08207a3c879e4dc3c3334cb6741cbcf92c2056251d7f9c8a2263",
+    "match": [
+      6630,
+      7740,
+      "text",
+      "Data: 0xa5 (bit-inversion correct: 0x5a)"
+    ]
+  },
+  {
+    "id": "ds243x",
+    "label": "DS2432 verifies an eight-byte scratchpad write by CRC16",
+    "bus": "onewire",
+    "stack": [
+      "onewire_link",
+      "onewire_network",
+      "ds243x"
+    ],
+    "rate": 1000000,
+    "cycles": 13350,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 45,
+        "lanes": 1,
+        "tail": 0,
+        "digest": "eb8891f3294e6f04e280b91bdfdf5c4453ce18cca962c6770c863d94fbad4f7a"
+      }
+    ],
+    "traceHash": "c8c5a30c5726a578f2c6ecb21c65852f7ba51ab9fb59dd3aac5f5f1a6f4dcac9",
+    "match": [
+      12230,
+      13340,
+      "text",
+      "CRC: ok"
+    ]
+  },
+  {
+    "id": "ds28ea00",
+    "label": "DS28EA00 reads the temperature low byte from a complete scratchpad",
+    "bus": "onewire",
+    "stack": [
+      "onewire_link",
+      "onewire_network",
+      "ds28ea00"
+    ],
+    "rate": 1000000,
+    "cycles": 11670,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 39,
+        "lanes": 1,
+        "tail": 0,
+        "digest": "b0dc00ca8417fc6c0184db2df34de16268f5b6a66db36acb15b75c9e73e513cb"
+      }
+    ],
+    "traceHash": "69a4f90ccefebceecc2aa3d8886a0016518dc96c7a5906800a129f9a78695da7",
+    "match": [
+      6630,
+      7180,
+      "text",
+      "Scratchpad data: 0x91"
+    ]
+  },
+  {
+    "id": "ir_nec",
+    "label": "NEC sends key 7 with complementary address and command",
+    "bus": "raw",
+    "stack": [
+      "ir_nec"
+    ],
+    "rate": 32000,
+    "cycles": 2371,
+    "hardware": [
+      {
+        "words": 22,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6e5e4e8d2bca0ac1f3b373ccbe43519f74f086e4b032ff5216b1b2b04d2f237a"
+      }
+    ],
+    "traceHash": "bffa8199046afabfa0bf74443e0e57ff87fee8ccf011ff31853a466f7d4356d6",
+    "match": [
+      64,
+      2240,
+      "remote",
+      "Matsui TV: 7"
+    ]
+  },
+  {
+    "id": "ir_rc5",
+    "label": "RC-5 television volume up with toggle set",
+    "bus": "raw",
+    "stack": [
+      "ir_rc5"
+    ],
+    "rate": 36000,
+    "cycles": 1097,
+    "hardware": [
+      {
+        "words": 12,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "858794931d879c8f574f4dd7a411d54c33593df496fbe0b889ff564cf8f23c5a"
+      }
+    ],
+    "traceHash": "395b8a7e67ce5d88ee7fd73429b0912c8e21264cf9342d160be48955d5adca5c",
+    "match": [
+      612,
+      996,
+      "command",
+      "Command: 16 (Volume up)"
+    ]
+  },
+  {
+    "id": "ir_rc6",
+    "label": "RC-6 mode 0 sends 34 hex to address 02",
+    "bus": "raw",
+    "stack": [
+      "ir_rc6"
+    ],
+    "rate": 36000,
+    "cycles": 1057,
+    "hardware": [
+      {
+        "words": 26,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "f018d13842cedc66977c17ac25e9c4144be6e9d9e590f03d02e6bbe8027455ae"
+      }
+    ],
+    "traceHash": "13058e67f2d04583f5aef96c083fb0750e9c84be22e0e3534a1844cd51601898",
+    "match": [
+      640,
+      896,
+      "command",
+      "Data: 34"
+    ]
+  },
+  {
+    "id": "ir_sirc",
+    "label": "Sony 12-bit SIRC sends the TV power key",
+    "bus": "raw",
+    "stack": [
+      "ir_sirc"
+    ],
+    "rate": 50000,
+    "cycles": 1191,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "9933711b75562f2d7f3f0f6e98a022bf17099ee5efc96ae6bbff792fddb4424b"
+      }
+    ],
+    "traceHash": "a794322b40a6d90158b8c3fd25ebb9fcaf44d44e3747801cd81ab87b81fc5b9e",
+    "match": [
+      100,
+      1090,
+      "remote",
+      "TV: Power"
+    ]
+  },
+  {
+    "id": "sdq",
+    "label": "SDQ sends a break and the two ASCII bytes EV at 98425 bit/s",
+    "bus": "raw",
+    "stack": [
+      "sdq"
+    ],
+    "rate": 1968500,
+    "cycles": 461,
+    "hardware": [
+      {
+        "words": 22,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "e5b4008e654613fbe808d7ea829a5a057bd5532e7894e1713094571295778c97"
+      }
+    ],
+    "traceHash": "97a8d53149113ba67b207f5e6318aac79a7e5bf3efab5f7aa2634819beacf0ff",
+    "match": [
+      260,
+      420,
+      "byte",
+      "Byte: 0x56"
+    ]
+  },
+  {
+    "id": "am230x",
+    "label": "AM2302 reports 51.2% RH and 25.6 C with a valid checksum",
+    "bus": "raw",
+    "stack": [
+      "am230x"
+    ],
+    "rate": 250000,
+    "cycles": 1206,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "4f53486df3f13305e14f904035998b785d1fad21e4e67f192d73fbaa24cb64e2"
+      }
+    ],
+    "traceHash": "05a262cae388bdff1f59ab32dbabad05e2d496d370169a8a01f78b8bf1f1d07b",
+    "match": [
+      985,
+      1167,
+      "checksum",
+      "Checksum: OK"
+    ]
+  },
+  {
+    "id": "caliper",
+    "label": "Caliper reports a negative metric offset of 12.34 mm",
+    "bus": "raw",
+    "stack": [
+      "caliper"
+    ],
+    "rate": 1000000,
+    "cycles": 2161,
+    "hardware": [
+      {
+        "words": 24,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "e4a37e65a97c391d034c4c84cb2f6631fdf47ba25b2bb5cee6827a1a7becd5c4"
+      }
+    ],
+    "traceHash": "db37449d8c907815c3b58350ad44dae57d237e61159379584f541f6e54e7e32f",
+    "match": [
+      160,
+      2000,
+      "measurement",
+      "-12.34mm"
+    ]
+  },
+  {
+    "id": "ps2",
+    "label": "PS/2 keyboard sends the set 2 A make code with odd parity",
+    "bus": "raw",
+    "stack": [
+      "ps2"
+    ],
+    "rate": 1000000,
+    "cycles": 1121,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "934b807630a31f8d8b1c14427d6d183107d595070de586f978a7ee65b072a11c"
+      }
+    ],
+    "traceHash": "9f97f2bacb1324a5d319d879ca2c9c8f82a13ffb2c2d5a3e379ce0ff209df643",
+    "match": [
+      220,
+      860,
+      "word",
+      "Data: 1c"
+    ]
+  },
+  {
+    "id": "pwm",
+    "label": "PWM drives a 2.5 kHz output at 37.5% duty",
+    "bus": "raw",
+    "stack": [
+      "pwm"
+    ],
+    "rate": 1000000,
+    "cycles": 1701,
+    "hardware": [
+      {
+        "words": 4,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "184f2ee6acaa6138b87c73358a0860d5608cab717a73e1c11eca2c65a406016f"
+      }
+    ],
+    "traceHash": "fe8b1896bafbd18bbb69e41f054ec9714ea304582beae4682be871157e25450b",
+    "match": [
+      100,
+      500,
+      "duty-cycle",
+      "37.500000%"
+    ]
+  },
+  {
+    "id": "dali",
+    "label": "DALI group 3 recalls scene 5 at 1200 bit/s",
+    "bus": "raw",
+    "stack": [
+      "dali"
+    ],
+    "rate": 48000,
+    "cycles": 901,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c2d5f99dd12d9627e3c2764f020b4177916823bfd367e1e4b77a45fb64c60b62"
+      }
+    ],
+    "traceHash": "206b1e65f67e89b4b3d037de715b9cfd9bcaedccd73e6b90dedd3c65409d619b",
+    "match": [
+      458,
+      777,
+      "command",
+      "Command: 21 (Recall Scene 5)"
+    ]
+  },
+  {
+    "id": "dsi",
+    "label": "DSI sets the lighting level to 80% at 600 bit/s",
+    "bus": "raw",
+    "stack": [
+      "dsi"
+    ],
+    "rate": 24000,
+    "cycles": 481,
+    "hardware": [
+      {
+        "words": 15,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6a13f7c801e40d0088415d08fe6e288f81a1475186be52a8df97b5098adc5114"
+      }
+    ],
+    "traceHash": "c8af62e33b0e6da44a0d61977f77ee33e420b4ed8ecd6b291606a015b3eaea16",
+    "match": [
+      40,
+      360,
+      "level",
+      "Level: 80%"
+    ]
+  },
+  {
+    "id": "dcf77",
+    "label": "DCF77 transmits Saturday 26 December 2026 at 12:34 CET",
+    "bus": "raw",
+    "stack": [
+      "dcf77"
+    ],
+    "rate": 250,
+    "cycles": 15526,
+    "hardware": [
+      {
+        "words": 50,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "ed0fffc43cfa7ff6258f9ea39b10df721f9cfe1e16994c84b040a8edd4a8b07d"
+      }
+    ],
+    "traceHash": "4195d1ffa4571d7d24c889ed9dafb8d06852c340707f47c10fe27b1f1283b638",
+    "match": [
+      15025,
+      15050,
+      "date-parity",
+      "Date parity: OK"
+    ]
+  },
+  {
+    "id": "wiegand",
+    "label": "Wiegand-26 sends facility 23 and card 12345 with both parity bits",
+    "bus": "raw",
+    "stack": [
+      "wiegand"
+    ],
+    "rate": 50000,
+    "cycles": 2801,
+    "hardware": [
+      {
+        "words": 22,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6ebdfc23044ebfcd47fcc5ef0d6c515c427bffe33a94022e18d373af7379f351"
+      }
+    ],
+    "traceHash": "d568baa6c7b7de5a01887af639593636c236faac47be23ad71a3a0e00e834819",
+    "match": [
+      50,
+      2750,
+      "state",
+      "26 bits 00001011100110000001110011"
+    ]
+  },
+  {
+    "id": "morse",
+    "label": "Morse spells EASYVERIFY with 100 ms dots",
+    "bus": "raw",
+    "stack": [
+      "morse"
+    ],
+    "rate": 500,
+    "cycles": 5051,
+    "hardware": [
+      {
+        "words": 42,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "2781a53b156e2e048b41347125f33259c6669243786b98cd0b1eff7121f99188"
+      }
+    ],
+    "traceHash": "156d5df236e918ea082e742f0a12ae471afd76ad94c415a2c84dc4a10f675c38",
+    "match": [
+      50,
+      4700,
+      "word",
+      "easyverify"
+    ]
+  },
+  {
+    "id": "sae_j1850_vpw",
+    "label": "J1850 VPW reports engine speed 2000 RPM in a mode 01 response",
+    "bus": "raw",
+    "stack": [
+      "sae_j1850_vpw"
+    ],
+    "rate": 1000000,
+    "cycles": 6537,
+    "hardware": [
+      {
+        "words": 40,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "167f6b28432d8a1ade1b6bc233b43966e07e9da077954f93c57834f2f84b53d1"
+      }
+    ],
+    "traceHash": "91fd0b59f692a9acb5a339bf60838c31d05a8787e4af0d30524802b3db7872b6",
+    "match": [
+      3464,
+      5640,
+      "data",
+      "0c 1f 40"
+    ]
+  },
+  {
+    "id": "jtag",
+    "label": "JTAG shifts four instruction bits and updates IR",
+    "bus": "raw",
+    "stack": [
+      "jtag"
+    ],
+    "rate": 1000000,
+    "cycles": 137,
+    "hardware": [
+      {
+        "words": 20,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "2474e49badb351cc251eb2c1297d1ce604d969c5ff84a6311266762c2c850092"
+      }
+    ],
+    "traceHash": "9a43ded6b42520dff6a21ef193da0a582c3fc71ace3d1a4dbe6caf64921648ba",
+    "match": [
+      84,
+      116,
+      "bitstring-tdi",
+      "IR TDI: 1001 (0x9), 4 bits"
+    ]
+  },
+  {
+    "id": "i2s",
+    "label": "I2S decodes a left-channel 16-bit sample",
+    "bus": "raw",
+    "stack": [
+      "i2s"
+    ],
+    "rate": 4000000,
+    "cycles": 149,
+    "hardware": [
+      {
+        "words": 21,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "69f061f75e331cdedf0e36d4b463653410dd822fd6e91b7613b68c276e695c76"
+      }
+    ],
+    "traceHash": "f63ed78bb953072c00c15e5760e03b3cf6a7e4de1b8dbba90e37089b4aa38aa8",
+    "match": [
+      12,
+      140,
+      "left",
+      "Left channel: 00005ac3"
+    ]
+  },
+  {
+    "id": "tdm_audio",
+    "label": "TDM extracts the second eight-bit slot",
+    "bus": "raw",
+    "stack": [
+      "tdm_audio"
+    ],
+    "rate": 4000000,
+    "cycles": 145,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "84229d181f35a67bcbda9915707e42fd180a4d5df45e5c0730e34a9c0d537709"
+      }
+    ],
+    "traceHash": "2781e2d1c558bb0575622ebe8274bac96ae8a5e0829d29a76d6b52adab39fd02",
+    "match": [
+      68,
+      132,
+      "ch2",
+      "Channel 2: a7"
+    ]
+  },
+  {
+    "id": "mdio",
+    "label": "MDIO sets the advertised capabilities of PHY 3",
+    "bus": "raw",
+    "stack": [
+      "mdio"
+    ],
+    "rate": 8000000,
+    "cycles": 517,
+    "hardware": [
+      {
+        "words": 28,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "e27fcefb6a89002102265ed90e549bc1ea6566bb8b77f589ae4f9352ef9f18a1"
+      }
+    ],
+    "traceHash": "9a6efe6aa2074ef548021103e827a4effb8badf5c9c2d7bb4cef5303062e80f6",
+    "match": [
+      4,
+      516,
+      "decode",
+      "WRITE: 01E1 PHYAD: 03 REGAD: 04"
+    ]
+  },
+  {
+    "id": "swd",
+    "label": "SWD reads a synthetic debug port identification word",
+    "bus": "raw",
+    "stack": [
+      "swd"
+    ],
+    "rate": 8000000,
+    "cycles": 365,
+    "hardware": [
+      {
+        "words": 40,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "acb453b419b7ef4fb72f56f8a3354d227c2f31f5f3a53f8ba8a0a556dea98813"
+      }
+    ],
+    "traceHash": "5361db2b3cdb5f0fa8067d985adbaa213ce57b255124b6ba84fe19439af94573",
+    "match": [
+      96,
+      344,
+      "data",
+      "0x2ba01477"
+    ]
+  },
+  {
+    "id": "microwire",
+    "label": "Microwire status changes from busy to ready",
+    "bus": "raw",
+    "stack": [
+      "microwire"
+    ],
+    "rate": 1000000,
+    "cycles": 81,
+    "hardware": [
+      {
+        "words": 7,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "8bd730ac0a563f34ea7ee16f4e10aad9cbccd4025da49372a885e9e8052d3c77"
+      }
+    ],
+    "traceHash": "67fe61a3bba776b2dda316c5b224d8f20dbf35c4fb1da501a7ccafa0b42c0d40",
+    "match": [
+      56,
+      72,
+      "status-check-ready",
+      "Ready"
+    ]
+  },
+  {
+    "id": "eeprom93xx",
+    "label": "93xx serial EEPROM reads a 16-bit word at address 2B hex",
+    "bus": "raw",
+    "stack": [
+      "microwire",
+      "eeprom93xx"
+    ],
+    "rate": 1000000,
+    "cycles": 237,
+    "hardware": [
+      {
+        "words": 32,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c6c2b91ff85c7b34f55712e95a941824d1bff40417b5f56cb034772bbedfdd3b"
+      }
+    ],
+    "traceHash": "067aefeb93d5a8e5e56d2c19a006fc5f9eec95d7f1b91d5e86e6de0cc867f9ef",
+    "match": [
+      100,
+      228,
+      "so-data",
+      "Data: 0x5ad3"
+    ]
+  },
+  {
+    "id": "sle44xx",
+    "label": "SLE44xx requests the final main-memory byte",
+    "bus": "raw",
+    "stack": [
+      "sle44xx"
+    ],
+    "rate": 1000000,
+    "cycles": 289,
+    "hardware": [
+      {
+        "words": 25,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "0f8f078dede89ea971d79b002d171113e436185219d084fa831fa2a0db169826"
+      }
+    ],
+    "traceHash": "1b7afa971a2861db9097d3229579ab18738b1bb6f67754c8c644a6bd35db0900",
+    "match": [
+      16,
+      204,
+      "cmd_data",
+      "read main memory, addr ff"
+    ]
+  },
+  {
+    "id": "stepper_motor",
+    "label": "Stepper position advances through three steps",
+    "bus": "raw",
+    "stack": [
+      "stepper_motor"
+    ],
+    "rate": 100000,
+    "cycles": 296,
+    "hardware": [
+      {
+        "words": 4,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "4fd0badedc154271e7ae1d31bb6d6b6dfbe3c8b88b1ecb2aa1cb85103758e06b"
+      }
+    ],
+    "traceHash": "7fd497a51aceb1fac4ee2da70d44dd38c9c71a9093a9b91e237a9ee8b5078747",
+    "match": [
+      145,
+      195,
+      "position",
+      "3 steps"
+    ]
+  },
+  {
+    "id": "graycode",
+    "label": "Quadrature count crosses two turns at four edges per turn",
+    "bus": "raw",
+    "stack": [
+      "graycode"
+    ],
+    "rate": 10000,
+    "cycles": 261,
+    "hardware": [
+      {
+        "words": 6,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6d635d0d2086987f5ec7b3ae2b34186023adad2ac8d09cc702b466ff24422bf4"
+      }
+    ],
+    "traceHash": "90de86b9fc2830c0dd4d45081a744900ed23e0aa1d6853521dbe167e1e239c5a",
+    "match": [
+      160,
+      240,
+      "turn",
+      "+2"
+    ]
+  },
+  {
+    "id": "rgb_led_ws281x",
+    "label": "WS2812 translates GRB to RGB colour 128AD4",
+    "bus": "raw",
+    "stack": [
+      "rgb_led_ws281x"
+    ],
+    "rate": 4000000,
+    "cycles": 349,
+    "hardware": [
+      {
+        "words": 26,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "a2cf8b63cfe80ab668877850c6dc128060bf44df1ea6d12b194272cedb3d13cc"
+      }
+    ],
+    "traceHash": "2bacbaf880add63cd371bfe1a3cb915a684e1305d321094fa3528ef8381378c8",
+    "match": [
+      8,
+      124,
+      "rgb",
+      "#128ad4"
+    ]
+  },
+  {
+    "id": "cec",
+    "label": "HDMI CEC requests Image View On",
+    "bus": "raw",
+    "stack": [
+      "cec"
+    ],
+    "rate": 7500,
+    "cycles": 453,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c5e0f51af70bdde16dd13b1069bb688a94dcd6e856a6541b6cbea072dbe1cb1b"
+      }
+    ],
+    "traceHash": "fa2702bdcc2444f603544d12f2696887efb7405e511882c82ccfac5e79b96a08",
+    "match": [
+      44,
+      386,
+      "section",
+      "HDR: Playback_1, TV | OPC: IMAGE_VIEW_ON | R: ACK"
+    ]
+  },
+  {
+    "id": "em4100",
+    "label": "EM4100 checks row and column parity of a synthetic code",
+    "bus": "raw",
+    "stack": [
+      "em4100"
+    ],
+    "rate": 15625,
+    "cycles": 529,
+    "hardware": [
+      {
+        "words": 56,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "c789731654910092f0a5355683a8808387cc1dd9fec6085a4dd67855616816a8"
+      }
+    ],
+    "traceHash": "67bb55bc7e2207a8d952dedf42fbf030bbc3dafd596a638a1fe3ade2ed14455d",
+    "match": [
+      8,
+      520,
+      "tag",
+      "Tag: 1234567890"
+    ]
+  },
+  {
+    "id": "can",
+    "label": "CAN 2.0A data frame, ID 123h",
+    "bus": "raw",
+    "stack": [
+      "can"
+    ],
+    "rate": 10000000,
+    "cycles": 711,
+    "hardware": [
+      {
+        "words": 28,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "422cfc6f864dec73fc77727d843675cee6928f369c8809728b655c292ce3da87"
+      }
+    ],
+    "traceHash": "15f9b4c7584f71b1e7da32c24612b81f65dc9c4ec0b27df59de05eddf13e14dc",
+    "match": [
+      320,
+      400,
+      "data",
+      "Data byte 0: 0xa5"
+    ]
+  },
+  {
+    "id": "miller",
+    "label": "Miller delay code 0x16, LSB first",
+    "bus": "raw",
+    "stack": [
+      "miller"
+    ],
+    "rate": 1060000,
+    "cycles": 141,
+    "hardware": [
+      {
+        "words": 8,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "0972023b0c154f0ea3a8c203b17a391942e4b86523f3410cfef51990daf03f30"
+      }
+    ],
+    "traceHash": "53f285065da033b5eb8faa8ff72b729e452e04bba9cef8b6532394df84b6e845",
+    "match": [
+      20,
+      100,
+      "bitstring",
+      "0110 1000 "
+    ]
+  },
+  {
+    "id": "rc_encode",
+    "label": "EV1527 remote address 12345h, keys 0 and 2",
+    "bus": "raw",
+    "stack": [
+      "rc_encode"
+    ],
+    "rate": 40000,
+    "cycles": 1577,
+    "hardware": [
+      {
+        "words": 30,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6fbb07f300529311c8a4e6b63ff3676f253b14fa6d2a707e66bb2bbd2493b72a"
+      }
+    ],
+    "traceHash": "1029e0e5c831fe94b50b0585d8f0c5864135b4ac97743e2f53c8693844c2eff1",
+    "match": [
+      40,
+      1000,
+      "code-word-addr",
+      "Address 0x45 23 1"
+    ]
+  },
+  {
+    "id": "sda2506",
+    "label": "SDA2506 EEPROM write command",
+    "bus": "raw",
+    "stack": [
+      "sda2506"
+    ],
+    "rate": 1000000,
+    "cycles": 481,
+    "hardware": [
+      {
+        "words": 22,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "7c0a1bbc993239771190803bfa055551128849cdd317c722a98071f76afe4f52"
+      }
+    ],
+    "traceHash": "198f0aeebf9981c8bec77f8a603751aa349b51891613ca5b6cb06d4caf167f78",
+    "match": [
+      360,
+      460,
+      "cmd",
+      "Write to 2D: A5"
+    ]
+  },
+  {
+    "id": "maple_bus",
+    "label": "Maple bus command 01 with XOR checksum",
+    "bus": "raw",
+    "stack": [
+      "maple_bus"
+    ],
+    "rate": 20000000,
+    "cycles": 536,
+    "hardware": [
+      {
+        "words": 53,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "3819637a60d83fd2c3c073344899b0530dc1cf4c99348dae459136b0d2cfbc62"
+      }
+    ],
+    "traceHash": "fcd0d0957ac99d2ccc8c106d152260f1bf61b5256bee0fb88fe8dc97f2d3ecb2",
+    "match": [
+      410,
+      486,
+      "checksum",
+      "Cksum: 21"
+    ]
+  },
+  {
+    "id": "qi",
+    "label": "Qi signal-strength packet with odd parity and XOR checksum",
+    "bus": "raw",
+    "stack": [
+      "qi"
+    ],
+    "rate": 64000,
+    "cycles": 1601,
+    "hardware": [
+      {
+        "words": 24,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "0d20cf834a9bab20ad5a0223287e06a92b810fef1c5dec4ad584124286888f5a"
+      }
+    ],
+    "traceHash": "7409d961dd3d9cb2ff62ea7d2d25900c3aa305d78eab7925ddcb39b47b7fb81d",
+    "match": [
+      432,
+      1152,
+      "packet-data",
+      "Signal Strength: 1"
+    ]
+  },
+  {
+    "id": "pjdl",
+    "label": "PJDL mode 4 frame, receiver 42",
+    "bus": "raw",
+    "stack": [
+      "pjdl"
+    ],
+    "rate": 1000000,
+    "cycles": 2753,
+    "hardware": [
+      {
+        "words": 32,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "35509a425470a8fc70b348f8a4301e3ec4adc9f77ee9b5a57fa357b198f59cb1"
+      }
+    ],
+    "traceHash": "db60478c49637b8ae4b1852cb2f827dd2d06bf75a12f16f64654c717d19b8901",
+    "match": [
+      350,
+      2372,
+      "frame_bytes",
+      "INIT 2a 00 06 62 42 ff"
+    ]
+  },
+  {
+    "id": "pjon",
+    "label": "PJON local packet with two CRC8 fields",
+    "bus": "raw",
+    "stack": [
+      "pjdl",
+      "pjon"
+    ],
+    "rate": 1000000,
+    "cycles": 3047,
+    "hardware": [
+      {
+        "words": 40,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "861c993bd2fbcf4e55961d3f33fdfc7bba4c7e69cc06d4412b536b94ca5e22a4"
+      }
+    ],
+    "traceHash": "5e5e8233708b11cd4b3ab6cb7e3571ee615b80a441ed04ff347922eeb1557b39",
+    "match": [
+      1784,
+      2372,
+      "payload",
+      "PAYLOAD a5 5a"
+    ]
+  },
+  {
+    "id": "avr_pdi",
+    "label": "AVR PDI status register read",
+    "bus": "raw",
+    "stack": [
+      "avr_pdi"
+    ],
+    "rate": 8000000,
+    "cycles": 237,
+    "hardware": [
+      {
+        "words": 16,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "82c734d9c3651f45ef368f024b1fefbf4f846e7d7de2b0c51f39bdb8f7b27ee0"
+      }
+    ],
+    "traceHash": "3aff8223ac27758086f80ee9331460e8ae9ae440ecb24739869df050fcc12583",
+    "match": [
+      20,
+      204,
+      "cmd-data",
+      "LDCS status 0x02"
+    ]
+  },
+  {
+    "id": "lfast",
+    "label": "LFAST interface control, 5 Mbaud",
+    "bus": "raw",
+    "stack": [
+      "lfast"
+    ],
+    "rate": 40000000,
+    "cycles": 357,
+    "hardware": [
+      {
+        "words": 18,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "ef2a7cd01e4219953c7a6ac6386a1826f656de9a3053a92bde0adfb88b9bc721"
+      }
+    ],
+    "traceHash": "db84aaf4ba53c15eb3edebcdf37e77a2814769762816dca36a8f509e06881012",
+    "match": [
+      232,
+      296,
+      "ctrl_data",
+      "Enable slave interface transmitter"
+    ]
+  },
+  {
+    "id": "sipi",
+    "label": "SIPI trigger with acknowledgement requested on LFAST channel B",
+    "bus": "raw",
+    "stack": [
+      "lfast",
+      "sipi"
+    ],
+    "rate": 40000000,
+    "cycles": 557,
+    "hardware": [
+      {
+        "words": 26,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "ca06f0ee96a458fa51d5506cae5b0dd94546595f7c5b14da6bab4e159d018aa4"
+      }
+    ],
+    "traceHash": "417eaf2a6cc38a6e626e81816aa07f645c97451a0fe2884b76139e2a412e0958",
+    "match": [
+      360,
+      488,
+      "crc",
+      "CRC OK"
+    ]
+  },
+  {
+    "id": "swim",
+    "label": "STM8 SWIM synchronization and acknowledged reset",
+    "bus": "raw",
+    "stack": [
+      "swim"
+    ],
+    "rate": 8000000,
+    "cycles": 695,
+    "hardware": [
+      {
+        "words": 8,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "26e92932336dba1dfdf8e5ccaf2727a5cb587788763849b24dc20a964d8a9237"
+      }
+    ],
+    "traceHash": "d7543bf4d7240747ea171ab214387c66dd7711acc896bd9571d8b22c5801cb38",
+    "match": [
+      395,
+      526,
+      "cmd",
+      "system reset"
+    ]
+  },
+  {
+    "id": "spdif",
+    "label": "S/PDIF 24-bit word in a 48 kHz stream",
+    "bus": "raw",
+    "stack": [
+      "spdif"
+    ],
+    "rate": 24576000,
+    "cycles": 349,
+    "hardware": [
+      {
+        "words": 37,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "7bc915926997c69f9751c1693dc48d590f48678ad9bb0b140a495cc58629e347"
+      }
+    ],
+    "traceHash": "6b38530cd8dacbf8a28cb08545317c73bbca31d3bd3cf1915ebc86d58cb98209",
+    "match": [
+      112,
+      304,
+      "sample",
+      "Audio 0x123450"
+    ]
+  },
+  {
+    "id": "ook_vis",
+    "label": "OOK alternating preamble followed by byte B6",
+    "bus": "raw",
+    "stack": [
+      "ook",
+      "ook_vis"
+    ],
+    "rate": 100000,
+    "cycles": 521,
+    "hardware": [
+      {
+        "words": 10,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "7b661f15a7215b9ae5a18e1cc20904d6d06335133b1bea9a51f1393c6581cf93"
+      }
+    ],
+    "traceHash": "9659fa71d0abe29879841084b1efbd70a3d48d51c1f91c1b105e18e1dc7578fa",
+    "match": [
+      240,
+      320,
+      "field",
+      "b6"
+    ]
+  },
+  {
+    "id": "ook_oregon",
+    "label": "Oregon v3 channel 1 reports 23.5 C and 56% humidity",
+    "bus": "raw",
+    "stack": [
+      "ook",
+      "ook_oregon"
+    ],
+    "rate": 20480,
+    "cycles": 2061,
+    "hardware": [
+      {
+        "words": 58,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "af9cacac48d1fd038a01282e1d9f632e1631d32ce8b8c21362a4f7d33c1f5dc7"
+      }
+    ],
+    "traceHash": "506c155b6aaef6ccbfa7a9e99c6c5392be49bc3474f02f9e021fed2876cf6ab4",
+    "match": [
+      1240,
+      1560,
+      "l2",
+      "+23.5℃"
+    ]
+  },
+  {
+    "id": "usb_power_delivery",
+    "label": "USB PD 2.0 sink requests source capabilities on CC1",
+    "bus": "raw",
+    "stack": [
+      "usb_power_delivery"
+    ],
+    "rate": 4800000,
+    "cycles": 2624,
+    "hardware": [
+      {
+        "words": 3,
+        "rows": 41,
+        "lanes": 1,
+        "tail": 56,
+        "digest": "e22963a7781f066444551ec9c73faee1948ad8381a1581311320a58cd5fb72c9"
+      }
+    ],
+    "traceHash": "a31a864cd86be46c7060650db8278a46f5767604c3d679f79f6e5d0939b9292f",
+    "match": [
+      64,
+      2448,
+      "snk",
+      "(r2) SNK[0]: GET SOURCE CAP"
+    ]
+  },
+  {
+    "id": "spi",
+    "label": "SPI receives a three-byte JEDEC identifier after a dummy byte",
+    "bus": "spi",
+    "stack": [
+      "spi"
+    ],
+    "rate": 8000000,
+    "cycles": 281,
+    "hardware": [
+      {
+        "words": 27,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "35a8cdc7d1cbdce5c8f06d57dc2e96f6f7943692dc590a3e3ba5a46c2cf81626"
+      }
+    ],
+    "traceHash": "70c4042e51f51ffa8102413a5f4f22ec9b0180a38306228137470689cb701357",
+    "match": [
+      8,
+      272,
+      "miso-transfer",
+      "00 EF 40 18"
+    ]
+  },
+  {
+    "id": "i2c",
+    "label": "I2C reads CA FE after repeated START and NACKs the second byte",
+    "bus": "i2c",
+    "stack": [
+      "i2c"
+    ],
+    "rate": 800000,
+    "cycles": 409,
+    "hardware": [
+      {
+        "words": 48,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "6d064ab9acc6b776f7a5d99987349416d935c2033dcdde0b50115984650c27fc"
+      }
+    ],
+    "traceHash": "ebc427c4e70a245830de2857f32f436e3b88c0b5d897ca6761cc88a46ad5549b",
+    "match": [
+      324,
+      388,
+      "data-read",
+      "Data read: FE"
+    ]
+  },
+  {
+    "id": "uart",
+    "label": "UART assembles four ASCII characters at 38400 baud with 7E2 framing",
+    "bus": "uart",
+    "stack": [
+      "uart"
+    ],
+    "rate": 614400,
+    "cycles": 1505,
+    "hardware": [
+      {
+        "words": 23,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "ba0aaa800aa473a2bfc51a015c55a9e53dcef4333d07b92d0f4b81586fe93eb2"
+      }
+    ],
+    "traceHash": "8cb103f9047f53c63ae0a7dade445752e0a0cacb5072d06f0c97abba9a626921",
+    "match": [
+      48,
+      688,
+      "rx-packet",
+      "EV20"
+    ]
+  },
+  {
+    "id": "onewire_link",
+    "label": "1-Wire enters overdrive after Overdrive Skip ROM",
+    "bus": "onewire",
+    "stack": [
+      "onewire_link"
+    ],
+    "rate": 1000000,
+    "cycles": 1590,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 3,
+        "lanes": 1,
+        "tail": 0,
+        "digest": "49c132fad5dc2ea70ce82b03cce4ccd13103b5858fe9d0c990df61413f62fd90"
+      }
+    ],
+    "traceHash": "2c1cb73b2a8b45862ef2f2a2e1127ded6cc5375ca6dd6785cc331d38832eaa47",
+    "match": [
+      1580,
+      1580,
+      "overdrive",
+      "Entering overdrive mode"
+    ]
+  },
+  {
+    "id": "onewire_network",
+    "label": "1-Wire Read ROM returns family 28, serial and CRC8",
+    "bus": "onewire",
+    "stack": [
+      "onewire_link",
+      "onewire_network"
+    ],
+    "rate": 1000000,
+    "cycles": 6070,
+    "hardware": [
+      {
+        "words": 14,
+        "rows": 19,
+        "lanes": 1,
+        "tail": 0,
+        "digest": "cd30226182867eeb0d73e7196ee93efd50ef3fe7cd6d95176b3ce0479e4e82b7"
+      }
+    ],
+    "traceHash": "8c830cf73fbdeb5401d44d76c1e822e5de557a4cf7f19f22bcf5d515e5ae56d4",
+    "match": [
+      1590,
+      6060,
+      "text",
+      "ROM: 0x7d123456abcdef28"
+    ]
+  },
+  {
+    "id": "usb_signalling",
+    "label": "USB detects inserted zeros in a two-byte all-ones payload",
+    "bus": "raw",
+    "stack": [
+      "usb_signalling"
+    ],
+    "rate": 12000000,
+    "cycles": 1209,
+    "hardware": [
+      {
+        "words": 38,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "96101a69fae20c6b6a1d4a8ea580fef9aa0b93911288b970d67da26105ee8260"
+      }
+    ],
+    "traceHash": "96ba9e6ffb81524e5be7d662c89d53d60231d0d8961b9ae8a7c44bf8e3ecc946",
+    "match": [
+      591,
+      599,
+      "stuffbit",
+      "Stuff bit: 0"
+    ]
+  },
+  {
+    "id": "usb_packet",
+    "label": "USB packet parser identifies the IN token for address 37 endpoint 2",
+    "bus": "raw",
+    "stack": [
+      "usb_signalling",
+      "usb_packet"
+    ],
+    "rate": 12000000,
+    "cycles": 737,
+    "hardware": [
+      {
+        "words": 25,
+        "rows": 0,
+        "lanes": 1,
+        "tail": 1,
+        "digest": "9f2473b16e792fafe2415df1454854e12a8627725b9d921fbcca97f006e3c9fb"
+      }
+    ],
+    "traceHash": "455f877f6912501ecc352ea786f3cb3af42cf658bb7b87f43222b609c5c05de5",
+    "match": [
+      128,
+      407,
+      "packet-in",
+      "IN ADDR 37 EP 2"
+    ]
+  },
+  {
+    "id": "usb_request",
+    "label": "USB SET_ADDRESS 37 completes through the IN status transaction",
+    "bus": "raw",
+    "stack": [
+      "usb_signalling",
+      "usb_packet",
+      "usb_request"
+    ],
+    "rate": 12000000,
+    "cycles": 2496,
+    "hardware": [
+      {
+        "words": 3,
+        "rows": 39,
+        "lanes": 2,
+        "tail": 32,
+        "digest": "ed6fad31e9231cff0b9de5653da15ae130ec60405b8cd2cd0b3c428b41230ba4"
+      }
+    ],
+    "traceHash": "0b91d9d9cf2efb09e5d9d93745f1a07ad376f0c9983c22437c6a7b9e056c444d",
+    "match": [
+      128,
+      2311,
+      "request-setup-write",
+      "SETUP out: [ 00 05 25 00 00 00 00 00 ][ ] : ACK"
+    ]
+  }
+]

@@ -9,6 +9,31 @@ an [SPI target](../protocols/target). After routing, we chose twelve more
 [operations](../challenge) by a published draw. All twelve passed their
 pin tests with the hardware and compiler frozen.
 
+**[Follow one SPI transaction through the chip](../demo/chain/index.html).**
+Open the HTML offline and choose **Damaged firmware**. One missing
+sample changes a gate-level read from `0x96` to `0x16`. Then try **Wrong pin**.
+That program compiles faithfully but violates SPI. The [reproduction
+guide](../formal/chain) connects the protocol proof and 18-word firmware
+to the RTL and mapped gates. Choose an interrupted bit to see the chip
+preserve its received prefix and recover without a reload. The recordings
+match on all 15,133 clocks. The [mapped gate proof](../formal/chain/gates)
+checks both engines for arbitrary digital inputs from corresponding states.
+
+The [protocol explorer](../demo/sigrok/index.html) shows what the chip
+actually drives. Choose **usb_request** to follow a USB SET_ADDRESS
+exchange through six packets. Two lanes use the same three-word
+serializer with different data. The [full trial](../challenge/sigrok)
+matched 101 upstream sigrok decoder IDs across 45 underlying logic
+decoders. Each example fits one chip. These are digital transaction
+captures. Separate trials exercise responses to live inputs.
+
+The [compiler proof](../formal/translation) starts from the source text
+and the emitted bytes. It covers all TX values and synchronized pin
+histories for each validated program. We checked 45 existing firmware
+images and the 101 decoder examples. The RTL proof checks every bit
+of one engine's state, including its writable program memory. The
+single-lane loader proof checks how those bytes reach the engine.
+
 We then gave [30 more wire tasks](../challenge/blind) to an AI agent
 and asked it to work from the contracts without reading the tests.
 A single Tang Nano 20K image ran all 30 by accepting new firmware
@@ -144,7 +169,7 @@ checks relative timing in clocks. The simulated peers live on the board.
 
 ### How far do the stretch protocols go?
 
-The 10 Mbit/s test generates 256 Manchester bits of a frame prefix from
+The original 10 Mbit/s test generates 256 Manchester bits of a frame prefix from
 host-encoded half bits. The two fixed USB exchanges recognize particular packets
 and compute CRCs and stuffing when building firmware. They do not implement
 enumeration or a general packet receiver. The two USB pairs passed at
@@ -159,6 +184,20 @@ pair of images. The payload, stuffing and token pattern all affect the
 space cost. This is a capacity test, separate from the two wire tests.
 
 ## Change a packet without changing firmware
+
+The [digital 10BASE-T link](../protocols/ethernet) changes addresses and
+payloads without reloading either chip. A transmitter uses 18 words to
+generate Manchester cells. A receiver uses 28 words to find the next
+transition and emit a recovered bit. Only the sampled line polarity and
+carrier enter its program. A separate MAC supplies framing, padding, FCS
+and two receive slots.
+
+With a simulated peer running at a 1% longer bit period, the last
+midpoint of a 12,208-bit frame arrived 733 receiver clocks later than
+fixed timing would predict. The receiver delivered all 1,514 body bytes.
+[Induction](../protocols/ethernet/formal) checks arbitrary Manchester
+streams under explicit sampled timing bounds. This is a full-duplex
+digital experiment with external logic and two unchanged wrappers.
 
 The [streaming USB experiment](../protocols/usb/live) moves the line
 coding into the running program. A 12-word feeder supplies raw bits.
@@ -308,6 +347,7 @@ node protocols/i2c/test.js --rtl
 node challenge/run.js --emit
 node protocols/usb/test.js
 node protocols/usb/live/test.js --all-rtl
+node protocols/ethernet/test.js --check
 node protocols/bridge/test.js
 node fpga/tang20k/check.js
 node fpga/tang20k/sim.js
@@ -324,6 +364,8 @@ With Yosys and yosys-abc also on PATH, run the formal checks.
 
 ```sh
 node protocols/usb/live/prove.js
+node protocols/ethernet/formal/prove.js
+node protocols/ethernet/formal/crc.js
 node cluster/fabric/endtoend/prove.js
 node cluster/route/formal/prove.js
 node cluster/route/prove-calendar.js

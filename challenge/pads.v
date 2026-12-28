@@ -42,6 +42,7 @@ module pads;
     reg [7:0] payloads [0:63];
     reg [7:0] drive, last;
     integer size,rows,tx,t,i,j,fd,when_tick,level,limit;
+    reg [7:0] second_payloads [0:63];
     task read_change;
         begin
             if ($fscanf(fd,"%d %d",when_tick,level)!=2) when_tick=-1;
@@ -65,9 +66,20 @@ module pads;
         command(0,0);
         for(i=0;i<size;i=i+1)
             for (j=0;j<4;j=j+1) command(1,program_words[i][8*j+:8]);
+        // Optional second lane runs the same serializer on its own TX data.
+        if ($test$plusargs("pair")) begin
+            if (!rows) $fatal(1,"paired serializer needs burst rows");
+            $readmemh("second.hex",second_payloads,0,rows-1);
+            command(0,8'ha5);
+            for(i=0;i<size;i=i+1)
+                for (j=0;j<4;j=j+1) command(1,program_words[i][8*j+:8]);
+        end
         if(rows) begin
             command(0,8'hb0);
-            for(i=0;i<rows;i=i+1) command(1,payloads[i]);
+            for(i=0;i<rows;i=i+1) begin
+                command(1,payloads[i]);
+                if ($test$plusargs("pair")) command(1,second_payloads[i]);
+            end
         end
         if (uo[4]!==1) $fatal(1,"image incomplete");
         command(2,tx);

@@ -3,6 +3,81 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  spi-chain:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Yosys, Z3 and Tiny Tapeout Icarus
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y yosys z3 ./iverilog_13.0-1_amd64.deb
+      - name: Verify the SPI contract through mapped CMOS5L cells
+        run: |
+          node formal/chain/gates/fetch.js
+          node formal/chain/gates/test.js
+          node formal/chain/spi/test.js
+          node formal/chain/bench/test.js
+          node formal/chain/test.js
+          node ev.js demo --replay
+          node ev.js demo --check
+  translation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the simulators and solvers
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys z3
+      - name: Check the core, emitted images and byte loader
+        run: |
+          node formal/translation/core/prove.js
+          node ev.js prove protocols/i2c/combined-100.ev --json
+          node formal/translation/test.js
+          node formal/translation/prove.js
+  sigrok:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install the simulators and solvers
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys z3
+      - name: Pin the upstream sigrok decoder sources
+        run: node challenge/sigrok/fetch.js
+      - name: Prove and replay every trace, control and offline view
+        run: node challenge/sigrok/run.js --check --prove
+  ethernet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install Icarus Verilog and Yosys
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Check Ethernet framing, FCS and the public pin link
+        run: |
+          node protocols/ethernet/test-frames.js
+          node protocols/ethernet/mac-test.js --synth
+          node protocols/ethernet/test.js --check
+      - name: Prove Manchester timing, clock recovery and CRC transitions
+        run: |
+          node protocols/ethernet/formal/prove.js
+          node protocols/ethernet/formal/crc.js
   sdk:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
