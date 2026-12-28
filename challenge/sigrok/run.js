@@ -76,8 +76,9 @@ function trace(dir,c){
     ({words,rows,lanes,tail,digest})=>({words,rows,lanes,tail,digest}))};
 }
 function main(args){
-  const decoders=location();
-  verify(decoders);
+  const dir=work('sigrok');
+  const decoders=path.join(dir,'decoders');
+  verify(location(),decoders);
   const python=process.env.PYTHON||(process.platform==='win32'&&fs.existsSync('C:/oss-cad-suite/oss-cad-suite/lib/python3.exe')?
     'C:/oss-cad-suite/oss-cad-suite/lib/python3.exe':'python3');
   const groups=['spi','i2c','uart','onewire','raw','parallel','misc','base'];
@@ -87,7 +88,6 @@ function main(args){
     return require('./'+name)();
   }).map(strengthen);
   assert.equal(new Set(cases.map(c=>c.id)).size,cases.length,'duplicate decoder');
-  const dir=work('sigrok');
   const result=suite(dir,cases,python,decoders,args);
   const changed=cases.flatMap(controls);
   let variants=[];

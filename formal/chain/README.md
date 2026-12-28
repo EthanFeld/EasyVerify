@@ -113,6 +113,13 @@ use the netlist in the `tt_submission` artifact of [GDS run 51735538056](https:/
 with its matching PDK. The workflow also compares the source and config
 files with the layout artifact.
 
+The [routed SPI run](https://github.com/EthanFeld/EasyVerify/actions/runs/52377038678/job/162007603914)
+matched the RTL on all 15,133 clocks across 51 transactions. Each of the 25
+faults was followed by a successful exchange. The run also caught a wrong
+source pin, a missing firmware sample and an altered trace. This checks the
+recorded pin sequences on the routed netlist. The arbitrary-input equivalence
+proof above covers the locally mapped netlist.
+
 ```sh
 node ev.js demo --netlist routed/tt_submission/tt_um_easyverify.v --cells /path/to/libs.ref --netlist-sha256 d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05
 ```

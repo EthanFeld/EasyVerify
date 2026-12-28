@@ -15,7 +15,15 @@ if (args[0]==='--from') {
   args.shift();
 }
 assert(args.length<=1,'Expected zero or one RTL run folder');
-if (args.length) assert(html===bundle(collect(args[0])),'Stale offline bundle');
+if (args.length) {
+  const fresh=bundle(collect(args[0]));
+  if(html!==fresh){
+    let i=0;
+    while(i<html.length&&html[i]===fresh[i])i++;
+    const context=s=>JSON.stringify(s.slice(Math.max(0,i-60),i+90));
+    assert.fail('Stale offline bundle at offset '+i+'\nSaved '+context(html)+'\nFresh '+context(fresh));
+  }
+}
 assert(!/<(?:script|link|img|iframe)\b[^>]*\s(?:src|href)=|\bfetch\(|\bXMLHttpRequest\b/i.test(html));
 const values=html.match(/<script type="application\/json" id="cases">([\s\S]+?)<\/script>/)[1];
 const script=html.match(/<script>([\s\S]+?)<\/script>/)[1];

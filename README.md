@@ -11,11 +11,13 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 
 [Read the submission](docs/submission.md) · [Open the experiment guide](demo/proof) · [Reproduce the draw](challenge) · [Architecture](DESIGN.md) · [Datasheet](docs/info.md) · [Verification](docs/verification.md) · [Apache 2.0](LICENSE)
 
-**[Follow one SPI exchange from specification to gates](demo/chain/index.html).**
+**[Download the SPI walkthrough](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/chain/index.html)** and open the saved HTML in a browser.
 The controller sends `0x96` and receives `0x53`. Clear one bit in the
 firmware and the chip reads `0x16` instead. Click any bit to find its
 instruction or interrupt the clock to see recovery. The [walkthrough](formal/chain)
 includes a proof of the mapped chip's next state and all 24 output bits.
+The [routed chip replay](https://github.com/EthanFeld/EasyVerify/actions/runs/52377038678/job/162007603914)
+matches all 15,133 clocks, including 25 recoveries without a reload.
 Use `node ev.js demo --replay` to recheck the saved experiment with Z3 and
 Yosys with ABC. Use `node ev.js demo --check` for a fresh build with IHP cells.
 

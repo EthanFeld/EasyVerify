@@ -73,7 +73,9 @@ module.exports=function parallel() {
   add('stepper_motor',2,100000,Array.from({length:5},()=>[[45,2],[5,3]]).flat().concat([[45,2]]),
     '3 steps$','Stepper position advances through three steps');
   const gray=Array.from({length:13},(_,i)=>[20,[0,1,3,2][i%4]]);
-  add('graycode',2,10000,gray,
+  // 20 / 10240 = 1/512 second exactly. This keeps the upstream running
+  // average identical across Python versions with different float sums.
+  add('graycode',2,10240,gray,
     '^[+]2$','Quadrature count crosses two turns at four edges per turn',{edges:4});
 
   // WS2812 GRB on the wire, RGB in the displayed colour.

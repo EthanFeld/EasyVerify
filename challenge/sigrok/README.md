@@ -27,7 +27,9 @@ node challenge/sigrok/run.js --group uart
 node challenge/sigrok/run.js --check --prove
 ```
 
-The installer checks out [upstream libsigrokdecode](https://github.com/sigrokproject/libsigrokdecode/tree/71f451443029322d57376214c330b518efd84f88/decoders) under ignored `out/`. Alternatively set `SIGROK_PD` to that checkout's `decoders` directory. The runner verifies all 288 Python files against [the locked Git blob IDs](lock.json) before running them. Upstream sources retain their own licenses and stay outside the submitted tree.
+The installer checks out [upstream libsigrokdecode](https://github.com/sigrokproject/libsigrokdecode/tree/71f451443029322d57376214c330b518efd84f88/decoders) under ignored `out/`. Alternatively set `SIGROK_PD` to that checkout's `decoders` directory. The runner verifies all 288 Python files against [the locked Git blob IDs](lock.json) and copies those exact bytes into each run's `decoders/` directory. Upstream sources retain their own licenses and stay outside the submitted tree.
+
+The offline viewer keeps every annotation. Running only the locked modules prevents an optional EDID vendor table from changing the displayed name. The Gray code fixture spaces edges 20 samples apart at 10,240 Hz. The interval of 1/512 second is exact in binary, so Python 3.11 and 3.14 report the same average frequency.
 
 The check compares [positive results](results.json), [changed transactions](controls.json) and the [standalone viewer](../../demo/sigrok) with a fresh run. Choose **Change one byte** in the viewer to see a second RTL run. Use `--save` to intentionally refresh the two result files, then `node demo/sigrok/build.js --from RUN_DIRECTORY` to repack the viewer. The printed run directory contains the assembly and binary for every case, the exact burst bytes, raw pad logs, run-length captures in `traces.json`, and every final-decoder annotation in `decoded.json`. Changed cases are in the `controls` subdirectory.
 

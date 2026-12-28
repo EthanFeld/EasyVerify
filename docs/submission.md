@@ -9,17 +9,18 @@ an [SPI target](../protocols/target). After routing, we chose twelve more
 [operations](../challenge) by a published draw. All twelve passed their
 pin tests with the hardware and compiler frozen.
 
-**[Follow one SPI transaction through the chip](../demo/chain/index.html).**
+**[Download the SPI walkthrough](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/chain/index.html).**
 Open the HTML offline and choose **Damaged firmware**. One missing
 sample changes a gate-level read from `0x96` to `0x16`. Then try **Wrong pin**.
 That program compiles faithfully but violates SPI. The [reproduction
 guide](../formal/chain) connects the protocol proof and 18-word firmware
 to the RTL and mapped gates. Choose an interrupted bit to see the chip
-preserve its received prefix and recover without a reload. The recordings
-match on all 15,133 clocks. The [mapped gate proof](../formal/chain/gates)
+preserve its received prefix and recover without a reload. The [routed
+netlist](https://github.com/EthanFeld/EasyVerify/actions/runs/52377038678/job/162007603914)
+matches the RTL on all 15,133 clocks. The [mapped gate proof](../formal/chain/gates)
 checks both engines for arbitrary digital inputs from corresponding states.
 
-The [protocol explorer](../demo/sigrok/index.html) shows what the chip
+The [offline protocol explorer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/sigrok/index.html) shows what the chip
 actually drives. Choose **usb_request** to follow a USB SET_ADDRESS
 exchange through six packets. Two lanes use the same three-word
 serializer with different data. The [full trial](../challenge/sigrok)
@@ -126,7 +127,9 @@ records with the original one block at a time. Matching records preserve
 the visible digital behavior for any synchronized inputs under the
 [instruction model](../DESIGN.md#what-equivalence-covers). This checks
 each translation. It cannot tell whether the original specification
-itself is correct. The compiler and validator share a block parser.
+itself is correct. This quick check shares the compiler's block parser.
+For a separate check, [`node ev.js prove`](../formal/translation) reads
+the source and emitted bytes independently of that parser.
 
 | Experiment | Observation | Why it matters |
 |---|---|---|

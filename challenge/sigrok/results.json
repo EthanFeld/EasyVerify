@@ -1957,7 +1957,7 @@
     "stack": [
       "graycode"
     ],
-    "rate": 10000,
+    "rate": 10240,
     "cycles": 261,
     "hardware": [
       {
@@ -1968,7 +1968,7 @@
         "digest": "6d635d0d2086987f5ec7b3ae2b34186023adad2ac8d09cc702b466ff24422bf4"
       }
     ],
-    "traceHash": "90de86b9fc2830c0dd4d45081a744900ed23e0aa1d6853521dbe167e1e239c5a",
+    "traceHash": "434f6624fe4c8344f594e05315eaf05708375dbfcb17ff5cae72af8a5d63aed4",
     "match": [
       160,
       240,
