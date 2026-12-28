@@ -126,8 +126,20 @@ It checks the output values and enables, status, PC and timing through
 startup, either polarity, all run lengths, stuffing and termination.
 The two feedback branches require P3 to have settled low by tick 39.
 Two additional SAT queries produce witnesses for a six-one run and a
-completed packet. The proof covers the serializer core with that image.
-The feeder, receiver, loader and physical timing are separate obligations.
+completed packet.
+
+[Listener induction](listener_formal.sv) checks the 58-word receiver
+against an arbitrary correctly stuffed NRZI stream. A first synchronized
+K starts acquisition. The first decoded slot follows 21 clocks later,
+or 24 including wrapper input synchronization. Every slot lasts 40 clocks.
+The reference chooses each next bit or end independently, forces a zero
+after six ones and constrains both rails at the center sample pair.
+The valid loopback must be low on tick 37 of a stuff slot. The checker
+compares every drive, enable, instruction boundary and status, including
+acquisition timeout and release at EOP. Two SAT witnesses reach a stuff
+gap and a successful termination. These proofs cover the individual
+programmed cores under their input contracts. The loader, malformed
+signals, physical timing and connections between cores are separate checks.
 
 CRC5 and CRC16 are **computed by the host**. The streaming receiver
 checks line coding and framing but leaves packet content validation to a

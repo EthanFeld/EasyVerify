@@ -134,7 +134,11 @@ campaign, with exhaustive IN and one-byte DATA0 coverage in the full run.
 
 This is a synchronous digital experiment at a nominal 60 MHz and 40 clocks
 per low-speed cell. It assumes known packet type, valid SYNC/PID slots
-and a common clock. The judge checks the CRC alone. Length, PID, framing
+and a common clock. Both receive programs must be waiting when the first
+valid slot arrives, within their 2,048-clock startup windows. The judge
+checks the CRC alone. Require a clean listener status as well as the
+CRC pulse, since a malformed end may still leave the right residue.
+Length, PID, framing
 and intended content are checked separately by the bench and oracle.
 The verdict arrives too late to generate an immediate USB handshake.
 The fixed peer recognizes a particular request independently. There is no
