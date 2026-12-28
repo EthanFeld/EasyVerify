@@ -22,6 +22,14 @@ image and public pins with a reactive, open-drain peer. The protocol model
 varies stretching at each clock release. The pin replay includes NACKs, missing
 clock releases and recovery. [USB CRC](../protocols/autonomous) checks a
 different part of the chip, using both lanes to calculate packet checksums.
+The [distributed USB link](../protocols/stream) connects the CRC, serializer,
+listener and residue checkers in one public-pin simulation. The local
+checks enumerate all 131,136 register/input transitions across the two
+CRC widths, 20 framer descriptors and all 65,568 possible receive residues.
+The integrated tests compare the pins of separately loaded wrappers.
+Their scope is synchronous digital behavior with the packet format selected
+at launch. The routed single-wrapper equivalence proof above does not
+establish physical timing between chips.
 
 ## A concrete failure that four tests missed
 

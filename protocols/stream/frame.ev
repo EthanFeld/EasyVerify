@@ -1,0 +1,91 @@
+; P0 = serializer VALID/DATA and local readback. P1 = serializer request.
+; P2 = CRC Q0. P3 = command. Tick 0 is the first synchronized request.
+next:
+wait 1 1 512
+step 3 0 9 lsb 1
+branch 0 1 field
+step 3 0 9 lsb 1
+branch 0 1 prefix
+
+; Suffix. t9 starts a zero-feedback shift. Each output is old Q0 inverted.
+; b2 selects the first half (16 bits) or second half (5 bits) of a pair.
+; The rotated marker terminates the suffix without extra host rows.
+step 6 9 9
+step 1 1 9
+wait 1 0 128
+step 3 0 9 lsb 1
+branch 0 1 emitA
+emitB:
+branch 2 0 bOne
+step 1 0 9
+branch 1 0 pairA
+bOne:
+step 1 1 9
+pairA:
+wait 1 1 512
+step 8 1 9
+step 6 9 9
+step 1 1 9
+wait 1 0 128
+emitA:
+branch 2 0 aOne
+step 1 0 9
+branch 1 0 pairB
+aOne:
+step 1 1 9
+pairB:
+wait 1 1 512
+step 8 1 9
+step 6 9 9
+step 1 1 9
+wait 1 0 128
+step 3 0 9 lsb 1
+branch 0 0 emitB
+branch 2 0 lastOne
+step 1 0 9
+branch 1 0 stop
+lastOne:
+step 1 1 9
+stop:
+wait 1 1 512
+step 8 0 9
+step 28 8 9
+step 1 0 0
+halt
+
+; Header row contains two SYNC or PID bits. Never clock the CRC here.
+prefix:
+step 1 1 9
+wait 1 0 128
+step 1 0 9 lsb 1
+wait 1 1 512
+step 1 1 9
+wait 1 0 128
+step 1 0 9 lsb 1
+halt
+
+; Step t5 presents the field bit to our own P0 and raises P3. The two
+; branches compute data XOR Q0. A short pulse means 0, 15 clocks means 1.
+field:
+step 3 8 9 lsb 1
+branch 0 1 dataOne
+branch 2 1 feedback
+branch 1 1 noFeedback
+dataOne:
+branch 2 0 feedback
+noFeedback:
+step 1 1 9
+branch 1 1 falling
+feedback:
+step 1 9 9
+falling:
+wait 1 0 128
+; Look ahead for the continue flag via P0. The bit just rotated to MSB
+; is the same field bit, now held until after the serializer samples it.
+step 3 0 9 lsb 0
+branch 0 0 endRow
+step 1 0 9 msb 0
+branch 1 0 next
+endRow:
+step 1 0 9 msb 0
+halt

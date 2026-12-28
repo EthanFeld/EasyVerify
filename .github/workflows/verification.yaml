@@ -3,6 +3,39 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  usb-stream:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install simulator and solvers
+        run: sudo apt-get update -qq && sudo apt-get install -y iverilog yosys z3
+      - name: Check polynomial steps, framer, receiver and independent wire oracle
+        run: |
+          node protocols/stream/oracle-test.js
+          node protocols/stream/slice-test.js
+          node protocols/stream/frame-test.js
+          node protocols/stream/receive-proof.js --full
+      - name: Send and check packets across the public RTL ports
+        run: node protocols/stream/test.js --prove --all-rtl --damage
+      - name: Compare the offline walkthrough with the measured waveforms
+        run: |
+          node protocols/stream/viewer.js --check out/stream/run-*
+          node protocols/stream/viewer-test.js
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: usb-stream-evidence
+          path: |
+            out/stream/run-*/*.ev
+            out/stream/run-*/*.bin
+            out/stream/run-*/*.txt
+            out/stream/run-*/report.json
   protocol-proof:
     runs-on: ubuntu-26.04
     timeout-minutes: 25

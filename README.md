@@ -28,10 +28,13 @@ Open the saved HTML and compare reads 66 and 67. One extra clock of stretching
 causes a timeout even though the simulated wire has already risen. Read 68
 recovers without reloading. [Rebuild the proof and replay](formal/i2c).
 
-**[Change a USB packet without recompiling its checksum](protocols/autonomous).**
-Two firmware images compute or check token CRC5 and DATA CRC16 on one wrapper.
-Change the data rows to change the packet. The short-packet experiment handles
-up to three DATA bytes, with a feedback connection between the lanes.
+**[Follow a USB packet from payload to verdict](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/protocols/stream/index.html).**
+Save the HTML and open it offline. Choose an eight-byte DATA0 packet or
+flip one feedback sample in an IN token. The [connected RTL experiment](protocols/stream)
+uses copies of the frozen chip to compute the CRC while transmitting, insert
+stuff bits, decode both rails and independently check the received CRC.
+The host stays idle from launch through the verdict. Compare the smaller
+[two-lane implementation](protocols/autonomous) on one chip.
 
 [![EasyVerify interactive experiment showing a one-bit mistake that passes four examples](demo/proof/preview.png)](demo/proof/index.html)
 

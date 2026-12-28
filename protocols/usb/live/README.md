@@ -12,6 +12,10 @@ and CRC. It leaves every line transition and stuffing decision to the
 running firmware. The cost is a synchronous stream interface on the two
 remaining pins of each codec chip.
 
+The [streaming CRC experiment](../../stream) replaces this raw feeder
+with a framer and a distributed CRC register. It reuses these exact
+serializer and listener programs and checks the received CRC in firmware.
+
 ## A packet on the wire
 
 Consider DATA0 with one payload byte, FF. After the PID, four more ones

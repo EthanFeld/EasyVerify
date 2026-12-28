@@ -1,5 +1,9 @@
 # USB CRC generation and checking in two EasyVerify lanes
 
+For automatic transfer into the serializer and a separate on-wire CRC
+checker, see the [distributed streaming implementation](../stream).
+It supports eight DATA0 bytes by using more copies of the same chip.
+
 One unchanged chip computes USB token CRC5 and short DATA CRC16 values in
 firmware. It can also compare received CRC bits and report which ones differ.
 The same 49-word image in lane A and 9-word image in lane B handle every

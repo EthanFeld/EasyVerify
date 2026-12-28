@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · USB packet walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#152e35;font:16px/1.5 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:27px 4% 48px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.5vw,54px);line-height:1.1;letter-spacing:-.05em;margin:24px 0 10px}h2{font-size:20px;letter-spacing:-.025em}p{max-width:82ch}
+.brand,small,.mono,code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}.brand,small{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:bold}.brand{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #b7cdca;color:#146257}
+.intro{font-size:17px;color:#435e62;margin-bottom:24px}button,select{background:white;color:inherit;font:600 14px/1.3 system-ui,sans-serif;border:1px solid #b9ceca;border-radius:7px;padding:10px 13px;cursor:pointer}button:hover,select:hover{border-color:#09695f}button:disabled{cursor:default;opacity:.45}button[aria-pressed=true]{background:#106657;color:white;border-color:#106657}button#fault[aria-pressed=true]{background:#a74127;border-color:#a74127}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #229fbc;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}select{flex:1;min-width:155px;max-width:100%;font-weight:500}.card{box-shadow:0 3px 9px #17332d0a;border-radius:13px;background:white;border:1px solid #d7e1de;overflow:hidden}
+.result{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:12px;padding:18px 21px 10px}.result small,aside small,.muted{color:#50696c}.result strong{display:block;font-size:clamp(18px,2.2vw,24px);letter-spacing:-.04em;line-height:1.25}.good{color:#006654}.bad{color:#a2371c}
+#why{font-size:15px;padding:0 21px 18px;max-width:100%}.scope{background:#102f36;color:#ecf6ed;padding:18px 20px 13px}.cap,.control{display:flex;align-items:center;justify-content:space-between;gap:10px}.cap{flex-wrap:wrap}.cap small{color:#b5d0cb}.track{display:flex;margin:13px 0 5px}.left{padding-right:9px;color:#c4ded7;white-space:nowrap;line-height:26px;flex:none}.left div{height:27px;text-align:right}.left div:first-child{height:29px}.left div:last-child{height:38px;line-height:38px}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px 21px;background:#e9f5ef}.verdict.fault{background:#fff0e9}.verdict small,.verdict strong{display:block}.verdict small{color:#50696c}.verdict strong{font-size:17px}.verdict>div:last-child{flex:1;min-width:200px}.verdict .bits{margin:4px 0;max-width:360px}.verdict .bit{line-height:1.6;max-width:24px;background:white}.verdict .bit.bad{background:#a2371c;color:white}
+#window{overflow-x:auto;scrollbar-color:#769c99 #163d44;scrollbar-width:thin;position:relative}#trace{cursor:crosshair;height:215px}.left div:nth-child(6){height:38px;line-height:38px}svg{display:block;pointer-events:none}svg text{font:12px ui-monospace,Consolas,monospace;fill:#e4f2f1;text-anchor:middle}
+.control{margin:12px 0 6px}.control button{padding:6px 12px;font-size:18px;color:#e8f4f1;border-color:#688782;background:#1b4249}.control input{flex:1;min-width:20px;accent-color:#99ecd2;cursor:pointer}.control span{font-size:13px;min-width:8ch;text-align:right}
+.legend{color:#bed7d4;font-size:13px;max-width:100%}.inspect{display:grid;grid-template-columns:1.1fr 1fr;gap:23px;padding:20px}.inspect h2{margin:3px 0 6px}.inspect p{color:#3a545a;font-size:15px}.bits{display:flex;gap:3px;margin:9px 0}.bit{flex:1;text-align:center;border-radius:3px;background:#edf2f0;font:600 14px/2 ui-monospace,monospace}.set{background:#c7f0df;color:#005740}.flip{box-shadow:inset 0 -3px #158370}.fault .flip{box-shadow:inset 0 -3px #c05231}
+aside{padding:14px 18px;background:#f3f7f6;border-radius:9px}aside strong{font:600 17px/1.4 ui-monospace,monospace;display:block}aside.fault{background:#fef0e9}.inspect aside p{font-size:13px}
+details{border-top:1px solid #e1e8e6;padding:13px 20px}summary{font-weight:600;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f4;padding:12px;border-radius:5px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:24px}.notes p,details p{font-size:14px;color:#50696c;margin-top:6px}.notes h3{font-size:16px}
+@media(max-width:700px){main{padding:16px 12px 32px}.result{grid-template-columns:1fr 1fr;padding:14px}#why{padding:0 14px 14px}.scope{padding:13px 10px}.inspect,.notes{grid-template-columns:1fr;gap:12px}.inspect,details{padding:14px}.intro{font-size:15px}.left{font-size:11px;padding-right:5px}nav button{flex:1;padding:9px 6px;min-width:29%}nav select{flex-basis:100%}aside{padding:11px}.control{gap:6px}.bit{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span>EasyVerify / USB low speed</span><span>RTL captures · 60 MHz · 1.5 Mbit/s</span></div>
+<h1>One clock changes the reply</h1>
+<p class="intro">Send the same IN request three times. On the second run, flip one clock of checksum feedback. Watch the receiver reject the CRC and the fixed device fall silent. The host stays idle from launch through completion.</p>
+<nav aria-label="Choose a capture">
+<button id="clean">1 · Send</button><button id="fault">2 · Flip a bit</button><button id="recover">3 · Recover</button>
+<button id="other">Wrong address</button><button id="long">8 × FF</button><button id="tail">Final stuff bit</button>
+<select id="choose" aria-label="All recorded packets"></select>
+</nav>
+<div class="card">
+<div class="result">
+<div><small>Packet</small><strong id="name"></strong></div>
+<div><small id="crcLabel"></small><strong id="crc"></strong></div>
+<div><small>Fixed device</small><strong id="reply"></strong></div>
+<div><small>Stuffing</small><strong id="pauses"></strong></div>
+</div>
+<p id="why"></p>
+<section class="verdict" id="verdict" aria-live="polite">
+<div><small>RX residue</small><strong class="mono" id="residue"></strong></div>
+<div><small>Target</small><strong class="mono" id="target"></strong></div>
+<div><small>CRC judge</small><strong id="judge"></strong></div>
+<div><small>Measured Q0 · low bit first</small><div class="bits" id="readout"></div></div>
+</section>
+<section class="scope">
+<div class="cap"><h2>Packet and feedback</h2><small id="count"></small></div>
+<div class="track">
+<div class="left mono"><div>Field</div><div>D+</div><div>D−</div><div>Bus</div><div>Bit</div><div>TX</div><div>RX</div></div>
+<div id="window"><div id="trace" role="img" aria-label="Measured USB levels, received bits and command widths by packet cell"></div></div>
+</div>
+<div class="control"><button id="prev" aria-label="Previous cell">←</button><input id="cursor" aria-label="Selected packet cell" type="range" min="1"><button id="next" aria-label="Next cell">→</button><span class="mono" id="position"></span></div>
+<p class="legend">Select a 40-clock cell. A dash marks a stuffing pause. TX and RX show command widths in clocks, aligned to the bit they serve. The capture omits exact pulse phase. RX shifts out the residue after the packet.</p>
+</section>
+<section class="inspect" aria-live="polite">
+<div><small id="phase"></small><h2 id="event"></h2><p id="reason"></p><p id="rxstep"></p></div>
+<aside id="register"><small id="caption"></small><strong id="state"></strong><div class="bits" id="bits"></div><p id="formula"></p></aside>
+</section>
+<details><summary>Inspect the captured values</summary><pre id="log"></pre>
+<p>Wire symbols use 1 for K, 2 for J and 0 for SE0. Listener slots use 2 for a zero bit, 3 for a one and 0 for a stuffing gap. The listener reports each slot 24 clocks after the transmitter begins that cell. Command widths of 5 or 6 mean zero feedback, 15 means one, and 28 stops the bank.</p>
+<p>Each RX command starts with a sample of the low register bit Q0. The last 17 samples cover 16 shifts and STOP. The judge compares the first 5 or 16 shift samples with the target, low bit first. A match produces a 32-clock pulse after EOP. A mismatch triggers a WAIT fault and no pulse.</p>
+<p>The residue is what remains after processing the protected field and its transmitted CRC together. This view uses the reflected register values 0x06 and 0xB001. Reading those same samples high bit first gives the long division checker’s targets 0x0C and 0x800D.</p></details>
+</div>
+<div class="notes"><div><h3>What the pins tell us</h3>
+<p id="scope"></p><p>The RTL bench records wire levels, listener slots, command widths, peer reply, RX Q0 and judge pulse count. The TX register display reconstructs state from the commands and the known fault injection. The RX residue comes directly from the second bank’s output pins.</p></div>
+<div><h3>What runs on the chips</h3>
+<p>The fixture has 22 EasyVerify wrappers. TX uses four for IN or eight for DATA0, including the framer and serializer. A listener drives an independent eight-wrapper CRC bank via a 23-word fold program. A 38-word judge checks only the CRC. The fixed peer handles replies separately.</p>
+<p>The host selects the width before launch. The RX judge issues no USB handshake. This shared-clock digital simulation covers IN and DATA0 up to eight bytes. It does not test a physical connection or enumeration.</p></div></div>
+</main>
+<script type="application/json" id="report">{"summary":{"valid":36,"damaged":1,"bytes":111,"finalStuff":4,"peakStuff":12},"packets":[{"packet":{"kind":"IN","address":112,"endpoint":4},"peer":1},{"packet":{"kind":"IN","address":112,"endpoint":4},"peer":3},{"packet":{"kind":"IN","address":112,"endpoint":4},"peer":1},{"packet":{"kind":"IN","address":113,"endpoint":4},"peer":2},{"packet":{"kind":"IN","address":112,"endpoint":5},"peer":2},{"packet":{"kind":"IN","address":0,"endpoint":0},"peer":0},{"packet":{"kind":"IN","address":127,"endpoint":15},"peer":0},{"packet":{"kind":"IN","address":12,"endpoint":8},"peer":0},{"packet":{"kind":"IN","address":63,"endpoint":10},"peer":0},{"packet":{"kind":"DATA0","payload":[]},"peer":0},{"packet":{"kind":"DATA0","payload":[0]},"peer":0},{"packet":{"kind":"DATA0","payload":[255]},"peer":0},{"packet":{"kind":"DATA0","payload":[249]},"peer":0},{"packet":{"kind":"DATA0","payload":[250]},"peer":0},{"packet":{"kind":"DATA0","payload":[85]},"peer":0},{"packet":{"kind":"DATA0","payload":[170]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[146,183]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[219,0,37]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255,255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0,0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[36,73,110,147]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255,255,255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0,0,0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[109,146,183,220,1]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255,255,255,255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0,0,0,0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[182,219,0,37,74,111]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255,255,255,255,255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0,0,0,0,0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,36,73,110,147,184,221]},"peer":0},{"packet":{"kind":"DATA0","payload":[255,255,255,255,255,255,255,255]},"peer":0},{"packet":{"kind":"DATA0","payload":[0,0,0,0,0,0,0,0]},"peer":0},{"packet":{"kind":"DATA0","payload":[72,109,146,183,220,1,38,75]},"peer":0}],"logs":["12121211121122212121111211211112002 22222223322323322222333223223332 1212121122111221002 15,15,15,6,15,15,5,6,15,5,15,6,6,6,6,6,28","12121211121122212121111211221211002 22222223322323322222333223232223 - 15,15,15,15,15,5,15,6,15,15,6,6,6,6,6,6,28","12121211121122212121111211211112002 22222223322323322222333223223332 1212121122111221002 15,15,15,6,15,15,5,6,15,5,15,6,6,6,6,6,28","12121211121122211212222122112122002 22222223322323323222333223232223 - 5,15,15,15,15,5,15,6,15,15,6,6,6,6,6,6,28","12121211121122212121111122121222002 22222223322323322222333323222233 - 15,15,15,6,15,15,5,15,15,5,6,6,6,6,6,6,28","12121211121122212121212121211212002 22222223322323322222222222223222 - 15,15,15,6,6,6,15,15,6,15,15,6,6,6,6,6,28","121212111211222111111122222212112002 222222233223233233333303333322232 - 5,5,5,5,5,15,15,15,5,5,15,6,6,6,6,6,28","121212111211222121112121211111112002 222222233223233222332222223333330 - 15,15,5,15,6,15,6,6,6,6,5,6,6,6,6,6,28","1212121112112221111111212211111112002 2222222332232332333333022323333330 - 5,5,5,5,5,15,6,6,5,6,5,6,6,6,6,6,28","12121211112121112121212121212121002 22222223332222332222222222222222 - 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121112121212121212112222222122002 22222223332222332222222222222232333333023 - 15,6,15,6,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211111112222212121212222222111002 222222233322223333330333322222222333333033 - 5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111211111121212122211111112002 22222223332222333223333322222223323333330 - 5,15,6,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121112211111121212111211111112002 22222223332222332323333322222233223333330 - 15,15,6,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111122112212121212212121211002 2222222333222233323232322222222322222223 - 5,15,15,6,5,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111221122112121211121212111002 2222222333222233232323232222223322222233 - 15,15,6,5,15,15,6,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111111222222211111112222222111111122222002 22222223332222333333033333303333330333333033333303333 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111212121212121212122222221111112112002 2222222333222233222222222222222223333330333332232 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211122122122222111222212211112111221002 222222233322223323223223333233233322323332233232 - 15,15,6,15,15,6,15,15,15,15,15,6,5,5,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111111222222211111112222222111111122211111112211002 22222223332222333333033333303333330333333033333303323333330323 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,15,5,15,5,15,5,15,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211121212121212121212121212122221211111112212002 222222233322223322222222222222222222222223332223333330322 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211111222111212121211221221222222212111111222002 222222233322223333233233222222223232232233333302233333233 - 5,5,15,15,15,6,5,5,15,6,15,6,15,6,15,6,5,15,5,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111111122222221111111222222211111112222211111112222221221002 2222222333222233333303333330333333033333303333330333323333330333332232 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,5,5,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121112121212121212121212121212121212111111122222111222002 22222223332222332222222222222222222222222222222233333303333233233 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111211211211211211211112221112112112122122121211111002 2222222333222233223223223223223223332332332232232223223222223333 - 15,6,5,15,6,5,15,6,5,15,6,5,15,6,15,6,15,15,5,5,15,5,5,15,5,5,15,15,5,6,6,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111111222222211111112222222111111122222221111111211112111111122221002 22222223332222333333033333303333330333333033333303333330333333023332233333303332 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,5,5,15,5,15,5,15,5,15,5,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111212121212121212121212121212121212121212111222111111122222002 2222222333222233222222222222222222222222222222222222222233233233333303333 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211112221112112112111112221121111222212121211121111212112211002 222222233322223332332332232232233332332322333233322222223322333222232323 - 5,15,15,15,6,5,5,15,6,5,15,6,5,15,6,15,15,5,5,15,5,5,6,5,15,15,15,15,5,6,5,5,5,15,15,6,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111111222222211111112222222111111122222221111111222222211122222221111221112002 22222223332222333333033333303333330333333033333303333330333333033333303323333330333232332 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,15,15,5,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211121212121212121212121212121212121212121212121212111111122212212222002 222222233322223322222222222222222222222222222222222222222222222233333303322322333 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121112221112222111222121212122112112122112112222211122221222211121121002 22222223332222332332332333233233222222223232232223232232333323323332233323322322 - 15,15,15,6,5,5,15,15,15,15,6,5,5,15,5,15,15,6,15,15,6,15,15,15,15,6,15,6,6,15,6,15,15,15,6,15,6,6,15,6,15,5,5,5,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111111222222211111112222222111111122222221111111222222211111112222211221111111222221002 22222223332222333333033333303333330333333033333303333330333333033333303333330333323232333333033332 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,15,15,5,15,5,15,5,15,5,15,5,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121112121212121212121212121212121212121212121212121212121212121121111111222222002 22222223332222332222222222222222222222222222222222222222222222222222222222322333333033333 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","12121211112121111111222221221221221221221222211122212212212111122211112221111222122212112002 22222223332222333333033332232232232232232233323323322322322233323323332332333233223322232 - 5,5,5,5,5,5,5,5,15,6,5,15,6,5,15,6,15,15,15,5,6,6,5,6,15,15,5,5,15,5,15,6,15,15,6,6,15,15,6,5,15,6,15,5,15,5,6,5,5,15,15,15,15,6,5,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211111112222222111111122222221111111222222211111112222222111111122222221111111211111112212122221002 222222233322223333330333333033333303333330333333033333303333330333333033333303333330333333023333330322223332 - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,5,5,15,5,15,5,15,5,15,5,15,5,15,5,15,15,15,5,15,5,15,5,15,5,15,5,15,5,15,15,5,5,15,5,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","1212121111212111212121212121212121212121212121212121212121212121212121212121212111111121121122222002 2222222333222233222222222222222222222222222222222222222222222222222222222222222233333302322323333 - 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28","121212111121211121221221122211121121121111122211211112222121212122212212221121121111122222112121002 222222233322223322232232323323322322322333323323223332333222222223322322332322322333323333232222 - 15,6,15,15,6,15,15,6,5,15,15,15,6,5,15,6,6,5,15,15,15,6,15,15,15,5,5,15,15,5,15,5,15,6,15,15,5,15,5,5,5,15,6,15,15,15,15,15,15,15,15,15,15,15,15,6,15,5,15,5,6,6,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28"],"receive":["1 15,15,15,6,15,15,6,6,15,6,15,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111000101111001001100000000000000","0 15,15,15,6,15,15,6,6,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111000101111000100000000000000000","1 15,15,15,6,15,15,6,6,15,6,15,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111000101111001001100000000000000","1 6,15,15,15,15,6,15,6,15,15,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111101001000110101100000000000000","1 15,15,15,6,15,15,6,15,15,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111000101101111101100000000000000","1 15,15,15,6,6,6,15,15,6,15,15,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111000110111010001100000000000000","1 6,6,6,6,6,15,15,15,6,6,15,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111110001101111001100000000000000","1 15,15,6,15,6,15,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111001000010001101100000000000000","1 6,6,6,6,6,15,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111110001010001101100000000000000","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 101010101010100110000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 10101010101010000101010010000000000011010","1 6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 11111111101010100101011010000000000011010","1 6,15,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 11011111101010110001011010000000000011010","1 15,15,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 10011111101010011001011010000000000011010","1 6,15,15,6,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 11001100101010111010100010000000000011010","1 15,15,6,6,15,15,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 10011001101010011010101010000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1111111111111111010101010101011010000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1010101010101001110101010101101110000000000011010","1 15,15,6,15,15,6,15,15,15,15,15,6,6,6,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1001001000001100011000010011001110000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111111111111111101010101010101110101010010000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 101010101010100111111111110110110101010110000000000011010","1 6,6,15,15,15,6,6,6,15,6,15,6,15,6,15,6,6,15,6,15,6,15,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111000111010101011110000010101100101001010000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 11111111111111110101010101010110110101010101101110000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 10101010101010011111111111110100010101010111001010000000000011010","1 15,6,6,15,6,6,15,6,6,15,6,6,15,6,15,6,15,15,6,6,15,6,6,15,6,6,15,15,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 10110110110110001011111111111001101110001010011010000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,15,6,15,6,15,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1111111111111111010101010101011010101010110110010101011110000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1010101010101001111111111111010000000000011100010101011010000000000011010","1 6,15,15,15,6,6,6,15,6,6,15,6,6,15,6,15,15,6,6,15,6,6,6,6,15,15,15,15,6,6,6,6,6,15,15,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1100011101101100011111011100101111100010011001001011110010000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,15,15,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 111111111111111101010101010101101010101010100010110101010111111110000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,15,15,15,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 101010101010100111111111111101000000000000111000010101011000111010000000000011010","1 15,15,15,6,6,6,15,15,15,15,6,6,6,15,6,15,15,6,15,15,6,15,15,15,15,6,15,6,6,15,6,15,15,15,6,15,6,6,15,6,15,6,6,6,6,15,15,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 100011100001111010110111000000011000000001110001010011011100110110000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,15,15,6,15,6,15,6,15,6,15,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 11111111111111110101010101010110101010101010001010101010111111010101011110000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 10101010101010011111111111110100000000000011100000000000100011010101011010000000000011010","1 6,6,6,6,6,6,6,6,15,6,6,15,6,6,15,6,15,15,15,6,6,6,6,6,15,15,6,6,15,6,15,6,15,15,6,6,15,15,6,6,15,6,15,6,15,6,6,6,6,15,15,15,15,6,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 11111111101101100111001010111100000001011011010111000010110111001100101110000000000011010","1 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,15,15,6,15,6,15,6,15,6,15,6,15,6,15,15,6,6,15,6,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1111111111111111010101010101011010101010101000101010101010011010110101011010011110000000000011010","1 15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,6,6,6,6,6,6,6,6,6,6,6,15,15,15,6,6,6,6,6,6,6,6,6,6,6,15,6,6,15,6,6,6,6,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1010101010101001111111111111010000000000001110000000000010010000010101111000011010000000000011010","1 15,6,15,15,6,15,15,6,6,15,15,15,6,6,15,6,6,6,15,15,15,6,15,15,15,6,6,15,15,6,15,6,15,6,15,15,6,15,6,6,6,15,6,15,15,15,15,15,15,15,15,15,15,15,15,6,15,6,15,6,6,6,15,15,15,6,15,6,15,6,15,6,15,6,15,6,15,6,6,15,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,28 1010010011000100011100100111011110001111110111111001101001110001110100010111100110000000000011010"]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,s)=>el(id).textContent=s;
+const {summary,packets,logs,receive}=JSON.parse(el('report').textContent);
+const hex=(n,width=8)=>'0x'+n.toString(16).toUpperCase().padStart(Math.ceil(width/4),'0');
+const bytes=p=>p.payload.map(x=>hex(x).slice(2)).join(' ')||'empty';
+const name=p=>p.kind==='IN'?'IN '+p.address+'.'+p.endpoint:'DATA0 · '+p.payload.length+' B';
+const field=p=>p.kind==='IN'?'Address '+p.address+' / endpoint '+p.endpoint:'Payload '+bytes(p);
+const number=bits=>bits.reduceRight((v,b)=>v*2+b,0);
+const cell=25;
+let current,at;
+function decode(i){
+  const {packet:p,peer}=packets[i];
+  const [wire,slots,reply,pulse]=logs[i].split(' ');
+  const [accept,rxPulse,q0]=receive[i].split(' ');
+  const rxCommands=rxPulse.split(',').map(Number);
+  const commands=pulse.split(',').map(Number);
+  const raw=Array.from(slots).filter(b=>b!=='0').map(b=>Number(b)-2);
+  const width=p.kind==='IN'?5:16,mask=width===5?0x14:0xa001;
+  const drain=Array.from(q0.slice(-17).slice(0,width),Number);
+  const target=width===5?0x06:0xb001;
+  const end=raw.length-width;
+  let r=(1<<width)-1,expected=r,offset=0;
+  const cells=Array.from(wire,(symbol,j)=>{
+    const stop=j>=slots.length,pause=slots[j]==='0';
+    const index=pause||stop?null:offset++,k=index===null?-1:index-16;
+    const kind=stop?'EOP':pause?'Stuff':index<8?'SYNC':index<16?'PID':
+      index>=end?'CRC':p.kind==='IN'?(k<7?'Address':'Endpoint'):'Payload';
+    const bit=index===null?null:raw[index];
+    const before=r,flip=peer===3&&k===0;
+    const high=k>=0?commands[k]:j===slots.length?commands.at(-1):0;
+    const heard=Number(high===15)^Number(flip);
+    if(k>=0){
+      r=(r>>>1)^(heard?mask:0);
+      if(index<end)expected=(expected>>>1)^(((expected&1)^bit)?mask:0);
+    }
+    return {symbol,kind,index,k,bit,before,after:r,high,heard,flip,rxHigh:rxCommands[k],q0:q0[k]};
+  });
+  return {p,peer,wire,slots,reply,pulse,raw,width,mask,end,cells,rxPulse,q0,accept,drain,target,
+    actual:number(raw.slice(-width)),expected:expected^((1<<width)-1),
+    stuff:cells.filter(c=>c.kind==='Stuff').length};
+}
+// Each cell is one complete USB bit time. Pulses have only a width in
+// the log. Grouping them with a bit must not imply a measured start time.
+function chart(cells){
+  const w=cells.length*cell;
+  let tracks='',rails='',last=[0,1];
+  for(const [i,c] of cells.entries()){
+    const x=i*cell,m=x+cell/2;
+    const tag=c.kind==='Stuff'?'#e9b657':c.flip?'#ff9a78':c.kind==='CRC'?'#a5adff':'#8ddbcc';
+    tracks+='<path stroke="#325159" d="M'+x+' 3v207"/>';
+    tracks+='<rect x="'+x+'" y="2" width="'+cell+'" height="23" fill="'+tag+'" opacity=".15"/>';
+    const text=(y,s,color='#e4f2f1')=>'<text x="'+m+'" y="'+y+'" style="fill:'+color+'">'+s+'</text>';
+    if(cells[i+1]?.kind!==c.kind){
+      let n=1;
+      while(cells[i-n]?.kind===c.kind)n++;
+      const label=c.kind==='Stuff'?'+':c.kind==='Payload'?'DATA':c.kind;
+      tracks+='<text x="'+(x+cell*(1-n/2))+'" y="18" style="fill:'+tag+'">'+
+        (n*cell>label.length*8+4?label:label[0])+'</text>';
+    }
+    for(let j=0;j<2;j++){
+      const bit=(Number(c.symbol)>>j)&1,base=50+j*27;
+      rails+='<path d="M'+x+' '+(base-15*last[j])+'V'+(base-15*bit)+'h'+cell+'" stroke="'+(j?'#a3c9ff':'#90efc3')+'" stroke-width="2" fill="none"/>';
+      last[j]=bit;
+    }
+    tracks+=text(100,['0','K','J'][c.symbol])+text(127,c.bit===null?(c.kind==='Stuff'?'–':''):c.bit,tag);
+    const pulse=(y,width,color)=>'<rect x="'+(x+4)+'" y="'+(y-width)+'" width="17" height="'+width+'" fill="'+color+'" opacity=".5"/>'+text(y-18,width,color);
+    if(c.high)tracks+=pulse(171,c.high,tag);
+    if(c.rxHigh)tracks+=pulse(209,c.rxHigh,'#a3c9ff');
+  }
+  el('trace').style.width=w+'px';
+  el('trace').innerHTML='<svg width="'+w+'" height="215" aria-hidden="true">'+tracks+rails+'</svg>';
+}
+function focusCell(j){
+  const {cells,width,end,mask}=current;
+  at=Math.min(Math.max(j,0),cells.length-1);
+  const c=cells[at],x=at*cell,win=el('window'),trace=el('trace');
+  trace.style.background='linear-gradient(to right,transparent '+x+'px,#ffffff24 '+x+'px '+(x+cell)+'px,transparent '+(x+cell)+'px)';
+  if(x<win.scrollLeft||x+cell>win.scrollLeft+win.clientWidth)
+    win.scrollLeft=Math.max(0,x-(win.clientWidth-cell)/2);
+  el('prev').disabled=at===0;
+  el('next').disabled=at===cells.length-1;
+  el('cursor').value=at+1;
+  put('position',(at+1)+' / '+cells.length);
+  put('phase',c.kind+' · Cell '+(at+1)+' · '+['SE0','K','J'][c.symbol]);
+  let title,why;
+  if(c.kind==='Stuff'){
+    title='Stuffed zero · CRC holds';
+    why='Six ones require a transition. The serializer inserts it and pauses the source. The listener reports a gap. No bit enters or leaves the CRC bank.';
+  }else if(c.kind==='EOP'){
+    title=c.high?'Stop the TX bank':'End of packet';
+    why=(c.high?'The 28-clock stop pulse releases the slices. ':'')+'Two SE0 symbols and one J complete the transmission.';
+  }else if(c.k<0){
+    title=c.kind==='SYNC'?'Find the start':'Identify the packet';
+    why=(c.kind==='SYNC'?'SYNC is 0x80, sent low bit first. ':'The packet identifier includes its complemented low nibble. ')+
+      'The CRC starts with all ones and waits until the protected field.';
+  }else if(c.kind==='CRC'){
+    title='Send CRC bit '+(c.index-end)+' = '+c.bit;
+    why='The framer inverts the low bit of the current state and sends it to the serializer. A '+c.high+'-clock command shifts the bank with zero feedback.';
+  }else{
+    title=c.flip?'Flip the first feedback sample':'Consume field bit '+c.k+' = '+c.bit;
+    why='The framer sends a '+c.high+'-clock high pulse for feedback '+Number(c.high===15)+'. '+
+      (c.flip?'The testbench inverts one clock after the framer. The slices sample '+c.heard+' instead.':'The slices sample '+c.heard+' and update together.');
+  }
+  put('event',title);
+  put('reason',why);
+  put('rxstep',c.k>=0?'RX combines bit '+c.bit+' with Q0 = '+c.q0+' by XOR. Feedback '+Number(c.rxHigh===15)+' uses a '+c.rxHigh+'-clock command.':
+    c.kind==='EOP'?'RX drains 16 bits after the packet. The judge checks '+width+' bits.':
+    c.kind==='Stuff'?'RX skips the empty listener slot.':'RX skips SYNC and PID.');
+  el('register').className=c.flip?'fault':'';
+  put('caption','Reconstructed TX CRC'+width+' state');
+  put('state',hex(c.before,width)+' → '+hex(c.after,width));
+  el('bits').innerHTML=Array.from({length:width},(_,i)=>{
+    const n=width-i-1,b=c.after>>n&1,change=(c.before^c.after)>>n&1;
+    return '<span class="bit'+(b?' set':'')+(change?' flip':'')+'">'+b+'</span>';
+  }).join('');
+  put('formula',(c.k<0?'Hold state.':c.heard?'Shift right, then XOR '+hex(mask,width)+'.':'Shift right with no XOR.')+' Underlines mark changes. Bit 0 is on the right.');
+}
+const long=packets.findIndex(({packet:p})=>p.payload?.length===8&&p.payload.every(b=>b===255));
+const tail=logs.findIndex(l=>l.split(' ')[1].endsWith('0'));
+const other=packets.findIndex(({packet:p,peer})=>peer===2&&p.address!==112);
+const links={clean:0,fault:1,recover:2,other,long,tail};
+function show(i){
+  current=decode(i);
+  const {p,peer,actual,expected,width,wire,slots,pulse,reply,raw,stuff,cells}=current;
+  const {rxPulse,q0,accept,drain,target}=current;
+  el('choose').value=String(i);
+  for(const [key,id] of Object.entries(links))el(key).setAttribute('aria-pressed',String(id===i));
+  put('name',name(p));
+  put('crcLabel','CRC'+width+' on wire');
+  put('crc',hex(actual,width)+(actual===expected?' ✓':' ×'));
+  el('crc').className=actual===expected?'good':'bad';
+  put('reply',peer===0?'Not armed':reply==='-'?'Silent':'NAK');
+  put('pauses',stuff+' '+(stuff===1?'cell':'cells'));
+  el('verdict').className=accept==='1'?'verdict':'verdict fault';
+  put('residue',hex(number(drain),width));
+  put('target',hex(target,width));
+  put('judge',accept==='1'?'Accept · 32 clocks':'WAIT fault · no pulse');
+  el('judge').className=accept==='1'?'good':'bad';
+  el('readout').innerHTML=drain.map((b,k)=>'<span class="bit'+(b!==(target>>k&1)?' bad':'')+'">'+b+'</span>').join('');
+  put('why',peer===3?'The field is unchanged. The device expects '+hex(expected,width)+' and stays silent when the CRC is wrong.':
+    i===2?'The next launch uses the same firmware. Every captured field, pulse and reply matches the first run.':
+    peer===1?'The fixed device recognizes address 112 and endpoint 4. It answers NAK, the expected response.':
+    peer===2?'The RX judge accepts the CRC. The fixed peer checks the address and endpoint separately. It only answers IN 112.4, so it stays silent.':
+    field(p)+'. '+(slots.endsWith('0')?'The last CRC bit forces one more stuffing pause before EOP.':'The CRC follows the field without a host transfer.'));
+  put('count',wire.length+' cells · '+(wire.length*40).toLocaleString('en-US')+' clocks');
+  put('log',[field(p),'Decoded bits, first on left    '+raw.join(''),'Measured wire                 '+wire,
+    'Measured listener slots       '+slots,'Measured TX widths            '+pulse,'Measured peer reply           '+reply,
+    'Measured RX widths            '+rxPulse,'Measured RX Q0                '+q0,'Measured accept pulses        '+accept].join('\n'));
+  el('cursor').max=wire.length;
+  el('window').scrollLeft=0;
+  chart(cells);
+  focusCell(i===tail?slots.length-1:i===long?slots.indexOf('0'):16);
+}
+for(const [key,id] of Object.entries(links))el(key).onclick=()=>show(id);
+el('choose').innerHTML=packets.map(({packet:p},i)=>'<option value="'+i+'">'+(i+1)+' · '+name(p)+(p.payload?' · '+bytes(p):i===1?' · fault':i===2?' · recovery':'')+'</option>').join('');
+el('choose').onchange=()=>show(Number(el('choose').value));
+el('prev').onclick=()=>focusCell(at-1);
+el('next').onclick=()=>focusCell(at+1);
+el('trace').onclick=e=>focusCell(Math.floor(e.offsetX/cell));
+el('cursor').oninput=()=>focusCell(Number(el('cursor').value)-1);
+put('scope',packets.length+' recorded packets include '+summary.valid+' clean launches and one deliberately damaged command. '+summary.finalStuff+' clean frames require a stuff bit just before EOP.');
+show(0);
+</script>
+</body>
+</html>

@@ -237,6 +237,30 @@ The experiment needs a P2-to-P1 connection and pad feedback. The current
 row budget limits DATA to three bytes. Checksum generation and serialization
 are separate passes.
 
+### From raw fields to a CRC verdict in one run
+
+The [streaming experiment](../protocols/stream) removes the copy between
+passes. Load IN address and endpoint bits or zero to eight DATA0 bytes.
+As each field bit goes out, firmware updates a distributed shift register.
+The serializer asks for another bit only when ready, so a stuff cell pauses
+the whole calculation. The final requests draw the CRC directly from that
+register. A separate bank checks the received bits, including the CRC,
+without reading the transmitter's state.
+
+[Save the interactive capture](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/protocols/stream/index.html)
+and open it locally. On IN 112.4 a one-clock feedback fault changes the CRC
+from `0x0E` to `0x11` with the address and endpoint intact. The checker
+rejects it and the fixed peer stays silent. A clean retry restores both the
+CRC acceptance pulse and the NAK, with the same loaded programs.
+
+The cost is replication. Sending uses four active chips for IN and eight
+for DATA0. Receiving and checking use five and nine respectively.
+The digital bench holds both widths and an optional fixed peer on a common
+clock. Its CRC checker reports after the packet and does not generate a
+time-critical USB reply.
+
+### FPGA demonstration
+
 In a [separate FPGA experiment](../fpga/tang20k/usb) the same two codec
 programs talk to a scripted host. FPGA logic supplies the endpoint,
 including CRCs, descriptors and address handling. The host first withholds
