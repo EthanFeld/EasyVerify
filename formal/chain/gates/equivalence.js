@@ -7,7 +7,9 @@ const {hashes,sha256}=require('./fetch');
 const top='tt_um_easyverify',lib='sg13cmos5l_stdcell_typ_1p20V_25C.lib';
 const ports={clk:1,ena:1,rst_n:1,ui_in:8,uio_in:8,uo_out:-8,uio_out:-8,uio_oe:-8};
 
-function cut(mod,mapped){
+function cut(mod,mapped,routed=false){
+  const routing=routed?require('./routed').audit(mod):null;
+  const clocks=[],resets=[];
   assert.deepEqual(Object.keys(mod.ports).sort(),Object.keys(ports).sort());
   for(const [name,width] of Object.entries(ports)){
     const port=mod.ports[name];
@@ -25,13 +27,16 @@ function cut(mod,mapped){
       assert(v.type.startsWith('sg13cmos5l_'),'unexpected cell '+v.type);
       if(v.type!=='sg13cmos5l_dfrbpq_1')continue;
       // Pinned Liberty function. Rising edge, active-low reset disabled.
-      assert.deepEqual(RESET_B,['1'],'unexpected asynchronous reset');
+      if(routed){
+        clocks.push(CLK[0]);
+        resets.push(RESET_B[0]);
+      }else assert.deepEqual(RESET_B,['1'],'unexpected asynchronous reset');
       assert.equal(Q.length,1);
     }else{
       if(v.type!=='$dff')continue;
       assert.equal(parseInt(v.parameters.CLK_POLARITY,2),1);
     }
-    assert.deepEqual(CLK,mod.ports.clk.bits,'unexpected clock');
+    if(!routed)assert.deepEqual(CLK,mod.ports.clk.bits,'unexpected clock');
     assert.equal(D.length,Q.length);
     Q.forEach((q,i)=>{
       assert(Number.isInteger(q)&&!regs.has(q),'bad Q driver');
@@ -46,7 +51,8 @@ function cut(mod,mapped){
     if(net.hide_name)continue;
     net.bits.forEach((b,i)=>{
       if(regs.has(b)){
-        const key=name+'['+i+']';
+        // OpenROAD writes individual bus bits as escaped scalar names.
+        const key=routed&&net.bits.length===1&&/\[\d+\]$/.test(name)?name:name+'['+i+']';
         regs.get(b).names.push(key);
         named.set(key,b);
       }
@@ -56,7 +62,12 @@ function cut(mod,mapped){
   mod.netnames={};
   mod.ports.ev_state={direction:'input',bits:[...regs.keys()]};
   mod.ports.ev_next={direction:'output',bits:[...regs.values()].map(r=>r.d)};
-  return {mod,regs,named};
+  if(routed){
+    assert.equal(clocks.length,regs.size);
+    mod.ports.ev_clocks={direction:'output',bits:clocks};
+    mod.ports.ev_resets={direction:'output',bits:resets};
+  }
+  return {mod,regs,named,routing};
 }
 
 // Some Yosys versions replicate a six-bit PC to address the RAM. Identify
@@ -96,7 +107,8 @@ function join(g,m){
   const index=new Map(order.map((b,i)=>[b,i]));
   const match=r=>r.names.map(n=>g.named.get(n)).find(b=>b!==undefined);
   const regs=[...m.regs.values()];
-  const copies=replicas(g,m,regs.filter(r=>match(r)===undefined));
+  const identify=m.routing?require('./routed').replicas:replicas;
+  const copies=identify(g,m,regs.filter(r=>match(r)===undefined));
   let extra=0;
   const rows=regs.map(r=>{
     const b=match(r)??copies.get(r.q);
@@ -128,13 +140,16 @@ function join(g,m){
     '  wire [23:0] p, q;',
     '  wire '+width(order.length)+' a;',
     '  wire '+width(regs.length)+' b, expected, present;',
+    ...(m.routing?['  wire '+width(regs.length)+' clocks, resets;']:[]),
     '  assign present = '+state+';',
     '  assign expected = '+expected+';',
     '  gold g(.ev_state(state), .ev_next(a), .clk(clk), .ena(ena), .rst_n(rst_n),',
     '    .ui_in(ui_in), .uio_in(uio_in), .uo_out(p[7:0]), .uio_out(p[15:8]), .uio_oe(p[23:16]));',
     '  gate m(.ev_state(present), .ev_next(b), .clk(clk), .ena(ena), .rst_n(rst_n),',
+    ...(m.routing?['    .ev_clocks(clocks), .ev_resets(resets),']:[]),
     '    .ui_in(ui_in), .uio_in(uio_in), .uo_out(q[7:0]), .uio_out(q[15:8]), .uio_oe(q[23:16]));',
-    '  assign mismatch = (p != q) || (b != expected);',
+    '  assign mismatch = (p != q) || (b != expected)'+
+      (m.routing?' || (clocks != {'+regs.length+'{clk}}) || !(&resets)':'')+';',
     '  // A separate negative control forces the D input of lane B RX bit zero low.',
     '  (* keep *) wire target_d = b['+bit+'];',
     '  (* keep *) wire expected_d = expected['+bit+'];',
@@ -179,7 +194,7 @@ function toolOptions(dir){
   }
   return {cwd:dir,env,timeout:360000,windowsHide:true,encoding:'utf8',maxBuffer:8*1024*1024};
 }
-function prove(dir){
+function prove(dir,{routed=false}={}){
   const opts=toolOptions(dir);
   const save=(name,data)=>fs.writeFileSync(path.join(dir,name),data);
   const read=name=>fs.readFileSync(path.join(dir,name));
@@ -191,10 +206,15 @@ function prove(dir){
   };
   assert.equal(sha256(read(lib)),hashes['lib/'+lib],'mapped proof needs pinned Liberty');
   const netlistSha256=sha256(read('netlist.v'));
+  if(routed)assert.equal(netlistSha256,require('./index').frozenRoute,'wrong routed netlist');
   yosys('extract',lower);
   const gold=cut(JSON.parse(read('gold.json')).modules[top],false);
-  const gate=cut(JSON.parse(read('raw.json')).modules[top],true);
+  const gate=cut(JSON.parse(read('raw.json')).modules[top],true,routed);
   const {model,rows,missing,fixture,stats}=join(gold,gate);
+  if(routed){
+    save('paths.json',JSON.stringify(gate.routing.paths)+'\n');
+    Object.assign(stats,gate.routing.stats);
+  }
   save('registers.json',JSON.stringify({rows,missing})+'\n');
   save('cut.json',JSON.stringify({modules:{gold:gold.mod,gate:gate.mod}}));
   save('joint.v',model);

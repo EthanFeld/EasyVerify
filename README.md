@@ -15,11 +15,23 @@ Ethan Feldman · Jane Street Protocol Emulator ASIC Competition · IHP SG13CMOS5
 The controller sends `0x96` and receives `0x53`. Clear one bit in the
 firmware and the chip reads `0x16` instead. Click any bit to find its
 instruction or interrupt the clock to see recovery. The [walkthrough](formal/chain)
-includes a proof of the mapped chip's next state and all 24 output bits.
-The [routed chip replay](https://github.com/EthanFeld/EasyVerify/actions/runs/52377038678/job/162007603914)
-matches all 15,133 clocks, including 25 recoveries without a reload.
+includes a [proof of the routed chip](formal/chain/gates). For arbitrary
+digital inputs from corresponding states, all 6,269 next-state bits and
+24 outputs agree with RTL. Every clock and asynchronous reset pin is checked.
+The SPI replay matches all 15,133 clocks, including 25 recoveries without a reload.
 Use `node ev.js demo --replay` to recheck the saved experiment with Z3 and
-Yosys with ABC. Use `node ev.js demo --check` for a fresh build with IHP cells.
+Yosys with ABC. Run `node formal/chain/gates/fetch.js` then
+`node ev.js demo --routed --check` to rebuild it from the frozen netlist.
+
+**[Try the I²C timing boundary](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/formal/i2c/index.html).**
+Open the saved HTML and compare reads 66 and 67. One extra clock of stretching
+causes a timeout even though the simulated wire has already risen. Read 68
+recovers without reloading. [Rebuild the proof and replay](formal/i2c).
+
+**[Change a USB packet without recompiling its checksum](protocols/autonomous).**
+Two firmware images compute or check token CRC5 and DATA CRC16 on one wrapper.
+Change the data rows to change the packet. The short-packet experiment handles
+up to three DATA bytes, with a feedback connection between the lanes.
 
 [![EasyVerify interactive experiment showing a one-bit mistake that passes four examples](demo/proof/preview.png)](demo/proof/index.html)
 

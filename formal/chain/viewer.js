@@ -46,12 +46,25 @@ function check(result,rtl,gates){
   const ref=JSON.parse(read(reference));
   assert.equal(sha256(fs.readFileSync(path.join(__dirname,'gates/joint.aig'))),
     ref.netlist.equivalence.aigSha256,'stored miter digest mismatch');
-  if(result.netlist.kind==='mapped'){
+  if(result.netlist.kind==='mapped'||result.netlist.kind==='routed'){
     assert(result.netlist.equivalence?.verdict==='UNSAT'&&result.netlist.equivalence.stuckDetected);
     assert.equal(result.netlist.standardCellRevision,ref.netlist.standardCellRevision,'mapped cell library changed');
+    if(result.netlist.kind==='routed')checkRoute(result.netlist);
   }
   assert.deepEqual(stable(result),stable(ref),'SPI replay differs from reference');
   assert.equal(sha256(build(ref,rtl,gates)),sha256(read(page)),'outdated SPI walkthrough');
+}
+function checkRoute(n){
+  const eq=n.equivalence;
+  assert.equal(n.netlistSha256,require('./gates').frozenRoute);
+  assert.equal(eq.netlistSha256,n.netlistSha256);
+  assert.equal(eq.mappedBits,6269);
+  assert.equal(eq.replicas,12);
+  assert.equal(eq.outputs,24);
+  assert.equal(eq.clockPins,eq.mappedBits);
+  assert.equal(eq.resetPins,eq.mappedBits);
+  assert.equal(eq.highTies,eq.mappedBits);
+  assert(eq.clockBuffers>0&&eq.minClockDepth>0&&eq.maxClockDepth>=eq.minClockDepth);
 }
 function publish(dir){
   const report=JSON.parse(read(path.join(dir,'report.json')));
@@ -62,7 +75,8 @@ function publish(dir){
   const html=build(report,trace('rtl'),trace('cells'));
   assert.equal(sha256(fs.readFileSync(path.join(dir,'program.bin'))),report.proof.images[0].binaryHash);
   assert.equal(sha256(report.source),report.proof.images[0].sourceHash);
-  assert.equal(report.netlist.kind,'mapped','reference must use local synthesis');
+  assert.equal(report.netlist.kind,'routed','reference must use the frozen routed netlist');
+  checkRoute(report.netlist);
   assert.equal(report.netlist.equivalence.verdict,'UNSAT');
   assert.equal(sha256(fs.readFileSync(path.join(dir,'gates/joint.aig'))),report.netlist.equivalence.aigSha256);
   assert.equal(report.netlist.equivalence.netlistSha256,report.netlist.netlistSha256);

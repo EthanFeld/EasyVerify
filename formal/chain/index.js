@@ -75,16 +75,19 @@ function run(options={},log=()=>{}){
 
     stage='CMOS5L gates';
     const {files,defines,...netlist}=require('./gates').prepare(dir,options);
-    if(netlist.kind==='mapped'){
+    if(netlist.kind==='mapped'||netlist.kind==='routed'){
       for(const [f,h] of Object.entries(rtlHashes))assert.equal(netlist.hashes[f],h);
-      stage='mapped gate equivalence';
-      const eq=require('./gates/equivalence').prove(path.join(dir,'gates'));
+      stage=netlist.kind+' gate equivalence';
+      const eq=require('./gates/equivalence').prove(path.join(dir,'gates'),{routed:netlist.kind==='routed'});
       assert.equal(eq.netlistSha256,netlist.netlistSha256);
       assert.equal(eq.verdict,'UNSAT');
       assert(eq.stuckDetected);
       netlist.equivalence=eq;
-      log('5  PASS  All '+eq.mappedBits+' mapped next-state bits and '+eq.outputs+
+      log('5  PASS  All '+eq.mappedBits+' '+netlist.kind+' next-state bits and '+eq.outputs+
         ' output bits agree with RTL for arbitrary inputs and related states.');
+      if(eq.clockPins)log('   PASS  '+eq.clockPins+' clock pins, '+eq.resetPins+' inactive asynchronous resets, '+
+        eq.clockBuffers+' clock buffers. Clock depth '+(eq.minClockDepth===eq.maxClockDepth?
+          eq.minClockDepth:eq.minClockDepth+'..'+eq.maxClockDepth)+' stages.');
     }else{
       log('5  Supplied netlist. Running functional pin checks only.');
     }
@@ -130,7 +133,7 @@ function run(options={},log=()=>{}){
 function cli(args){
   const file={type:'string'},flag={type:'boolean'};
   const {values}=parseArgs({args,options:{contract:file,source:file,image:file,netlist:file,
-    'netlist-sha256':file,cells:file,json:flag,check:flag,replay:flag}});
+    'netlist-sha256':file,cells:file,json:flag,check:flag,replay:flag,routed:flag}});
   if(values.replay){
     if(Object.keys(values).some(k=>!['json','replay'].includes(k)))
       throw Error('--replay checks the saved example and accepts only --json');
@@ -138,7 +141,7 @@ function cli(args){
     return console.log(values.json?JSON.stringify(r):[
       'PASS  Saved example. '+r.scenarios+' SPI scenarios and '+r.intervals+' translation intervals proved.',
       'PASS  Both saved traces verified on '+r.cycles+' clocks. ABC proved the archived gate comparison.',
-      'Use node ev.js demo --check to rebuild the RTL proofs, gate comparison and simulations.',
+      'Use node ev.js demo --routed --check to rebuild the RTL proofs, routed comparison and simulations.',
       'Logs  '+r.dir].join('\n'));
   }
   for(const [key,value] of Object.entries(values))if(value==='')throw Error('missing value for --'+key);

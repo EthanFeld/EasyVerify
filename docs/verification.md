@@ -2,7 +2,7 @@
 
 ## One program from specification to gates
 
-Run `node ev.js demo` with the [SPI walkthrough prerequisites](../formal/chain).
+Run `node ev.js demo --routed` with the [SPI walkthrough prerequisites](../formal/chain).
 Follow the [recorded run](../demo/chain/index.html) or examine its
 [machine-readable results](../formal/chain/results.json).
 
@@ -11,10 +11,17 @@ timings, 17 missing transitions and eight premature deselections coincident
 with a rising clock. Translation validation checks the specific 72 bytes.
 The loader and core proofs connect those words to the RTL. A separate
 controller replays all 26 scenarios and 25 immediate recoveries on RTL and
-gates. The [mapped equivalence proof](../formal/chain/gates) checks 6,269
-next-state bits and 24 outputs, with arbitrary inputs and corresponding
-state. Routed netlists receive functional simulation only. Neither test
-establishes physical timing.
+gates. The [routed equivalence proof](../formal/chain/gates) checks 6,269
+next-state bits and 24 outputs, with arbitrary digital inputs and corresponding
+state. It follows the clock through 933 buffers and checks all 6,269
+asynchronous resets. The synchronous reset logic is part of the next-state
+comparison. [Physical timing](../timing) is a separate analysis.
+
+[I²C](../formal/i2c) exercises a second agreement between the source, firmware
+image and public pins with a reactive, open-drain peer. The protocol model
+varies stretching at each clock release. The pin replay includes NACKs, missing
+clock releases and recovery. [USB CRC](../protocols/autonomous) checks a
+different part of the chip, using both lanes to calculate packet checksums.
 
 ## A concrete failure that four tests missed
 

@@ -10,6 +10,9 @@ on:
       - 'protocols/usb/*.js'
       - 'protocols/usb/*.v'
       - 'formal/chain/**'
+      - 'formal/i2c/**'
+      - 'protocols/i2c/**'
+      - 'protocols/autonomous/**'
       - 'formal/translation/**'
       - 'demo/chain/**'
       - 'sdk/cli.js'
@@ -34,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [draw, blind, usb, bridge, chain]
+        test: [draw, blind, usb, bridge, chain, i2c, crc]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,8 +70,8 @@ jobs:
           wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
           sudo apt-get update -qq
           sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
-      - name: Install the SPI proof tools
-        if: matrix.test == 'chain'
+      - name: Install the protocol proof tools
+        if: matrix.test == 'chain' || matrix.test == 'i2c'
         run: sudo apt-get install -y yosys z3
       - name: Check firmware on routed gates
         env:
@@ -83,10 +86,17 @@ jobs:
             blind) node challenge/blind/run.js --routed "$netlist" "$cells" ;;
             usb) node protocols/usb/test.js --routed "$netlist" "$cells" ;;
             bridge) node protocols/bridge/test.js "$netlist" "$cells" ;;
+            i2c) node formal/i2c --netlist "$netlist" --cells "$cells" ;;
+            crc)
+              test "$PDK_VERSION" = e73adb4045731ddec21634146d536380057f6a26
+              echo "d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05  $netlist" | sha256sum --check
+              node protocols/autonomous/test.js --routed "$netlist" "$cells"
+              ;;
             chain)
               test "$PDK_VERSION" = e73adb4045731ddec21634146d536380057f6a26
               node ev.js demo --check --cells "$cells" --netlist "$netlist" \
                 --netlist-sha256 d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05
+              node formal/chain/gates/routed-test.js out/chain/run-*/gates
               ;;
           esac
       - name: Save the routed walkthrough, traces and proof logs
@@ -97,4 +107,13 @@ jobs:
           path: |
             out/chain/run-*/**/*
             !out/chain/**/*.vvp
+          if-no-files-found: warn
+      - name: Save the I2C proof and both public pin recordings
+        if: matrix.test == 'i2c' && always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: i2c-routed-evidence
+          path: |
+            out/i2c-proof/run-*/**/*
+            !out/i2c-proof/**/*.vvp
           if-no-files-found: warn

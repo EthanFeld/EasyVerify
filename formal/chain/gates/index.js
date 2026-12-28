@@ -9,6 +9,18 @@ const {cache,hashes:expected,revision,sha256} = require('./fetch');
 const frozenRoute = 'd4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05';
 const rtl = ['ev_core.v','tt_um_easyverify.v'];
 const lib = 'sg13cmos5l_stdcell_typ_1p20V_25C.lib';
+const frozenInputs = {
+  'ev_core.v':'89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b',
+  'tt_um_easyverify.v':'42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e',
+  'config.json':'e331de7a8c09dbe9585bd73a93cb28c83482aca09976c083b465524f7fe5b126'
+};
+
+function frozenBytes(){
+  const compressed=fs.readFileSync(path.join(__dirname,'tt_um_easyverify.v.gz'));
+  const bytes=require('node:zlib').gunzipSync(compressed,{maxOutputLength:6500000});
+  if(sha256(bytes)!==frozenRoute)throw Error('Archived routed netlist SHA-256 mismatch');
+  return bytes;
+}
 
 function yosys(cwd,...args) {
   // ABC cannot parse some Windows sandbox temp paths. Keep its files local.
@@ -37,7 +49,8 @@ function cellDir(cells) {
 }
 
 function prepare(dir,options={}) {
-  const supplied = options.netlist || (process.env.FINAL && path.join(process.env.FINAL,'nl/tt_um_easyverify.nl.v'));
+  if(options.routed&&options.netlist)throw Error('Choose --routed or --netlist FILE');
+  const supplied = options.routed || options.netlist || (process.env.FINAL && path.join(process.env.FINAL,'nl/tt_um_easyverify.nl.v'));
   if (!supplied && options.netlistSha256) throw Error('A netlist digest requires a supplied netlist');
   const cells = cellDir(options.cells || process.env.CELLS);
   const cwd = path.resolve(dir,'gates');
@@ -65,11 +78,20 @@ function prepare(dir,options={}) {
   const metadata = {};
   const netlist = path.join(cwd,'netlist.v');
   if (supplied) {
-    const bytes = fs.readFileSync(supplied);
+    const bytes = options.routed ? frozenBytes() : fs.readFileSync(supplied);
     if (options.netlistSha256 && sha256(bytes)!==options.netlistSha256.toLowerCase())
       throw Error('Supplied netlist SHA-256 mismatch');
     snapshot('netlist.v',bytes);
     metadata.tool = 'external';
+    if(hashes['netlist.v']===frozenRoute){
+      if(!pinned)throw Error('Routed proof needs the pinned CMOS5L models');
+      snapshot(lib,fs.readFileSync(path.join(cells,'lib',lib)));
+      for(const [file,expectedHash] of Object.entries(frozenInputs)){
+        snapshot(file,fs.readFileSync(path.join(root,'src',file)));
+        if(hashes[file]!==expectedHash)throw Error('Frozen route source mismatch '+file);
+      }
+      metadata.tool='Tiny Tapeout GDS run 51735538056';
+    }
   } else {
     // Same target period and cell library as test/map.js.
     for (const name of rtl) snapshot(name,fs.readFileSync(path.join(root,'src',name)));
@@ -105,4 +127,4 @@ function prepare(dir,options={}) {
   };
 }
 
-module.exports = {prepare,frozenRoute,cellDir};
+module.exports = {prepare,frozenRoute,frozenBytes,cellDir};

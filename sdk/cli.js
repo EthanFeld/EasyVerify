@@ -13,6 +13,7 @@ const help=`EasyVerify  •  compiler, simulator and binary verification
   node ev.js demo [--contract FILE]    Follow one SPI specification through CMOS5L gates
                   [--source FILE] [--image FILE] [--cells DIR] [--check]
                   [--netlist FILE] [--netlist-sha256 SHA256]
+  node ev.js demo --routed --check     Prove the frozen layout and compare all recorded pins
   node ev.js demo --replay             Check the saved SPI proofs and traces without a PDK
   node ev.js inspect FILE [--lane A|B] [--clock-hz HZ]
   node ev.js doctor                    Check local tools

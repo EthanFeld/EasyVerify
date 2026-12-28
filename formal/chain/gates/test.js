@@ -26,6 +26,14 @@ async function test() {
   await install(cells,()=>assert.fail('re-fetched a verified input'));
   console.log('PASS all three pinned IHP inputs, cache verification and reuse');
 
+  let attempts=0;
+  await install(path.join(dir,'retry'),async url=>{
+    if(!attempts++)return new Response(null,{status:503});
+    return new Response(fs.readFileSync(path.join(source,url.slice(prefix.length))));
+  });
+  assert.equal(attempts,Object.keys(hashes).length+1);
+  console.log('PASS retried a temporary IHP download failure and verified every byte');
+
   const bad = path.join(dir,'bad');
   await assert.rejects(install(bad,async ()=>new Response('changed')),/SHA-256 mismatch/);
   assert(!fs.existsSync(bad),'persisted an unverified input');
@@ -43,6 +51,12 @@ async function test() {
   options.cells = path.join(cells,'verilog');
   assert.throws(()=>prepare(dir,options),/structural CMOS5L netlist/);
   console.log('PASS rejected a wrong route digest and behavioral RTL as gates');
+  const archive=prepare(dir,{cells:source,routed:true});
+  assert.equal(archive.netlistSha256,frozenRoute);
+  assert.equal(archive.kind,'routed');
+  assert.equal(archive.cellCount,99827);
+  assert.throws(()=>prepare(dir,{cells:source,netlist,routed:true}),/Choose/);
+  console.log('PASS archived layout bound to frozen source and configuration');
 }
 
 test().catch(error => {

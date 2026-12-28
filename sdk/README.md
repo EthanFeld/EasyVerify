@@ -32,7 +32,7 @@ the first mismatch. Restore the expectation and rerun before deploying.
 | `inspect FILE [--lane A\|B] [--clock-hz HZ]` | Show pin use, timing bounds, warnings and the machine listing for a normal .ev, .bin or .hex file. Omit the lane for four-pin mode. |
 | `doctor` | Check a known SPI loopback and report the optional local tools. |
 | `demo [--contract FILE] [--source FILE] [--image FILE]` | Follow an SPI target from its wire specification through the firmware and RTL proofs to a CMOS5L pin replay. The [guide](../formal/chain) covers the prerequisites, netlist options and recorded run. |
-| `demo --replay` | Recheck the default source, binary, recorded pin traces and saved gate comparison with Z3 and Yosys with ABC. Use `demo --check` to rebuild everything. |
+| `demo --replay` | Recheck the default source, binary, recorded pin traces and saved routed comparison with Z3 and Yosys with ABC. Use `demo --routed --check` to rebuild the proof from the archived layout and `demo --check` for a local mapping. |
 | `prove SOURCE.ev [IMAGE.bin]` | Check the exact binary or compile a fresh one. Validate source equivalence, the single-lane loader and the core with Yosys, Z3 and Icarus. See [the proof guide](../formal/translation). |
 
 Prefix each command with `node ev.js`. Use `--json` for a single JSON

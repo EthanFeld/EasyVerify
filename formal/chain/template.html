@@ -151,7 +151,7 @@ mark{background:#c8f4e4}
 </section>
 <details><summary>Inspect the evidence and download the inputs</summary>
 <div class="controls" id="downloads"></div><div id="hashes"></div>
-<p>Run the default example with <code>node ev.js demo</code>. To check the downloaded files, use <code>node ev.js demo --contract contract.json --source program.ev --image program.bin</code>. For a supplied netlist add <code>--netlist FILE --netlist-sha256 HASH --cells DIR</code> with the matching inputs above. This page reads the two embedded traces. The solvers run in the CLI.</p></details>
+<p>Use <code>node ev.js demo --routed</code> for the frozen layout or <code>node ev.js demo</code> for local synthesis. To check the downloaded files, add <code>--contract contract.json --source program.ev --image program.bin</code>. For a supplied netlist use <code>--netlist FILE --netlist-sha256 HASH --cells DIR</code> with the matching inputs above. This page reads the two embedded traces. The solvers run in the CLI.</p></details>
 <footer>Scope &nbsp;·&nbsp; One synchronous, single-lane SPI profile. The source and RTL proofs use digital clock edges. Gate simulation covers the displayed cases without annotated delays.</footer>
 </main>
 <script type="application/json" id="evidence"><!--EVIDENCE--></script>
@@ -180,10 +180,11 @@ const steps=[
   'The core proof covers 53 register bits and 2,048 program memory bits. The port proof checks the normal single-lane loader. The bench sends CLEAR, PUSH and RUN over the public pins.',
   list([['Bytes loaded once',proof.loader.bytes],['Transfer checks',r.exchanges],['Faults and restarts',r.faults],['Corrupted PUSH','Detected'],['Reversed byte order','Detected']])],
  [eq?'Gate proof':'Gate replay',fmt(r.cycles)+' clocks','Do the gates agree?',
-  eq?'For arbitrary digital inputs and corresponding states, the solver found no difference in the next state or any public output. Separately, both simulations matched on every recorded clock.':
+  eq?'For arbitrary digital inputs and corresponding states, the solver found no difference in the next state or any public output. '+(eq.clockPins?'Every flip-flop sees the chip clock and an inactive asynchronous reset. ':'')+'Both simulations matched on every recorded clock.':
     'The same loader and controller drive a second simulation with the supplied netlist. All public signals match on every recorded clock. Equivalence for arbitrary inputs was not checked on this netlist.',
   list([['Netlist',kind+' CMOS5L'],['Cell instances',fmt(n.cellCount)],
     ...(eq?[['Next-state bits',fmt(eq.mappedBits)],['Output bits',eq.outputs],['Stuck register','Detected']]:[]),
+    ...(eq?.clockPins?[['Clock pins',fmt(eq.clockPins)],['Reset pins',fmt(eq.resetPins)],['Clock buffers',fmt(eq.clockBuffers)]]:[]),
     ['Clocks matched',fmt(r.cycles)]])]];
 let stage=0;
 function step(i){

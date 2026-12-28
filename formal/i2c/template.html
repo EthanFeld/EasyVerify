@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify · Reading a stretched I²C clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#142b3c;background:#f3f6f5}
+main{max-width:1060px;margin:auto;padding:30px 16px 60px}
+header{border-top:4px solid #186f6b;padding-top:14px;font:600 13px monospace;letter-spacing:.07em;color:#135857}
+h1{font:normal clamp(32px,5vw,48px)/1.1 Georgia,serif;margin:24px 0 10px}p{max-width:80ch}
+nav{display:flex;flex-wrap:wrap;gap:8px}button,select{font:inherit;padding:7px 12px;color:#0d5551;border:1px solid #85afab;background:white;border-radius:5px;cursor:pointer;max-width:100%}
+[aria-pressed=true]{color:white;background:#135857}button:hover{border-color:black}
+section{background:white;padding:14px 20px;border:1px solid #c5d7d6;margin:20px 0;border-radius:8px}
+h2{margin:0;font-size:20px}#detail{margin:.4em 0 1em}#focus{padding:12px;background:#d7f3eb;border-left:4px solid #146a59;max-width:none}
+#focus.fault,.fault{background:#ffe8df;border-color:#913c21;color:#732e18}
+table{border-collapse:collapse;width:100%;font:14px/1.35 monospace;white-space:nowrap}th,td{border-bottom:1px solid #e0e7e5;padding:7px;text-align:right}
+th:first-child,td:first-child{text-align:left}th{font:600 14px system-ui,sans-serif}tr.mark{background:#d7f3eb}
+.scroll{overflow:auto}small,footer{color:#465f69}footer{font-size:14px;overflow-wrap:anywhere}
+</style></head><body><main>
+<header>EASYVERIFY &nbsp; / &nbsp; I²C READ &nbsp; / &nbsp; 60 MHz</header>
+<h1>When a rising clock arrives too late</h1>
+<p>Compare the first reply bit at two consecutive stretch lengths. SCL can rise on the wire before the 6,000-clock deadline and still arrive late at the controller. The target lets go of the bus before the next RUN. The chip keeps the same 38 words throughout.</p>
+<nav id="jump"></nav>
+<section><label>Recorded RUN &nbsp;<select id="picker"></select></label>
+<p id="detail"></p><h2 id="headline"></h2><p id="focus" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Wire slot</th><th>SCL low</th><th>Release</th><th>Rise</th><th>SDA</th><th>Stretch</th><th>Core sees rise*</th><th>Deadline*</th></tr></thead><tbody id="events"></tbody></table></div>
+<p><small>All clocks are absolute in the public trace except stretch, which counts from release. A dash means the wire did not rise by termination. *The final two columns use the digital synchronizer and WAIT model. They are inferred from pad observations. The controller sends a normal NACK after a successful byte.</small></p></section>
+<footer id="source"></footer>
+</main>
+<script>
+'use strict';
+const {cycles,hash,kind,cases}=%%DATA%%;
+const el=id=>document.getElementById(id);
+const hex=x=>'0x'+x.toString(16).padStart(2,'0').toUpperCase();
+const late=cases.find(x=>x.late);
+const jumps=[['Last safe edge',cases.find(x=>x.last)],['One clock late',late],
+ ['Next RUN',cases.find(x=>x.recoveryOf===late.id)],['Address rejected',cases.find(x=>x.name==='nack')],
+ ['Stuck SDA',cases.find(x=>x.busy===1)]];
+const label=(f,i)=>i<7?'Address b'+(6-i):i===7?'Read bit':i===8?'Target ACK':
+ f.nack||i===18?'STOP setup':i===17?'Host NACK':'Data b'+(16-i);
+const picker=el('picker');
+picker.innerHTML=cases.map(f=>'<option value="'+f.id+'">#'+f.id+' · '+f.name+(f.recoveryOf?' after #'+f.recoveryOf:'')+'</option>').join('');
+el('jump').innerHTML=jumps.map(([name,f])=>'<button id="go'+f.id+'">'+name+'</button>').join('');
+function show(f){
+  picker.value=f.id;
+  jumps.forEach(([,b])=>el('go'+b.id).setAttribute('aria-pressed',String(b.id===f.id)));
+  el('detail').textContent='Address '+hex(f.address)+'  ·  Target byte '+hex(f.response)+'  ·  Host RX '+hex(f.rx)+'  ·  '+(f.fault?'Fault':'Done')+' at clock '+f.terminal;
+  const index=f.cut??(f.last?9:8);
+  const s=f.slots[index];
+  el('headline').textContent=f.busy?'Bus already busy':label(f,index);
+  el('focus').className=f.fault?'fault':'';
+  el('focus').textContent=f.busy?'The peer holds '+(f.busy===1?'SDA':'SCL')+' low. The controller faults without driving either pin.':
+    f.late?'SCL rises at '+s.rise+'. The first possible core observation is '+(s.rise+3)+', one tick after the fault at '+f.terminal+'. No reply bit was captured.':
+    f.last?'The target stretches for 5,997 ticks. The edge reaches the controller at '+(s.rise+3)+', exactly the inclusive deadline. All eight bits arrive.':
+    f.cut!==undefined?'The peer holds SCL low past the deadline at '+f.terminal+'. The controller releases both pins. RX contains the sampled prefix.':
+    f.nack?'The target leaves SDA high. The controller branches to STOP, waits for the bus-free interval and reports a fault.':
+    (f.recoveryOf?'RUN #'+f.recoveryOf+' failed. ':'')+'The target pulls SDA low to accept the address. The controller returns '+hex(f.rx)+' without reloading.';
+  el('events').innerHTML=f.slots.map((r,i)=>'<tr class="'+(i===index?(f.fault?'fault':'mark'):'')+'">'+
+    [label(f,i),r.fall,r.release,r.rise??'–',r.sda??'–',r.rise?r.rise-r.release:'–',r.rise?r.rise+3:'–',r.release+6000].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+picker.onchange=()=>show(cases[Number(picker.value)-1]);
+jumps.forEach(([,f])=>el('go'+f.id).onclick=()=>show(f));
+el('source').textContent='Recorded '+cycles.toLocaleString('en-US')+' public clocks on RTL'+(kind==='rtl'?'':' and matching '+kind+' gates')+'. See report.json for the proof and input hashes. Trace SHA-256 '+hash;
+show(jumps[0][1]);
+</script></body></html>

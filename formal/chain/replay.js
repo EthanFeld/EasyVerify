@@ -64,6 +64,7 @@ function replay(){
 
   const eq=ref.netlist.equivalence;
   assert.equal(eq.netlistSha256,ref.netlist.netlistSha256);
+  assert.equal(sha256(require('./gates').frozenBytes()),eq.netlistSha256,'archive and proof differ');
   fs.copyFileSync(path.join(__dirname,'gates/joint.aig'),path.join(dir,'joint.aig'));
   const solved=solveAig(dir,eq);
   return {ok:true,dir,mode:'recorded',scenarios:protocol.scenarios,intervals:image.summary.obligations,

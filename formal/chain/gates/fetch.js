@@ -19,9 +19,14 @@ const sha256 = data => createHash('sha256').update(data).digest('hex');
 async function download(name,request) {
   const url = 'https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/'+revision+
     '/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/'+name;
-  const response = await request(url,{signal:AbortSignal.timeout(60000)});
-  if (!response.ok) throw Error(url+' returned HTTP '+response.status);
-  return Buffer.from(await response.arrayBuffer());
+  for(let attempt=0; ;attempt++) {
+    const response = await request(url,{signal:AbortSignal.timeout(60000)});
+    if(response.ok)return Buffer.from(await response.arrayBuffer());
+    if(attempt===2||![429,502,503,504].includes(response.status))
+      throw Error(url+' returned HTTP '+response.status);
+    await response.body?.cancel();
+    await new Promise(resolve=>setTimeout(resolve,1000*2**attempt));
+  }
 }
 
 async function install(dest=cache,request=fetch) {

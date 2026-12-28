@@ -14,11 +14,19 @@ Open the HTML offline and choose **Damaged firmware**. One missing
 sample changes a gate-level read from `0x96` to `0x16`. Then try **Wrong pin**.
 That program compiles faithfully but violates SPI. The [reproduction
 guide](../formal/chain) connects the protocol proof and 18-word firmware
-to the RTL and mapped gates. Choose an interrupted bit to see the chip
-preserve its received prefix and recover without a reload. The [routed
-netlist](https://github.com/EthanFeld/EasyVerify/actions/runs/52377038678/job/162007603914)
-matches the RTL on all 15,133 clocks. The [mapped gate proof](../formal/chain/gates)
-checks both engines for arbitrary digital inputs from corresponding states.
+to the RTL and routed gates. Choose an interrupted bit to see the chip
+preserve its received prefix and recover without a reload. The frozen
+netlist matches the RTL on all 15,133 clocks. The [routed gate proof](../formal/chain/gates)
+goes further. It checks both engines, every memory, all 6,269 next-state bits
+and 24 outputs for arbitrary digital inputs from corresponding states.
+It checks every flip-flop clock and asynchronous reset as well.
+
+**[Which I²C read fails?](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/formal/i2c/index.html)**
+Open the saved HTML and compare reads 66 through 68. The target holds the
+clock low one tick longer and the read times out. The wire has risen, but
+the synchronized input reaches the program too late. The [controller proof](../formal/i2c)
+covers 112 addresses, every reply byte and independent stretching on 19
+clock releases. The same 38 words handle all 68 runs.
 
 The [offline protocol explorer](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/sigrok/index.html) shows what the chip
 actually drives. Choose **usb_request** to follow a USB SET_ADDRESS
@@ -216,6 +224,18 @@ Temporal induction checks the transmitter against an independent model
 for arbitrary synchronized input bits. The host supplies PID and CRC.
 The transmitter and listener share a clock in this digital experiment.
 USB electrical compliance and enumeration remain outside its scope.
+
+The [paired CRC experiment](../protocols/autonomous) moves checksum arithmetic
+into EasyVerify firmware. Two fixed programs of 49 and 9 words compute and
+check USB token CRC5 and DATA CRC16 on one wrapper. The host supplies bit
+rows and fixed coefficients, then copies the measured result into the
+codec. The firmware detected 128 one-bit errors across five codewords.
+For IN 112.4, changing one coefficient changed the returned CRC from
+`0x0E` to `0x0F`. The fixed USB peer answered the original packet with
+NAK, stayed silent for the damaged one, then answered NAK on recovery.
+The experiment needs a P2-to-P1 connection and pad feedback. The current
+row budget limits DATA to three bytes. Checksum generation and serialization
+are separate passes.
 
 In a [separate FPGA experiment](../fpga/tang20k/usb) the same two codec
 programs talk to a scripted host. FPGA logic supplies the endpoint,

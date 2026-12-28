@@ -86,21 +86,20 @@
     "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e"
   },
   "netlist": {
-    "kind": "mapped",
-    "cellCount": 18441,
-    "netlistSha256": "a824d4f6b5d5fee7bd2fce220a005b2546544477d571b9063b3507ce16368a07",
+    "kind": "routed",
+    "cellCount": 99827,
+    "netlistSha256": "d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05",
     "hashes": {
       "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
       "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735",
+      "netlist.v": "d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05",
       "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
       "ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
       "tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e",
-      "map.ys": "22f7f335c8375c9c42ab1b1dd99023bb5eb1fca59dd4852906d6e8ae22a4b8d9",
-      "netlist.v": "a824d4f6b5d5fee7bd2fce220a005b2546544477d571b9063b3507ce16368a07"
+      "config.json": "e331de7a8c09dbe9585bd73a93cb28c83482aca09976c083b465524f7fe5b126"
     },
     "standardCellRevision": "e73adb4045731ddec21634146d536380057f6a26",
-    "tool": "Yosys 0.66+228 (git sha1 95b5e4360, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)",
-    "areaUm2": 510289.7562,
+    "tool": "Tiny Tapeout GDS run 51735538056",
     "equivalence": {
       "rtlBits": 6389,
       "mappedBits": 6269,
@@ -108,8 +107,14 @@
       "unmatchedRtlBits": 132,
       "outputs": 24,
       "mutation": "lane_b.rx[0]",
-      "netlistSha256": "a824d4f6b5d5fee7bd2fce220a005b2546544477d571b9063b3507ce16368a07",
-      "aigSha256": "24186fd497e78aa3a3ef6a4be444377178b3b936e3ecf7fa048001545f6cc83f",
+      "clockPins": 6269,
+      "resetPins": 6269,
+      "clockBuffers": 933,
+      "minClockDepth": 5,
+      "maxClockDepth": 5,
+      "highTies": 6269,
+      "netlistSha256": "d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05",
+      "aigSha256": "cd082e4eab937e15751ef4fa084482682e98d543235f4b5e1e4544eb9458b340",
       "verdict": "UNSAT",
       "stuckDetected": true
     }
