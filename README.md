@@ -24,7 +24,20 @@ exchange sometimes refuses to trade. The [proofs](cluster/market/scale/formal)
 check price priority, paired settlement and conditional service at 14
 sizes. A separate 65,536-bot **software replay** processes 2,585,836 orders.
 
-**What fits on one chip?** Start with the [12 post-layout challenges](challenge),
+## One chip heard its own command
+
+**[Inspect the blind HDQ trial](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/hdq/index.html)** offline.
+A separate AI programmer saw the wire specification and instruction set.
+Its first read failed all 400 hidden cases. After one public diagnostic
+it changed two timing constants. The same 18-word image then passed
+every hidden case, including 64 faults followed by recovery.
+
+Another 18-word program passes exactly the same tests and still gets a
+read wrong. [See how Z3 found the missing combination](challenge/hdq)
+and how the real RTL reproduces it. The repaired program also matches
+the routed gates over three transactions.
+
+**What else fits on one chip?** Start with the [12 post-layout challenges](challenge),
 [101 decoded transactions](challenge/sigrok) or the [routed SPI proof](formal/chain/gates).
 One low-speed USB host exchange takes 194 instructions. EasyVerify packs
 it into exactly 64 and checks every drive, sample and wait against the

@@ -1,5 +1,10 @@
 # Twelve tasks after layout
 
+For the separate [blind HDQ read](hdq), an AI programmer worked
+without tools on one unfamiliar protocol. The trial preserves a
+failed first submission, a two-line repair and a counterexample
+that distinguishes two programs with perfect test scores.
+
 **12 of 12 passed on the frozen RTL.** These are specific wire operations.
 They range from sampling a microphone bitstream to impersonating a weighing
 converter. The source expands to 771 instructions across twelve separate

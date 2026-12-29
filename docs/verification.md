@@ -1,5 +1,16 @@
 # What the hardware and firmware tests establish
 
+## What survives 400 hidden tests?
+
+The [HDQ trial](../challenge/hdq) preserves a failed blind submission,
+its author's repair and a later timing control that matches every
+held-out result. The [protocol proof](../challenge/hdq/proof.js) checks
+the repair and finds an earliest-fall and late-release combination
+that the control accepts in error. The [pin fixture](../challenge/hdq/tb.sv)
+reproduces the difference. Run `node challenge/hdq/run.js` and compare
+the [recorded RTL](../challenge/hdq/results.json) with the [three-read
+routed subset](../challenge/hdq/routed.json).
+
 ## One edit, twelve later trades
 
 The [exchange](../cluster/market/scale) connects 192 unmodified top-level

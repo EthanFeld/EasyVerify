@@ -21,8 +21,23 @@ Now select **Next change**. A one-tick edit changed the trading pair but
 left the execution price alone. The altered positions and signals affect
 12 later trades. The [experiment](../cluster/market/scale) connects
 192 copies of the frozen RTL to see how decisions on individual chips
-compose. For the equivalent single-chip question, the SPI example below
-follows a firmware decision all the way to the routed gates.
+compose.
+
+**[Give one chip a new protocol](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/hdq/index.html).**
+The [blind HDQ trial](../challenge/hdq) uses one program for all 128
+address fields. A separate AI agent wrote it from the protocol and
+instruction descriptions after I published commitments to the hidden
+tests and toolchain. Its first attempt failed every test. On the public
+example, the chip read its own last command pulse as a reply. With only
+the observed public finish time as feedback, the author changed two
+constants. The corrected 18-word program passed 400 held-out cases,
+including all 64 timeout and recovery pairs.
+
+Try the **74-tick** control. It passes those tests too. Z3 found a
+combination that exposes its bug. The earliest reply begins with a zero
+one tick too long. The repair faults at tick 1998, while the control
+returns a plausible byte at 3503. Both results reproduce at the RTL
+pins. This separates faithful translation from correct protocol behavior.
 
 **[Download the SPI walkthrough](https://raw.githubusercontent.com/EthanFeld/EasyVerify/main/demo/chain/index.html).**
 Open the HTML offline and choose **Damaged firmware**. One missing

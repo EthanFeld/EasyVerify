@@ -1,0 +1,15 @@
+{
+  "cases": [
+    "corner-85-3",
+    "late-0-277",
+    "recover-late-0-277"
+  ],
+  "cycles": 10177,
+  "transactions": 3,
+  "faults": 1,
+  "recoveries": 1,
+  "hash": "fb10e8a5103d5281a45c9bc79a87118ee5369a5a13c5b98b916ef1a1f3674f12",
+  "netlist": "d4636fefdc2eca9784ebc6446fbbf5dce523c61cdb9404ddc7c0aa05522ece05",
+  "cells": 99827,
+  "pdk": "e73adb4045731ddec21634146d536380057f6a26"
+}

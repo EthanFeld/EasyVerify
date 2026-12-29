@@ -1,0 +1,22 @@
+step 210 0 1
+step 50 0 0
+.times 7
+step 40 0 1
+step 80 0 0 od 1
+step 80 0 0
+.end
+step 40 0 1
+step 80 0 0 od 1
+step 40 0 0
+wait 0 0 164
+.times 7
+step 59 0 0
+step 85 0 0 lit 0 p0
+wait 0 1 1
+wait 0 0 105
+.end
+step 59 0 0
+step 85 0 0 lit 0 p0
+wait 0 1 1
+step 104 0 0
+halt

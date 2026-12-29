@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyVerify / HDQ read trial</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162b36;--muted:#516571;--rule:#c9d5d5;--red:#ad3724;--green:#006858;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(1120px,94%);padding:20px 0 32px}
+header,.row,.buttons,.hero,.scores,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.row,.hero{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--rule);font-weight:700}
+header svg{vertical-align:middle;margin-right:8px}
+small,.meta,footer{font-size:14px;color:var(--muted)}
+.meta,code,output,td,select{font-family:var(--mono)}
+.hero{padding:24px 0;gap:20px}
+.intro{flex:1 1 445px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.7vw,53px);letter-spacing:-.055em;line-height:1.06;margin-bottom:10px}
+h2{font-size:20px;letter-spacing:-.03em}
+p{color:var(--muted)}
+.scores{gap:24px;justify-content:flex-end;align-content:center}
+.scores b{display:block;font:700 clamp(25px,3.3vw,39px)/1.3 var(--mono);letter-spacing:-.06em}
+.scores div+div{border-left:1px solid var(--rule);padding-left:24px}
+.bad{color:var(--red)}.good{color:var(--green)}
+button,select{font:600 14px system-ui;cursor:pointer;border:1px solid #bdcdcf;color:inherit;background:white;padding:8px 12px;border-radius:6px;min-height:36px}
+button:hover,select:hover{border-color:#507980}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d98921;outline-offset:3px}
+select{font:14px var(--mono);min-width:0;max-width:100%}
+nav{margin:15px 0 12px;gap:6px}
+.panel{border:1px solid var(--rule);border-radius:13px;background:white;overflow:hidden}
+.panel>.row{padding:14px 18px;border-bottom:1px solid var(--rule)}
+.pick{display:flex;min-width:0;gap:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr)}
+.measure{background:#102736;color:#f2f7fc;padding:18px;min-width:0}
+.measure button{background:#1c3949;border:1px solid #42606d;padding:6px 10px;font-size:13px;color:#e6f3f7;min-height:32px}
+.measure button:hover,.measure button[aria-pressed=true]{background:#315366;border-color:#76adbb}
+.measure output{font-size:19px;color:#ffda77;font-weight:bold}
+.plot{display:grid;grid-template-columns:100px 1fr;margin:14px 0}
+#lanes{display:grid;grid-template-rows:repeat(3,50px);font:14px var(--mono)}
+#lanes div{display:flex;align-items:center;justify-content:space-between;padding-right:10px}
+#scope{width:100%;height:150px;display:block;cursor:crosshair;background:#0c1f2c}
+#axis{display:flex;justify-content:space-between;color:#a9bfc8;font:12px var(--mono);margin-top:4px}
+input{width:100%;margin:8px 0 0;accent-color:#ffda77}
+.measure small{color:#bcd3df;display:block;margin-top:12px;font-size:13px}
+.results{padding:18px;align-self:center}
+.results small{display:block;font-size:13px;margin-top:7px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:9px 0 14px}
+th,td{padding:7px 0 7px 5px;border-bottom:1px solid #dee6e7}
+th{color:var(--muted);font-size:13px;font-weight:550}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:650;color:var(--ink);font-size:14px}
+td button{font:inherit;min-height:26px;padding:2px 6px;text-decoration:underline;text-underline-offset:3px;border:none;background:#f0f4f4}
+#finding{font-size:15px;color:var(--ink);min-height:4.5em}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:26px 0}
+.below p{font-size:15px;margin:7px 0 12px}
+.patch{display:flex;flex-wrap:wrap;gap:12px}
+.patch code{display:block;flex:1 0 142px;background:#eaf0ec;border-radius:6px;padding:10px 14px;font-size:14px}
+.patch code:first-child{background:#f6eae4}
+footer{border-top:1px solid var(--rule);padding-top:14px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.results{padding:14px}#finding{min-height:0}.scores{gap:16px}.scores div+div{padding-left:16px}}
+@media(max-width:660px){
+main{padding-top:14px}.hero{padding:16px 0}.below{grid-template-columns:1fr;gap:20px}
+.panel>.row,.measure{padding:12px}.pick{width:100%}select{flex:1}
+.plot{grid-template-columns:78px 1fr}#lanes{font-size:12px}.buttons,nav{gap:5px}
+button,select,.measure button{font-size:13px;padding:7px 8px}
+table,tbody th,th{font-size:12px}.results{padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span><svg width="38" height="20" viewBox="0 0 38 20" aria-hidden="true"><path d="M0 15H7V4H16V15H26V4H38" fill="none" stroke="#007766" stroke-width="3"/></svg>EasyVerify / HDQ read</span>
+<small>Offline simulator · 1 MHz · 1 tick = 1 µs</small>
+</header>
+<div class="hero">
+<div class="intro">
+<h1>The chip heard itself.</h1>
+<p>The host released P0 at tick 1780. Its input still read low until tick 1783. The first program started listening at 1781 and counted its own command as the first reply bit.</p>
+</div>
+<div>
+<div class="scores">
+<div>Blind submission<b class="bad">0 / 401</b></div>
+<div>After repair<b class="good">401 / 401</b></div>
+</div>
+<small>1 public example · 400 held out · 18 words per image</small>
+</div>
+</div>
+<div class="row">
+<h2>Inspect a read</h2>
+<small>337 valid replies · 64 required timeouts</small>
+</div>
+<nav aria-label="Selected trial cases and independent counterexample">
+<button id="example">Public example</button>
+<button id="latest">320 · on time</button>
+<button id="late">321 · late</button>
+<button id="legal">145 · valid low</button>
+<button id="long">146 · too long</button>
+<button id="recover">Recovery</button>
+<button id="proof">Counterexample</button>
+</nav>
+<section class="panel" aria-label="Case inspector">
+<div class="row">
+<div class="pick">
+<button id="prev" aria-label="Previous case">←</button>
+<select id="case" aria-label="All cases in trial order"></select>
+<button id="next" aria-label="Next case">→</button>
+</div>
+<span id="meta" class="meta"></span>
+</div>
+<div class="grid">
+<div class="measure">
+<div class="row">
+<output id="cursor" for="slider"></output>
+<div class="buttons">
+<button id="back" aria-label="Previous tick">−1</button>
+<button id="forward" aria-label="Next tick">+1</button>
+<button id="zoom">Detail</button>
+<button id="full">Full read</button>
+</div>
+</div>
+<div class="plot">
+<div id="lanes"></div>
+<div>
+<svg id="scope" role="img" aria-label="Host and peer open-drain drive, then delayed P0 input" preserveAspectRatio="none"></svg>
+<div id="axis"></div>
+<input type="range" min="0" id="slider" aria-label="Inspect one tick of the read">
+</div>
+</div>
+<div class="buttons" id="jumps"></div>
+<small>0 means low. Z means released. The core sees the pulled-up bus three ticks later. Click the trace or move the slider to inspect a tick.</small>
+</div>
+<div class="results">
+<h2 id="title"></h2>
+<table aria-label="Expected and simulated results">
+<thead><tr><th>Image</th><th>Status</th><th>Tick</th><th>RX</th><th>Check</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p id="finding" role="status"></p>
+<small id="register"></small>
+<small>The 74-tick row is a separate control. “Running” means the program was still active at the required finish tick.</small>
+</div>
+</div>
+</section>
+<div class="below">
+<section>
+<h2>Two timing constants changed</h2>
+<p>The repair waits 40 ticks after release. It listens from 1820 through 1983, preserving the deadline and covering the earliest possible reply at 1853.</p>
+<div class="patch">
+<code class="bad">− step 1 0 0<br>− wait 0 0 203</code>
+<code class="good">+ step 40 0 0<br>+ wait 0 0 164</code>
+</div>
+</section>
+<section>
+<h2>What the 401 tests missed</h2>
+<p>A separate 74-tick guard also passes all 401 cases. But it starts listening one tick late for the earliest reply. Pair that fall with a 146-tick low and the program misses the required timeout.</p>
+<button id="witness">Inspect the post-trial control →</button>
+</section>
+</div>
+<footer>These traces come from the EasyVerify instruction simulator. Each run starts independently, including the recovery cases. RTL replay checks hardware behavior separately. The counterexample and the 74-tick control are outside the blind score.</footer>
+</main>
+<script>
+'use strict';
+/* DATA */
+/* APP */
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "heldOut": 400,
+  "protocol": {
+    "theorems": 28,
+    "controls": 3
+  },
+  "proofs": {
+    "read": {
+      "name": "read.ev",
+      "expanded": 60,
+      "words": 18,
+      "obligations": 60,
+      "sourceHash": "5ceee3339e150d7360e8982c24435f16bc28f6a968cab49ce0a4bd8173ee4b0a",
+      "binaryHash": "cbc8a35c85a45492f0efb8791e74eeb3efd09799ad224899770faeaf62dabc0f",
+      "queries": 60
+    },
+    "repaired": {
+      "name": "repaired.ev",
+      "expanded": 60,
+      "words": 18,
+      "obligations": 60,
+      "sourceHash": "0c9224dce82394cfc6fc23f2c13d933d74ccd8dac2da6eaddcf62b30feb9aee2",
+      "binaryHash": "2aa94ebdf3fba6acaead2ca7f8ac89a5f11e6a7f72ebca5024a8fce4d01d6101",
+      "queries": 60
+    },
+    "guard74": {
+      "name": "guard74.ev",
+      "expanded": 60,
+      "words": 18,
+      "obligations": 60,
+      "sourceHash": "3cc2f1465e9f3fd806f2560a836ff7d13a4b42e8ad111f41747091244433a4c2",
+      "binaryHash": "e50b29163e61be1d7849895eb585c6fa182e28c809e7f82f2bd1dbe2da9780ed",
+      "queries": 60
+    }
+  },
+  "early": {
+    "end": 1926,
+    "rx": 1,
+    "fault": 1,
+    "cycles": 2450,
+    "transactions": 1,
+    "faults": 1,
+    "recoveries": 0,
+    "hash": "9cec1307b9f5ba69860f980e52cc4af709a0fa45a0c17937942ca8b85b107f66"
+  },
+  "rtl": {
+    "cycles": 1427900,
+    "transactions": 401,
+    "faults": 64,
+    "recoveries": 64,
+    "hash": "cac54788a4bdacbe65805435ecc83359124385322382512ec3aac968aa974ee2"
+  },
+  "counterexample": {
+    "witness": {
+      "name": "formal-earliest-overlong",
+      "address": 37,
+      "data": 150,
+      "gaps": [
+        190,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "widths": [
+        146,
+        40,
+        40,
+        120,
+        40,
+        120,
+        120,
+        40
+      ]
+    },
+    "correct": {
+      "end": 1998,
+      "rx": 0,
+      "fault": 1,
+      "cycles": 2522,
+      "transactions": 1,
+      "faults": 1,
+      "recoveries": 0,
+      "hash": "52389677d5b235f947d30f739ec46a6f056958846fd2e2b9d1c1dd158dd2063b"
+    },
+    "missed": {
+      "end": 3503,
+      "rx": 105,
+      "fault": 0,
+      "cycles": 1431412,
+      "transactions": 402,
+      "faults": 64,
+      "recoveries": 64,
+      "hash": "3cf53e42a014171e63aef3a71860dddda65e6b208f55e08bb71392c240fba5b0"
+    }
+  }
+}

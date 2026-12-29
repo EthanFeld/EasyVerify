@@ -3,6 +3,42 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  hdq:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install solvers and Tiny Tapeout Icarus
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y yosys z3 ./iverilog_13.0-1_amd64.deb
+          node formal/chain/gates/fetch.js
+      - name: Rebuild the frozen cases and the waveform inspector
+        run: |
+          node challenge/hdq/judge.js
+          node demo/hdq/build.js --check
+      - name: Prove the read and replay the hidden trial, counterexample and routed subset
+        run: node challenge/hdq/run.js --routed
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: hdq-evidence
+          path: |
+            out/hdq/run-*/proof/
+            out/hdq/run-*/*.ev
+            out/hdq/run-*/*.bin
+            out/hdq/run-*/*.lst
+            out/hdq/run-*/*/summary.json
+            out/hdq/run-*/*/pins.txt
+            out/hdq/run-*/*/cases.txt
+            out/hdq/run-*/repaired-proof/*.log
+            demo/hdq/index.html
   market-scale:
     runs-on: ubuntu-26.04
     timeout-minutes: 25
