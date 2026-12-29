@@ -1,0 +1,24 @@
+{
+  "base": "97978e6c5254d62bfcb9b7b48ce3cf591c5359c3",
+  "cases": 401,
+  "publicCases": 1,
+  "heldOut": 400,
+  "rule": "One unassisted assembly answer in a fresh agent context. Freeze before first scoring. Report any failure and retain the original. Publish judge, scorer and cases after the answer.",
+  "sha256": {
+    "CONTRACT.md": "1f9ba94948b12570628ec373961793facc01e14a93b21a8780d71b86c3618958",
+    "judge.js": "e550e412c6e77e8b60439e39a52df4e9f816c73db450e06dec34148f87a51312",
+    "vectors.json": "9c50417673c7ec6510bc076c3176aed8b03dfd9049b8fefef620cf38ae618f59",
+    "score.js": "ea4a2307e3e07382650d227fd4079a913d625953eb79688745e5f0e6c54fd3c6",
+    "../../ev.js": "6993a2b3ad417ed71873d68ecdd5919410e3ba2d0784e5b9772538cd8a943df3",
+    "../../lib/sim.js": "c22cf1417d93c786ea00b4c5879a85503cb4fdee551fd3e1c5d888d4bbed64aa",
+    "../../lib/isa.js": "e17aff4fd16e74e42eb694f5bb4048162ad85c0562e041ddcc10a824182d2771",
+    "../../lib/reschedule.js": "a58bf4158b064f2953f8698b409c894f691bced943c6283954db5720bf14cc05",
+    "../../lib/check.js": "11560022c06e06036cbb183af05d6d787c95a060ff5f9555fc4d56ec5b668d3a",
+    "../../lib/optimizer.js": "d9ddf3819240b74235ca7e7c31348ae83530025f8071f8d6c5487532a8e5b9b9",
+    "../../lib/quick.js": "721b4b7f8a3dffb709114c802eda384fc003b223b5550a2ae60bac0ec6344495",
+    "../../lib/tune.js": "2d33051608c3005f473d5f0c32c4fbd2ad6da9e8d6dad9f731170259ab1cc16d",
+    "../../src/ev_core.v": "89db864f61bfaa98120c347e8f7875050c0b4b4a72443cf71d5509982046a75b",
+    "../../src/tt_um_easyverify.v": "42e761b355512815a9ea09226ede9987624be7f9787abe8e1668f42970510e1e",
+    "../../src/config.json": "e331de7a8c09dbe9585bd73a93cb28c83482aca09976c083b465524f7fe5b126"
+  }
+}
